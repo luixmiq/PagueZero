@@ -1,23 +1,27 @@
-# TÍTULO DO PROJETO
+# Pague Zero
 
-`CURSO`
+`CURSO` Análise e Desenvolvimento de Sistemas
 
-`DISCIPLINA`
+`DISCIPLINA` Projeto: Desenvolvimento de uma Aplicação Interativa
 
 `SEMESTRE`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O Pague Zero é um projeto de plataforma solidária criada para combater o desperdício de alimentos, medicamentos, e outros produtos próximos ao vencimento. A proposta é conectar supermercados, farmácias e pet-shops a pessoas em situação de vulnerabilidade e entidades beneficentes, permitindo que produtos que seriam descartados sejam destinados a quem precisa. 
+
+O sistema funciona como um marketplace estilo Food to Save, mas sem opção de compra, onde os estabelecimentos cadastram os produtos disponíveis, informando quantidade, validade, localização e regras de retirada. Os beneficiários podem pesquisar e filtrar as doações, reservar itens e receber um voucher para realizar a retirada, enquanto administradores ajudam a garantir que as doações sejam utilizadas de forma segura, organizada e realmente solidária.  
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+*Emily Alves Costa
+*Gustavo Henrique Carvalho Ferreira
+*Kaique Silveira Sampaio
+*Kaique Gabriel da Silva Paiva
+*Kauan de Sousa Vilaça
+*Luiz Miguel de Lira Sá
 
 ## Orientador
 
-* Nome completo do professor
+Luciana de Nardin
 
 ## Instruções de Instalação, Execução e Acesso
 
