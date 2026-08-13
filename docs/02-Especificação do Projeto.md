@@ -53,31 +53,30 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| A aplicação deve permitir que o usuário avalie uma agência de intercâmbio com base na sua experiência| ALTA | 
-|RF-002| A aplicação deve permitir que o usuário inclua comentários ao fazer uma avaliação de uma agência de intercâmbio    | ALTA |
-|RF-003| A aplicação deve permitir que o usuário consulte todas as agências de intercâmbio cadastradas ordenando-as com base em suas notas | ALTA |
+|RF-01| O sistema deve permitir o cadastro de estabelecimentos comerciais (supermercados e farmácias), usuários beneficiários e ONGS. | ALTA | 
+|RF-02| O sistema deve permitir que os estabelecimentos cadastrem produtos informando nome, quantidade, data de validade, local de retirada e requisitos exigidos.| ALTA |
+|RF-03| O sistema deve exibir uma interface estilo food to save (sem opção de compra) funcionando como um folheto digital de visualização de doações disponíveis | ALTA |
+|RF-04| O sistema irá exbir os produtos reservados num carrinho e criar um voucher com uma data limite de retirada para cada um deles, ele servirá para ligar a solicitação do usuário à retirada do produto.| ALTA |
+|RF-05| O sistema deve permitir o usuário denunciar o estabelecimento por motivos relevantes (como oferecer produtos vencidos ou cobrar algum valor por produtos anunciados como gratuitos). | ALTA |
+|RF-06| O sistema deve suspender automaticamente a exibição de anuncios de produtos já vencidos. | ALTA |
+|RF-07| O sistema deve exigir o preenchimento de uma ficha de comprovação solidária para validação das entidades parceiras. | MÉDIA |
+|RF-08| O sistema deve permitir o cadastro de ONGs de proteção animal para receber uma porcentagem controlada de medicamentos doados pelas farmácias para uso veterinário e rações por pet-shops. | MÉDIA |
+|RF-09| O sistema deve permitir que administradores moderem e excluam perfis de estabelecimentos e entidades que descumprirem as regras ou forem fantasmas.| MÉDIA |
+|RF-10| O sistema deve permitir ao usuário pesquisar produtos e estabelecimentos e filtrar a exibição por localização, data de validade (vencimento próximo ou iminente) e categorias dos produtos. | MÉDIA |
+|RF-11| O sistema deve criar cards de urgência, ou seja, exibindo em destaque os produtos que estão com menor validade. | MÉDIA |
+|RF-12| O sistema deve mostrar notificações e exibi-las numa lista acessada por um botão no cabeçalho. | BAIXA |
 
 ### Requisitos não Funcionais
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
-|RNF-001| A aplicação deve ser responsiva | MÉDIA | 
-|RNF-002| A aplicação deve processar requisições do usuário em no máximo 3s |  BAIXA | 
-
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
+|RNF-01| O sistema deve ser desenvolvido utilizando C#. | ALTA | 
+|RNF-02| O sistema deve estar disponível na WEB | ALTA | 
+|RNF-03| O sistema deve apresentar uma exibição responsiva compativel com com os principais navegadores do mercado (Chrome, Safari e Edge) em desktops ou dispositivos móveis e em modo retrato ou paisagem. | ALTA |
+|RNF-04| O sistema deve utilizar armazenamento local ou banco de dados estruturado para persistência das informações de cadastro e anúncios. | ALTA |
+|RNF-05| O sistema deve ter opção de alterar entre o tema claro e e o tema escuro. | MÉDIA |
+|RNF-01| O sistema deve ter a opção de ser baixado em APK | MÉDIA | 
+|RNF-07| O sistema deve ter um widget para dispositivos moveis. | BAIXA |
 
 ## Restrições
 
