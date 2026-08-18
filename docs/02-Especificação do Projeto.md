@@ -35,10 +35,15 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Ana Clara  | Uma forma de identificar se uma agência é realmente confiável           | Me sentir mais segura ao contratar seus serviços               |
-|Ana Clara       | Ter um mecanismo eficiente e rápido de comunicação                 | Que eu possa sanar todas as minhas dúvidas rapidamente |
-
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
+|Roberto Nunes  | Cadastrar produtos disponíveis para doação | Evitar a burocracia de organizar doações individualmente e disponibilizar itens de forma rápida |
+|Camila Rocha| Visualizar todas as doações disponíveis na minha região de forma fácil | Encontrar alimentos e produtos essenciais facilmente em um único lugar, sem perder tempo procurando bons doadores. |
+| Camila Rocha | Reservar a retirada dos produtos previamente | Garantir a minha reserva e ter clareza sobre o prazo e o processo de retirada do estabelecimento. |
+| Camila Rocha | Encontrar produtos específicos agrupados por data de validade e localização | Encontrar doações dos produtos que preciso na minha região e garantir que eles estão dentro de uma data de expiração que atenda as minhas necessidades. |
+| Fernanda Souza | Receber notificações quando novos produtos ficam disponíveis | Ser comunicada assim que fornecedores disponibilizam grandes quantidades de doações. |
+| Fernanda Souza | Produzir uma ficha de comprovação solidária para a validação da minha entidade parceira. | Comprovar o bom uso dos mantimentos e passar credibilidade aos fornecedores para fechar parcerias de longo prazo. |
+| Roberto Nunes | Que a administração do aplicativo modere e exclua perfis de usuários e entidades fantasma ou irregulares. | Garantir que os produtos doados cheguem à pessoa certa e a instituições sérias e válidas. |
+| Camila Rocha | Ter certeza que os produtos doados estão dentro do prazo de validade | Não correr o risco de reservar alimentos impróprios para o consumo da minha família. |
+| Camila Rocha | Ter uma forma de denunciar estabelecimentos agindo de má fé ou de forma irregular | Ter um recurso para me proteger de práticas abusivas e estabelecimentos pouco confiáveis. |
 
 > **Links Úteis**:
 > - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
