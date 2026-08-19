@@ -8,7 +8,7 @@ Nesse cenário, o desenvolvimento de um portal solidário e marketplace de doaç
 
 ## Problema
 
-O desperdício de alimentos no Brasil permanece em escala elevada. Dados divulgados pelo Governo Federal em 2024 e 2025, com base em informações do Pacto Contra a Fome, apontam que o país desperdiça mais de 55 milhões de toneladas de alimentos por ano, aproximadamente um terço da produção nacional.  
+O desperdício de alimentos no Brasil permanece em escala elevada. Dados divulgados pelo Governo Federal em 2024 e 2025 (BRASIL, 2024), com base em informações do Pacto Contra a Fome, apontam que o país desperdiça mais de 55 milhões de toneladas de alimentos por ano, aproximadamente um terço da produção nacional.  
 
 No setor farmacêutico, não há uma estimativa nacional confiável e atual que permita afirmar que as farmácias descartam exatamente determinada quantidade de medicamentos por ano. Para dimensionar o problema com um dado verificável e recente, as 29 maiores redes do varejo farmacêutico nacional encaminharam 1.011,54 toneladas de medicamentos vencidos ou em desuso e suas embalagens para destinação ambientalmente adequada em 2025, volume 30% superior ao de 2024.  
 
