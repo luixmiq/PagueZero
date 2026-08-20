@@ -8,11 +8,11 @@ Identifique, em torno de, 5 personas. Para cada persona, lembre-se de descrever 
 
 <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pmv-ads-2026-e2-pagzero-t1/blob/main/docs/img/Persona1.png" alt="Persona1">
 
-### Persona 2: Cidadã Beneficiária
+### Persona 02: Cidadã Beneficiária
 
 <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pmv-ads-2026-e2-pagzero-t1/blob/main/docs/img/Persona2.png" alt="Persona2">
 
-### Persona 3: Entidade Parceira
+### Persona 03: Entidade Parceira
 
 <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pmv-ads-2026-e2-pagzero-t1/blob/main/docs/img/Persona3.png" alt="Persona3">
 
