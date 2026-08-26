@@ -2,8 +2,6 @@
 
 ## Personas
 
-Identifique, em torno de, 5 personas. Para cada persona, lembre-se de descrever suas angústicas, frustrações e expectativas de vida relacionadas ao problema. Além disso, defina uma "aparência" para a persona. Para isso, você poderá utilizar sites como [https://this-person-does-not-exist.com/pt#google_vignette](https://this-person-does-not-exist.com/pt) ou https://thispersondoesnotexist.com/ 
-
 ### Persona 01: Estabelecimento Fornecedor
 
 <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pmv-ads-2026-e2-pagzero-t1/blob/main/docs/img/Persona1.png" alt="Persona1">
@@ -56,16 +54,14 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Roberto Nunes  | Cadastrar produtos disponíveis para doação | Evitar a burocracia de organizar doações individualmente e disponibilizar itens de forma rápida |
-|Camila Rocha| Visualizar todas as doações disponíveis na minha região de forma fácil | Encontrar alimentos e produtos essenciais facilmente em um único lugar, sem perder tempo procurando bons doadores. |
-| Camila Rocha | Reservar a retirada dos produtos previamente | Garantir a minha reserva e ter clareza sobre o prazo e o processo de retirada do estabelecimento. |
-| Camila Rocha | Encontrar produtos específicos agrupados por data de validade e localização | Encontrar doações dos produtos que preciso na minha região e garantir que eles estão dentro de uma data de expiração que atenda as minhas necessidades. |
-| Fernanda Souza | Receber notificações quando novos produtos ficam disponíveis | Ser comunicada assim que fornecedores disponibilizam grandes quantidades de doações. |
-| Fernanda Souza | Produzir uma ficha de comprovação solidária para a validação da minha entidade parceira. | Comprovar o bom uso dos mantimentos e passar credibilidade aos fornecedores para fechar parcerias de longo prazo. |
-| Roberto Nunes | Que a administração do aplicativo modere e exclua perfis de usuários e entidades fantasma ou irregulares. | Garantir que os produtos doados cheguem à pessoa certa e a instituições sérias e válidas. |
-| Camila Rocha | Ter certeza que os produtos doados estão dentro do prazo de validade | Não correr o risco de reservar alimentos impróprios para o consumo da minha família. |
-| Camila Rocha | Ter uma forma de denunciar estabelecimentos agindo de má fé ou de forma irregular | Ter um recurso para me proteger de práticas abusivas e estabelecimentos pouco confiáveis. |
-
+| Roberto Nunes | Doar produtos próximos da data de vencimento. | Não desperdiçar nada e ajudar as pessoas da minha comunidade. |
+| Camila Rocha | Encontrar doações na minha região de forma fácil. | Encontrar alimentos e produtos essenciais de um jeito fácil, sem perder tempo procurando por bons doadores. |
+| Camila Rocha | Reservar a retirada dos produtos com antecedência. | Garantir a minha reserva e ter clareza sobre como a doação será feita. |
+| Fernanda Souza | Ser notificada quando novos produtos ficam disponíveis. | Saber quando os fornecedores liberam grandes quantidades de doações para a ONG. |
+| Camila Rocha | Saber quais produtos estão sendo doados por um mercado. | Encontrar doações exatamente dos produtos que preciso. |
+| Roberto Nunes | Uma forma de validar as pessoas que recebem as doações. | Ter certeza que as doações estão chegando em pessoas que realmente precisam. |
+| Fernanda Souza | Ter certeza que os produtos doados estão dentro do prazo de validade. | Não correr o risco de alimentar algum animal com rações vencidas. |
+| Fernanda Souza | Poder denunciar estabelecimentos agindo de má fé ou de forma irregular | Ter um recurso para me proteger de práticas abusivas e estabelecimentos pouco confiáveis. |
 
 ## Requisitos
 
