@@ -16,6 +16,40 @@ Identifique, em torno de, 5 personas. Para cada persona, lembre-se de descrever 
 
 <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pmv-ads-2026-e2-pagzero-t1/blob/main/docs/img/Persona3.png" alt="Persona3">
 
+
+## Perfis de Usuários
+
+### Perfil 01: Estabelecimento (Supermercado / Farmácia / Pet-shop)
+
+**Descrição:** Empresas do setor comercial que desejam doar estoques próximos ao vencimento.
+
+**Necessidades:**
+1. Cadastrar produtos, validades, quantidades e regras de retirada.
+2. Acompanhar o histórico e o impacto das doações realizadas.
+3. Gerenciar o status dos anúncios ativos na plataforma.
+4. Ler o voucher para decremento do estoque.
+5. Determinar se o produto pode ser retirado por ONG e delimitar quantidade.
+
+### Perfil 02: Cidadão Beneficiário
+
+**Descrição:** Pessoas físicas que buscam produtos essenciais de forma gratuita.
+
+**Necessidades:**
+1. Visualizar um folheto digital com os itens disponíveis por região.
+2. Consultar os requisitos e orientações para a retirada segura.
+3. Filtrar itens por categoria (alimentação ou farmácia).
+4. Ver os vouchers ativos e o prazo limite para retirada.
+5. Fazer filtro de localização.
+
+### Perfil 03: Entidade Parceira (Estabelecimentos / ONG Animal)
+
+**Descrição:** Instituições que recebem uma porcentagem controlada de insumos para preparo de refeições ou uso veterinário.
+
+**Necessidades:**
+1. Preencher a ficha de cadastro e comprovar finalidade solidária.
+2. Solicitar cotas de doação destinadas a refeições ou animais.
+3. Acompanhar o aproveitamento e a destinação dos insumos.
+
 ## Histórias de Usuários
 
 Com base na análise das personas forma identificadas as seguintes histórias de usuários:
