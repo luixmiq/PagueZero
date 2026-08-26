@@ -8,7 +8,7 @@ Falta, no entanto, um canal digital de doação que conecte esses estabeleciment
 
 Resolver essa lacuna é importante porque une dois problemas urgentes, o desperdício comercial e a carência de recursos básicos entre populações vulneráveis em uma solução de baixo custo e alto impacto social, capaz de reduzir o volume de resíduos gerados pelo comércio e, ao mesmo tempo, ampliar o acesso a alimentos, medicamentos e rações para quem mais precisa.
 
-Diante disso, este projeto propõe o Pague Zero, um portal solidário que permite os estabelecimentos alimentícios, produtos próximos ao vencimento para retirada gratuita. A plataforma beneficiará diretamente cidadãos em situação de vulnerabilidade social, ONGs de proteção animal parceiras e os próprios estabelecimentos, que passam a contar com um canal responsável para destinar seus excedentes.
+Diante disso, este projeto propõe o Pague Zero, um portal solidário que permite os estabelecimentos sdoarem produtos próximos ao vencimento. A plataforma beneficiará diretamente cidadãos em situação de vulnerabilidade social, ONGs de proteção animal parceiras e os próprios estabelecimentos, que passam a contar com um canal responsável para destinar seus excedentes.
 
 ## Problema
 
@@ -16,7 +16,7 @@ O desperdício de alimentos no Brasil permanece em escala elevada: o país desca
 
 ## Objetivos
 
-O objetivo principal é desenvolver uma plataforma estilo *food to save (SAVE FOOD)* que permita a drogarias, supermercados e casas de ração cadastrarem alimentos, medicamentos e rações próximos à data de vencimento destinados à doação direta a populações vulneráveis, com o repasse de uma porcentagem controlada de medicamentos a ONGs de proteção animal devidamente cadastradas e comprovadas. A interface exibe um folheto digital informativo contendo nome do produto, local, quantidade total e validade, além dos requisitos de retirada (como cadastro prévio do usuário e apresentação de um voucher).
+O objetivo principal é desenvolver uma plataforma estilo *food to save (SAVE FOOD)* que permita a drogarias, supermercados e casas de ração cadastrarem alimentos, medicamentos e rações próximos à data de vencimento destinados à doação direta a populações vulneráveis ongs, com o repasse de uma porcentagem controlada de medicamentos a ONGs de proteção animal devidamente cadastradas e comprovadas. A interface exibe um folheto digital informativo contendo nome do produto, local, quantidade total e validade, além dos requisitos de retirada (como cadastro prévio do usuário e apresentação de um voucher).
 
 ## Justificativa
 
@@ -24,4 +24,4 @@ Diante do elevado volume de descarte anual de alimentos e medicamentos no país,
 
 ## Público-alvo
 
-O público-alvo é composto por estabelecimentos comerciais (supermercados, farmácias, pet-shops), cidadãos em situação de vulnerabilidade social, consumidores finais elegíveis, entidades parceiras e os administradores responsáveis pela moderação e validação do portal.
+O público-alvo é composto por estabelecimentos comerciais (supermercados, farmácias, pcasaas de ração), cidadãos em situação de vulnerabilidade social, consumidores finais elegíveis e entidades parceiras..
