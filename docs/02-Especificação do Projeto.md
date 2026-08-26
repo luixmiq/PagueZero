@@ -66,6 +66,7 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | Camila Rocha | Ter certeza que os produtos doados estão dentro do prazo de validade | Não correr o risco de reservar alimentos impróprios para o consumo da minha família. |
 | Camila Rocha | Ter uma forma de denunciar estabelecimentos agindo de má fé ou de forma irregular | Ter um recurso para me proteger de práticas abusivas e estabelecimentos pouco confiáveis. |
 
+
 ## Requisitos
 
 ### Requisitos Funcionais
@@ -106,17 +107,23 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-29 | A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. | Baixa |
 | RF-30 | A aplicação deve ter a opção de exibir os relatórios de estabelecimento e administrador em forma de gráficos interativos. | Baixa |
 
-### Requisitos não Funcionais
 
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RNF-01| O sistema deve ser desenvolvido utilizando C#. | ALTA | 
-|RNF-02| O sistema deve estar disponível na WEB | ALTA | 
-|RNF-03| O sistema deve apresentar uma exibição responsiva compativel com com os principais navegadores do mercado (Chrome, Safari e Edge) em desktops ou dispositivos móveis e em modo retrato ou paisagem. | ALTA |
-|RNF-04| O sistema deve utilizar armazenamento local ou banco de dados estruturado para persistência das informações de cadastro e anúncios. | ALTA |
-|RNF-05| O sistema deve ter opção de alterar entre o tema claro e e o tema escuro. | MÉDIA |
-|RNF-01| O sistema deve ter a opção de ser baixado em APK | MÉDIA | 
-|RNF-07| O sistema deve ter um widget para dispositivos moveis. | BAIXA |
+### Requisitos Não Funcionais
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| RNF-01 | A aplicação deve ser desenvolvida utilizando C#. | Alta |
+| RNF-02 | A aplicação deve possuir interface responsiva, adaptando a disposição dos elementos aos modos retrato e paisagem e às diferentes proporções de tela em dispositivos mobile e desktops, sem sobreposição, corte ou perda de funcionalidades essenciais. | Alta |
+| RNF-03 | A aplicação deve manter compatibilidade com versões atuais dos principais navegadores suportados, incluindo Chrome, Safari e Edge. | Alta |
+| RNF-04 | A aplicação deve adotar mecanismos de segurança para autenticação e autorização, incluindo proteção de ações administrativas críticas, requisitos mínimos de senha e autenticação adicional para recuperação do perfil de Administrador Mestre. | Alta |
+| RNF-05 | A aplicação deve preservar a confidencialidade dos dados pessoais e impedir que a identidade do denunciante seja exposta ao estabelecimento denunciado ou a usuários não autorizados. | Alta |
+| RNF-06 | A aplicação deve utilizar persistência estruturada em banco de dados não relacional para usuários, anúncios, reservas, vouchers, denúncias, notificações, relatórios e registros administrativos. | Alta |
+| RNF-07 | A interface da aplicação deve oferecer tema claro e tema escuro, mantendo contraste e legibilidade adequados nos dois modos. | Média |
+| RNF-08 | A aplicação deve manter consistência visual e hierarquia de informações nas telas de anúncios, detalhes, sacola, conta, histórico e áreas administrativas. | Média |
+| RNF-09 | A aplicação deve reorganizar cabeçalhos, filtros, cards, barras de navegação, modais e áreas de conteúdo de acordo com o espaço disponível em telas estreitas e largas. | Média |
+| RNF-10 | A aplicação deve integrar autenticação por conta Google ao fluxo de cadastro e login de pessoas físicas, importando somente os dados necessários para a criação do perfil. | Baixa |
+| RNF-11 | A aplicação deve oferecer integração com leitores de código de barras compatíveis e manter a entrada manual como alternativa. | Baixa |
+| RNF-12 | A aplicação deve apresentar feedback visual ou textual para estados de sucesso, erro, carregamento, expiração e indisponibilidade das operações. | Baixa |
 
 ## Restrições
 
