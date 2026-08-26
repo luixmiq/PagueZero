@@ -73,7 +73,6 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 | ID | Descrição | Prioridade |
 |---|---|---|
-| **— Requisitos de Alta Prioridade —** | | |
 | RF-01 | A aplicação deve permitir que pessoas físicas cadastrem, gerenciem e excluam seus próprios perfis de usuário. | Alta |
 | RF-02 | A aplicação deve permitir que os administradores dos estabelecimentos comerciais cadastrem, gerenciem e excluam seus próprios perfis de usuário e perfis de caixas vendedores (doadores). | Alta |
 | RF-03 | A aplicação deve permitir que os caixas vendedores gerenciem seus próprios perfis de usuário. | Alta |
@@ -94,14 +93,12 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-18 | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Alta |
 | RF-19 | A aplicação deve permitir que pessoas físicas pesquisem e filtrem anúncios por: categoria de estabelecimento (mercados ou drogarias); estabelecimento (nome); localização (obter localização atual ou pesquisar endereço); categoria do produto (alimento, higiene, bebida, petshop / medicamentos, curativos e cosméticos); nome do produto; vencimento próximo; documento exigido (CPF, CAD Único ou nenhum). | Alta |
 | RF-20 | A aplicação deve permitir que estabelecimentos comerciais criem, gerenciem ou excluam seus anúncios. | Alta |
-| **— Requisitos de Média Prioridade —** | | |
 | RF-21 | A aplicação deve permitir gerar um único voucher para mais de um produto. | Média |
 | RF-22 | A aplicação deve permitir que administradores suspendam e excluam contas de estabelecimentos comerciais e clientes. | Média |
 | RF-23 | A aplicação deve permitir que administradores removam anúncios denunciados ou considerados irregulares. | Média |
 | RF-24 | A aplicação deve gerar para cada estabelecimento um relatório em PDF com anúncios cadastrados, doações efetivadas, produtos vencidos e respectivos beneficiários, permitindo seleção de período. | Média |
 | RF-25 | A aplicação deve gerar para os administradores relatórios de quantidade total de anúncios, usuários e doações. | Média |
 | RF-26 | A aplicação deve manter um registro não removível das ações administrativas, contendo administrador responsável, ação realizada, recurso afetado e data e hora. | Média |
-| **— Requisitos de Baixa Prioridade —** | | |
 | RF-27 | A aplicação deve apresentar um tour inicial para todos os usuários. | Baixa |
 | RF-28 | A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos. | Baixa |
 | RF-29 | A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. | Baixa |
