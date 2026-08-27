@@ -83,7 +83,7 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-12 | A aplicação deve atualizar a quantidade disponível do anúncio após a confirmação de uma retirada. | Alta |
 | RF-13 | A aplicação deve retirar automaticamente dos anúncios disponíveis os produtos que atingirem a data de vencimento. | Alta |
 | RF-14 | A aplicação deve notificar: <br> Clientes: quando um voucher for criado, estiver próximo de expirar ou for invalidado; <br> Estabelecimentos: quando forem avaliados por clientes, quando um produto for cadastrado <br> Todos: quando ocorrer alteração da senha de sua conta. | Alta |
-| RF-15 | A aplicação deve permitir que pessoas físicas denunciem anonimamente um estabelecimento, informando o motivo da denúncia | Alta |
+| RF-15 | A aplicação deve exibir a página do estabelecimento contendo foto de perfil principal, informações de contato e endereço, horário de funcionamen e catálogo de produtos. | Alta |
 | RF-16 | A aplicação deve permitir que clientes filtrem anúncios por: categoria de estabelecimento (mercados ou drogarias); estabelecimento (nome); localização (pesquisar endereço); categoria do produto (alimento, higiene, bebida, petshop / medicamentos, curativos e cosméticos); nome do produto; vencimento próximo; documento exigido (CPF, CAD Único ou nenhum). | Alta |
 | RF-17 | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
 | RF-18 | A aplicação deve permitir que clientes avaliam os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações | Média |
@@ -91,6 +91,8 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-20 | A aplicação deve apresentar um tour inicial para todos os usuários. | Baixa |
 | RF-21 | A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos. | Baixa |
 | RF-22 | A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. | Baixa |
+| RF-23 | A aplicação deve permitir que pessoas físicas avaliem o estabelecimento com nota de atendimento d 1 a 5 estrelas, sendo 1 péssimo e 5 excelente. | Baixa |
+| RF-24 | A aplicação deve exibir na página do estabelecimento a nota geral do local no formato visual de 5 estrelas, preenchendo proporcionalmente à pontuação média (estrelas coloridas representam a nota obtida e estrelas sem cor representam os pontos restantes) | Baixa |
 
 ### Requisitos Não Funcionais
 
