@@ -69,37 +69,28 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 | ID | Descrição | Prioridade |
 |---|---|---|
-| RF-01 | A aplicação deve permitir que pessoas físicas cadastrem, gerenciem e excluam seus próprios perfis de usuário. | Alta |
-| RF-02 | A aplicação deve permitir que os administradores dos estabelecimentos comerciais cadastrem, gerenciem e excluam seus próprios perfis de usuário e perfis de caixas vendedores (doadores). | Alta |
-| RF-03 | A aplicação deve permitir que os caixas vendedores gerenciem seus próprios perfis de usuário. | Alta |
-| RF-04 | A aplicação deve permitir que ONGs e entidades parceiras cadastrem e gerenciem seus próprios perfis de usuário. | Alta |
-| RF-05 | A aplicação deve permitir que o Administrador Mestre cadastre, gerencie e exclua perfis de usuário administrador. | Alta |
-| RF-06 | A aplicação deve permitir que administradores gerenciem seus próprios perfis de usuário. | Alta |
-| RF-07 | A aplicação deve permitir que os diferentes tipos de usuários (pessoa física, estabelecimento comercial, ONG/entidade parceira e administrador) realizem autenticação para acessar os recursos disponíveis conforme seu perfil de acesso. | Alta |
-| RF-08 | A aplicação deve permitir que estabelecimentos comerciais criem anúncios de doação informando de forma obrigatória: nome do produto; unidade de contagem selecionável (kg, un, g, etc.); quantidade (deve ser maior que zero); unidade de medida; categoria (selecionar opções); data de vencimento (selecionar no calendário); local de retirada (extraído do endereço cadastrado na conta do estabelecimento); imagem (no máximo 1, em png, via arquivo); documento exigido (opcional, selecionar opções CPF ou CAD Único, podendo não selecionar nenhuma); quantidade por pessoa física; quantidade por ONG; observações (escrita livre não obrigatória). | Alta |
-| RF-09 | A aplicação deve exibir, ao clicar num anúncio, seus detalhes de produto, quantidade disponível, validade, documento exigido, endereço, contato e opção de reserva. | Alta |
-| RF-10 | A aplicação deve permitir que pessoas físicas acessem a página de um estabelecimento a partir de um anúncio. | Alta |
-| RF-11 | A aplicação deve disponibilizar às pessoas físicas um carrinho contendo os itens reservados. | Alta |
-| RF-12 | A aplicação deve gerar um voucher individual para cada reserva realizada por uma pessoa física ou ONG, com data de validade de 24 horas ou menos caso faltar menos de 24 horas para o vencimento. | Alta |
-| RF-13 | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de uma reserva por meio do voucher. | Alta |
-| RF-14 | A aplicação deve atualizar a quantidade disponível do anúncio após a confirmação de uma retirada. | Alta |
-| RF-15 | A aplicação deve retirar automaticamente dos anúncios disponíveis os produtos que atingirem a data de vencimento. | Alta |
-| RF-16 | A aplicação deve notificar: clientes quando um voucher for criado, estiver próximo de expirar ou for invalidado; administradores sobre denúncias, exclusões de contas e ações críticas de outros administradores; todos, quando ocorrer alteração da senha de sua conta. | Alta |
-| RF-17 | A aplicação deve permitir que pessoas físicas denunciem anonimamente um estabelecimento, informando o motivo da denúncia e recebendo confirmação do envio. | Alta |
-| RF-18 | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Alta |
-| RF-19 | A aplicação deve permitir que pessoas físicas pesquisem e filtrem anúncios por: categoria de estabelecimento (mercados ou drogarias); estabelecimento (nome); localização (obter localização atual ou pesquisar endereço); categoria do produto (alimento, higiene, bebida, petshop / medicamentos, curativos e cosméticos); nome do produto; vencimento próximo; documento exigido (CPF, CAD Único ou nenhum). | Alta |
-| RF-20 | A aplicação deve permitir que estabelecimentos comerciais criem, gerenciem ou excluam seus anúncios. | Alta |
-| RF-21 | A aplicação deve permitir gerar um único voucher para mais de um produto. | Média |
-| RF-22 | A aplicação deve permitir que administradores suspendam e excluam contas de estabelecimentos comerciais e clientes. | Média |
-| RF-23 | A aplicação deve permitir que administradores removam anúncios denunciados ou considerados irregulares. | Média |
-| RF-24 | A aplicação deve gerar para cada estabelecimento um relatório em PDF com anúncios cadastrados, doações efetivadas, produtos vencidos e respectivos beneficiários, permitindo seleção de período. | Média |
-| RF-25 | A aplicação deve gerar para os administradores relatórios de quantidade total de anúncios, usuários e doações. | Média |
-| RF-26 | A aplicação deve manter um registro não removível das ações administrativas, contendo administrador responsável, ação realizada, recurso afetado e data e hora. | Média |
-| RF-27 | A aplicação deve apresentar um tour inicial para todos os usuários. | Baixa |
-| RF-28 | A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos. | Baixa |
-| RF-29 | A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. | Baixa |
-| RF-30 | A aplicação deve ter a opção de exibir os relatórios de estabelecimento e administrador em forma de gráficos interativos. | Baixa |
-
+| RF-01 | A aplicação deve permitir que pessoas físicas cadastrem e gerenciem seus próprios perfis de usuário. | Alta |
+| RF-02 | A aplicação deve permitir que os administradores dos estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis de usuário. | Alta |
+| RF-03 | A aplicação deve permitir que ONGs e entidades parceiras cadastrem e gerenciem seus próprios perfis de usuário. | Alta |
+| RF-04 | A aplicação deve permitir que os diferentes tipos de usuários (pessoa física, estabelecimento comercial, ONG/entidade parceira realizem autenticação para acessar os recursos disponíveis conforme seu perfil de acesso. | Alta |
+| RF-05 | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando de forma obrigatória: nome do produto; quantidade (deve ser maior que zero); categoria (selecionar opções); data de vencimento (faltando no maximo 48 horas para o vemciento); local de retirada (extraído do endereço cadastrado na conta do estabelecimento); imagem (no máximo 1, em png, via arquivo); Regra para retirada do produto (apresentação de docuemntos como: CPF ou CAD Único - opicinal); quantidade por pessoa física; quantidade por ONG; observações (escrita livre não obrigatória). | Alta |
+| RF-06 | A aplicação deve exibir, ao clicar num anúncio, seus detalhes de produto, quantidade  (disponível, validade, documento exigido, endereço, contato e opção de reserva e avaliação do estabelecimento | Alta |
+| RF-07 | A aplicação deve permitir que clientes acessem a página de um estabelecimento a partir de um anúncio. | Alta |
+| RF-08 | A aplicação deve disponibilizar aos clientes um carrinho contendo os itens selecionados. | Alta |
+| RF-09 | A aplicação deve pemitir que o usuário confirme a retirada dos produtos adicionados ao carrinho. | Alta |
+| RF-10 | A aplicação deve gerar um voucher individual após a confirmação da retirada do produto, com data de validade de 24 horas. | Alta |
+| RF-11 | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de uma reserva por meio do voucher. | Alta |
+| RF-12 | A aplicação deve atualizar a quantidade disponível do anúncio após a confirmação de uma retirada. | Alta |
+| RF-13 | A aplicação deve retirar automaticamente dos anúncios disponíveis os produtos que atingirem a data de vencimento. | Alta |
+| RF-14 | A aplicação deve notificar: <br> Clientes: quando um voucher for criado, estiver próximo de expirar ou for invalidado; <br> Estabelecimentos: quando forem avaliados por clientes, quando um produto for cadastrado <br> Todos: quando ocorrer alteração da senha de sua conta. | Alta |
+| RF-15 | A aplicação deve permitir que pessoas físicas denunciem anonimamente um estabelecimento, informando o motivo da denúncia | Alta |
+| RF-16 | A aplicação deve permitir que clientes filtrem anúncios por: categoria de estabelecimento (mercados ou drogarias); estabelecimento (nome); localização (pesquisar endereço); categoria do produto (alimento, higiene, bebida, petshop / medicamentos, curativos e cosméticos); nome do produto; vencimento próximo; documento exigido (CPF, CAD Único ou nenhum). | Alta |
+| RF-17 | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
+| RF-18 | A aplicação deve permitir que clientes avaliam os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações | Média |
+| RF-19 | A aplicação deve gerar para cada estabelecimento um relatório em PDF com anúncios cadastrados, doações efetivadas, produtos vencidos, permitindo seleção de período. | Média |
+| RF-20 | A aplicação deve apresentar um tour inicial para todos os usuários. | Baixa |
+| RF-21 | A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos. | Baixa |
+| RF-22 | A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. | Baixa |
 
 ### Requisitos Não Funcionais
 
