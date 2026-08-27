@@ -120,6 +120,6 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 ## Diagrama de Casos de Uso
 
-![Diagrama de Casos de Uso](./img/Diagrama%20de%20Casos%20de%20Uso%20.png)
+![Diagrama de Casos de Uso](./img/diagrama-casos-de-uso.png)
 
 
