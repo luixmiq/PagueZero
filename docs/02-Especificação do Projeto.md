@@ -88,8 +88,8 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-17 | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
 | RF-18 | A aplicação deve permitir que clientes avaliam os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações | Média |
 | RF-19 | A aplicação deve gerar para cada estabelecimento um relatório em PDF com anúncios cadastrados, doações efetivadas, produtos vencidos, permitindo seleção de período. | Média |
-| RF-20 | A aplicação deve apresentar um tour inicial para todos os usuários. | Baixa |
-| RF-21 | A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos. | Baixa |
+| RF-20 | A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos. | Média |
+| RF-21 | A aplicação deve apresentar um tour inicial para todos os usuários. | Baixa |
 | RF-22 | A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. | Baixa |
 | RF-23 | A aplicação deve permitir que pessoas físicas avaliem o estabelecimento com nota de atendimento d 1 a 5 estrelas, sendo 1 péssimo e 5 excelente. | Baixa |
 | RF-24 | A aplicação deve exibir na página do estabelecimento a nota geral do local no formato visual de 5 estrelas, preenchendo proporcionalmente à pontuação média (estrelas coloridas representam a nota obtida e estrelas sem cor representam os pontos restantes) | Baixa |
