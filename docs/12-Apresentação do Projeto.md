@@ -20,7 +20,7 @@ O grupo deve elaborar um conjunto de slides que registre, de forma organizada, t
 
 ## Vídeo de apresentação - Etapa 01
 
-Inclua aqui o vídeo de APRESENTAÇÃO INICIAL do projeto produzido na Etapa 01.
+[Assista ao vídeo aqui](Vídeos/Vídeo%20apresenta%C3%A7%C3%A3o.mp4)
 
 ## Vídeo de apresentação - Etapa 05
 
