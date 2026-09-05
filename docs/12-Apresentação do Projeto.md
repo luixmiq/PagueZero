@@ -4,7 +4,7 @@
 
 ## Título do Projeto
 
-Nome e marca do projeto
+Pague Zero
 
 ## Conjunto de Slides (Estrutura)
 
@@ -20,7 +20,7 @@ O grupo deve elaborar um conjunto de slides que registre, de forma organizada, t
 
 ## Vídeo de apresentação - Etapa 01
 
-[Assista ao vídeo aqui](Vídeos/Vídeo%20apresenta%C3%A7%C3%A3o.mp4)
+[Assista pelo Google Drive](https://drive.google.com/file/d/1lVfqWvps7qgtjRqWtIU4C31dmdgf8otI/view?usp=sharing) ou [veja o arquivo no repositório](Vídeos/Vídeo%20apresentação.mp4)
 
 ## Vídeo de apresentação - Etapa 05
 
@@ -43,14 +43,3 @@ Para isso, segue uma sugestão de estrutura a ser seguida:
 - Mostre o diferencial da proposta (o que a torna única ou melhor que alternativas existentes).
 - Gaste, pelo menos, 50% do tempo total do vídeo, apresentando uma demonstração da ferramenta desenvolvida, ressaltando suas funcionalidades, como essas funcionalidades atendem ao problema identificado e foque em interações-chave que reforcem o valor da solução para o usuário final.
 - Finalize com uma frase de impacto ou um convite à ação (por exemplo: “Com nossa solução, empresas e usuários podem…”).
-
-### Dicas extras 
-- Antes de gravar, escreva um roteiro detalhado com falas, tempo estimado e cenas.
-- Treine a apresentação para manter ritmo e naturalidade ou utilize alguma ferramenta de IA para a narração.
-- Grave em partes se necessário e edite para encaixar no tempo máximo.
-- Seja objetivo(a): cada segundo conta.
-- Evite termos técnicos excessivos — use linguagem clara e acessível.
-- Transmita entusiasmo e confiança no projeto.
-
-> **Links Úteis**:
-> - [Site para reduzir o tamanho do arquivo de vídeo (se necessário)](https://www.comprimirvideo.com.br/)
