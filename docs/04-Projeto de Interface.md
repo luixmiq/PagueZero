@@ -12,9 +12,6 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 <img width="1587" height="2245" alt="Fluxograma Consulta Certa - Paciente" src="https://github.com/user-attachments/assets/6870ba8d-4d37-4ff8-88f6-5646faa0d429" />
 
 
-> **Links Úteis**:
-> - [Fluxograma online: seis sites para fazer gráfico sem instalar nada | Produtividade | TechTudo](https://www.techtudo.com.br/listas/2019/03/fluxograma-online-seis-sites-para-fazer-grafico-sem-instalar-nada.ghtml)
-
 ## Wireframes
 
 ![Exemplo de Wireframe](img/wireframe-example.png)
