@@ -11,7 +11,8 @@ https://www.figma.com/proto/1oTZHKfJgmg8DDe31Nm6lT/Projeto-de-interface-Pague-Ze
 
 ## Diagrama de Fluxo
 
-<img width="1587" height="2245" alt="Fluxograma Consulta Certa - Paciente" src="https://github.com/user-attachments/assets/6870ba8d-4d37-4ff8-88f6-5646faa0d429" />
+<img width="1587" height="2245" alt="1" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
+
 
 
 ## Wireframes
