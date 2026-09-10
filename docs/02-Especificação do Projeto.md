@@ -82,7 +82,7 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-11 | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de uma reserva por meio do voucher. | Alta |
 | RF-12 | A aplicação deve atualizar a quantidade disponível do anúncio após a confirmação de uma retirada. | Alta |
 | RF-13 | A aplicação deve retirar automaticamente dos anúncios disponíveis os produtos que atingirem a data de vencimento. | Alta |
-| RF-14 | A aplicação deve notificar: <br> Clientes: quando um voucher for criado, estiver próximo de expirar ou for invalidado; <br> Estabelecimentos: quando forem avaliados por clientes, quando um produto for cadastrado <br> Todos: quando ocorrer alteração da senha de sua conta. | Alta |
+| RF-14 | A aplicação deve notificar: <br> Clientes: quando um voucher for criado, estiver próximo de expirar ou for invalidado; quando um produto for cadastrado <br> Todos: quando ocorrer alteração da senha de sua conta. | Alta |
 | RF-15 | A aplicação deve exibir a página do estabelecimento contendo foto de perfil principal, informações de contato e endereço, horário de funcionamen e catálogo de produtos. | Alta |
 | RF-16 | A aplicação deve permitir que clientes filtrem anúncios por: categoria de estabelecimento (mercados ou drogarias); estabelecimento (nome); localização (pesquisar endereço); categoria do produto (alimento, higiene, bebida, petshop / medicamentos, curativos e cosméticos); nome do produto; vencimento próximo; documento exigido (CPF, CAD Único e ETC). | Alta |
 | RF-17 | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
