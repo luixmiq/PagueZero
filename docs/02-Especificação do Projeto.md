@@ -106,10 +106,8 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RNF-06 | A aplicação deve utilizar persistência estruturada em banco de dados não relacional para usuários, anúncios, reservas, vouchers, denúncias, notificações, relatórios e registros administrativos. | Alta |
 | RNF-07 | A interface da aplicação deve oferecer tema claro e tema escuro, mantendo contraste e legibilidade adequados nos dois modos. | Média |
 | RNF-08 | A aplicação deve manter consistência visual e hierarquia de informações nas telas de anúncios, detalhes, sacola, conta, histórico e áreas administrativas. | Média |
-| RNF-09 | A aplicação deve reorganizar cabeçalhos, filtros, cards, barras de navegação, modais e áreas de conteúdo de acordo com o espaço disponível em telas estreitas e largas. | Média |
-| RNF-10 | A aplicação deve integrar autenticação por conta Google ao fluxo de cadastro e login de pessoas físicas, importando somente os dados necessários para a criação do perfil. | Baixa |
-| RNF-11 | A aplicação deve oferecer integração com leitores de código de barras compatíveis e manter a entrada manual como alternativa. | Baixa |
-| RNF-12 | A aplicação deve apresentar feedback visual ou textual para estados de sucesso, erro, carregamento, expiração e indisponibilidade das operações. | Baixa |
+| RNF-09 | A aplicação deve integrar autenticação por conta Google ao fluxo de cadastro e login de pessoas físicas, importando somente os dados necessários para a criação do perfil. | Baixa |
+| RNF-10 | A aplicação deve apresentar feedback visual ou textual para estados de sucesso, erro, carregamento, expiração e indisponibilidade das operações. | Baixa |
 
 ## Restrições
 
