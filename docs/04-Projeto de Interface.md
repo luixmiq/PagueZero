@@ -5,13 +5,11 @@
 
 ## Projeto de Interface
 
-## Projeto de Interface
+![Capa do Projeto de Interface](img/capa%20projeto%20interface.gif)
 
-![Capa do Projeto de Interface](img/Capa%20Projeto%20de%20Interface.png)
+🔗 [Acesse o Protótipo Interativo no Figma](https://www.figma.com/proto/1oTZHKFJgng8DDe31Nm6lT/Projeto-de-interface-Pague-Zero?node-id=0-1&t=bk8pqPitw8OonUeP-1)
 
-https://www.figma.com/proto/1oTZHKfJgmg8DDe31Nm6lT/Projeto-de-interface-Pague-Zero?node-id=0-1&t=bk8pqPitw8OonUeP-1
-
-A elaboração da interface da plataforma foi conduzida com o objetivo central de traduzir os requisitos funcionais, não funcionais e as histórias de usuário — mapeados na documentação de especificação — em uma experiência de uso fluida, intuitiva e acessível. 
+A elaboração da interface da plataforma foi conduzida com o objetivo central de traduzir os requisitos funcionais, não funcionais e as histórias de usuário — mapeados na documentação de especificação — em uma experiência de uso fluida, intuitiva e acessível.
 
 Para atender às necessidades dos diferentes perfis de usuários (Pessoas Físicas, Estabelecimentos e ONGs), o design foi estruturado focando na clareza das informações e na eficiência das jornadas de conversão, como a reserva e retirada de doações. Do ponto de vista técnico e não funcional, toda a aplicação foi projetada sob o princípio do Design Responsivo (Mobile First), garantindo a integridade do layout em diferentes resoluções e dispositivos (RNF-02), além de prever estados de feedback visual claros para o usuário (RNF-10) e opções de acessibilidade visual, como o suporte a temas claro e escuro (RNF-07).
 
