@@ -6,7 +6,7 @@ Definição de como o software é estruturado em termos dos componentes que faze
 
 ## Diagrama de Classes
 
-<img width="2518" height="3465" alt="Classe UML - Classe UML" src="https://github.com/user-attachments/assets/1a047d51-cb27-437a-8c85-998a3c9eeb58" />
+<img width="2518" height="3465" alt="Classe UML - Classe UML" src="./img/UML.jpeg" />
 
 
 
