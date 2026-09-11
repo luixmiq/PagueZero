@@ -1,7 +1,7 @@
 # Projeto de Interface
 
 
-## Projeto de Interface
+## Visão Geral da Interface
 
 ![Capa do Projeto de Interface](img/capa%20projeto%20interface.gif)
 
