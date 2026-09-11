@@ -1,4 +1,3 @@
-
 # Projeto de Interface
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
@@ -40,7 +39,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Componentização dos dados de forma que a leitura e a área de toque dos botões permaneçam ergonômicas tanto em visores pequenos quanto em telas amplas.
 
 ### 4. Perfil do Estabelecimento Comercial
-![Figura 4: Perfil do Estabelecimento Comercial](img/loja%20estabelecer.png)
+![Figura 4: Perfil do Estabelecimento Comercial](img/perfil%20p%C3%BAblico%20estabelecimento.png)
 
 **Figura 4:** Página pública da loja do estabelecimento parceiro.
 * **[RF-08]**: Integração do fluxo de navegação, permitindo que o clique na autoria de um anúncio direcione o usuário para esta tela de perfil.
@@ -87,7 +86,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RF-08]**: Painel lateral ou página exclusiva listando o consolidado de produtos adicionados pelo usuário.
 * **[RF-09]**: Botões e fluxo de confirmação (checkout) para assegurar o interesse na retirada dos itens.
 * **[RF-10]**: Apresentação visual do voucher gerado logo após a confirmação, com destaque em negrito para a contagem regressiva da validade de 24 horas.
-* **[RF-12]**: Lógica assíncrona refletida na interface, decrementando em tempo real o estoque mostrado caso um item seja confirmado no carrinho.
+* **[RF-12]**: Lógica assíncrona refletida na interface, decrementando em tempo real o estoque mostrado caso um item seja confirmed no carrinho.
 * **[RNF-02]**: Lista de itens expansível e adaptável para evitar sobreposições de texto.
 * **[RNF-08]**: Utilização de botões, fontes e espaçamentos padronizados conforme o Design System, mantendo total coerência com o restante da plataforma.
 
@@ -101,14 +100,14 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-10]**: Incorporação de cores semânticas e ícones (verde para sucesso, vermelho para erro, amarelo para alertas) facilitando a compreensão rápida do status da operação.
 
 ### 11. Painel Inicial do Estabelecimento
-![Figura 11: Home do Estabelecimento](img/home_estabelecimento.png)
+![Figura 11: Home do Estabelecimento](img/home%20do%20usu%C3%A1rio%20estabelecimento.png)
 
 **Figura 11:** Dashboard principal e vitrine sob a visão do lojista autenticado.
 * **[RF-04]**: Mecanismo de roteamento dinâmico que reconhece o perfil autenticado e carrega diretamente a página de controle correspondente ao estabelecimento.
 * **[RNF-02]**: Painel estruturado para exibir dados e métricas de forma legível, seja no computador do caixa ou no celular do gerente.
 
 ### 12. Cadastro de Produtos e Histórico
-![Figura 12: Cadastro de Produtos e Histórico](img/cadastro_produtos_historico.png)
+![Figura 12: Cadastro de Produtos e Histórico](img/cadastro%20de%20produtos.png)
 
 **Figura 12:** Ferramentas de criação de anúncios e gestão de histórico.
 * **[RF-05]**: Formulário contendo validações específicas de preenchimento obrigatório, upload de imagem, seletores de regras e bloqueio de criação para itens a mais de 48h do vencimento.
@@ -116,7 +115,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Tabelas com rolagem horizontal contida ou adaptação para formato de "cards" em telas de smartphones.
 
 ### 13. Confirmação de Doação e Relatórios
-![Figura 13: Confirmação de Doação e Relatórios](img/confirmacao_doacao.png)
+![Figura 13: Confirmação de Doação e Relatórios](img/doa%C3%A7%C3%A3o%20e%20hist%C3%B3rico%20de%20doa%C3%A7%C3%B5es.png)
 
 **Figura 13:** Interface para validação de vouchers e extração de dados.
 * **[RF-11]**: Funcionalidade de input e verificação de códigos (vouchers) para dar baixa sistêmica na reserva.
@@ -125,21 +124,22 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Interface simplificada para garantir agilidade na conferência de balcão.
 
 ### 14. Perfil Público do Estabelecimento
-![Figura 14: Perfil Público do Estabelecimento](img/perfil_publico_estabelecimento.png)
+![Figura 14: Perfil Público do Estabelecimento](img/perfil%20p%C3%BAblico%20estabelecimento.png)
 
 **Figura 14:** Cabeçalho público com reputação do local.
 * **[RF-24]**: Implementação de um componente visual de reputação (score de 5 estrelas), que preenche as cores das estrelas de forma geométrica e proporcional à nota fracionada recebida.
 * **[RNF-02]**: Distribuição harmoniosa dos elementos do cabeçalho público evitando truncamento de textos longos.
 
 ### 15. Tour Interativo (Onboarding)
-![Figura 15: Tour Interativo](img/tour_interativo.png)
+![Figura 15: Tour Interativo](img/tutorial.png)
 
 **Figura 15:** Guia de introdução para primeiros acessos.
 * **[RF-21]**: Camada de destaque visual (overlay com tooltips integrados) que guia passo a passo a navegação dos usuários recém-cadastrados, apresentando as funções centrais.
 * **[RNF-02]**: Posicionamento inteligente das caixas de explicação, assegurando que o modal não saia da área visível da tela, independentemente do dispositivo.
 
 ### 16. Sistema de Feedbacks Visuais
-![Figura 16: Sistema de Feedbacks Visuais](img/feedbacks_visuais.png)
+![Figura 16: Sistema de Feedbacks Visuais](img/feedbacks1.png)
+![Figura 16.1: Variações de Feedbacks](img/Feedbacks2.png)
 
 **Figura 16:** Notificações de sistema e indicadores de carregamento.
 * **[RNF-10]**: Padronização da biblioteca de componentes (toasts temporários, barras de progresso e modais de erro/sucesso) para responder imediatamente a qualquer ação ou indisponibilidade de rede.
