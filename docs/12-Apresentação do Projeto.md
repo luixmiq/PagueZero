@@ -2,9 +2,7 @@
 
 <span style="color:red">Pré-requisitos: Todos os demais artefatos</span>
 
-## Título do Projeto
-
-Pague Zero
+## Pague Zero
 
 ## Conjunto de Slides (Estrutura)
 
