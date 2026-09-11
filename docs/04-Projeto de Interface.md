@@ -67,7 +67,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 ![Figura 7: Cadastro de ONG](img/cadastro%20ong.png)
 
 **Figura 7:** Formulário de registro institucional para ONGs.
-* **[RF-03]**: Interface dedicada à inserção de dados corporativos e de regularidade para entidades parceiras gerenciarem seus perfis.
+* **[RF-03]**: Interface dedicada à inserção de dados corporativos e de regularidade para entidades parceiras gerenciarem seus profiles.
 * **[RNF-02]**: Garantia de alinhamento e legibilidade do formulário independente da orientação de tela (retrato/paisagem).
 * **[RNF-04]**: Inclusão de etapas de validação e requisitos de autenticação segura adaptados ao nível de acesso administrativo.
 
@@ -100,7 +100,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-10]**: Incorporação de cores semânticas e ícones (verde para sucesso, vermelho para erro, amarelo para alertas) facilitando a compreensão rápida do status da operação.
 
 ### 11. Painel Inicial do Estabelecimento
-![Figura 11: Home do Estabelecimento](img/home%20do%20usu%C3%A1rio%20estabelecimento.png)
+![Figura 11: Home do Estabelecimento](<img/home do usuário estabelecimento.png>)
 
 **Figura 11:** Dashboard principal e vitrine sob a visão do lojista autenticado.
 * **[RF-04]**: Mecanismo de roteamento dinâmico que reconhece o perfil autenticado e carrega diretamente a página de controle correspondente ao estabelecimento.
@@ -115,7 +115,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Tabelas com rolagem horizontal contida ou adaptação para formato de "cards" em telas de smartphones.
 
 ### 13. Confirmação de Doação e Relatórios
-![Figura 13: Confirmação de Doação e Relatórios](img/doa%C3%A7%C3%A3o%20e%20hist%C3%B3rico%20de%20doa%C3%A7%C3%B5es.png)
+![Figura 13: Confirmação de Doação e Relatórios](<img/doação e histórico de doações.png>)
 
 **Figura 13:** Interface para validação de vouchers e extração de dados.
 * **[RF-11]**: Funcionalidade de input e verificação de códigos (vouchers) para dar baixa sistêmica na reserva.
@@ -124,7 +124,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Interface simplificada para garantir agilidade na conferência de balcão.
 
 ### 14. Perfil Público do Estabelecimento
-![Figura 14: Perfil Público do Estabelecimento](img/perfil%20p%C3%BAblico%20estabelecimento.png)
+![Figura 14: Perfil Público do Estabelecimento](<img/perfil público estabelecimento.png>)
 
 **Figura 14:** Cabeçalho público com reputação do local.
 * **[RF-24]**: Implementação de um componente visual de reputação (score de 5 estrelas), que preenche as cores das estrelas de forma geométrica e proporcional à nota fracionada recebida.
