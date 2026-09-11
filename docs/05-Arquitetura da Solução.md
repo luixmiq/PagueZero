@@ -1,12 +1,16 @@
 # Arquitetura da Solução
 
-
 ## Diagrama de Classes
 
+O diagrama de classes é o artefato fundamental que dita a estrutura orientada a objetos do sistema. A construção deste diagrama seguiu um processo iterativo e validado pela equipe:
+
+1. **Análise e Extração:** Inicialmente, extraímos as entidades principais a partir da leitura e interpretação dos Requisitos Funcionais, delegando quais classes, métodos e atributos seriam o núcleo da aplicação.
+2. **Modelagem:** Utilizamos o Lucidchart para transpor essas ideias para a notação UML, adicionando atributos e comportamentos complementares visando facilitar o desenvolvimento das regras de negócio.
+3. **Validação de Relacionamentos:** Após a primeira versão, fizemos um repasse crítico de todas as classes. Interligamos as entidades e questionamos a necessidade real de cada método/atributo, refinando o modelo para que ficasse enxuto, preciso e livre de ambiguidades.
+
+Abaixo, apresentamos o resultado final desta modelagem:
+
 <img width="2518" height="3465" alt="Classe UML - Classe UML" src="./img/UML.jpeg" />
-
-
-
 
 ## Modelo ER (Projeto Conceitual)
 
