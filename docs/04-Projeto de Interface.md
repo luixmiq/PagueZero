@@ -95,7 +95,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 
 **Figura 9:** Painel de avisos, status e avaliações.
 * **[RF-14]**: Listagem cronológica de alertas (modais ou list-items) informando os usuários sobre vencimento de vouchers, avaliações recebidas e alterações de segurança.
-* **[RF-18] e [RF-23]**: Renderização de um componente interativo de avaliação (5 estrelas), acionado via notificação, permitindo o cômputo da nota e feedback sobre o local de retirada.
+* **[RF-18]**: Renderização de um componente interativo de avaliação (5 estrelas), acionado via notificação, permitindo o cômputo da nota e feedback sobre o local de retirada.
 * **[RNF-02]**: Menu deslizante (drawer) ou página fluida que exibe as notificações sem obstruir o conteúdo principal.
 * **[RNF-10]**: Incorporação de cores semânticas e ícones (verde para sucesso, vermelho para erro, amarelo para alertas) facilitando a compreensão rápida do status da operação.
 
@@ -127,7 +127,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 ![Figura 13: Perfil Público do Estabelecimento](img/perfil%20publico%20estabelecimento.png)
 
 **Figura 13:** Cabeçalho público com reputação do local.
-* **[RF-24]**: Implementação de um componente visual de reputação (score de 5 estrelas), que preenche as cores das estrelas de forma geométrica e proporcional à nota fracionada recebida.
+* **[RF-18]**: Implementação de um componente visual de reputação (score de 5 estrelas), que preenche as cores das estrelas de forma geométrica e proporcional à nota fracionada recebida.
 * **[RNF-02]**: Distribuição harmoniosa dos elementos do cabeçalho público evitando truncamento de textos longos.
 
 ### 14. Tour Interativo (Onboarding)
