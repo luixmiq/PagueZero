@@ -91,8 +91,8 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-20 | A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos. | Média |
 | RF-21 | A aplicação deve apresentar um tour inicial para todos os usuários. | Baixa |
 | RF-22 | A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. | Baixa |
-| RF-23 | A aplicação deve gerar um relatório de doações realizadas pelos estabelecimentos. | Baixa |
-| RF-24 | A aplicação deve gerar um histórico de produtos anteriormente cadatrados para auto-preenchiemnto de novos anúncios. | Baixa |
+| RF-23 | A aplicação deve exibir cards informando quanto tempo falta pros produtos vencerem. | Baixa |
+| RF-24 | A aplicação deve gerar um relatorio de doações realizadas para o estabelecimento. | Baixa |
 
 ### Requisitos Não Funcionais
 
