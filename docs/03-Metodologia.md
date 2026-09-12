@@ -35,12 +35,12 @@ O processo de *merge* (integração) para a branch `main` ocorre apenas após a 
 
 A equipe está organizada de forma multidisciplinar, dividindo as responsabilidades para cobrir todas as frentes (Documentação, Design, Dados e Front-end). A divisão de papéis é a seguinte:
 
-* **Emily Alves Costa:** Scrum Master / Gestão de Projetos (Kanban) e Monitoramento de Entregas.
-* **Gustavo Henrique Carvalho Ferreira:** Desenvolvedor Front-end / Implementação da Lógica em JavaScript, `localStorage` e Revisão de Documentação.
-* **Kaique Gabriel da Silva Paiva:** Designer de Interface (UI/UX) / Responsável pelo Protótipo no Figma e Wireframes.
-* **Kaique Silveira Sampaio:** Analista de Requisitos / Estruturação das Histórias de Usuário e Casos de Teste.
-* **Kauan de Sousa Vilaça:** Arquiteto de Software / Modelagem do Banco de Dados (MER) e Diagramas de Classes.
-* **Luiz Miguel de Lira Sá:** Desenvolvedor Front-end / Controle de Qualidade (QA) e Responsividade (Mobile First).
+* **Emily Alves Costa:** Reformulação da Introdução / Referências Bibliográficas / Co-desenvolvimento do Diagrama do Sistema.
+* **Gustavo Henrique Carvalho Ferreira:** Documentação da ideia da aplicação e do README / Documentação dos Requisitos Funcionais e Não Funcionais / Designer de Interface (UI/UX) / Protótipo Figma e WireFrames / Diagrama de Banco de Dados / Gestão do Repositório.
+* **Kaique Gabriel da Silva Paiva:** Definição do Escopo da Plataforma (Inclusão de ONGs) / Documentação de Requisitos Não Funcionais.
+* **Kaique Silveira Sampaio:** Histórias de Usuário (User Stories) / Casos de Uso / Co-desenvolvimento do Diagrama do Sistema.
+* **Kauan de Sousa Vilaça:** Documentação de Requisitos Não Funcionais / Revisão e elaboração do Diagrama do Sistema.
+* **Luiz Miguel de Lira Sá:** Criação de Personas / Histórias de Usuário (User Stories) / Casos de Uso / Atualização e versionamento da Documentação no GitHub.
 
 *(Nota: Como a metodologia ágil promove colaboração, todos os membros também atuam de forma cruzada em discussões gerais de codificação e escrita da documentação de contexto).*
 
