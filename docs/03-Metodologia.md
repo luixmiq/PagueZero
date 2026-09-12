@@ -1,6 +1,5 @@
 # Metodologia
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
 
 A metodologia adotada neste projeto baseia-se em princípios ágeis, focando em entregas contínuas e na organização estruturada das tarefas. Utilizamos práticas de gestão à vista através de quadros Kanban e controle de versão rigoroso para o desenvolvimento colaborativo. O ambiente de trabalho é totalmente remoto e integrado por meio de plataformas digitais de comunicação, versionamento de código e prototipagem.
 
