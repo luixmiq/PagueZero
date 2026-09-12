@@ -1,9 +1,8 @@
-
 # Metodologia
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
 
-Descreva aqui a metodologia de trabalho do grupo para atacar o problema. Definições sobre os ambiente de trabalho utilizados pela  equipe para desenvolver o projeto. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).
+A metodologia adotada neste projeto baseia-se em princípios ágeis, focando em entregas contínuas e na organização estruturada das tarefas. Utilizamos práticas de gestão à vista através de quadros Kanban e controle de versão rigoroso para o desenvolvimento colaborativo. O ambiente de trabalho é totalmente remoto e integrado por meio de plataformas digitais de comunicação, versionamento de código e prototipagem.
 
 ## Controle de Versão
 
@@ -26,52 +25,52 @@ etiquetas:
 - `enhancement`: uma funcionalidade precisa ser melhorada
 - `feature`: uma nova funcionalidade precisa ser introduzida
 
-Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
+**Configuração e Fluxo de Trabalho (Workflow):**
+A configuração do projeto no GitHub foi realizada a partir da criação de um repositório central. O fluxo de trabalho colaborativo baseia-se em ramificações (*branches*). Toda nova funcionalidade, correção ou documentação é iniciada a partir da branch `dev`. Os *commits* seguem um padrão descritivo para facilitar o rastreio das alterações (ex: "Fix typos and enhance clarity in project documentation").
 
-> **Links Úteis**:
-> - [Tutorial GitHub](https://guides.github.com/activities/hello-world/)
-> - [Git e Github](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA)
->  - [Comparando fluxos de trabalho](https://www.atlassian.com/br/git/tutorials/comparing-workflows)
-> - [Understanding the GitHub flow](https://guides.github.com/introduction/flow/)
-> - [The gitflow workflow - in less than 5 mins](https://www.youtube.com/watch?v=1SXpE08hvGs)
+O processo de *merge* (integração) para a branch `main` ocorre apenas após a validação do grupo (Code Review informal e verificação dos requisitos). A gerência de *issues* é feita diretamente no painel do GitHub, onde cada tarefa é etiquetada conforme a convenção acima e atribuída ao membro responsável, refletindo imediatamente no quadro de acompanhamento do projeto.
 
 ## Gerenciamento de Projeto
 
 ### Divisão de Papéis
 
-Apresente a divisão de papéis entre os membros do grupo.
+A equipe está organizada de forma multidisciplinar, dividindo as responsabilidades para cobrir todas as frentes (Documentação, Design, Dados e Front-end). A divisão de papéis é a seguinte:
 
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu 
-> Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
+* **Emily Alves Costa:** Scrum Master / Gestão de Projetos (Kanban) e Monitoramento de Entregas.
+* **Gustavo Henrique Carvalho Ferreira:** Desenvolvedor Front-end / Implementação da Lógica em JavaScript, `localStorage` e Revisão de Documentação.
+* **Kaique Gabriel da Silva Paiva:** Designer de Interface (UI/UX) / Responsável pelo Protótipo no Figma e Wireframes.
+* **Kaique Silveira Sampaio:** Analista de Requisitos / Estruturação das Histórias de Usuário e Casos de Teste.
+* **Kauan de Sousa Vilaça:** Arquiteto de Software / Modelagem do Banco de Dados (MER) e Diagramas de Classes.
+* **Luiz Miguel de Lira Sá:** Desenvolvedor Front-end / Controle de Qualidade (QA) e Responsividade (Mobile First).
+
+*(Nota: Como a metodologia ágil promove colaboração, todos os membros também atuam de forma cruzada em discussões gerais de codificação e escrita da documentação de contexto).*
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
- 
-> **Links Úteis**:
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+O grupo adotou práticas ágeis inspiradas no Scrum e organizadas através do **Kanban**, utilizando o **GitHub Projects** para o acompanhamento do andamento, a execução das tarefas e o status de desenvolvimento da solução.
+
+O fluxo de trabalho foi estruturado em um quadro (board) com as seguintes colunas:
+- **Backlog:** Etapas futuras do projeto (ex: Etapa 3, 4, 5). Reúne os macro-entregáveis que serão desenvolvidos ao longo do semestre.
+- **Backlog da Sprint:** Representa a etapa atual de trabalho focado (ex: Etapa 2).
+- **A fazer:** Atividades específicas e priorizadas da etapa atual que estão prontas para serem iniciadas, como a escrita de Planos de Testes e Documentação da Metodologia.
+- **Em progresso:** Atividades que os membros da equipe já assumiram e estão desenvolvendo no momento (ex: modelagem de Diagrama de Fluxo).
+- **Pronto:** Atividades totalmente concluídas, validadas pela equipe e prontas para entrega (ex: Wireframes Interativos, Diagramas UML e Projeto da Base de Dados).
+
+A equipe realiza reuniões de alinhamento periodicamente para discutir o progresso das tarefas no quadro, revisar diagramas e apontar possíveis impedimentos.
 
 ### Ferramentas
 
 As ferramentas empregadas no projeto são:
 
 - Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- Ferramentas de comunicação.
+- Ferramentas de desenho de tela (*wireframing*).
 
-O editor de código foi escolhido porque ele possui uma integração com o
-sistema de versão. As ferramentas de comunicação utilizadas possuem
-integração semelhante e por isso foram selecionadas. Por fim, para criar
-diagramas utilizamos essa ferramenta por melhor captar as
-necessidades da nossa solução.
+O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essas ferramentas por melhor captar as necessidades da nossa solução.
 
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
- 
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
-> - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
+**Relação de ferramentas utilizadas:**
+* **Editor de Código - Visual Studio Code (VS Code):** Escolhido por sua leveza, vasta biblioteca de extensões (como o *Live Server*, fundamental para emular o ambiente de testes do `localStorage` sem backend próprio) e forte integração nativa com o Git/GitHub.
+* **Ferramentas de Comunicação - Discord e WhatsApp:** Utilizados para reuniões de alinhamento por áudio/vídeo, compartilhamento de tela para *pair programming* e decisões rápidas no dia a dia.
+* **Desenho de Tela e Prototipagem - Figma:** Utilizado por permitir trabalho colaborativo simultâneo e em nuvem. Foi essencial para a construção do protótipo interativo de alta fidelidade e aplicação dos conceitos de *Mobile First*.
+* **Diagramação e Arquitetura - Lucidchart / Draw.io:** Escolhidos pela facilidade técnica na elaboração dos Diagramas de Fluxo, Diagrama de Classes UML e Modelo Entidade-Relacionamento (MER).
+* **Gestão do Projeto - GitHub Projects:** Utilizado para concentrar o código (repositório) e a gestão das tarefas (Issues e Quadro Kanban) em uma única plataforma unificada, garantindo a rastreabilidade das entregas.
