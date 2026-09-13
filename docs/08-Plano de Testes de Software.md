@@ -4,12 +4,6 @@ Este documento detalha o plano de execução passo a passo para a validação si
 
 ---
 
-| Caso de Teste | CT-01 - Cadastro Cliente PF dados válidos |
-| :--- | :--- |
-| Requisito Associado | RF-01 - A aplicação deve permitir que pessoas físicas cadastrem e gerenciem seus próprios perfis de usuário. |
-| Objetivo do Teste | Verificar: Cadastro Cliente PF dados válidos |
-| Passos | - Clicar em Criar Conta (quando em modo retrato)<br>- Preencher dados<br>- Confirmar |
-| Critério de Êxito | - Conta criada, login automático efetuado, Tour Inicial exibido na tela. |
 
 | Caso de Teste | CT-01 - Cadastro Cliente PF dados válidos |
 | :--- | :--- |
