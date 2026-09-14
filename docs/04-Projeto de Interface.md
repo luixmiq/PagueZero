@@ -152,9 +152,3 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 <img width="1587" height="2245" alt="Figura 16: Diagrama de Fluxo" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
 
 Diagrama de fluxo geral de navegação do usuário na aplicação.
-
-## Modelo Entidade Relacionamento 
-
-![Diagrama MER](img/diagramaMER.jpeg)
-
-Diagrama que representa as entidades, seus atributos e os relacionamentos presentes na aplicação.
