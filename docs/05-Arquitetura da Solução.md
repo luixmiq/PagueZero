@@ -24,6 +24,7 @@ O projeto da base de dados corresponde à representação das entidades e relaci
 
 <img width="7088" height="8028" alt="Projeto da Base de Dados - Pague Zero (1)" src="https://github.com/user-attachments/assets/2ef5b4df-0d0e-47c8-b350-c8a9d440c5c1" />
 
+
 Para mais informações, consulte o microfundamento "Modelagem de Dados".
 
 ## Tecnologias Utilizadas
