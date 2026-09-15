@@ -15,6 +15,50 @@ Layout padrão da aplicação que será utilizado em todas as páginas com a def
 ## Orientação paisagem em desktop
 <img width="1356" height="864" alt="Template padrão desktop" src="https://github.com/user-attachments/assets/18bf9799-b6fa-46f8-98a0-907b19cc5af1" />
 
+## Paleta de Cores
+
+A identidade visual da aplicação utiliza uma paleta de cores baseada principalmente em tons de **verde**, complementados por cores quentes para destacar informações importantes e situações de atenção.
+
+### 🟢 Cores principais
+
+| Cor                | Código HEX | Utilização                |
+| ------------------ | ---------- | ------------------------- |
+| Verde Esmeralda | `#1B8A5A`  | Cor primária da aplicação |
+| Verde Menta     | `#22C55E`  | Cor de apoio e destaque   |
+
+**Significado:**
+O verde está associado à **renovação, sustentabilidade e consumo consciente**, reforçando a proposta da aplicação e sua relação com práticas sustentáveis.
+
+### 🟡🔴 Cores de apoio
+
+| Cor               | Código HEX | Utilização                               |
+| ----------------- | ---------- | ---------------------------------------- |
+| Amarelo Ocre   | `#F5C747`  | Alertas e informações que exigem atenção |
+| Vermelho Suave | `#E74C3C`  | Situações de urgência ou alerta          |
+
+**Significado:**
+O amarelo e o vermelho são cores quentes utilizadas para **atrair a atenção imediata** e sinalizar estados de urgência temporal, mantendo uma comunicação visual clara e sem gerar pânico excessivo.
+
+#### Representação visual da paleta
+
+<img width="350" height="300" alt="WhatsApp Image 2026-09-14 at 21 15 27" src="https://github.com/user-attachments/assets/dba0ace6-83b7-4973-941b-f6a43111f334" />
+
+## Padrão Visual dos Componentes
+
+Os **botões** possuem formato arredondado e destaque visual de acordo com sua função. Os **ícones** seguem um estilo simples e minimalista, facilitando o reconhecimento das ações.
+
+Também foi padronizado o **campo de pesquisa** e os elementos de **caixas de mensagem**, mantendo a mesma identidade visual em todas as páginas.
+
+<img width="700" height="65" alt="WhatsApp Image 2026-09-14 at 22 33 52" src="https://github.com/user-attachments/assets/ac3f2cd3-e0c3-494c-913c-f84e2d3c5479" />
+
+
+
+
+
+
+
+
+
 **Não se esqueça de:**
 - Definir padrão de cores: definir as cores principais (primárias) e as cores de apoio (secundárias) apresentando a palheta de cores em formato visual e justificando as escolhas (se tiver dúvidas, pesquise mais sobre a teoria das cores)
 - Definir layout padrão e reutilizável: desenvolver um layout base único, que será reutilizado em todas as páginas da aplicação.
