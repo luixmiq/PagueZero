@@ -50,7 +50,7 @@ O fluxo de trabalho foi estruturado em um quadro (board) com as seguintes coluna
 - **Backlog da Sprint:** Representa a etapa atual de trabalho focado (ex: Etapa 2).
 - **A fazer:** Atividades específicas e priorizadas da etapa atual que estão prontas para serem iniciadas (ex: a escrita de Planos de Testes e Documentação da Metodologia).
 - **Em progresso:** Atividades que os membros da equipe já assumiram e estão desenvolvendo no momento (ex: modelagem de Diagrama de Fluxo).
-- **Pronto para validação:** Atividades que já foram desenvolvidas pelos seus responsáveis e estão prontas para serem avaliadas e validadas pelo resto da equipe (ex: Metodologia, 
+- **Pronto para validação:** Atividades que já foram desenvolvidas pelos seus responsáveis e estão prontas para serem avaliadas e validadas pelo resto da equipe (ex: Diagrama de classes, diagrama de fluxo). 
 - **Pronto:** Atividades totalmente concluídas, validadas pela equipe e prontas para entrega (ex: Wireframes Interativos, Diagramas UML e Projeto da Base de Dados).
 
 A equipe realiza reuniões de alinhamento periodicamente para discutir o progresso das tarefas no quadro, revisar diagramas e apontar possíveis impedimentos.
