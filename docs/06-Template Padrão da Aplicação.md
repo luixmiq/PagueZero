@@ -1,8 +1,19 @@
+
 # Template Padrão da Aplicação
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>
 
 Layout padrão da aplicação que será utilizado em todas as páginas com a definição de identidade visual, aspectos de responsividade e iconografia.
+
+
+## Orientação retrato em dispositivos móveis - Smartphone
+<img width="1356" height="1288" alt="Template padrão retrato" src="https://github.com/user-attachments/assets/8ec861ff-4a04-47ac-9268-e1a2092fa465" />
+
+## Orientação paisagem em dispositivos móveis - Tablet
+<img width="1356" height="864" alt="Template padrão tablet" src="https://github.com/user-attachments/assets/051e42b6-2f69-4a07-adf5-0087da149633" />
+
+## Orientação paisagem em desktop
+<img width="1356" height="864" alt="Template padrão desktop" src="https://github.com/user-attachments/assets/18bf9799-b6fa-46f8-98a0-907b19cc5af1" />
 
 **Não se esqueça de:**
 - Definir padrão de cores: definir as cores principais (primárias) e as cores de apoio (secundárias) apresentando a palheta de cores em formato visual e justificando as escolhas (se tiver dúvidas, pesquise mais sobre a teoria das cores)
