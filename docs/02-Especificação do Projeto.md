@@ -4,7 +4,8 @@
 
 ### Persona 01: Estabelecimento Fornecedor
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pmv-ads-2026-e2-pagzero-t1/blob/main/docs/img/Persona1.png" alt="Persona1">
+<img width="829" height="697" alt="pessoal1" src="https://github.com/user-attachments/assets/7090b5f3-452b-437e-a9f8-ac515060e245" />
+
 
 ### Persona 02: Cidadã Beneficiária
 
