@@ -2,17 +2,19 @@
 
 ## Introdução
 
-No Brasil em 2024 (BRASIL, MDA), estabelecimentos comerciais descartaram anualmente milhões de toneladas de alimentos e remédios vencidos enquanto parte da população enfrenta dificuldade de acesso a itens básicos de saúde e alimentação.
+No Brasil, o desperdício de alimentos e insumos básicos é um desafio latente ao longo de toda a cadeia produtiva, impactando fortemente também o setor varejista, enquanto parte da população ainda enfrenta dificuldades de acesso a esses itens essenciais. Embora já existam iniciativas governamentais, ONGs e bancos de alimentos atuando nessa frente, existe uma clara oportunidade de facilitar e ampliar a conexão direta entre os estabelecimentos que possuem produtos próximos ao vencimento e aqueles que mais precisam.
 
-Falta, no entanto, um canal digital de doação que conecte esses estabelecimentos a pessoas em situação de vulnerabilidade e a entidades assistenciais, de forma rápida, segura e organizada, antes que os produtos percam a validade e sejam descartados.
+Aproveitar essa oportunidade é importante porque cria uma ponte ágil entre duas realidades: a necessidade dos comércios de dar um destino útil a produtos que perderão valor de venda, e a carência de recursos básicos por parte de populações vulneráveis.
 
-Resolver essa lacuna é importante porque une dois problemas urgentes, o desperdício comercial e a carência de recursos básicos entre populações vulneráveis em uma solução de baixo custo e alto impacto social, capaz de reduzir o volume de resíduos gerados pelo comércio e, ao mesmo tempo, ampliar o acesso a alimentos, medicamentos e rações para quem mais precisa.
-
-Diante disso, este projeto propõe o Pague Zero, um portal solidário que permite os estabelecimentos sdoarem produtos próximos ao vencimento. A plataforma beneficiará diretamente cidadãos em situação de vulnerabilidade social, ONGs de proteção animal parceiras e os próprios estabelecimentos, que passam a contar com um canal responsável para destinar seus excedentes.
+Diante disso, este projeto propõe o PagZero, uma plataforma solidária que otimiza essa redistribuição. O sistema beneficiará diretamente cidadãos em situação de vulnerabilidade e entidades assistenciais parceiras (como ONGs de proteção animal), além de oferecer aos estabelecimentos comerciais um canal prático, seguro e responsável para destinar seus excedentes antes do descarte.
 
 ## Problema
 
-O desperdício de alimentos no Brasil permanece em escala elevada: o país descarta mais de 55 milhões de toneladas por ano (CEAGESP), cerca de um terço da produção nacional. No setor farmacêutico, as 29 maiores redes de varejo do país encaminharam 1.011,54 toneladas de medicamentos vencidos ou em desuso para descarte em 2025, volume 30% superior ao de 2024 (BRASIL MDA / REVISTA DA FARMÁCIA), evidenciando que o problema também cresce nesse setor.
+O problema central que o projeto busca mitigar é a dificuldade para conectar, em tempo hábil, estabelecimentos que possuem produtos ainda adequados ao uso — mas próximos do vencimento — a potenciais beneficiários e entidades aptas a recebê-los, o que contribui para que itens potencialmente aproveitáveis sejam descartados.
+
+No Brasil, o desperdício ocorre em grande escala. Dados do Pacto Contra a Fome indicam que o país perde e desperdiça milhões de toneladas de alimentos anualmente ao longo de toda a cadeia de produção e abastecimento. O varejo é um dos elos afetados, onde produtos perdem valor comercial ao se aproximarem da data de validade e acabam no lixo por falta de escoamento rápido.
+
+Essa mesma lógica de descarte por vencimento de estoques se estende a outros setores essenciais, como farmácias e pet shops. A ausência de uma comunicação direta e ágil na ponta (entre o varejo local e a comunidade do entorno) faz com que toneladas de produtos próprios para consumo humano ou animal sejam perdidas todos os anos.
 
 ## Objetivos
 
