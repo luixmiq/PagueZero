@@ -10,11 +10,11 @@ Diante disso, este projeto propõe o PagZero, uma plataforma solidária que otim
 
 ## Problema
 
-O problema central que o projeto busca mitigar é a dificuldade para conectar, em tempo hábil, estabelecimentos que possuem produtos ainda adequados ao uso — mas próximos do vencimento — a potenciais beneficiários e entidades aptas a recebê-los, o que contribui para que itens potencialmente aproveitáveis sejam descartados.
+O problema central que este projeto busca solucionar é a dificuldade para conectar, em tempo hábil, estabelecimentos que possuem produtos ainda adequados ao uso, mas próximos do vencimento, a potenciais beneficiários e entidades aptas a recebê-los, contribuindo para que itens potencialmente aproveitáveis sejam descartados.
 
-No Brasil, o desperdício ocorre em grande escala. Dados do Pacto Contra a Fome indicam que o país perde e desperdiça milhões de toneladas de alimentos anualmente ao longo de toda a cadeia de produção e abastecimento. O varejo é um dos elos afetados, onde produtos perdem valor comercial ao se aproximarem da data de validade e acabam no lixo por falta de escoamento rápido.
+No Brasil, o desperdício e a perda ocorrem em grande escala. Segundo dados do Pacto Contra a Fome, o país desperdiça anualmente milhões de toneladas de alimentos ao longo de toda a sua cadeia de produção e abastecimento. O comércio varejista é um dos elos afetados por essa dinâmica, uma vez que os produtos perdem valor de venda ao se aproximarem da data de validade e, sem um canal de escoamento rápido e direcionado, acabam indo para o lixo.
 
-Essa mesma lógica de descarte por vencimento de estoques se estende a outros setores essenciais, como farmácias e pet shops. A ausência de uma comunicação direta e ágil na ponta (entre o varejo local e a comunidade do entorno) faz com que toneladas de produtos próprios para consumo humano ou animal sejam perdidas todos os anos.
+Essa realidade de descarte de estoques comerciais também afeta fortemente outros setores essenciais, como farmácias e pet shops. O desafio principal para esses estabelecimentos não se restringe à logística reversa (recolhimento de itens já vencidos ou devolvidos por consumidores), mas sim à gestão do seu próprio estoque próximo ao vencimento. A ausência de uma ferramenta ágil que cruze a disponibilidade imediata desses produtos com a necessidade de pessoas em situação de vulnerabilidade ou ONGs locais resulta na perda contínua de alimentos, rações e insumos de saúde que ainda estavam perfeitamente adequados para o uso.
 
 ## Objetivos
 
