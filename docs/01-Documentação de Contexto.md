@@ -2,28 +2,49 @@
 
 ## Introdução
 
-No Brasil, o desperdício de alimentos e insumos básicos é um desafio latente ao longo de toda a cadeia produtiva, impactando fortemente também o setor varejista, enquanto parte da população ainda enfrenta dificuldades de acesso a esses itens essenciais. Embora já existam iniciativas governamentais, ONGs e bancos de alimentos atuando nessa frente, existe uma clara oportunidade de facilitar e ampliar a conexão direta entre os estabelecimentos que possuem produtos próximos ao vencimento e aqueles que mais precisam.
+O desperdício de alimentos e de outros produtos ainda adequados ao uso é um desafio ao longo da cadeia de abastecimento. Embora já existam iniciativas como bancos de alimentos, ONGs e outras soluções de redistribuição, existe uma oportunidade de facilitar e ampliar a conexão entre estabelecimentos que possuem produtos próximos ao vencimento e pessoas ou entidades que possam recebê-los.
 
-Aproveitar essa oportunidade é importante porque cria uma ponte ágil entre duas realidades: a necessidade dos comércios de dar um destino útil a produtos que perderão valor de venda, e a carência de recursos básicos por parte de populações vulneráveis.
-
-Diante disso, este projeto propõe o PagZero, uma plataforma solidária que otimiza essa redistribuição. O sistema beneficiará diretamente cidadãos em situação de vulnerabilidade e entidades assistenciais parceiras (como ONGs de proteção animal), além de oferecer aos estabelecimentos comerciais um canal prático, seguro e responsável para destinar seus excedentes antes do descarte.
+Diante disso, este projeto propõe o PagZero, uma plataforma digital de doação que busca contribuir para a redução do desperdício por meio da conexão entre estabelecimentos doadores, pessoas beneficiárias e entidades parceiras. A plataforma não envolve compra ou venda, mas a organização da redistribuição de produtos por meio de doações.
 
 ## Problema
 
 O problema central que este projeto busca solucionar é a dificuldade para conectar, em tempo hábil, estabelecimentos que possuem produtos ainda adequados ao uso, mas próximos do vencimento, a potenciais beneficiários e entidades aptas a recebê-los, contribuindo para que itens potencialmente aproveitáveis sejam descartados.
 
-No Brasil, o desperdício e a perda ocorrem em grande escala. Segundo dados do Pacto Contra a Fome, o país desperdiça anualmente milhões de toneladas de alimentos ao longo de toda a sua cadeia de produção e abastecimento. O comércio varejista é um dos elos afetados por essa dinâmica, uma vez que os produtos perdem valor de venda ao se aproximarem da data de validade e, sem um canal de escoamento rápido e direcionado, acabam indo para o lixo.
+O desperdício ocorre em diferentes etapas da cadeia de abastecimento, sendo o varejo uma das etapas envolvidas. Nesse contexto, produtos que se aproximam do vencimento podem perder seu valor comercial mesmo permanecendo adequados ao uso. A ausência de um canal ágil para conectar esses produtos a potenciais receptores pode contribuir para sua perda.
 
-Essa realidade de descarte de estoques comerciais também afeta fortemente outros setores essenciais, como farmácias e pet shops. O desafio principal para esses estabelecimentos não se restringe à logística reversa (recolhimento de itens já vencidos ou devolvidos por consumidores), mas sim à gestão do seu próprio estoque próximo ao vencimento. A ausência de uma ferramenta ágil que cruze a disponibilidade imediata desses produtos com a necessidade de pessoas em situação de vulnerabilidade ou ONGs locais resulta na perda contínua de alimentos, rações e insumos de saúde que ainda estavam perfeitamente adequados para o uso.
+Essa dificuldade também pode envolver outros estabelecimentos, como drogarias e pet shops, que possuem produtos sujeitos a regras e condições específicas de armazenamento, validade e destinação. Dessa forma, o PagZero busca facilitar a conexão e a organização da redistribuição desses produtos, respeitando as condições aplicáveis a cada categoria.
 
 ## Objetivos
 
-O objetivo principal é desenvolver uma plataforma estilo *food to save (SAVE FOOD)* que permita a drogarias, supermercados e casas de ração cadastrarem alimentos, medicamentos e rações próximos à data de vencimento destinados à doação direta a populações vulneráveis ongs, com o repasse de uma porcentagem controlada de medicamentos a ONGs de proteção animal devidamente cadastradas e comprovadas. A interface exibe um folheto digital informativo contendo nome do produto, local, quantidade total e validade, além dos requisitos de retirada (como cadastro prévio do usuário e apresentação de um voucher).
+Desenvolver uma aplicação web que facilite a redistribuição, por meio de doações, de produtos ainda adequados ao uso e próximos do vencimento, conectando estabelecimentos doadores a pessoas beneficiárias e entidades parceiras e contribuindo para a redução do desperdício.
+
+###Objetivos Específicos
+- Permitir o cadastro de estabelecimentos, pessoas beneficiárias e entidades parceiras.
+- Permitir o cadastro e a divulgação de produtos disponíveis para doação.
+- Facilitar a busca e localização de produtos disponíveis.
+- Organizar reservas e retiradas por meio de vouchers.
+- Controlar quantidades, validade e disponibilidade dos produtos.
+- Permitir o acompanhamento das doações realizadas pelos estabelecimentos.
+- Disponibilizar avaliações e denúncias relacionadas às doações.
 
 ## Justificativa
 
-Diante do elevado volume de descarte anual de alimentos e medicamentos no país, a criação de uma ferramenta digital de redirecionamento de excedentes promove a responsabilidade social corporativa, reduz o impacto ambiental do lixo comercial e combate diretamente a fome e a escassez de recursos básicos para populações de baixa renda e entidades assistenciais.
+A criação do PagZero se justifica pela oportunidade de utilizar a tecnologia para facilitar a conexão entre estabelecimentos que desejam doar produtos e pessoas ou entidades que possam recebê-los.
+
+A proposta está relacionada à Lei nº 15.224/2025, que instituiu a Política Nacional de Combate à Perda e ao Desperdício de Alimentos e prevê o uso de aplicativos e sites para aproximar quem deseja doar de quem deseja receber.
+
+O PagZero não pretende substituir bancos de alimentos, ONGs ou outras iniciativas existentes, mas atuar como uma ferramenta complementar para tornar essa conexão mais ágil e organizada. A plataforma também busca oferecer benefícios aos participantes, como maior facilidade para os estabelecimentos destinarem produtos, acesso facilitado às doações para os beneficiários e melhor organização para as entidades parceiras.
+
+A solução deverá considerar ainda as responsabilidades relacionadas à validade, armazenamento, retirada e destinação dos produtos, respeitando as regras aplicáveis a cada categoria.
 
 ## Público-alvo
 
-O público-alvo é composto por estabelecimentos comerciais (supermercados, farmácias, pcasaas de ração), cidadãos em situação de vulnerabilidade social, consumidores finais elegíveis e entidades parceiras..
+O PagZero possui três principais grupos de usuários:
+
+Estabelecimentos doadores: supermercados, drogarias, pet shops e outros estabelecimentos que disponibilizem produtos para doação.
+
+Consumidores finais elegíveis: pessoas físicas que poderão receber produtos disponibilizados na plataforma, desde que atendam aos critérios de elegibilidade definidos pelo projeto. A elegibilidade deverá ser estabelecida de forma a comprovar a necessidade sem exigir a exposição excessiva de dados pessoais, podendo considerar mecanismos como autodeclaração ou comprovação por meio de documentação específica, conforme definido nas regras da plataforma.
+
+Entidades parceiras: organizações previamente cadastradas e comprovadas, como instituições assistenciais e ONGs, que estejam aptas a receber determinados produtos de acordo com sua finalidade e com as condições estabelecidas para cada doação.
+
+O projeto também deverá considerar questões éticas relacionadas à proteção dos beneficiários, como o acesso restrito a dados pessoais e documentos, a definição de critérios objetivos para distribuição, a responsabilidade sobre as condições dos produtos disponibilizados e a criação de limites que evitem a concentração das doações em poucos usuários ou entidades.
