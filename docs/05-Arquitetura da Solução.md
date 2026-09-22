@@ -10,20 +10,303 @@ O diagrama de classes é o artefato fundamental que dita a estrutura orientada a
 
 Abaixo, apresentamos o resultado final desta modelagem:
 
-<img width="1046" height="1687" alt="Classe UML" src="https://github.com/user-attachments/assets/0a3e7ce5-ae5d-4ba3-a242-484ee807ab58" />
+
+```mermaid
+classDiagram
+    class Usuario {
+        -id : int
+        -nomeUsuario : String
+        -Email : String  
+        -Senha : String
+        -Telefone : String
+        
+        +Cadastro() void
+        +AlterarCadastro() void
+        +VisualizarProduto() void
+        +ExcluirCadastro(int _id) void
+        
+    }
+  
+    class Estabelecimento <<enumeration>>{
+      -CNPJ : String
+      -Rua : String
+      -Bairro : String
+      -Numero : int 
+      -Cidade : String
+      -Estado : String 
+      -Cep : String
+
+      +AlterarProduto()void
+      +ExcluirProduto()void
+      +CadastrarProduto() void
+    }
+    class Cliente <<enumeration>> {
+
+      -nomeCompleto : String
+      -CPF : String
+
+     +AvEstabelecimento()int
+     +AddCarrinho()boolean
+     +RemoverVouncher() void
+     +ConfirmarVouncher() void
+     +SelecionarProduto() void
+    }
+    class ClienteONG <<enumeration>>{
+    -CNPJ : String
+    
+    }
+
+    class Produto {
+        -id : int
+        -Descricao : string
+        -Estabelecimento : string
+        -dataVencimento : Date
+        -Categoria : Enum
+        -Quantidade : int
+        -regraRetirada : int
+
+     +MostrarValidade()void
+    }
+
+   
+
+    class Voucher {
+        -id : int
+        -Numero : Int
+        -CriadoEm : DateTime 
+        -expiraEm : DateTime 
+        -status : Enum 
+        -AvisoExp : Boolean
+
+        +VerificarExp() boolean
+    }
+
+       class Notificacao {
+        -id : String
+        -Titulo : String 
+        -Texto : String
+        +Notificar() void
+
+    }
+
+     class Carrinho{
+      -id : Int
+      -Item : Produto 
+      -CodItem : Voucher
+
+      +GerarVouncher()int
+     } 
+    
+  
+    Usuario "1" *-- "0..*" Notificacao : Recebe/Manda
+    Usuario "1" *-- "1" Carrinho : Compoe
+    Carrinho "0..*" *-- "1" Produto : Pertence
+    Produto "1..*" *-- "1" Voucher : Possui
+    Voucher "0" *-- "1..*" Notificacao : Gera
+    Carrinho "1" *-- "0..*" Voucher : Compoe
+    Produto "0..*" *-- "1" Estabelecimento : Possui/Pertence
+    Usuario <|-- Cliente
+    Usuario <|-- Estabelecimento
+    Cliente <|-- ClienteONG
+```
 
 
 ## Modelo ER (Projeto Conceitual)
 
 O Diagrama ER representa como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa, como guia para a criação do Banco de Dados.
 
-<img alt="Diagrama Entidade Relacionamento" src=./img/diagramaMER.jpeg/>
+```mermaid
+classDiagram
+    class Usuario {
+        -id : int
+        -nomeUsuario : String
+        -email : String
+        -senha : String
+        -telefone : String
+        -dataCri : DateTime
+        -tipoConta : Enum
+        -cpf : String
+        -cnpj : String
+        -nomeCompleto : String
+        -endereco : Endereco
+    }
+
+    class Endereco {
+        -cep : String
+        -rua : String
+        -bairro : String
+        -cidade : String
+        -estado : String
+        -numero : int
+    }
+
+    class Notificacao {
+        -id : String
+        -titulo : String
+        -texto : String
+    }
+
+    class Produto {
+        -id : int
+        -descricao : String
+        -estabelecimento : String
+        -dataVencimento : Date
+        -categoria : Enum
+        -quantidade : int
+        -regraRetirada : int
+    }
+
+    class Voucher {
+        -id : int
+        -numero : int
+        -criadoEm : DateTime
+        -expiraEm : DateTime
+        -atualizadoEm : DateTime
+        -status : Enum
+        -avisoExp : Boolean
+    }
+
+    class Carrinho {
+        -id : int
+        -item : Produto
+        -codItem : Voucher
+    }
+
+    Usuario "1" *-- "1" Endereco : Possui
+    Usuario "1" -- "1" Carrinho : Possui
+    Notificacao "1..*" -- "1..*" Produto : Compoe
+    Produto "1" -- "1..*" Voucher : Possui
+    Carrinho "1..*" -- "1..*" Produto : Possui
+```
+
 
 ## Projeto da Base de Dados (Projeto Lógico)
 
 O projeto da base de dados corresponde à representação das entidades e relacionamentos identificadas no Modelo ER, no formato de tabelas, com colunas e chaves primárias/estrangeiras necessárias para representar corretamente as restrições de integridade.
 
-<img width="7088" height="8028" alt="Projeto da Base de Dados - Pague Zero (1)" src="https://github.com/user-attachments/assets/2ef5b4df-0d0e-47c8-b350-c8a9d440c5c1" />
+```mermaid
+classDiagram
+    class Clientes {
+        -id : string
+        -tipo : Enum
+        -nome : string
+        -email : string
+        -senhaHash : string
+        -documento : string
+        -telefone : string
+        -foto : string
+        -tourVisto : boolean
+        -criadoEm : DateTime
+    }
+
+    class Estabelecimentos {
+        -id : string
+        -tipo : Enum
+        -razaoSocial : string
+        -email : string
+        -senhaHash : string
+        -cnpj : string
+        -telefone : string
+        -foto : string
+        -endereco : Endereco
+        -tourVisto : boolean
+        -criadoEm : DateTime
+    }
+
+    class Endereco {
+        -cep : string
+        -logradouro : string
+        -numero : int
+        -bairro : string
+        -cidade : string
+        -estado : string
+    }
+
+    class Anuncios {
+        -id : string
+        -estabelecimentoId : string
+        -nome : string
+        -categoria : string
+        -imagem : string
+        -qtdTotal : int
+        -qtdMaxCliente : int
+        -vencimento : DateTime
+        -localRetirada : string
+        -regraRetirada : array
+        -observacoes : string
+        -status : string
+    }
+
+    class Vouchers {
+        -id : string
+        -numero : int
+        -anuncioId : string
+        -clienteId : string
+        -criadoEm : DateTime
+        -expiraEm : DateTime
+        -status : string
+    }
+
+    class Carrinho {
+        -id : string
+        -clienteId : string
+        -anuncioId : string
+        -reservado : boolean
+        -voucherId : string
+    }
+
+    class Avaliacoes {
+        -id : string
+        -estabelecimentoId : string
+        -clienteId : string
+        -estrelas : int
+        -data : DateTime
+        -editadaEm : DateTime
+    }
+
+    class Notificacoes {
+        -id : string
+        -destinatarioId : string
+        -destinatarioTipo : Enum
+        -tipo : string
+        -mensagem : string
+        -lida : boolean
+        -data : DateTime
+    }
+
+    Estabelecimentos "1" *-- "1" Endereco : Possui
+    Estabelecimentos "1" --> "0..*" Anuncios : Cria/Publica
+    Estabelecimentos "1" --> "0..*" Avaliacoes : Recebe
+    Estabelecimentos "1" --> "0..*" Notificacoes : Recebe
+    Estabelecimentos "1" ..> "0..*" Vouchers : Le/Valida (derivado via Anuncios)
+
+    Clientes "1" --> "0..*" Carrinho : Adiciona
+    Clientes "1" --> "0..*" Vouchers : Cria/Reserva
+    Clientes "1" --> "0..*" Avaliacoes : Escreve
+    Clientes "1" --> "0..*" Notificacoes : Recebe
+
+    Anuncios "1" --> "0..*" Vouchers : Gera
+    Anuncios "1" --> "0..*" Carrinho : Contem
+
+    Vouchers "0..1" --> "0..1" Carrinho : Vincula
+```
+
+## Consistência entre os Diagramas
+
+Esta seção documenta a etapa de validação crítica citada no passo 3 do Diagrama de Classes, agora estendida aos três artefatos. Ela registra as divergências encontradas entre as revisões, para rastreabilidade da equipe.
+
+**Diagrama de Classes → Modelo ER**
+- O Modelo ER unifica `Usuario`, `Cliente`, `Estabelecimento` e `ClienteONG` em uma única entidade `Usuario`, usando `tipoConta` como discriminador (herança em tabela única). Decisão válida para o projeto conceitual, mas não estava explícita no Diagrama de Classes.
+- O relacionamento `Compoe` liga `Notificacao` a `Produto` no ER, enquanto no Diagrama de Classes `Notificacao` só se relaciona com `Usuario` (Recebe/Manda) e `Voucher` (Gera). Nenhuma dessas duas relações originais aparece no ER.
+- O relacionamento direto `Carrinho–Voucher` (Compoe) do Diagrama de Classes não existe no ER; no ER, a ligação passa apenas por `Produto`.
+- A cardinalidade `Carrinho–Produto` diverge: `0..* : 1` no Diagrama de Classes contra `1..* : 1..*` (N:N) no ER.
+- Nomenclatura dos relacionamentos diverge entre os dois artefatos (`Compoe`/`Pertence` viram `Possui` no ER).
+
+**Modelo ER → Projeto da Base de Dados**
+- O Projeto da Base de Dados resolve o método `AvEstabelecimento()` de `Cliente` (Diagrama de Classes), materializando-o como a coleção `avaliacoes`.
+- `estabelecimentos 1 — 0..N vouchers` é declarado no projeto lógico, mas `vouchers` não possui `estabelecimentoId` como FK — a relação só existe de forma transitiva via `anuncioId → estabelecimentoId`. Foi marcada no UML acima como dependência derivada (seta tracejada), fora do padrão de FK direta usado nas demais relações.
+- `notificacoes.destinatarioId` atende duas relações (`clientes recebe` e `estabelecimentos recebe`) sem um campo que identifique a qual coleção o destinatário pertence. Diferente de `avaliacoes`, que usa dois campos FK distintos para o mesmo caso. Foi adicionado `destinatarioTipo` no UML corrigido acima para sanar esse ponto.
+
 
 ## Tecnologias Utilizadas
 
@@ -48,4 +331,3 @@ VS Code, Figma, Canvas e Google Vids
 ## Instruções
 
 FALTA: Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
-
