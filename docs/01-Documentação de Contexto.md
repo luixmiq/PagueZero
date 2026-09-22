@@ -43,31 +43,3 @@ O sistema atende a três perfis distintos, orientados por regras de negócio que
 2. **Consumidores Finais Elegíveis:** Cidadãos que necessitam dos produtos. O acesso às doações é condicionado à elegibilidade (ex: integração com CadÚnico ou encaminhamento assistencial). *Garantia ética (LGPD):* A vulnerabilidade é comprovada no cadastro da plataforma. O estabelecimento não terá acesso ao CPF completo, histórico financeiro ou documentos do usuário, operando apenas com a validação do voucher gerado pelo sistema. O sistema imporá limites de cotas de doação por usuário para evitar o acúmulo e garantir democratização do acesso.
 3. **Entidades Parceiras (ONGs):** Instituições formais com finalidade solidária comprovada (como abrigos e ONGs cadastradas), que possuem limites e cotas de retirada maiores que pessoas físicas para repassar aos seus assistidos.
 
-## Personas
-
-**Persona 1: Roberto, 45 anos (Gerente de Supermercado)**
-*   **Perfil:** Administra um supermercado de médio porte. Preocupa-se com a margem de lucro, mas sente-se frustrado ao ter que descartar alimentos próprios para consumo devido a regras comerciais de validade.
-*   **Dores:** O descarte gera custos operacionais e sensação de desperdício inaceitável. Falta tempo e equipe para organizar doações manuais de forma segura e legal.
-*   **Expectativas com o sistema:** Deseja uma ferramenta rápida para cadastrar itens que estão a 5 dias do vencimento, garantindo que as pessoas certas os retirem sem tumultuar o fluxo da loja e gerando relatórios de impacto social para a matriz.
-
-**Persona 2: Camila, 32 anos (Consumidora Elegível)**
-*   **Perfil:** Mãe solo, trabalha como diarista e possui cadastro em programas sociais do governo. Mora na periferia e tem um orçamento muito restrito para alimentação e higiene.
-*   **Dores:** Dificuldade em arcar com os custos de produtos básicos no fim do mês. Sente vergonha ou desconforto em pedir ajuda diretamente nos estabelecimentos.
-*   **Expectativas com o sistema:** Espera encontrar com maior facilidade doações que complementem os mantimentos necessários à família de forma digna, anônima e previsível, buscando itens próximos à sua casa.
-
-**Persona 3: Fernanda, 38 anos (Representante de Entidade Parceira - ONG Animal)**
-*   **Perfil:** Diretora fundadora de uma ONG regularizada de proteção animal que abriga dezenas de cães e gatos resgatados.
-*   **Dores:** A ONG vive com recursos escassos e depende de doações diárias para alimentar e medicar os animais. Produtos veterinários são caros e difíceis de conseguir.
-*   **Expectativas com o sistema:** Ser notificada quando pet shops ou clínicas da região disponibilizarem rações ou medicamentos perto do vencimento, podendo usar as cotas estendidas da sua instituição para garantir suprimentos para o abrigo.
-
-## Histórias de Usuário (User Stories)
-
-| Perfil | Ação (Quero / Preciso) | Finalidade (Para que / Motivo) |
-| :--- | :--- | :--- |
-| **Camila** (Consumidora) | Visualizar de forma clara a data de validade dos produtos disponíveis na plataforma. | Garantir que os produtos que irei retirar estejam adequados ao uso e consumo da minha família. |
-| **Camila** (Consumidora) | Filtrar as doações disponíveis pelo mapa ou por raio de distância da minha região. | Encontrar produtos que eu consiga buscar a pé ou com baixo custo de deslocamento. |
-| **Roberto** (Estabelecimento) | Visualizar sistemicamente se o beneficiário atende aos requisitos e cotas definidos para a retirada. | Cumprir as regras da doação e garantir que o produto vá para o público correto sem exigir dados sensíveis no balcão. |
-| **Roberto** (Estabelecimento) | Acompanhar o histórico de doações e gerar relatórios de produtos salvos do descarte. | Comprovar o impacto social da loja e monitorar a eficiência da redução de resíduos. |
-| **Roberto** (Estabelecimento) | Gerenciar (pausar, editar ou cancelar) anúncios ativos em tempo real. | Evitar que um cliente reserve um produto que, porventura, acabou de ser danificado fisicamente na prateleira. |
-| **Fernanda** (Entidade) | Ser notificada quando novos lotes de produtos veterinários ficarem disponíveis. | Conseguir reservar agilmente os insumos necessários antes que se esgotem, direcionando-os à ONG. |
-| **Fernanda** (Entidade) | Acompanhar o status das reservas feitas e a destinação final dos insumos solicitados. | Manter a transparência e a organização logística das retiradas que os voluntários da ONG farão. |
