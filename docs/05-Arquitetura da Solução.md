@@ -10,7 +10,8 @@ O diagrama de classes é o artefato fundamental que dita a estrutura orientada a
 
 Abaixo, apresentamos o resultado final desta modelagem:
 
-<img width="2518" height="3465" alt="Classe UML - Classe UML" src="./img/UML.jpeg" />
+<img width="1046" height="1687" alt="Classe UML" src="https://github.com/user-attachments/assets/0a3e7ce5-ae5d-4ba3-a242-484ee807ab58" />
+
 
 ## Modelo ER (Projeto Conceitual)
 
