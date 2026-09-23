@@ -1,3 +1,12 @@
+## Diagrama de Fluxo
+
+<img width="1587" height="2245" alt="Figura 16: Diagrama de Fluxo" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
+
+<img width="1587" height="2245" alt="Fluxograma PAG ZERO estabelecimento" src="https://github.com/user-attachments/assets/aefa35b2-e474-469f-b0b7-115a3c03376d" />
+
+
+Diagrama de fluxo geral de navegação do usuário na aplicação.
+
 # Projeto de Interface
 
 ![Capa do Projeto de Interface](img/capa%20projeto%20interface.gif)
@@ -146,12 +155,3 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Ajuste do posicionamento flutuante dos avisos (ex: cantos superiores no PC, fixos na base no celular) para que não interrompam o fluxo do usuário.
 
 
-
-## Diagrama de Fluxo
-
-<img width="1587" height="2245" alt="Figura 16: Diagrama de Fluxo" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
-
-<img width="1587" height="2245" alt="Fluxograma PAG ZERO estabelecimento" src="https://github.com/user-attachments/assets/aefa35b2-e474-469f-b0b7-115a3c03376d" />
-
-
-Diagrama de fluxo geral de navegação do usuário na aplicação.
