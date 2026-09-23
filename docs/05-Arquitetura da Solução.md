@@ -13,101 +13,121 @@ Abaixo, apresentamos o resultado final desta modelagem:
 
 ```mermaid
 classDiagram
-    class Usuario {
+    class Cliente {
         -id : int
-        -nomeUsuario : String
-        -Email : String  
-        -Senha : String
-        -Telefone : String
+        -tipo : TipoCliente
+        -cpf? : string
+        -cnpj? : string
+        -nome : string
+        -email : string  
+        -senha : string
+        -endereco : Endereco
+        -telefone : string
         
-        +Cadastro() void
-        +AlterarCadastro() void
-        +VisualizarProduto() void
-        +ExcluirCadastro(int _id) void
+        +CadastrarCliente() void
+        +AlterarCliente() void
+        +ExcluirCliente() void
+        +VisualizarCliente() void
         
     }
-  
-    class Estabelecimento <<enumeration>>{
-      -CNPJ : String
-      -Rua : String
-      -Bairro : String
-      -Numero : int 
-      -Cidade : String
-      -Estado : String 
-      -Cep : String
 
-      +AlterarProduto()void
-      +ExcluirProduto()void
-      +CadastrarProduto() void
-    }
-    class Cliente <<enumeration>> {
+    class Endereco <<ValueObject>>{
+        -Rua : string
+        -Bairro : string
+        -Numero : int 
+        -Cidade : string
+        -Estado : string 
+}
 
-      -nomeCompleto : String
-      -CPF : String
+    class TipoCliente <<enum>> {
+        pessoaFisica : string
+        ONG : string
+}
 
-     +AvEstabelecimento()int
-     +AddCarrinho()boolean
-     +RemoverVouncher() void
-     +ConfirmarVouncher() void
-     +SelecionarProduto() void
-    }
-    class ClienteONG <<enumeration>>{
-    -CNPJ : String
-    
-    }
+
+    class Estabelecimento {
+        -id : int
+        -cnpj : string
+        -nome: string
+        -email : string
+        -senha : string
+        -endereco : Endereco
+        -telefone : string
+        -nota : double
+
+        +CadastrarEstabelecimento() void
+        +AlterarEstabelecimento() void
+        +ExcluirEstabelecimento() void
+        +VisualizarEstabelecimento() void
+        +AvaliarEstabelecimento() void
+}
 
     class Produto {
         -id : int
-        -Descricao : string
-        -Estabelecimento : string
+        -descricao : string
+        -estabelecimento : string
         -dataVencimento : Date
-        -Categoria : Enum
+        -Categoria : string
         -Quantidade : int
-        -regraRetirada : int
+        -regraRetirada : string
 
-     +MostrarValidade()void
+        +CadastrarProduto() void
+        +AlterarProduto()void
+        +ExcluirProduto()void
+        +VisualizarProduto() void
+        +ConferirValidade() void
     }
 
-   
-
-    class Voucher {
+    class Carrinho{
         -id : int
-        -Numero : Int
-        -CriadoEm : DateTime 
-        -expiraEm : DateTime 
-        -status : Enum 
-        -AvisoExp : Boolean
+        -cliente : string
+        -itens : Produto[]
 
-        +VerificarExp() boolean
-    }
+        +AdicionarProduto() void
+        +RemoverProduto() void
+        +ConfirmarPedido() void
+     }
 
        class Notificacao {
-        -id : String
-        -Titulo : String 
-        -Texto : String
+        -id : string
+        -Titulo : string
+        -Texto : string
+
         +Notificar() void
 
     }
 
-     class Carrinho{
-      -id : Int
-      -Item : Produto 
-      -CodItem : Voucher
+    class Voucher {
+        -id : int
+        -id_produto: int
+        -quantidade: int
+        -criadoEm : DateTime 
+        -expiraEm : DateTime 
+        -status : StatusVoucher
 
-      +GerarVouncher()int
-     } 
-    
-  
-    Usuario "1" *-- "0..*" Notificacao : Recebe/Manda
-    Usuario "1" *-- "1" Carrinho : Compoe
-    Carrinho "0..*" *-- "1" Produto : Pertence
-    Produto "1..*" *-- "1" Voucher : Possui
-    Voucher "0" *-- "1..*" Notificacao : Gera
-    Carrinho "1" *-- "0..*" Voucher : Compoe
-    Produto "0..*" *-- "1" Estabelecimento : Possui/Pertence
-    Usuario <|-- Cliente
-    Usuario <|-- Estabelecimento
-    Cliente <|-- ClienteONG
+        +GerarVouncher() void
+        +ExcluirVoucher() void
+        +VerificarStatus() string
+        +AlterarStatus() void
+    }
+
+    class StatusVoucher <<enum>>{
+        ATIVO : string
+        RESGATADO : string
+        EXPIRADO : string
+        CANCELADO : string
+}
+
+    Cliente "1" *-- "1" TipoCliente
+    Cliente "1" *-- "1" Endereco
+    Estabelecimento "1" *-- "1" Endereco
+    Estabelecimento "1" *-- "0..*" Produto
+    Cliente "1" *-- "1" Carrinho 
+    Produto "0..*" -- "0..*" Carrinho
+    Produto "1" o-- "0..*" Voucher
+    Voucher "1" *-- "1" StatusVoucher
+    Cliente "1" *-- "0..*" Notificacao : Recebe/Manda
+    Estabelecimento "1" *-- "0..*" Notificacao : Recebe/Manda
 ```
 
 
