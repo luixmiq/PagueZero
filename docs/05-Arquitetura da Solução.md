@@ -193,10 +193,10 @@ classDiagram
 
 erDiagram
     CLIENTE ||--|| ENDERECO : possui
-    CLIENTE ||--o{ ITEM_CARRINHO : possui
     ESTABELECIMENTO ||--|| ENDERECO : possui
     ESTABELECIMENTO ||--o{ PRODUTO : anuncia
     ITEM_CARRINHO }o--|| PRODUTO : referencia
+    CLIENTE ||--o{ ITEM_CARRINHO : possui
     PRODUTO ||--o{ VOUCHER : possui
     CLIENTE ||--o{ NOTIFICACAO : recebe
     ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
@@ -240,7 +240,6 @@ erDiagram
     PRODUTO {
         int id PK
         string descricao
-        string estabelecimento
         date dataVencimento
         string categoria
         int quantidade
@@ -372,6 +371,85 @@ classDiagram
 
     Vouchers "0..1" --> "0..1" Carrinho : Vincula
 ```
+
+```mermaid
+
+erDiagram
+    CLIENTE ||--|| ENDERECO : possui
+    ESTABELECIMENTO ||--|| ENDERECO : possui
+    ESTABELECIMENTO ||--o{ PRODUTO : anuncia
+    ITEM_CARRINHO }o--|| PRODUTO : referencia
+    CLIENTE ||--o{ ITEM_CARRINHO : possui
+    PRODUTO ||--o{ VOUCHER : possui
+    CLIENTE ||--o{ NOTIFICACAO : recebe
+    ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
+
+    CLIENTE {
+        int id_cliente PK
+        string nome
+        string email
+        string senha
+        string telefone
+        string tipoConta
+        string cpf
+        string cnpj
+        int id_endereco FK
+    }
+
+    ESTABELECIMENTO {
+        int id_estabelecimento PK
+        string cnpj
+        string nome
+        string email
+        string senha
+        string telefone
+        double nota
+        int id_endereco FK
+}
+
+    ENDERECO {
+        int id_endereco PK
+        string cep
+        string rua
+        string bairro
+        string cidade
+        string estado
+        int numero
+    }
+
+    ITEM_CARRINHO {
+        int id_produto PK, FK
+        int id_cliente PK, FK
+}
+
+    PRODUTO {
+        int id_produto PK
+        string descricao
+        date dataVencimento
+        string categoria
+        int quantidade
+        int regraRetirada
+        int id_estabelecimento FK
+    }
+
+    VOUCHER {
+        int id PK
+        int quantidade
+        date criadoEm
+        date expiraEm
+        string status
+        int id_produto FK
+    }
+
+    NOTIFICACAO {
+        string id_notificacao PK
+        string titulo
+        string texto
+        int id_cliente FK
+        int id_estabelecimento FK
+    }
+```
+
 
 ## Consistência entre os Diagramas
 
