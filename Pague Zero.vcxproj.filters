@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Arquivos de Origem">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Arquivos de Cabeçalho">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Arquivos de Recurso">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Gustavo Ferreira">
+      <UniqueIdentifier>{596ba5e2-82e3-4b6c-a9d8-4f38a788fe0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Emily Costa">
+      <UniqueIdentifier>{0d01cccb-9004-4633-937b-61af06b0684c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Kaique Paiva">
+      <UniqueIdentifier>{a2a64824-d45d-46d9-b2d2-7147c7a93831}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Kaique Sampaio">
+      <UniqueIdentifier>{6c5a1f99-be49-4ea6-925b-8d9b39a66cdc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Kauan Vilaça">
+      <UniqueIdentifier>{e5edb014-7190-4c8d-a52e-cb8624c69895}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Luiz Sá">
+      <UniqueIdentifier>{36e624eb-7f22-4945-ba83-0fa1a411e8c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Backup">
+      <UniqueIdentifier>{e3e6f4c0-e71d-48cc-83c2-6f1e2469af7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CódigoFinal">
+      <UniqueIdentifier>{2de83f56-0f0f-4712-b779-c37556e27e75}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="GustavoFerreira.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="EmilyCosta.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="KaiquePaiva.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="KaiqueSampaio.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="KaianVilaça.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="LuizSá.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Backup.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="CódigoFinal.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
