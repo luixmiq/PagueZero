@@ -314,7 +314,7 @@ Esta seção documenta a etapa de validação crítica citada no passo 3 do Diag
 C#, HTML, CSS, Java Script, SQL
 
 ### Serviços Web
-Pinterest, Google Imagens, IA`s (Gemini e ChatGPT para documentação)
+Lucid Chart, Pinterest, Google Imagens, IA`s (Gemini e ChatGPT para documentação)
 
 ### Frameworks
 Bootstrap
