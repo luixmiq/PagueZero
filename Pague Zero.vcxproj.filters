@@ -31,24 +31,36 @@
     <Filter Include="Luiz Sá">
       <UniqueIdentifier>{36e624eb-7f22-4945-ba83-0fa1a411e8c6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Backup">
+      <UniqueIdentifier>{e3e6f4c0-e71d-48cc-83c2-6f1e2469af7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CódigoFinal">
+      <UniqueIdentifier>{2de83f56-0f0f-4712-b779-c37556e27e75}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="PagueZero-GustavoFerreira.c">
+    <ClCompile Include="GustavoFerreira.c">
       <Filter>Arquivos de Origem</Filter>
     </ClCompile>
-    <ClCompile Include="PagueZero-EmilyCosta.c">
+    <ClCompile Include="EmilyCosta.c">
       <Filter>Arquivos de Origem</Filter>
     </ClCompile>
-    <ClCompile Include="PagueZero-KaiquePaiva.c">
+    <ClCompile Include="KaiquePaiva.c">
       <Filter>Arquivos de Origem</Filter>
     </ClCompile>
-    <ClCompile Include="PagueZero-KaiqueSampaio.c">
+    <ClCompile Include="KaiqueSampaio.c">
       <Filter>Arquivos de Origem</Filter>
     </ClCompile>
-    <ClCompile Include="PagueZero-KaianVilaça.c">
+    <ClCompile Include="KaianVilaça.c">
       <Filter>Arquivos de Origem</Filter>
     </ClCompile>
-    <ClCompile Include="PagueZero-LuizSá.c">
+    <ClCompile Include="LuizSá.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Backup.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="CódigoFinal.c">
       <Filter>Arquivos de Origem</Filter>
     </ClCompile>
   </ItemGroup>

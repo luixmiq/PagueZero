@@ -139,12 +139,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="PagueZero-EmilyCosta.c" />
-    <ClCompile Include="PagueZero-GustavoFerreira.c" />
-    <ClCompile Include="PagueZero-KaianVilaça.c" />
-    <ClCompile Include="PagueZero-KaiquePaiva.c" />
-    <ClCompile Include="PagueZero-KaiqueSampaio.c" />
-    <ClCompile Include="PagueZero-LuizSá.c" />
+    <ClCompile Include="Backup.c" />
+    <ClCompile Include="CódigoFinal.c" />
+    <ClCompile Include="EmilyCosta.c" />
+    <ClCompile Include="GustavoFerreira.c" />
+    <ClCompile Include="KaianVilaça.c" />
+    <ClCompile Include="KaiquePaiva.c" />
+    <ClCompile Include="KaiqueSampaio.c" />
+    <ClCompile Include="LuizSá.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

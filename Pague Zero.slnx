@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Pague Zero.vcxproj" />
+  <Project Path="Pague Zero.vcxproj" Id="9cdcf42a-649e-4e68-a965-a9fb8e480480" />
 </Solution>
