@@ -23,11 +23,15 @@ classDiagram
         -senha : string
         -endereco : Endereco
         -telefone : string
+        -carrinho : Produto[*]
         
         +CadastrarCliente() void
         +AlterarCliente() void
         +ExcluirCliente() void
         +VisualizarCliente() void
+        +AdicionarProduto() void
+        +RemoverProduto() void
+        +ConfirmarPedido() void
         
     }
 
@@ -43,7 +47,6 @@ classDiagram
         pessoaFisica : string
         ONG : string
 }
-
 
     class Estabelecimento {
         -id : int
@@ -65,7 +68,6 @@ classDiagram
     class Produto {
         -id : int
         -descricao : string
-        -estabelecimento : string
         -dataVencimento : Date
         -Categoria : string
         -Quantidade : int
@@ -78,20 +80,10 @@ classDiagram
         +ConferirValidade() void
     }
 
-    class Carrinho{
-        -id : int
-        -cliente : string
-        -itens : Produto[]
-
-        +AdicionarProduto() void
-        +RemoverProduto() void
-        +ConfirmarPedido() void
-     }
-
        class Notificacao {
         -id : string
-        -Titulo : string
-        -Texto : string
+        -titulo : string
+        -texto : string
 
         +Notificar() void
 
@@ -99,7 +91,6 @@ classDiagram
 
     class Voucher {
         -id : int
-        -id_produto: int
         -quantidade: int
         -criadoEm : DateTime 
         -expiraEm : DateTime 
@@ -122,12 +113,11 @@ classDiagram
     Cliente "1" *-- "1" Endereco
     Estabelecimento "1" *-- "1" Endereco
     Estabelecimento "1" *-- "0..*" Produto
-    Cliente "1" *-- "1" Carrinho 
-    Produto "0..*" -- "0..*" Carrinho
+    Produto "0..*" -- "0..*" Cliente
     Produto "1" o-- "0..*" Voucher
     Voucher "1" *-- "1" StatusVoucher
-    Cliente "1" *-- "0..*" Notificacao : Recebe/Manda
-    Estabelecimento "1" *-- "0..*" Notificacao : Recebe/Manda
+    Cliente "1" -- "0..*" Notificacao : Recebe/Manda
+    Estabelecimento "1" -- "0..*" Notificacao : Recebe/Manda
 ```
 
 
@@ -199,6 +189,78 @@ classDiagram
     Carrinho "1..*" -- "1..*" Produto : Possui
 ```
 
+```mermaid
+
+erDiagram
+    CLIENTE ||--|| ENDERECO : possui
+    CLIENTE ||--o{ ITEM_CARRINHO : possui
+    ESTABELECIMENTO ||--|| ENDERECO : possui
+    ESTABELECIMENTO ||--o{ PRODUTO : anuncia
+    ITEM_CARRINHO }o--|| PRODUTO : referencia
+    PRODUTO ||--o{ VOUCHER : possui
+    CLIENTE ||--o{ NOTIFICACAO : recebe
+    ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
+
+    CLIENTE {
+        int id PK
+        string nome
+        string email
+        string senha
+        string telefone
+        string tipoConta
+        string cpf
+        string cnpj
+    }
+
+    ESTABELECIMENTO {
+        int id PK
+        string cnpj
+        string nome
+        string email
+        string senha
+        string telefone
+        double nota
+}
+
+    ENDERECO {
+        int id PK
+        string cep
+        string rua
+        string bairro
+        string cidade
+        string estado
+        int numero
+    }
+
+    ITEM_CARRINHO {
+        int id_produto PK
+        int id_cliente PK
+}
+
+    PRODUTO {
+        int id PK
+        string descricao
+        string estabelecimento
+        date dataVencimento
+        string categoria
+        int quantidade
+        int regraRetirada
+    }
+
+    VOUCHER {
+        int id PK
+        int quantidade
+        date criadoEm
+        date expiraEm
+        string status
+    }
+
+    NOTIFICACAO {
+        string id PK
+        string titulo
+        string texto
+    }
+```
 
 ## Projeto da Base de Dados (Projeto Lógico)
 
