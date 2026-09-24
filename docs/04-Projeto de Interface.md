@@ -1,3 +1,5 @@
+# Projeto de Interface
+
 ## Diagrama de Fluxo
 
 <img width="1587" height="2245" alt="Diagrama de Fluxo - Beneficiário e Entidade Parceira" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
@@ -8,7 +10,8 @@ Diagrama de fluxo geral de navegação do usuário na aplicação Pague Zero.
 
 ---
 
-# Projeto de Interface
+
+## Projeto de Interface
 
 ![Capa do Projeto de Interface](img/capa%20projeto%20interface.gif)
 
