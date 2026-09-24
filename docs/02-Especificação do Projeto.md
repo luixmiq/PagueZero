@@ -140,74 +140,13 @@ O projeto está restrito pelos itens apresentados na tabela a seguir, que delimi
 |---|---|
 | **01** | O projeto deverá ser concluído e entregue dentro do período letivo da disciplina. |
 | **02** | A aplicação não deverá realizar pagamentos ou qualquer tipo de transação financeira, pois os produtos disponibilizados serão destinados exclusivamente à doação. |
-| **03** | A aplicação não deverá realizar a entrega ou o transporte dos produtos, ficando a retirada física sob total responsabilidade do beneficiário ou entidade parceira no endereço do estabelecimento comercial. |
+| **03** | A aplicação não deverá realizar a entrega ou o transporte dos produtos, ficando a retirada física sob total responsibility do beneficiário ou entidade parceira no endereço do estabelecimento comercial. |
 | **04** | A aplicação não garantirá a disponibilidade contínua dos produtos para os usuários, uma vez que o catálogo depende exclusivamente dos itens excedentes cadastrados pelos estabelecimentos comerciais. |
 
 ---
 
 ## Diagrama de Casos de Uso
 
-```mermaid
-flowchart LR
-    %% Atores
-    B([Beneficiário])
-    EP([Entidade Parceira])
-    EC([Estabelecimento Comercial])
+*(Nota: O diagrama abaixo deve ser atualizado considerando as novas diretrizes arquiteturais definidas nos Requisitos Funcionais.)*
 
-    subgraph PagZero [Plataforma PagZero]
-        direction TB
-        UC1(Autenticar-se)
-        UC2(Gerenciar perfil)
-        UC3(Comprovar finalidade institucional)
-        UC4(Gerenciar anúncios de doação)
-        UC5(Pesquisar doações)
-        UC6(Consultar doação)
-        UC7(Consultar estabelecimento)
-        UC8(Reservar doação)
-        UC9(Emitir voucher)
-        UC10(Confirmar retirada)
-        UC11(Consultar histórico de anúncios)
-        UC12(Gerar relatórios de doações)
-        UC13(Receber notificações)
-        UC14(Avaliar estabelecimento comercial)
-        UC15(Registrar denúncia)
-        UC16(Consultar orientações iniciais)
-    end
-
-    %% Relações Beneficiário
-    B --- UC1
-    B --- UC2
-    B --- UC5
-    B --- UC6
-    B --- UC7
-    B --- UC8
-    B --- UC13
-    B --- UC14
-    B --- UC15
-    B --- UC16
-
-    %% Relações Entidade Parceira
-    EP --- UC1
-    EP --- UC2
-    EP --- UC3
-    EP --- UC5
-    EP --- UC6
-    EP --- UC7
-    EP --- UC8
-    EP --- UC13
-    EP --- UC14
-    EP --- UC15
-    EP --- UC16
-
-    %% Relações Estabelecimento
-    EC --- UC1
-    EC --- UC2
-    EC --- UC4
-    EC --- UC10
-    EC --- UC11
-    EC --- UC12
-    EC --- UC13
-    EC --- UC16
-
-    %% Includes / Relações Internas
-    UC8 -. include .-> UC9
+![Diagrama de Casos de Uso](./img/diagrama-casos-de-uso.png)
