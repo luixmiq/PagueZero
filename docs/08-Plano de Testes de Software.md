@@ -125,7 +125,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 
 | Caso de Teste | CT-17 - Cadastro Cliente ONG dados válidos |
 | :--- | :--- |
-| Requisito Associado | RF-03 - A aplicação deve permitir que ONGs e entidades parceiras cadastrem e gerenciem seus próprios perfis de usuário. |
+| Requisito Associado | RF-03 - A aplicação deve permitir que entidades parceiras cadastrem e gerenciem seus próprios perfis de usuário. |
 | Objetivo do Teste | Verificar: Cadastro Cliente ONG dados válidos |
 | Passos | - Clicar em Criar Conta (quando em modo retrato)<br>- Selecionar ONG<br>- Preencher dados<br>- Confirmar |
 | Critério de Êxito | - Conta criada, login automático efetuado, Tour Inicial exibido na tela. |
@@ -209,63 +209,63 @@ Este documento detalha o plano de execução passo a passo para a validação si
 
 | Caso de Teste | CT-29 - Visualização dos detalhes do anúncio |
 | :--- | :--- |
-| Requisito Associado | RF-06 - A aplicação deve permitir que o beneficiário visualize os detalhes de um anúncio de doação. |
+| Requisito Associado | RF-06 - A aplicação deve permitir que o usuário (beneficiario ou entidade) visualize os detalhes de um anúncio de doação. |
 | Objetivo do Teste | Verificar: Visualização dos detalhes do anúncio |
 | Passos | - **Pré-condição:** Existir anúncio já criado<br>- Acessar a categoria de anúncios<br>- Clicar em anúncio |
 | Critério de Êxito | - A aplicação deve exibir os detalhes do produto, quantidade disponível, validade, documento exigido, endereço e contato. |
 
 | Caso de Teste | CT-30 - Acessar página do Estabelecimento por filtro |
 | :--- | :--- |
-| Requisito Associado | RF-07 - A aplicação deve permitir que o beneficiário acesse a página do estabelecimento a partir de um anúncio. |
+| Requisito Associado | RF-07 - A aplicação deve permitir que o usuário (beneficiario ou entidade) acesse a página do estabelecimento a partir de um anúncio. |
 | Objetivo do Teste | Verificar: Acessar página do Estabelecimento por filtro |
 | Passos | - **Pré-condição:** Existir estabelecimento<br>- Pesquisar nome do estabelecimento<br>- Clicar no estabelecimento desejado |
 | Critério de Êxito | - A aplicação deve direcionar o cliente para a página do estabelecimento. |
 
 | Caso de Teste | CT-31 - Acessar página do Estabelecimento por anúncio |
 | :--- | :--- |
-| Requisito Associado | RF-07 - A aplicação deve permitir que o beneficiário acesse a página do estabelecimento a partir de um anúncio. |
+| Requisito Associado | RF-07 - A aplicação deve permitir que o usuário (beneficiario ou entidade) acesse a página do estabelecimento a partir de um anúncio |
 | Objetivo do Teste | Verificar: Acessar página do Estabelecimento por anúncio |
 | Passos | - **Pré-condição:** Existir estabelecimento e anúncio<br>- Selecionar anúncio<br>- Clicar no ícone de estabelecimento |
 | Critério de Êxito | - A aplicação deve direcionar o cliente para a página do estabelecimento correspondente ao anúncio. |
 
 | Caso de Teste | CT-32 - Adicionar item ao carrinho |
 | :--- | :--- |
-| Requisito Associado | RF-08 - A aplicação deve permitir que o beneficiário reúna os itens selecionados para reserva adicionando-os ao carrinho.|
+| Requisito Associado | RF-08 - A aplicação deve permitir que o usuário (beneficiário ou entidade parceira)  reúna os itens selecionados para reserva adicionando-os ao carrinho.|
 | Objetivo do Teste | Verificar: Adicionar item ao carrinho |
 | Passos | - **Pré-condição:** Cliente logado e item disponível<br>- Acessar anúncio<br>- Selecionar um item<br>- Clicar em "Adicionar ao carrinho" |
 | Critério de Êxito | - A aplicação adiciona o item no carrinho e fica disponível para visualização. |
 
 | Caso de Teste | CT-33 - Visualizar itens do carrinho |
 | :--- | :--- |
-| Requisito Associado | RF-08 - A aplicação deve permitir que o beneficiário reúna os itens selecionados para reserva adicionando-os ao carrinho. |
+| Requisito Associado | RF-08 - A aplicação deve permitir que o usuário (beneficiário ou entidade parceira)  reúna os itens selecionados para reserva adicionando-os ao carrinho. |
 | Objetivo do Teste | Verificar: Visualizar itens do carrinho |
 | Passos | - **Pré-condição:** Cliente logado e com item adicionado<br>- Acessar carrinho |
 | Critério de Êxito | - A aplicação permite a visualização dos itens. |
 
 | Caso de Teste | CT-34 - Adicionar múltiplos itens ao carrinho |
 | :--- | :--- |
-| Requisito Associado | RF-08 - A aplicação deve permitir que o beneficiário reúna os itens selecionados para reserva adicionando-os ao carrinho. |
+| Requisito Associado | RF-08 - A aplicação deve permitir que o usuário (beneficiário ou entidade parceira)  reúna os itens selecionados para reserva adicionando-os ao carrinho. |
 | Objetivo do Teste | Verificar: Adicionar múltiplos itens ao carrinho |
 | Passos | - **Pré-condição:** Cliente logado e itens disponíveis<br>- Acessar anúncio<br>- Selecionar itens<br>- Clicar em "Adicionar ao carrinho" |
 | Critério de Êxito | - O carrinho apresenta corretamente todos os itens selecionados. |
 
 | Caso de Teste | CT-35 - Remover item do carrinho |
 | :--- | :--- |
-| Requisito Associado | RF-08 - A aplicação deve permitir que o beneficiário reúna os itens selecionados para reserva adicionando-os ao carrinho. |
+| Requisito Associado | RF-08 - A aplicação deve permitir que o usuário (beneficiário ou entidade parceira)  reúna os itens selecionados para reserva adicionando-os ao carrinho. |
 | Objetivo do Teste | Verificar: Remover item do carrinho |
 | Passos | - **Pré-condição:** Cliente logado e com itens no carrinho<br>- Acessar anúncio<br>- Selecionar itens<br>- Clicar no ícone da lixeira |
 | Critério de Êxito | - O item selecionado deve ser removido do carrinho. |
 
 | Caso de Teste | CT-36 - Adicionar ao carrinho uma quantidade maior que o permitido do mesmo anúncio |
 | :--- | :--- |
-| Requisito Associado | RF-08 - A aplicação deve permitir que o beneficiário reúna os itens selecionados para reserva adicionando-os ao carrinho. |
+| Requisito Associado | RF-08 - A aplicação deve permitir que o usuário (beneficiário ou entidade parceira)  reúna os itens selecionados para reserva adicionando-os ao carrinho. |
 | Objetivo do Teste | Verificar: Adicionar ao carrinho uma quantidade maior que o permitido do mesmo anúncio |
 | Passos | - **Pré-condição:** Cliente logado<br>- Clicar em adicionar item pelo botão '+' no card do anúncio |
 | Critério de Êxito | - A aplicação mostra um aviso de erro e informa que o usuário já reservou a quantidade máxima permitida para aquele anúncio. |
 
 | Caso de Teste | CT-37 - Confirmar retirada dos produtos do carrinho |
 | :--- | :--- |
-| Requisito Associado | RF-09 - A aplicação deve permitir que o usuário confirme a retirada dos produtos adicionados ao carrinho. |
+| Requisito Associado | RF-09 - A aplicação deve permitir que o usuário confirme a reserve dos produtos adicionados ao carrinho. |
 | Objetivo do Teste | Verificar: Confirmar retirada dos produtos do carrinho |
 | Passos | - **Pré-condição:** Cliente logado e com itens no carrinho<br>- Acessar o carrinho.<br>- Conferir os produtos selecionados.<br>- Clicar em "Confirmar retirada".<br>- Confirmar a operação. |
 | Critério de Êxito | - O sistema confirma a retirada dos produtos selecionados e registra a solicitação de retirada. |
@@ -288,26 +288,26 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | :--- | :--- |
 | Requisito Associado | RF-10 - A aplicação deve gerar um voucher individual após a confirmação da retirada do produto, com data de validade de 24 horas. |
 | Objetivo do Teste | Verificar: Gerar voucher após confirmação da retirada |
-| Passos | - **Pré-condição:** Cliente logado e com produto no carrinho<br>- Acessar o carrinho.<br>- Confirmar a retirada do produto.<br>- Acessar os vouchers.<br>- Apertar em "Confirmar". |
+| Passos | - **Pré-condição:** Cliente logado e com produto no carrinho<br>- Acessar o carrinho.<br>- Confirmar a reserva do produto.<br>- Acessar os vouchers.<br>- Apertar em "Confirmar". |
 | Critério de Êxito | - O sistema gera um voucher individual para cada tipo de produto. |
 
 | Caso de Teste | CT-41 - Verificar validade do voucher |
 | :--- | :--- |
-| Requisito Associado | RF-10 - A aplicação deve gerar um voucher individual após a confirmação da retirada do produto, com data de validade de 24 horas. |
+| Requisito Associado | RF-10 - A aplicação deve gerar um voucher individual após a confirmação da reserva do produto, com data de validade de 24 horas. |
 | Objetivo do Teste | Verificar: Verificar validade do voucher |
 | Passos | - **Pré-condição:** Cliente possui um voucher gerado após a confirmação<br>- Acessar o voucher.<br>- Verificar a data e horário de validade. |
 | Critério de Êxito | - O voucher apresenta validade de 24h. |
 
 | Caso de Teste | CT-42 - Verificar voucher da retirada |
 | :--- | :--- |
-| Requisito Associado | RF-10 - A aplicação deve gerar um voucher individual após a confirmação da retirada do produto, com data de validade de 24 horas. |
+| Requisito Associado | RF-10 - A aplicação deve gerar um voucher individual após a confirmação da reserva do produto, com data de validade de 24 horas. |
 | Objetivo do Teste | Verificar: Verificar voucher da retirada |
 | Passos | - **Pré-condição:** Cliente confirma a retirada de um produto<br>- Confirmar a retirada.<br>- Consultar o voucher gerado. |
 | Critério de Êxito | - O sistema gera um voucher individual, associado à retirada realizada pelo cliente. |
 
 | Caso de Teste | CT-43 - Voucher após expiração |
 | :--- | :--- |
-| Requisito Associado | RF-10 - A aplicação deve gerar um voucher individual após a confirmação da retirada do produto, com data de validade de 24 horas. |
+| Requisito Associado | RF-10 - A aplicação deve gerar um voucher individual após a confirmação da reserva do produto, com data de validade de 24 horas. |
 | Objetivo do Teste | Verificar: Voucher após expiração |
 | Passos | - **Pré-condição:** Cliente possui um voucher cuja validade de 24 horas foi atingida<br>- Acessar o voucher após o prazo de 24 horas. |
 | Critério de Êxito | - O voucher é considerado expirado e não pode mais ser utilizado para a retirada. |
@@ -398,7 +398,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 
 | Caso de Teste | CT-56 - Filtragem de anúncios |
 | :--- | :--- |
-| Requisito Associado | RF-16 - A aplicação deve permitir que clientes filtrem anúncios por: categoria de estabelecimento (mercados ou drogarias); estabelecimento (nome); localização (pesquisar endereço); categoria do produto (alimento, higiene, bebida, petshop / medicamentos, curativos e cosméticos); nome do produto; vencimento próximo; documento exigido (CPF, CAD Único, etc.). |
+| Requisito Associado | RF-16 - A aplicação deve permitir que os usuários (beneficiários e entidades parceiras) filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e documento exigido. |
 | Objetivo do Teste | Verificar: Filtragem de anúncios |
 | Passos | - **Pré-condição:** Terem anúncios cadastrados no sistema<br>- Clicar em algum filtro<br>- Selecionar a opção de filtragem na lista em popup que abrir |
 | Critério de Êxito | - A aplicação irá filtrar a exibição de anúncios para exibir apenas os que corresponderem ao filtro selecionado. |
@@ -412,14 +412,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
 
 | Caso de Teste | CT-58 - Avaliar estabelecimentos com nota válida |
 | :--- | :--- |
-| Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento, APÓS a confirmação da retirada, utilizando escala de 1 (péssimo) a 5 (ótimo) estrelas. |
+| Requisito Associado | RF-18 - A aplicação deve permitir que usuários (beneficiários e entidades parceiras) avaliem o estabelecimento, APÓS a confirmação da retirada, utilizando escala de 1 (péssimo) a 5 (ótimo) estrelas. |
 | Objetivo do Teste | Verificar: Avaliar estabelecimentos com nota válida |
 | Passos | - **Pré-condição:** Cliente recebeu a confirmação do voucher<br>- Adicionar produto ao carrinho<br>- Abrir o carrinho clicando no seu ícone<br>- Reservar produto, clicando no ícone correspondente<br>- Ir até o estabelecimento e receber a doação (estabelecimento loga, acessa a aba 'Gerência', acessa a aba 'Doar', digita o número do voucher e clica no botão 'Doar', efetivando a doação.)<br>- Voltar à aba Home (caso em modo retrato)<br>- Clicar no ícone de notificações no menu da Home<br>- Visualizar a notificação solicitando a avaliação ao estabelecimento e clicar na nota ('ícone de estrela') desejada |
 | Critério de Êxito | - O sistema permite a avaliação e registra a nota adicionada, atualizando a nota geral do estabelecimento. |
 
 | Caso de Teste | CT-59 - Avaliar antes da retirada de doação |
 | :--- | :--- |
-| Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento, APÓS a confirmação da retirada, utilizando escala de 1 (péssimo) a 5 (ótimo) estrelas. |
+| Requisito Associado | RF-18 - A aplicação deve permitir que usuários (beneficiários e entidades parceiras) avaliem o estabelecimento, APÓS a confirmação da retirada, utilizando escala de 1 (péssimo) a 5 (ótimo) estrelas. |
 | Objetivo do Teste | Verificar: Avaliar antes da retirada de doação |
 | Passos | - **Pré-condição:** Cliente possui uma reserva<br>- Adicionar produto ao carrinho<br>- Abrir o carrinho clicando no seu ícone<br>- Reservar produto, clicando no ícone correspondente<br>- Ir até o estabelecimento e receber a doação (estabelecimento loga, acessa a aba 'Gerência', acessa a aba 'Doar', digita o número do voucher e clica no botão 'Doar', efetivando a doação.)<br>- Voltar à aba Home (caso em modo retrato)<br>- Clicar no ícone de notificações no menu da Home<br>- Visualizar a notificação solicitando a avaliação ao estabelecimento e clicar na nota ('ícone de estrela') desejada |
 | Critério de Êxito | - O sistema não permite a avaliação antes da retirada do item. |
@@ -517,7 +517,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 
 | Caso de Teste | CT-73 - Destacar anúncio com validade exatamente de três dias |
 | :--- | :--- |
-| Requisito Associado | RF-22 - A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. |
+| Requisito Associado | RF-22 - A aplicação deve destacar anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento. |
 | Objetivo do Teste | Verificar: Destacar anúncio com validade exatamente de três dias |
 | Passos | - **Pré-condição:** Existem anúncios com validade exatamente de 3 dias<br>Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>- Clicar no card do anúncio<br>- Clicar no ícone da loja<br>ou<br>- Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>- Clicar na opção correspondente que aparecer na lista de pesquisas encontradas |
 | Critério de Êxito | - O anúncio é destacado e informa o prazo restante. |
@@ -529,100 +529,58 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Existem produtos disponíveis com data definida<br>Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>- Clicar no card do anúncio<br>- Clicar no ícone da loja<br>ou<br>- Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>- Clicar na opção correspondente que aparecer na lista de pesquisas encontradas |
 | Critério de Êxito | - O card do produto exibe corretamente quanto tempo falta para o vencimento. |
 
-| Caso de Teste | CT-75 - Exibir e ordenar cards próximos ao vencimento |
+| Caso de Teste | CT-75 - Verificar notificações dos estados das operações |
 | :--- | :--- |
-| Requisito Associado | RF-23 - A aplicação deve exibir cards informando quanto tempo falta para os produtos vencerem. |
-| Objetivo do Teste | Verificar: Exibir e ordenar cards próximos ao vencimento |
-| Passos | - **Pré-condição:** Existem produtos disponíveis com tempo de vencimento<br>Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>- Clicar no card do anúncio<br>- Clicar no ícone da loja<br>ou<br>- Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>- Clicar na opção correspondente que aparecer na lista de pesquisas encontradas |
-| Critério de Êxito | - Os cards com vencimento mais próximo aparecem primeiro na lista. |
+| Requisito Associado | RF-23 - A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). |
+| Objetivo do Teste | Verificar: Notificações visuais e textuais apresentadas nos diferentes estados das operações. |
+| Passos | - **Pré-condição:** Usuário logado na aplicação<br>- Realizar uma operação com sucesso<br>- Realizar uma operação que resulte em erro<br>- Executar uma operação que apresente carregamento<br>- Acessar um item ou operação expirada<br>- Tentar acessar uma funcionalidade indisponível<br>- Verificar as mensagens apresentadas pela aplicação |
+| Critério de Êxito | - A aplicação apresenta uma notificação de sucesso após uma operação concluída.<br>- A aplicação apresenta uma notificação de erro quando uma operação falha.<br>- A aplicação apresenta uma indicação de carregamento durante o processamento.<br>- A aplicação informa quando um item ou operação está expirado.<br>- A aplicação informa quando uma funcionalidade está indisponível. |
 
-| Caso de Teste | CT-76 - Gerar relatórios de doações realizadas |
+| Caso de Teste | CT-76 - Verificar alternância entre os modos claro e escuro |
 | :--- | :--- |
-| Requisito Associado | RF-24 - A aplicação deve gerar um relatório de doações realizadas para o estabelecimento. |
-| Objetivo do Teste | Verificar: Gerar relatórios de doações realizadas |
-| Passos | - **Pré-condição:** Estabelecimento logado e possuir doações realizadas<br>- Abrir a aba 'Gerência' (se em modo retrato)<br>- Abrir a aba 'Doar'<br>- Acessar o relatório rolando a tela para baixo na seção 'Histórico' |
-| Critério de Êxito | - O sistema gera o relatório contendo as doações realizadas para o estabelecimento. |
+| Requisito Associado | RF-24 - A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro. |
+| Objetivo do Teste | Verificar: Alternância da interface entre os modos claro e escuro. |
+| Passos | - **Pré-condição:** Usuário logado na aplicação<br>- Acessar as configurações da aplicação<br>- Selecionar o modo escuro<br>- Verificar a alteração da interface<br>- Selecionar o modo claro<br>- Verificar a alteração da interface |
+| Critério de Êxito | - A interface é alterada corretamente para o modo escuro.<br>- A interface é alterada corretamente para o modo claro.<br>- Os elementos da interface permanecem visíveis e legíveis nos dois modos. |
 
-| Caso de Teste | CT-77 - Gerar relatórios sem doações |
-| :--- | :--- |
-| Requisito Associado | RF-24 - A aplicação deve gerar um relatório de doações realizadas para o estabelecimento. |
-| Objetivo do Teste | Verificar: Gerar relatórios sem doações |
-| Passos | - **Pré-condição:** Estabelecimento logado sem doações<br>- Abrir a aba 'Gerência' (se em modo retrato)<br>- Abrir a aba 'Doar'<br>- Acessar o relatório rolando a tela para baixo na seção 'Histórico' |
-| Critério de Êxito | - O sistema gera relatórios informando que não existem doações realizadas. |
-
-| Caso de Teste | CT-78 - Verificar dados do relatório |
-| :--- | :--- |
-| Requisito Associado | RF-24 - A aplicação deve gerar um relatório de doações realizadas para o estabelecimento. |
-| Objetivo do Teste | Verificar: Verificar dados do relatório |
-| Passos | - **Pré-condição:** Estabelecimento logado e possuir doações<br>- Abrir a aba 'Gerência' (se em modo retrato)<br>- Abrir a aba 'Doar'<br>- Acessar o relatório rolando a tela para baixo na seção 'Histórico' |
-| Critério de Êxito | - O relatório apresenta corretamente os dados das doações. |
-
-| Caso de Teste | CT-79 - Verificar dados do relatório |
-| :--- | :--- |
-| Requisito Associado | RF-25 - A aplicação deve integrar autenticação por conta Google |
-| Objetivo do Teste | Verificar: Cadastro autenticado por conta google |
-| Passos | - **Pré-condição:** Usuário com conta google ativa <br>- Clicar em "Continuar com Google" (se em modo retrato)<br>
-| Critério de Êxito | -O sistema permite o login com google. |
-
-| Caso de Teste | CT-80 - Verificar desenvolvimento da aplicação em C# |
+| Caso de Teste | CT-77 - Verificar desenvolvimento da aplicação em C# |
 | :--- | :--- |
 | Requisito Associado | RNF-01 - A aplicação deve ser desenvolvida utilizando C#. |
 | Objetivo do Teste | Verificar: A aplicação foi desenvolvida utilizando a linguagem C# |
 | Passos | - **Pré-condição:** Possuir acesso ao código-fonte da aplicação <br>- Abrir o projeto no ambiente de desenvolvimento<br> <br>- Verificar a linguagem utilizada nos arquivos e na estrutura do projeto<br>
 | Critério de Êxito | -O código-fonte da aplicação utiliza C# como linguagem de desenvolvimento. |
 
-| Caso de Teste | CT-81 - Verificar responsividade da aplicação |
+| Caso de Teste | CT-78 - Verificar responsividade da aplicação |
 | :--- | :--- |
 | Requisito Associado | RNF-02 - A aplicação deve possuir interface responsiva. |
 | Objetivo do Teste | Verificar: Interface se adapta corretamente a diferentes tamanhos e orientações de tela. |
 | Passos | - **Pré-condição:** Aplicação disponível para acesso <br>- - Acessar a aplicação em um dispositivo mobile no modo retrato<br> <br>- Acessar a aplicação em um desktop<br> <br>- Navegar pelas principais telas da aplicação<br> <br>- Verificar a disposição dos elementos e a disponibilidade das funcionalidades<br>
 | Critério de Êxito | - Os elementos se adaptam corretamente aos diferentes tamanhos e orientações de tela. |
 
-| Caso de Teste | CT-82 - Verificar compatibilidade entre navegadores |
+| Caso de Teste | CT-79 - Verificar armazenamento seguro das senhas |
 | :--- | :--- |
-| Requisito Associado | RNF-03 - A aplicação deve manter compatibilidade com versões atuais dos principais navegadores suportados, incluindo Chrome, Safari e Edge. |
-| Objetivo do Teste | Verificar: Funcionamento da aplicação nos principais navegadores suportados. |
-| Passos | - **Pré-condição:** Aplicação disponível para acesso<br>- Acessar a aplicação pelo Google Chrome<br>- Realizar as principais ações disponíveis<br>- Acessar a aplicação pelo Microsoft Edge<br>- Realizar as principais ações disponíveis<br>- Acessar a aplicação pelo Safari<br>- Realizar as principais ações disponíveis |
-| Critério de Êxito | - A aplicação funciona corretamente no Chrome, Edge e Safari. |
+| Requisito Associado | RNF-03 - As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro. |
+| Objetivo do Teste | Verificar: Armazenamento das senhas utilizando hash e ausência de texto puro no banco de dados. |
+| Passos | - **Pré-condição:** Possuir acesso ao banco de dados e um usuário cadastrado<br>- Cadastrar um novo usuário com uma senha<br>- Acessar o registro do usuário no banco de dados<br>- Verificar o campo de senha armazenado |
+| Critério de Êxito | - A senha não é armazenada em texto puro no banco de dados.<br>- A senha é armazenada utilizando um algoritmo de hash adequado. |
 
-| Caso de Teste | CT-83 - Verificar segurança de autenticação e autorização |
+| Caso de Teste | CT-80 - Verificar restrição de acesso aos dados pessoais |
 | :--- | :--- |
-| Requisito Associado | RNF-04 - A aplicação deve adotar mecanismos de segurança para autenticação e autorização. |
-| Objetivo do Teste | Verificar: Proteção das áreas e ações administrativas da aplicação. |
-| Passos | - **Pré-condição:** Possuir usuários com diferentes níveis de acesso<br>- Tentar acessar uma área administrativa sem estar autenticado<br>- Tentar acessar uma ação administrativa com usuário sem permissão<br>- Inserir uma senha que não atenda aos requisitos mínimos<br>- Realizar o processo de recuperação do perfil de Administrador Mestre |
-| Critério de Êxito | - Usuários não autenticados não conseguem acessar áreas protegidas.<br>- Usuários sem autorização não conseguem executar ações administrativas restritas.<br>- Senhas que não atendem aos requisitos mínimos são recusadas.<br>- A recuperação do Administrador Mestre exige autenticação adicional. |
+| Requisito Associado | RNF-04 - A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do usuário no momento da avaliação perante o estabelecimento comercial. |
+| Objetivo do Teste | Verificar: Restrição de acesso aos dados pessoais e anonimato do usuário durante a avaliação. |
+| Passos | - **Pré-condição:** Possuir usuários com diferentes níveis de acesso e uma avaliação registrada<br>- Acessar os dados pessoais com um usuário autorizado<br>- Tentar acessar os dados pessoais com um usuário não autorizado<br>- Realizar uma avaliação para um estabelecimento comercial<br>- Acessar a avaliação pelo estabelecimento |
+| Critério de Êxito | - Apenas usuários autorizados conseguem acessar os dados pessoais.<br>- A identidade do usuário não é apresentada ao estabelecimento durante a avaliação. |
 
-| Caso de Teste | CT-84 - Verificar confidencialidade dos dados do denunciante |
+| Caso de Teste | CT-81 - Verificar utilização de banco de dados não relacional |
 | :--- | :--- |
-| Requisito Associado | RNF-05 - A aplicação deve preservar a confidencialidade dos dados pessoais do denunciante. |
-| Objetivo do Teste | Verificar: Proteção da identidade e dos dados pessoais do denunciante. |
-| Passos | - **Pré-condição:** Existir uma denúncia registrada na aplicação<br>- Realizar uma denúncia utilizando um usuário<br>- Acessar a denúncia pelo estabelecimento denunciado<br>- Acessar a denúncia por um usuário sem autorização<br>- Verificar os dados apresentados |
-| Critério de Êxito | - A identidade do denunciante não é apresentada ao estabelecimento denunciado.<br>- Usuários sem autorização não conseguem visualizar os dados pessoais do denunciante. |
+| Requisito Associado | RNF-05 - A aplicação deverá utilizar banco de dados não relacional para persistência de todas as informações do sistema. |
+| Objetivo do Teste | Verificar: Persistência das informações do sistema em banco de dados não relacional. |
+| Passos | - **Pré-condição:** Possuir acesso ao banco de dados da aplicação<br>- Cadastrar ou alterar informações na aplicação<br>- Acessar o banco de dados<br>- Verificar onde as informações foram armazenadas |
+| Critério de Êxito | - As informações do sistema são armazenadas em um banco de dados não relacional. |
 
-| Caso de Teste | CT-85 - Verificar persistência dos dados no banco não relacional |
+| Caso de Teste | CT-82 - Verificar contraste e legibilidade da interface |
 | :--- | :--- |
-| Requisito Associado | RNF-06 - A aplicação deve utilizar persistência estruturada em banco de dados não relacional. |
-| Objetivo do Teste | Verificar: Armazenamento correto dos dados no banco de dados não relacional. |
-| Passos | - **Pré-condição:** Possuir acesso à aplicação e ao banco de dados<br>- Cadastrar ou alterar um usuário<br>- Criar um anúncio<br>- Realizar uma reserva e gerar um voucher<br>- Registrar uma denúncia e uma notificação<br>- Gerar um relatório<br>- Consultar o banco de dados e verificar os registros |
-| Critério de Êxito | - Os dados são armazenados corretamente no banco de dados não relacional.<br>- Os registros permanecem disponíveis após novo acesso à aplicação. |
-
-| Caso de Teste | CT-86 - Verificar temas claro e escuro |
-| :--- | :--- |
-| Requisito Associado | RNF-07 - A interface da aplicação deve oferecer tema claro e tema escuro. |
-| Objetivo do Teste | Verificar: Disponibilidade e legibilidade dos temas claro e escuro. |
-| Passos | - **Pré-condição:** Usuário logado na aplicação<br>- Acessar as configurações de aparência<br>- Selecionar o tema claro<br>- Navegar pelas principais telas<br>- Selecionar o tema escuro<br>- Navegar pelas principais telas<br>- Verificar a legibilidade dos textos e elementos |
-| Critério de Êxito | - Os temas claro e escuro estão disponíveis.<br>- Os textos e elementos permanecem legíveis nos dois temas. |
-
-| Caso de Teste | CT-87 - Verificar consistência visual das telas |
-| :--- | :--- |
-| Requisito Associado | RNF-08 - A interface da aplicação deve manter consistência visual e hierarquia de informações. |
-| Objetivo do Teste | Verificar: Consistência visual e hierarquia das informações nas principais telas. |
-| Passos | - **Pré-condição:** Aplicação disponível para acesso<br>- Acessar a tela de anúncios<br>- Acessar a tela de detalhes<br>- Acessar a sacola<br>- Acessar a conta<br>- Acessar o histórico<br>- Acessar as áreas administrativas<br>- Comparar a disposição dos elementos visuais |
-| Critério de Êxito | - As telas mantêm padrões visuais consistentes.<br>- A hierarquia das informações é mantida entre as diferentes telas. |
-
-| Caso de Teste | CT-88 - Verificar feedback dos estados das operações |
-| :--- | :--- |
-| Requisito Associado | RNF-10 - A aplicação deve apresentar feedback visual ou textual para estados de sucesso, erro, carregamento, expiração e indisponibilidade das operações. |
-| Objetivo do Teste | Verificar: Feedback apresentado pela aplicação nos diferentes estados das operações. |
-| Passos | - **Pré-condição:** Aplicação disponível para acesso<br>- Realizar uma operação com sucesso<br>- Realizar uma operação que resulte em erro<br>- Executar uma operação que apresente carregamento<br>- Acessar um item expirado<br>- Tentar acessar uma funcionalidade indisponível |
-| Critério de Êxito | - A aplicação apresenta feedback de sucesso após operações concluídas.<br>- A aplicação apresenta mensagem de erro quando uma operação falha.<br>- A aplicação apresenta indicação de carregamento durante o processamento.<br>- A aplicação informa quando um item está expirado.<br>- A aplicação informa quando uma funcionalidade está indisponível. |
+| Requisito Associado | RNF-06 - A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. |
+| Objetivo do Teste | Verificar: Contraste e legibilidade dos elementos da interface nos temas claro e escuro. |
+| Passos | - **Pré-condição:** Aplicação disponível para acesso<br>- Acessar as principais telas no tema claro<br>- Verificar a legibilidade dos textos e elementos<br>- Alterar para o tema escuro<br>- Acessar as principais telas<br>- Verificar a legibilidade dos textos e elementos |
+| Critério de Êxito | - Os textos e elementos apresentam contraste adequado no tema claro.<br>- Os textos e elementos apresentam contraste adequado no tema escuro.<br>- As informações permanecem legíveis em todas as telas. |
