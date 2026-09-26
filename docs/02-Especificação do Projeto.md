@@ -147,6 +147,4 @@ O projeto está restrito pelos itens apresentados na tabela a seguir, que delimi
 
 ## Diagrama de Casos de Uso
 
-*(Nota: O diagrama abaixo deve ser atualizado considerando as novas diretrizes arquiteturais definidas nos Requisitos Funcionais.)*
-
 ![Diagrama de Casos de Uso](./img/diagrama-casos-de-uso.png)
