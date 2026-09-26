@@ -571,12 +571,12 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Possuir usuários com diferentes níveis de acesso e uma avaliação registrada<br>- Acessar os dados pessoais com um usuário autorizado<br>- Tentar acessar os dados pessoais com um usuário não autorizado<br>- Realizar uma avaliação para um estabelecimento comercial<br>- Acessar a avaliação pelo estabelecimento |
 | Critério de Êxito | - Apenas usuários autorizados conseguem acessar os dados pessoais.<br>- A identidade do usuário não é apresentada ao estabelecimento durante a avaliação. |
 
-| Caso de Teste | CT-81 - Verificar utilização de banco de dados não relacional |
+| Caso de Teste | CT-81 - Verificar utilização de banco de dados relacional |
 | :--- | :--- |
-| Requisito Associado | RNF-05 - A aplicação deverá utilizar banco de dados não relacional para persistência de todas as informações do sistema. |
-| Objetivo do Teste | Verificar: Persistência das informações do sistema em banco de dados não relacional. |
+| Requisito Associado | RNF-05 - A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. |
+| Objetivo do Teste | Verificar: Persistência das informações do sistema em banco de dados relacional. |
 | Passos | - **Pré-condição:** Possuir acesso ao banco de dados da aplicação<br>- Cadastrar ou alterar informações na aplicação<br>- Acessar o banco de dados<br>- Verificar onde as informações foram armazenadas |
-| Critério de Êxito | - As informações do sistema são armazenadas em um banco de dados não relacional. |
+| Critério de Êxito | - As informações do sistema são armazenadas em um banco de dados relacional. |
 
 | Caso de Teste | CT-82 - Verificar contraste e legibilidade da interface |
 | :--- | :--- |
