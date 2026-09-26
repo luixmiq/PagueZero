@@ -23,7 +23,6 @@ classDiagram
         -senha : string
         -endereco : Endereco
         -telefone : string
-        -carrinho : Produto[*]
         
         +CadastrarCliente() void
         +AlterarCliente() void
@@ -31,8 +30,7 @@ classDiagram
         +VisualizarCliente() void
         +AdicionarProduto() void
         +RemoverProduto() void
-        +ConfirmarPedido() void
-        
+        +ConfirmarPedido() void   
     }
 
     class Endereco <<ValueObject>>{
@@ -62,14 +60,14 @@ classDiagram
         +AlterarEstabelecimento() void
         +ExcluirEstabelecimento() void
         +VisualizarEstabelecimento() void
-        +AvaliarEstabelecimento() void
+        +AvaliarEstabelecimento() double
 }
 
     class Produto {
         -id : int
         -descricao : string
         -dataVencimento : Date
-        -Categoria : string
+        -categoria : string
         -Quantidade : int
         -regraRetirada : string
 
@@ -77,7 +75,8 @@ classDiagram
         +AlterarProduto()void
         +ExcluirProduto()void
         +VisualizarProduto() void
-        +ConferirValidade() void
+        +ConferirValidade() Date
+        +BaixarEstoque() int
     }
 
        class Notificacao {
@@ -89,11 +88,18 @@ classDiagram
 
     }
 
+    class ItemCarrinho {
+        -quantidadeSelecionada : int
+
+        +AlterarQuantidade() void
+}
+
     class Voucher {
-        -id : int
-        -quantidade: int
+        -codigo : int
+        -quantidade : int
         -criadoEm : DateTime 
-        -expiraEm : DateTime 
+        -expiraEm : DateTime
+        -resgatadoEm : DateTime
         -status : StatusVoucher
 
         +GerarVouncher() void
@@ -113,8 +119,10 @@ classDiagram
     Cliente "1" *-- "1" Endereco
     Estabelecimento "1" *-- "1" Endereco
     Estabelecimento "1" *-- "0..*" Produto
-    Produto "0..*" -- "0..*" Cliente
-    Produto "1" o-- "0..*" Voucher
+    Produto "1" .. "0..*" ItemCarrinho : Referência
+    Cliente "1" .. "0..*" ItemCarrinho : Possui
+    Produto "1" .. "0..*" Voucher : Referência
+    Cliente "1" .. "0..*" Voucher : Possui
     Voucher "1" *-- "1" StatusVoucher
     Cliente "1" -- "0..*" Notificacao : Recebe/Manda
     Estabelecimento "1" -- "0..*" Notificacao : Recebe/Manda
@@ -131,9 +139,10 @@ erDiagram
     CLIENTE ||--|| ENDERECO : possui
     ESTABELECIMENTO ||--|| ENDERECO : possui
     ESTABELECIMENTO ||--o{ PRODUTO : anuncia
-    ITEM_CARRINHO }o--|| PRODUTO : referencia
-    CLIENTE ||--o{ ITEM_CARRINHO : possui
-    PRODUTO ||--o{ VOUCHER : possui
+    ITEM_CARRINHO }o..|| PRODUTO : referência
+    CLIENTE ||..o{ ITEM_CARRINHO : possui
+    PRODUTO ||..o{ VOUCHER : referência
+    CLIENTE }O..|| VOUCHER : possui
     CLIENTE ||--o{ NOTIFICACAO : recebe
     ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
 
@@ -169,8 +178,7 @@ erDiagram
     }
 
     ITEM_CARRINHO {
-        int id_produto PK
-        int id_cliente PK
+        int quantidadeSelecionada
 }
 
     PRODUTO {
@@ -183,10 +191,11 @@ erDiagram
     }
 
     VOUCHER {
-        int id PK
+        int codigo
         int quantidade
         date criadoEm
         date expiraEm
+        date resgatadoEm
         string status
     }
 
@@ -207,9 +216,10 @@ erDiagram
     CLIENTE ||--|| ENDERECO : possui
     ESTABELECIMENTO ||--|| ENDERECO : possui
     ESTABELECIMENTO ||--o{ PRODUTO : anuncia
-    ITEM_CARRINHO }o--|| PRODUTO : referencia
+    ITEM_CARRINHO }o--|| PRODUTO : referência
     CLIENTE ||--o{ ITEM_CARRINHO : possui
-    PRODUTO ||--o{ VOUCHER : possui
+    PRODUTO ||--o{ VOUCHER : referência
+    CLIENTE }o--|| VOUCHER : possui
     CLIENTE ||--o{ NOTIFICACAO : recebe
     ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
 
@@ -249,6 +259,7 @@ erDiagram
     ITEM_CARRINHO {
         int id_produto PK, FK
         int id_cliente PK, FK
+        int quantidade
 }
 
     PRODUTO {
@@ -262,12 +273,14 @@ erDiagram
     }
 
     VOUCHER {
-        int id PK
+        int id_produto PK, FK
+        int id_cliente PK, FK
+        int codigo
         int quantidade
         date criadoEm
         date expiraEm
+        date resgatadoEm
         string status
-        int id_produto FK
     }
 
     NOTIFICACAO {
@@ -280,22 +293,17 @@ erDiagram
 ```
 
 
-## Consistência entre os Diagramas
+## Lógica da Arquitetura
 
-Esta seção documenta a etapa de validação crítica citada no passo 3 do Diagrama de Classes, agora estendida aos três artefatos. Ela registra as divergências encontradas entre as revisões, para rastreabilidade da equipe.
+Os diagramas foram desenvolvidos com o objetivo de definir o funcionamento da lógica de negócio do projeto dentro da aplicação. Cada classe representa um elemento fundamental do sistema, incluindo suas características (atributos) e ações (métodos). 
 
-**Diagrama de Classes → Modelo ER**
-- O Modelo ER unifica `Usuario`, `Cliente`, `Estabelecimento` e `ClienteONG` em uma única entidade `Usuario`, usando `tipoConta` como discriminador (herança em tabela única). Decisão válida para o projeto conceitual, mas não estava explícita no Diagrama de Classes.
-- O relacionamento `Compoe` liga `Notificacao` a `Produto` no ER, enquanto no Diagrama de Classes `Notificacao` só se relaciona com `Usuario` (Recebe/Manda) e `Voucher` (Gera). Nenhuma dessas duas relações originais aparece no ER.
-- O relacionamento direto `Carrinho–Voucher` (Compoe) do Diagrama de Classes não existe no ER; no ER, a ligação passa apenas por `Produto`.
-- A cardinalidade `Carrinho–Produto` diverge: `0..* : 1` no Diagrama de Classes contra `1..* : 1..*` (N:N) no ER.
-- Nomenclatura dos relacionamentos diverge entre os dois artefatos (`Compoe`/`Pertence` viram `Possui` no ER).
-
-**Modelo ER → Projeto da Base de Dados**
-- O Projeto da Base de Dados resolve o método `AvEstabelecimento()` de `Cliente` (Diagrama de Classes), materializando-o como a coleção `avaliacoes`.
-- `estabelecimentos 1 — 0..N vouchers` é declarado no projeto lógico, mas `vouchers` não possui `estabelecimentoId` como FK — a relação só existe de forma transitiva via `anuncioId → estabelecimentoId`. Foi marcada no UML acima como dependência derivada (seta tracejada), fora do padrão de FK direta usado nas demais relações.
-- `notificacoes.destinatarioId` atende duas relações (`clientes recebe` e `estabelecimentos recebe`) sem um campo que identifique a qual coleção o destinatário pertence. Diferente de `avaliacoes`, que usa dois campos FK distintos para o mesmo caso. Foi adicionado `destinatarioTipo` no UML corrigido acima para sanar esse ponto.
-
+- A classe Cliente acessa Produto através de duas classes assossiativas diferentes: ItemCarrinho e Voucher, sendo que cada um irá compor uma coleção diferente em Cliente. ItemCarrinho representa a intenção de reserva e possui um fluxo mais temporário, sendo acessado pelos métodos AdicionarProduto() e RemoverProduto(). Já o Voucher representa a confirmação do pedido e possui detalhes como a data de expiração, data de emissão, data de retirada (caso a doação seja feita) e codigo do pedido (não possui id próprio).
+- Quando um Cliente confirma seus pedidos no carrinho a aplicação dispara ConfirmarPedido() e transforma todos os objetos simples ItemCarrinho em objetos Voucher mais detalhados "confirmando o pedido". A aplicação deve percorrer a coleção de ItemCarrinho daquele cliente e para cada um criar um Vocuher correspondente, decrementar a quantidade em Produto de acordo com a quantidadeSelecionada no ItemCarrinho correspondente e então limpar a coleção ItemCarrinho daquele cliente.
+- A validade dos produtos é periodicamente avaliada pelo método ConferirValidade(). Caso um produto tenha passado de sua data de vaidade a função dispara ExcluirProduto() e busca todos os vouchers associados a seu id e muda seu status para expirado.
+- Vouchers possuem 4 estados possíveis: ativo, resgatado, cancelado, expirado. Apenas os vouchers ativos e resgatados permanecem na base de dados e nos logs, sendo que aqueles cancelados e expirados são removidos. A lógica de cada estado é mantida e aplicada através do método AlterarStatus().
+- Os tipos de cliente ONG e pessoa física foram consolidados em uma única classe e são diferenciados por um atributo tipoCliente que irá determinar algumas coisas como o tipo de documento e a quantidade de retirada permitida em por produto.
+- Endereco é definido como um objeto usado para composição tanto de Cliente como de Estabelecimento e está totalmente ligado a eles, até no banco de dados.
+- Quando uma notificação é criada ela está ligada a um Cliente ou a um Estabelecimento. Quando um Voucher é resgatado ele envia uma notificação tanto ao Estabelecimento quanto ao Cliente e permite que o Cliente faça uma avaliação.
 
 ## Tecnologias Utilizadas
 
