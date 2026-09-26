@@ -4,28 +4,23 @@
 
 <img width="1587" height="2245" alt="Diagrama de Fluxo - Beneficiário e Entidade Parceira" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
 
-<img width="1587" height="2245" alt="Fluxograma Pague Zero - Estabelecimento Comercial" src="https://github.com/user-attachments/assets/aefa35b2-e474-469f-b0b7-115a3c03376d" />
-
-Diagrama de fluxo geral de navegação do usuário na aplicação Pague Zero.
-
 ---
 
+<img width="1587" height="2245" alt="Fluxograma Pague Zero - Estabelecimento Comercial" src="https://github.com/user-attachments/assets/aefa35b2-e474-469f-b0b7-115a3c03376d" />
 
-## Projeto de Interface
+## Wireframes
 
 ![Capa do Projeto de Interface](img/capa%20projeto%20interface.gif)
 
 🔗 [Acesse o Protótipo Interativo no Figma](https://www.figma.com/proto/1oTZHKFJgng8DDe31Nm6lT/Projeto-de-interface-Pague-Zero?node-id=0-1&t=bk8pqPitw8OonUeP-1)
 
-A elaboração da interface da plataforma **Pague Zero** foi conduzida com o objetivo central de traduzir os requisitos funcionais, não funcionais e as histórias de usuário — mapeados na documentação de especificação — em uma experiência de uso fluida, intuitiva e acessível.
+A elaboração de protótipos da interface da plataforma **Pague Zero** foi conduzida com o objetivo central de traduzir os requisitos funcionais, não funcionais e as histórias de usuário — mapeados na documentação de especificação — em uma experiência de uso fluida, intuitiva e acessível.
 
-Para atender às necessidades dos diferentes perfis de usuários (Beneficiários, Estabelecimentos Comerciais e Entidades Parceiras), o design foi estruturado focando na clareza das informações e na eficiência das jornadas de navegação, como a reserva e a retirada de doações. Do ponto de vista técnico e não funcional, toda a aplicação foi projetada sob o princípio do Design Responsivo (Mobile First), garantindo a integridade do layout em diferentes resoluções e dispositivos (**RNF-02**), além de prever estados de feedback visual claros para o usuário (**RF-23**) e opções de acessibilidade visual, como o suporte a temas claro e escuro (**RF-24** e **RNF-06**).
+Para atender às necessidades dos diferentes perfis de usuários (Beneficiários, Estabelecimentos Comerciais e Entidades Parceiras), o design foi estruturado focando na clareza das informações e na eficiência das jornadas de navegação, como a reserva e a retirada de doações. Do ponto de vista técnico e não funcional, toda a aplicação foi projetada sob o princípio do Design Responsivo, garantindo a integridade do layout em diferentes resoluções e dispositivos (**RNF-02**), além de prever estados de feedback visual claros para o usuário (**RF-23**) e opções de acessibilidade visual, como o suporte a temas claro e escuro (**RF-24** e **RNF-06**).
 
 Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de como cada interface foi construída para satisfazer e executar os requisitos estipulados no projeto.
 
 ---
-
-## Wireframes
 
 ### Lógica de Adaptação de Layouts
 ![Lógica de adaptação de layouts](img/Layouts.png)
