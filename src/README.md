@@ -237,11 +237,10 @@ git stash pop
 Serve pra programar junto, com cada um no seu computador. Se a extensão não estiver instalada, procure por **Live Share** em **Extensions > Manage Extensions**.
 
 - Entre com a conta do GitHub ou da Microsoft.
-- Quem vai hospedar clica em **Share** no canto superior direito e manda o link pra quem vai entrar.
+- Link no grupo do WhatsApp.
 - Quem vai entrar abre o link que recebeu ou usa **File > Join Collaboration Session** (o nome do menu pode variar conforme a versão).
 
-Um combinado importante: os arquivos ficam no computador de quem hospeda, então **só o anfitrião faz o commit** do que foi feito na sessão. Combinem antes quem vai ser para não duplicar trabalho.
-
+Um combinado importante: os arquivos ficam no computador de quem hospeda, então **só o anfitrião faz o commit** do que foi feito na sessão. 
 ---
 
 ## 11. Rodando o projeto
