@@ -4,7 +4,7 @@ namespace PagueZero.Web.Services;
 
 public class RelatoriosService
 {
-    public const string Chave = "folheto_relatorios";
+    public const string Chave = "pz_relatorios";
 
     private readonly ArmazenamentoService _armazenamento;
 

@@ -4,7 +4,7 @@ namespace PagueZero.Web.Services;
 
 public class ImportacaoService
 {
-    private const string ChaveNotas = "folheto_notas";
+    private const string ChaveNotas = "pz_notas";
 
     private readonly ArmazenamentoService _armazenamento;
     private readonly UsuariosService _usuarios;

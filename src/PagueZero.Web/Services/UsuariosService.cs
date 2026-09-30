@@ -5,7 +5,7 @@ namespace PagueZero.Web.Services;
 
 public class UsuariosService
 {
-    public const string Chave = "folheto_users";
+    public const string Chave = "pz_users";
 
     private readonly ArmazenamentoService _armazenamento;
     private readonly PasswordHasher<string> _hasher = new();

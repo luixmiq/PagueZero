@@ -31,7 +31,7 @@ builder.Services.AddScoped<RelatoriosService>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(opcoes =>
     {
-        opcoes.Cookie.Name = "dashboard.sessao";
+        opcoes.Cookie.Name = "paguezero.sessao";
         opcoes.Cookie.HttpOnly = true;
         opcoes.Cookie.SameSite = SameSiteMode.Strict;
         opcoes.ExpireTimeSpan = TimeSpan.FromHours(8);
