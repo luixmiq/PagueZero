@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PagueZero.Web/PagueZero.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PagueZero.Tests/PagueZero.Tests.csproj" />
+  </Folder>
+</Solution>
