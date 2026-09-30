@@ -9,7 +9,7 @@ namespace PagueZero.Web.Controllers;
 [Route("api/notas")]
 public class NotasController : ControllerBase
 {
-    private const string Chave = "folheto_notas";
+    private const string Chave = "pz_notas";
     private const int LimiteDeCaracteres = 200_000;
 
     private readonly ArmazenamentoService _armazenamento;

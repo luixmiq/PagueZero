@@ -5,7 +5,7 @@ namespace PagueZero.Web.Services;
 
 public class AcessosService
 {
-    public const string Chave = "folheto_acessos";
+    public const string Chave = "pz_acessos";
 
     private static readonly TimeSpan Retencao = TimeSpan.FromDays(740);
 

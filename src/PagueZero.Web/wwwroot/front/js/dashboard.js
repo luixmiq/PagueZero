@@ -13,7 +13,7 @@ const AvisoDeConexao = {
   AvisoDeConexao.elemento && (AvisoDeConexao.elemento.hidden = !0);
  }
 }, ImportadorLocal = {
- chaves: { users: "folheto_users", notas: "folheto_notas", acessos: "folheto_acessos", relatorios: "folheto_relatorios" },
+ chaves: { users: "pz_users", notas: "pz_notas", acessos: "pz_acessos", relatorios: "pz_relatorios" },
  ler(chave) {
   const bruto = localStorage.getItem(chave);
   if (null === bruto) return null;
@@ -47,10 +47,10 @@ const AvisoDeConexao = {
  }
 }, DataStore = {
  rotas: {
-  folheto_users: "/api/users",
-  folheto_notas: "/api/notas",
-  folheto_acessos: "/api/acessos",
-  folheto_relatorios: "/api/relatorios"
+  pz_users: "/api/users",
+  pz_notas: "/api/notas",
+  pz_acessos: "/api/acessos",
+  pz_relatorios: "/api/relatorios"
  },
  async get(key, fallback) {
   try {
@@ -74,7 +74,7 @@ const AvisoDeConexao = {
    return console.warn("Falha ao salvar no servidor:", e), AvisoDeConexao.mostrar("Sem conexão: alterações não salvas."), !1;
   }
  }
-}, NOTES_KEY = "folheto_notas", USERS_KEY = "folheto_users", SESSION_KEY = "folheto_session", EDIT_ZOOM_OPTIONS = [ .9, 1, 1.15, 1.3, 1.5 ], EDIT_MENU_POS = [ "esquerda", "direita", "topo", "rodape" ], EDIT_MENU_SIZE = [ "expanded", "rail" ], EDIT_MENU_SIZE_L = [ "padrao", "expanded", "rail" ], EDIT_ACCENT_LEGACY = {
+}, NOTES_KEY = "pz_notas", USERS_KEY = "pz_users", SESSION_KEY = "pz_session", EDIT_ZOOM_OPTIONS = [ .9, 1, 1.15, 1.3, 1.5 ], EDIT_MENU_POS = [ "esquerda", "direita", "topo", "rodape" ], EDIT_MENU_SIZE = [ "expanded", "rail" ], EDIT_MENU_SIZE_L = [ "padrao", "expanded", "rail" ], EDIT_ACCENT_LEGACY = {
  azul: "#1266E0",
  verde: "#1C9346",
  amarelo: "#D9A404",
@@ -148,7 +148,7 @@ function choiceButton(label, active, onClick) {
  btn.textContent = label, btn.addEventListener("click", onClick), btn;
 }
 
-const ACCESS_KEY = "folheto_acessos", INSIGHTS_RANGES = [ [ "24h", "24 horas" ], [ "7d", "7 dias" ], [ "mes", "1 mês" ], [ "ano", "1 ano" ] ], INSIGHTS_RANGE_DEFAULT = "7d";
+const ACCESS_KEY = "pz_acessos", INSIGHTS_RANGES = [ [ "24h", "24 horas" ], [ "7d", "7 dias" ], [ "mes", "1 mês" ], [ "ano", "1 ano" ] ], INSIGHTS_RANGE_DEFAULT = "7d";
 
 let accessState = null;
 
@@ -273,7 +273,7 @@ async function loadSessionState() {
 
 "undefined" != typeof ResizeObserver && epFullscreen && new ResizeObserver(updateFsFit).observe(epFullscreen);
 
-const AUDIT_KEY = "folheto_relatorios", AUDIT_ESPERA_MS = 1500, AUDIT_LOCAIS = [ [ "ajustes", "Ajustes" ], [ "relatorios", "Relatórios" ], [ "insights", "Insights" ] ], AUDIT_ROT_LOCAL = {};
+const AUDIT_KEY = "pz_relatorios", AUDIT_ESPERA_MS = 1500, AUDIT_LOCAIS = [ [ "ajustes", "Ajustes" ], [ "relatorios", "Relatórios" ], [ "insights", "Insights" ] ], AUDIT_ROT_LOCAL = {};
 
 AUDIT_LOCAIS.forEach(([k, r]) => {
  AUDIT_ROT_LOCAL[k] = r;
