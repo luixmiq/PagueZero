@@ -107,7 +107,7 @@ A paleta combina **dois tipos de harmonia**, cada um com uma função diferente:
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'pie1':'#E74C3C','pie2':'#F5C747','pie3':'#B8D368','pie4':'#83D368','pie5':'#22C55E','pie6':'#1B8A5A','pie7':'#68B8D3','pie8':'#6883D3','pie9':'#8368D3','pie10':'#B868D3','pie11':'#D368B8','pie12':'#D36883','pieStrokeColor':'#ffffff','pieOuterStrokeWidth':'0px','pieSectionTextColor':'#00000000','pieLegendTextSize':'14px'}}}%%
-pie showData false
+pie
     title Roda de cores do PagueZero (12 setores de 30 graus)
     "Vermelho Suave E74C3C (6 graus)" : 12.0
     "Amarelo Ocre F5C747 (44 graus)" : 11.99
