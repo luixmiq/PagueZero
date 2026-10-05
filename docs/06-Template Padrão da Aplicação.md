@@ -24,7 +24,7 @@ Este documento define a **identidade visual e o layout padrão do Pague Zero**: 
 12. [Componentes](#12-componentes)
 13. [Telas (protótipos de alta fidelidade)](#13-telas-protótipos-de-alta-fidelidade)
 14. [Tokens CSS para implementação](#14-tokens-css-para-implementação)
-15. [Referências e links úteis](docs/13-Referências.md#13-pmv-ads-2026-2-e2-proj-int-t1-pagzero)
+15. [Referências e links úteis](docs/img/13-Referências.md#13-pmv-ads-2026-2-e2-proj-int-t1-pagzero)
 
 ---
 
