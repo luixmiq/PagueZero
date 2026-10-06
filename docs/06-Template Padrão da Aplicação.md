@@ -1,5 +1,3 @@
-
-
 <p align="center">
   <img src="img/logo-animado.gif" alt="Ícone animado do Pague Zero: setas de ciclo, sacola, cápsula e cifrão" width="200" />
 </p>
@@ -7,6 +5,8 @@
 # Template Padrão da Aplicação
 
 Este documento define a **identidade visual e o layout padrão do Pague Zero**: o que cada cor significa, por que foi escolhida, como as cores se relacionam entre si, como elas se comportam nos modos claro e escuro, qual é a tipografia, o espaçamento e como cada componente é construído. Todas as páginas da aplicação (incluindo o Dashboard do estabelecimento) seguem estas regras.
+
+> **Fonte dos valores.** Os valores deste documento foram conferidos no protótipo de alta fidelidade (`PagueZero.html`), que é a referência visual do produto final. Quando o protótipo e este texto divergirem, vale o protótipo, e este documento deve ser corrigido.
 
 ## Sumário
 
@@ -24,7 +24,7 @@ Este documento define a **identidade visual e o layout padrão do Pague Zero**: 
 12. [Componentes](#12-componentes)
 13. [Telas (protótipos de alta fidelidade)](#13-telas-protótipos-de-alta-fidelidade)
 14. [Tokens CSS para implementação](#14-tokens-css-para-implementação)
-15. [Referências e links úteis](13-Referências.md#13-pmv-ads-2026-2-e2-proj-int-t1-pagzero)
+15. [Referências e links úteis](13-Referências.md)
 
 ---
 
@@ -38,8 +38,8 @@ O nome resume a ideia: o produto que perderia o valor comercial chega a quem pre
 
 | Pilar | O que significa no produto | Como o visual responde |
 | --- | --- | --- |
-| **Confiança** | Alimentos e medicamentos exigem segurança, rastreabilidade e validade correta. | Verde profundo como cor de marca, voucher azul como "comprovante", muito espaço em branco e leitura clara. |
-| **Acolhimento e dignidade** | Parte do público está em situação de necessidade e não pode sentir que está usando algo "burocrático" ou "de caridade fria". | Cantos arredondados, vidro translúcido leve, tom amigável e nenhuma cor agressiva fora dos alertas. |
+| **Confiança** | Alimentos e medicamentos exigem segurança, rastreabilidade e validade correta. | Verde como cor de marca, voucher azul como "comprovante", muito espaço em branco e leitura clara. |
+| **Acolhimento e dignidade** | Parte do público está em situação de necessidade e não pode sentir que está usando algo "burocrático" ou "de caridade fria". | Cantos arredondados (formato de pílula), vidro translúcido leve, tom amigável e nenhuma cor agressiva fora dos alertas. |
 | **Tempo** | A validade é o coração do sistema: quanto mais perto de vencer, mais urgente. | Escala quente (amarelo, laranja, vermelho) reservada só para o prazo. |
 | **Simplicidade** | O usuário precisa reservar e retirar com poucos toques, muitas vezes no celular. | Poucas cores por tela, um botão principal por contexto e componentes iguais em todas as páginas. |
 
@@ -51,70 +51,75 @@ O ícone do Pague Zero é **animado**: duas setas formam um ciclo (a redistribui
   <img src="img/logo-animado.gif" alt="Ícone animado do Pague Zero" width="220" />
 </p>
 
-O nome da marca aparece ao lado do ícone em **Verde Pague Zero** (`#14653F`), com a fonte da aplicação em peso 800. Esse é o verde oficial da interface.
+O ícone aparece em dois tamanhos, sempre com a mesma animação:
+
+- **Grande (220 px)**: telas de login e cadastro.
+- **Pequeno (34 px)**: cabeçalho da Home, sempre rodando ao lado do nome da marca.
+
+Existe ainda uma versão estática (círculo com as duas setas, 36 px) usada como reserva.
+
+O nome da marca aparece ao lado do ícone em **Verde Pague Zero** (`#03A057`), com a fonte da aplicação em peso 800. Esse é o verde oficial da interface, **o mesmo do logo**.
 
 | Elemento | Cor | Observação |
 | --- | --- | --- |
-| Texto "Pague Zero" ao lado do ícone | ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) `#14653F` | **Verde oficial da interface** (cor primária). |
-| Círculo do ícone estático (cabeçalho) | ![#1B8A5A](https://img.shields.io/badge/%231B8A5A-1B8A5A?style=flat-square) `#1B8A5A` | Cor do **logo**. Faz parte do símbolo e não muda. |
-| Círculo do ícone animado (login/cadastro) | ![#10B981](https://img.shields.io/badge/%2310B981-10B981?style=flat-square) `#10B981` | Cor do **logo animado**. Faz parte do símbolo e não muda. |
+| Texto "Pague Zero" ao lado do ícone | ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` | **Verde oficial da interface** (cor primária). Igual nos dois temas. |
+| Círculo do ícone (estático e animado) | ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` | Mesmo verde da interface. O ícone animado lê o token `--pz-brand` do tema atual; `#03A057` é o valor de reserva. |
 | Símbolos dentro do ícone | ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | Setas, sacola, cápsula e cifrão em branco. |
 
-> O verde do ícone é um pouco mais claro e vivo que o verde da interface. Isso é proposital: o ícone é a assinatura da marca e aparece sobre fundos variados, enquanto o verde da interface precisa sustentar texto branco com contraste alto (ver [seção 8](#8-acessibilidade-e-contraste)).
+> O produto usa **um único verde** em toda a interface e no logo. Isso evita "quase-verdes" competindo entre si e garante que o símbolo da marca e os botões sejam sempre reconhecidos como a mesma cor.
 
 ### 1.3 Princípios de uso da cor
 
-1. **Verde é marca e ação.** Cabeçalhos, menu ativo, botões principais e ícones de confirmação.
-2. **Cores quentes falam de tempo.** Amarelo, laranja e vermelho aparecem para validade e atenção; fora disso, ficam em silêncio.
+1. **Verde é marca e ação.** Cabeçalho, menu ativo, botões principais, filtro ativo, ícones de confirmação e botões "Postar" e "Doar" quando habilitados. É um só tom (`--pz-brand`).
+2. **Cores quentes falam de tempo.** Amarelo, laranja e vermelho aparecem para validade e atenção; fora disso, ficam em silêncio. As exceções são o amarelo e o laranja que identificam as categorias Mercado e Drogaria.
 3. **Azul é do voucher.** O azul identifica o comprovante de reserva e o histórico, e não é usado para mais nada.
-4. **Nunca só cor.** Todo alerta traz também texto e ícone (por exemplo "Vence em 3 dias"), para quem tem daltonismo.
-5. **A paleta não muda entre claro e escuro.** Mudam apenas fundo, contêineres, texto e bordas (seção 3).
+4. **Nunca só cor.** Todo alerta traz também texto (por exemplo "Vence em 3 dias"), para quem tem daltonismo.
+5. **O verde da marca não muda entre claro e escuro.** Mudam fundo, contêineres, texto, bordas, vidro e algumas tintas (seção 3).
 
 ---
 
 ## 2. Paleta de cores
 
-### 2.1 Cor primária e escala de verdes
+### 2.1 Cor primária: o verde único
 
-O verde tem uma **escala de tons**, cada um com função própria. A cor primária é o **Verde Pague Zero**.
+O Pague Zero tem **um único verde**, o **Verde Pague Zero**. Não há uma escala de verdes distintos: o que existe são o próprio verde, seu tom de hover e duas tintas suaves derivadas dele por mistura.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'fontFamily':'Roboto, Arial, sans-serif','lineColor':'#8B949E','primaryTextColor':'#16181C'}}}%%
 flowchart TB
-    g9["<b>Verde 900</b><br/>#0E4A32<br/>hover"]
-    g7["<b>Verde Pague Zero</b><br/>#14653F<br/>COR PRIMÁRIA"]
-    g6["<b>Verde do logo</b><br/>#1B8A5A<br/>ícone"]
-    gv["<b>Verde vivo</b><br/>#22C55E<br/>sucesso"]
-    g4["<b>Verde 400</b><br/>#4CB784<br/>texto no escuro"]
-    g1["<b>Verde 100</b><br/>#E4F5EC<br/>fundo suave"]
-    g05["<b>Verde 50</b><br/>#F2FAF6<br/>fundo mais suave"]
-    g9 ~~~ g4
+    g7["<b>Verde Pague Zero</b><br/>#03A057<br/>COR PRIMÁRIA"]
+    g9["<b>Verde hover</b><br/>#028046<br/>hover e pressionado"]
+    g1["<b>Tinta 12%</b><br/>#E1F4EB<br/>fundo suave (claro)"]
+    g05["<b>Tinta 6%</b><br/>#F0F9F5<br/>fundo mais suave (claro)"]
+    gd1["<b>Tinta 22%</b><br/>#012313<br/>fundo suave (escuro)"]
+    gd05["<b>Tinta 12%</b><br/>#00130A<br/>fundo mais suave (escuro)"]
     g7 ~~~ g1
-    g6 ~~~ g05
-    style g9 fill:#0E4A32,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
-    style g7 fill:#14653F,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
-    style g6 fill:#1B8A5A,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
-    style gv fill:#22C55E,stroke:#8B949E,stroke-width:1px,color:#16181C
-    style g4 fill:#4CB784,stroke:#8B949E,stroke-width:1px,color:#16181C
-    style g1 fill:#E4F5EC,stroke:#8B949E,stroke-width:1px,color:#16181C
-    style g05 fill:#F2FAF6,stroke:#8B949E,stroke-width:1px,color:#16181C
+    g9 ~~~ g05
+    g1 ~~~ gd1
+    g05 ~~~ gd05
+    style g7 fill:#03A057,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
+    style g9 fill:#028046,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
+    style g1 fill:#E1F4EB,stroke:#8B949E,stroke-width:1px,color:#16181C
+    style g05 fill:#F0F9F5,stroke:#8B949E,stroke-width:1px,color:#16181C
+    style gd1 fill:#012313,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
+    style gd05 fill:#00130A,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
 ```
 
 | Token | Cor | Função |
 | --- | --- | --- |
-| `--pz-green-900` | ![#0E4A32](https://img.shields.io/badge/%230E4A32-0E4A32?style=flat-square) `#0E4A32` | Estado de hover e pressionado do botão primário; títulos de destaque sobre fundos claros. |
-| **`--pz-green-700`** | ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) `#14653F` | **Cor primária.** Marca, cabeçalho, botão primário, filtro ativo, ícones ativos. |
-| `--pz-green-600` | ![#1B8A5A](https://img.shields.io/badge/%231B8A5A-1B8A5A?style=flat-square) `#1B8A5A` | Cor do **logo estático**. Também serve de verde de apoio em ilustrações. |
-| `--pz-green-vivid` | ![#22C55E](https://img.shields.io/badge/%2322C55E-22C55E?style=flat-square) `#22C55E` | **Sucesso e ação habilitada**: botão "Postar" e "Doar" quando o formulário está válido, confirmações. |
-| `--pz-green-400` | ![#4CB784](https://img.shields.io/badge/%234CB784-4CB784?style=flat-square) `#4CB784` | Versão do verde para **texto e ícones sobre fundo escuro** (o primário perde contraste no escuro). |
-| `--pz-green-100` | ![#E4F5EC](https://img.shields.io/badge/%23E4F5EC-E4F5EC?style=flat-square) `#E4F5EC` | Fundos suaves de destaque (por exemplo, cabeçalho de relatório). |
-| `--pz-green-50` | ![#F2FAF6](https://img.shields.io/badge/%23F2FAF6-F2FAF6?style=flat-square) `#F2FAF6` | Fundo ainda mais suave (linhas de título). |
+| **`--pz-brand`** | ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` (RGB 3, 160, 87) | **Cor primária e única.** Marca, logo, cabeçalho, botão primário, filtro ativo, ícones ativos, gráficos, sucesso ("Postar" e "Doar" habilitados). Igual em todos os temas. |
+| `--pz-brand-hover` | ![#028046](https://img.shields.io/badge/%23028046-028046?style=flat-square) `#028046` | Tom mais escuro para hover e estado pressionado. |
+| `--pz-brand-ink` | ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | Texto sobre fundo verde. |
+| `--pz-green-100` | ![#E1F4EB](https://img.shields.io/badge/%23E1F4EB-E1F4EB?style=flat-square) `#E1F4EB` (claro) / ![#012313](https://img.shields.io/badge/%23012313-012313?style=flat-square) `#012313` (escuro) | Tinta de fundo: 12% de verde sobre branco no claro; 22% de verde sobre preto no escuro. |
+| `--pz-green-50` | ![#F0F9F5](https://img.shields.io/badge/%23F0F9F5-F0F9F5?style=flat-square) `#F0F9F5` (claro) / ![#00130A](https://img.shields.io/badge/%2300130A-00130A?style=flat-square) `#00130A` (escuro) | Tinta ainda mais suave: 6% de verde sobre branco no claro; 12% sobre preto no escuro. |
 
-**Por que verde?** O verde é a cor universal da natureza, da esperança, e do alimento fresco, o que liga a identidade imediatamente ao tema. Remete a **ciclo e renovação** (dar nova utilidade ao que seria descartado), é culturalmente lido como "pode seguir" (semáforo e botões de confirmação) e é uma cor calmante, adequada a um público que pode estar em um momento delicado. A versão profunda (`#14653F`) transmite seriedade e confiança, importantes para quem lida com alimentos e medicamentos.
+**Nomes de compatibilidade.** Para não quebrar código anterior, os tokens `--pz-primary`, `--pz-green-700`, `--pz-green-600`, `--pz-green-vivid`, `--pz-green-400` e `--pz-primary-text` são apenas **apelidos de `--pz-brand`**, e `--pz-green-900` e `--pz-primary-hover` são apelidos de `--pz-brand-hover`. Todos resolvem para o mesmo verde. Ao criar telas novas, use `--pz-primary`, `--pz-primary-hover` e `--pz-primary-ink`.
+
+**Por que verde?** O verde é a cor universal da natureza, da esperança, e do alimento fresco, o que liga a identidade imediatamente ao tema. Remete a **ciclo e renovação** (dar nova utilidade ao que seria descartado), é culturalmente lido como "pode seguir" (semáforo e botões de confirmação) e é uma cor calmante, adequada a um público que pode estar em um momento delicado. O tom escolhido (`#03A057`, matiz 152°) é um verde **vivo e levemente azulado**: mais frio e sério que um verde-folha, o que reforça a confiança, e vivo o bastante para funcionar bem como cor de marca, de botão e de ícone sem trocar de tom entre os temas.
 
 ### 2.2 Cores de categoria
 
-Cada tipo de estabelecimento tem uma cor própria, usada nos botões de filtro e nos selos da categoria. Cada uma tem uma **cor de texto escura** que garante leitura.
+Cada tipo de estabelecimento tem uma cor própria, usada nos botões do menu da Home e nos selos da categoria. Cada uma tem uma **cor de texto escura** que garante leitura no modo claro.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'fontFamily':'Roboto, Arial, sans-serif','lineColor':'#8B949E','primaryTextColor':'#16181C'}}}%%
@@ -131,8 +136,17 @@ flowchart TB
 
 | Token | Cor | Uso | Contraste do par |
 | --- | --- | --- | --- |
-| `--pz-mercado` / `--pz-mercado-ink` | ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` e ![#362700](https://img.shields.io/badge/%23362700-362700?style=flat-square) `#362700` | Botão e selo **Mercado**; estrelas de avaliação (`--pz-star`). | 8,05:1 |
-| `--pz-drogaria` / `--pz-drogaria-ink` | ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) `#FF7A00` e ![#361C00](https://img.shields.io/badge/%23361C00-361C00?style=flat-square) `#361C00` | Botão e selo **Drogaria**. | 6,07:1 |
+| `--pz-mercado` / `--pz-mercado-ink` | ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` e ![#362700](https://img.shields.io/badge/%23362700-362700?style=flat-square) `#362700` | Botão **Mercado** do menu; estrelas de avaliação (`--pz-star`). | 8,05:1 |
+| `--pz-drogaria` / `--pz-drogaria-ink` | ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) `#FF7A00` e ![#361C00](https://img.shields.io/badge/%23361C00-361C00?style=flat-square) `#361C00` | Botão **Drogaria** do menu. | 6,07:1 |
+
+**Como a categoria aparece quando está ativa** (botões "Mercados" e "Drogarias" da ilha do menu):
+
+| Modo | Mercado | Drogaria |
+| --- | --- | --- |
+| Claro | Fundo de vidro `rgba(245, 183, 0, 0.55)` com texto `#362700`. | Fundo de vidro `rgba(255, 122, 0, 0.55)` com texto `#361C00`. |
+| Escuro | Fundo sólido ![#FFC72C](https://img.shields.io/badge/%23FFC72C-FFC72C?style=flat-square) `#FFC72C` com texto branco e leve sombra. | Fundo sólido ![#FF9436](https://img.shields.io/badge/%23FF9436-FF9436?style=flat-square) `#FF9436` com texto branco e leve sombra. |
+
+O botão **Meus anúncios** (estabelecimento logado) usa o Verde Pague Zero **sólido**, e qualquer outro botão ativo do menu usa o verde em vidro (fundo `#03A057`, borda branca translúcida e brilho interno).
 
 ### 2.3 Escala de validade (as "tarjas")
 
@@ -141,19 +155,26 @@ A tarja de validade aparece sobre cada anúncio e usa a **temperatura da cor** p
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'fontFamily':'Roboto, Arial, sans-serif','lineColor':'#8B949E','primaryTextColor':'#16181C'}}}%%
 flowchart TB
-    t1["<b>Tarja longe</b><br/>#F5B700<br/>mais de 1 mês"]
+    t1["<b>Tarja longe</b><br/>#F5B700<br/>mais de 30 dias"]
     t2["<b>Tarja média</b><br/>#FF7A00<br/>de 6 a 30 dias"]
     t3["<b>Tarja perto</b><br/>#E5383B<br/>até 5 dias"]
-    style t1 fill:#F5B700,stroke:#8B949E,stroke-width:1px,color:#16181C
-    style t2 fill:#FF7A00,stroke:#8B949E,stroke-width:1px,color:#16181C
+    style t1 fill:#F5B700,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
+    style t2 fill:#FF7A00,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
     style t3 fill:#E5383B,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
 ```
 
 | Situação | Cor | Token | Mensagem ao usuário |
 | --- | --- | --- | --- |
-| Vence em **mais de 1 mês** | ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` | `--pz-tarja-longe` | Há tempo, mas vale ficar de olho. |
+| Vence em **mais de 30 dias** | ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` | `--pz-tarja-longe` | Há tempo, mas vale ficar de olho. |
 | Vence em **6 a 30 dias** | ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) `#FF7A00` | `--pz-tarja-media` | Atenção: vale reservar logo. |
-| Vence em **até 5 dias** | ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B` | `--pz-tarja-perto` | Urgente: ação imediata. |
+| Vence em **até 5 dias** (inclui vence hoje e vencido) | ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B` | `--pz-tarja-perto` | Urgente: ação imediata. |
+
+**Como a tarja é desenhada:**
+
+- Formato de pílula, texto **branco em negrito** com uma sombra leve (`0 1px 2px rgba(0,0,0,0.25)`) para ajudar a leitura.
+- Tamanho padrão de 0,85 rem; a variante pequena (`pz-tarja--sm`, usada nos cards compactos e no carrinho) tem 0,76 rem.
+- Sobre fotos (carrossel de destaques), a tarja usa a variante de vidro suave (`pz-glass-soft`) com a cor da escala por trás.
+- O texto é sempre escrito: **"Vence em N dias"**, **"Vence em 1 dia"** ou **"Vence hoje"**. A contagem é feita em dias inteiros até o fim do dia do vencimento.
 
 > O verde **não** entra na escala de validade de propósito: ele é a cor da marca e da ação, e usá-lo também como "está tudo bem" faria a interface inteira parecer sempre segura. Aqui, até o prazo mais folgado já pede atenção, porque o produto está perto de vencer.
 
@@ -164,9 +185,9 @@ O **voucher** é o comprovante da reserva: é o que o beneficiário mostra para 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'fontFamily':'Roboto, Arial, sans-serif','lineColor':'#8B949E','primaryTextColor':'#16181C'}}}%%
 flowchart TB
-    v1["<b>Voucher</b><br/>#2F5DFF<br/>fundo do voucher"]
-    v2["<b>Voucher escuro</b><br/>#1E3FB0<br/>histórico ativo"]
-    v3["<b>Azul claro</b><br/>#DCE4FF<br/>fundo no histórico"]
+    v1["<b>Voucher</b><br/>#2F5DFF<br/>fundo do voucher (claro)"]
+    v2["<b>Voucher escuro</b><br/>#1E3FB0<br/>fundo no modo escuro<br/>e histórico ativo (claro)"]
+    v3["<b>Azul claro</b><br/>#DCE4FF<br/>fundo no histórico (claro)"]
     v4["<b>Texto do voucher</b><br/>#FFFFFF<br/>sobre o azul"]
     style v1 fill:#2F5DFF,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
     style v2 fill:#1E3FB0,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
@@ -176,23 +197,28 @@ flowchart TB
 
 | Token | Cor | Uso |
 | --- | --- | --- |
-| `--pz-voucher-bg` | ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) `#2F5DFF` | Fundo do cartão de voucher. |
-| `--pz-voucher-bg-dark` / `--pz-blue-700` | ![#1E3FB0](https://img.shields.io/badge/%231E3FB0-1E3FB0?style=flat-square) `#1E3FB0` | Variante escura; filtro "Histórico" ativo. |
-| `--pz-blue-100` | ![#DCE4FF](https://img.shields.io/badge/%23DCE4FF-DCE4FF?style=flat-square) `#DCE4FF` | Fundo dos filtros quando o Histórico está ativo. |
+| `--pz-voucher-bg` | ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) `#2F5DFF` | Fundo do cartão de voucher no **modo claro**. |
+| `--pz-voucher-bg-dark` / `--pz-blue-700` (claro) | ![#1E3FB0](https://img.shields.io/badge/%231E3FB0-1E3FB0?style=flat-square) `#1E3FB0` | Fundo do voucher no **modo escuro**; botão "Histórico" ativo no modo claro. |
+| `--pz-blue-100` (claro) | ![#DCE4FF](https://img.shields.io/badge/%23DCE4FF-DCE4FF?style=flat-square) `#DCE4FF` | Fundo dos filtros quando o Histórico está ativo. |
 | `--pz-voucher-ink` | ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | Texto e número do voucher. |
+
+**Partes do cartão de voucher:** rótulo em maiúsculas pequenas (0,74 rem), **número em fonte monoespaçada** (IBM Plex Mono, peso 600), validade e um botão de copiar em pílula (fundo branco a 18%). O raio do cartão é de 10 px.
 
 ### 2.5 Estados e feedback
 
 | Estado | Cor | Aplicação |
 | --- | --- | --- |
-| **Sucesso / habilitado** | ![#22C55E](https://img.shields.io/badge/%2322C55E-22C55E?style=flat-square) `#22C55E` | Botão "Postar" e "Doar" prontos, confirmações. |
-| **Perigo / erro / urgência** | ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B` | Erros de formulário, exclusão, tarja de até 5 dias, selo de notificação não lida. |
+| **Sucesso / habilitado** | ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` | Botão "Postar" e "Doar" prontos (opacidade total), confirmações. É o próprio Verde Pague Zero. |
+| **Perigo / erro / urgência** | ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B` | Erros de formulário, exclusão, botão "Cancelar" de risco, tarja de até 5 dias. |
+| **Selo de notificação não lida** | ![#D32F2F](https://img.shields.io/badge/%23D32F2F-D32F2F?style=flat-square) `#D32F2F` | Círculo com o número sobre o sino. Um vermelho um pouco mais escuro que o de perigo, para dar leitura ao número branco. |
 | **Aviso** | ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` | Atenção leve, estrelas, tarja longa. |
 | **Informação** | ![#E8E8E8](https://img.shields.io/badge/%23E8E8E8-E8E8E8?style=flat-square) `#E8E8E8` (claro) / ![#282828](https://img.shields.io/badge/%23282828-282828?style=flat-square) `#282828` (escuro) | Caixa informativa neutra, sem cor de marca. |
 
+**Botões "Postar" e "Doar".** Enquanto o formulário não está válido, o botão fica **desabilitado** (opacidade 45%, o verde parece "fosco"). Quando todos os campos obrigatórios estão preenchidos, o botão passa a opacidade total e o verde fica pleno.
+
 ### 2.6 Neutros
 
-Os neutros formam a maior parte da tela (ver [seção 7](#7-proporção-de-uso-das-cores)) e **são as únicas cores que se adaptam ao tema** (seção 3).
+Os neutros formam a maior parte da tela (ver [seção 7](#7-proporção-de-uso-das-cores)) e **são, junto com o vidro e algumas tintas, o que se adapta ao tema** (seção 3).
 
 **Modo claro**
 
@@ -244,18 +270,21 @@ flowchart TB
 
 ## 3. Modo claro e modo escuro
 
-**A regra é simples: as cores da marca nunca mudam.** O verde, o amarelo, o laranja, o vermelho e o azul do voucher são exatamente os mesmos nos dois modos. O que muda é só a "tela" onde elas aparecem:
+**A regra é simples: a cor da marca nunca muda.** O Verde Pague Zero (`#03A057`) é exatamente o mesmo nos dois modos, assim como o vermelho de perigo, as tarjas de validade e as cores-base de Mercado e Drogaria. O que muda é a "tela" onde elas aparecem e alguns tons de apoio:
 
 | Muda entre claro e escuro | Não muda |
 | --- | --- |
-| Fundo da página | Verde Pague Zero e sua escala |
-| Superfícies e contêineres (cartões, campos, painéis) | Mercado (amarelo) e Drogaria (laranja) |
+| Fundo da página | Verde Pague Zero (`#03A057`) e seu hover (`#028046`) |
+| Superfícies e contêineres (cartões, campos, painéis) | Cor do logo e do nome da marca |
 | Cor do texto e do texto suave | Tarjas de validade |
-| Bordas e sombras | Voucher (azul) |
-| Efeito de vidro (transparência e brilho) | Perigo (vermelho) e Sucesso (verde vivo) |
-| Fundos suaves de tinta (Verde 100 e 50) | Cor do logo |
+| Bordas e sombras | Perigo (vermelho `#E5383B`) |
+| Efeito de vidro (transparência e brilho) | Cores-base de Mercado (`#F5B700`) e Drogaria (`#FF7A00`) |
+| Tintas do verde (`--pz-green-100` e `--pz-green-50`) | Botões primário, "Postar" e "Doar" |
+| Fundo do voucher (`#2F5DFF` no claro, `#1E3FB0` no escuro) | |
+| Azul do Histórico (claro: `#1E3FB0`, escuro: `#6C8CFF`) | |
+| Botões Mercado e Drogaria ativos no menu (vidro translúcido no claro, sólidos vivos no escuro) | |
 
-**Uma exceção de contraste.** O verde primário (`#14653F`) é escuro: como **fundo de botão** com texto branco ele funciona nos dois modos (7,09:1), mas como **texto ou ícone sobre fundo preto** ele chega a apenas 2,96:1. Por isso, no modo escuro, quando o verde (ou o azul do voucher) precisa aparecer **como texto ou ícone**, usa-se o tom claro da mesma família: Verde 400 (`#4CB784`) e azul claro (`#6C8CFF`). A cor da marca continua a mesma; só a versão "para escrever" é mais clara.
+**Uma exceção de contraste: o azul.** O azul do Histórico, quando aparece **como texto ou ícone**, usa o tom `#1E3FB0` no claro e o tom claro `#6C8CFF` no escuro (6,83:1 sobre preto). O Verde Pague Zero **não precisa** dessa troca: sobre preto ele tem 6,17:1 e continua legível como texto e ícone.
 
 | Papel | Modo claro | Modo escuro |
 | --- | --- | --- |
@@ -266,10 +295,14 @@ flowchart TB
 | Borda | ![#E2E2E2](https://img.shields.io/badge/%23E2E2E2-E2E2E2?style=flat-square) `#E2E2E2` | ![#3A3A3A](https://img.shields.io/badge/%233A3A3A-3A3A3A?style=flat-square) `#3A3A3A` |
 | Texto | ![#12211A](https://img.shields.io/badge/%2312211A-12211A?style=flat-square) `#12211A` | ![#EDEDED](https://img.shields.io/badge/%23EDEDED-EDEDED?style=flat-square) `#EDEDED` |
 | Texto suave | ![#4C5C54](https://img.shields.io/badge/%234C5C54-4C5C54?style=flat-square) `#4C5C54` | ![#A0A0A0](https://img.shields.io/badge/%23A0A0A0-A0A0A0?style=flat-square) `#A0A0A0` |
-| Verde como texto/ícone | ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) `#14653F` | ![#4CB784](https://img.shields.io/badge/%234CB784-4CB784?style=flat-square) `#4CB784` |
+| Verde como texto/ícone | ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` | ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` (igual) |
 | Azul como texto/ícone | ![#1E3FB0](https://img.shields.io/badge/%231E3FB0-1E3FB0?style=flat-square) `#1E3FB0` | ![#6C8CFF](https://img.shields.io/badge/%236C8CFF-6C8CFF?style=flat-square) `#6C8CFF` |
-| Tinta verde de fundo | ![#E4F5EC](https://img.shields.io/badge/%23E4F5EC-E4F5EC?style=flat-square) `#E4F5EC` | ![#163425](https://img.shields.io/badge/%23163425-163425?style=flat-square) `#163425` |
-| Tinta verde mais suave | ![#F2FAF6](https://img.shields.io/badge/%23F2FAF6-F2FAF6?style=flat-square) `#F2FAF6` | ![#10261A](https://img.shields.io/badge/%2310261A-10261A?style=flat-square) `#10261A` |
+| Fundo do voucher | ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) `#2F5DFF` | ![#1E3FB0](https://img.shields.io/badge/%231E3FB0-1E3FB0?style=flat-square) `#1E3FB0` |
+| Histórico: fundo dos filtros | ![#DCE4FF](https://img.shields.io/badge/%23DCE4FF-DCE4FF?style=flat-square) `#DCE4FF` | `rgba(108,140,255,0.22)` |
+| Histórico: texto dos filtros | ![#1E3FB0](https://img.shields.io/badge/%231E3FB0-1E3FB0?style=flat-square) `#1E3FB0` | ![#B9C8FF](https://img.shields.io/badge/%23B9C8FF-B9C8FF?style=flat-square) `#B9C8FF` |
+| Tinta verde de fundo (100) | ![#E1F4EB](https://img.shields.io/badge/%23E1F4EB-E1F4EB?style=flat-square) `#E1F4EB` | ![#012313](https://img.shields.io/badge/%23012313-012313?style=flat-square) `#012313` |
+| Tinta verde mais suave (50) | ![#F0F9F5](https://img.shields.io/badge/%23F0F9F5-F0F9F5?style=flat-square) `#F0F9F5` | ![#00130A](https://img.shields.io/badge/%2300130A-00130A?style=flat-square) `#00130A` |
+| Botão "remover" (texto) | ![#A6281D](https://img.shields.io/badge/%23A6281D-A6281D?style=flat-square) `#A6281D` (Dashboard) | ![#FF8A8C](https://img.shields.io/badge/%23FF8A8C-FF8A8C?style=flat-square) `#FF8A8C` |
 | Vidro (fundo) | `rgba(255,255,255,0.55)` | `rgba(20,20,20,0.55)` |
 | Vidro (borda) | `rgba(255,255,255,0.65)` | `rgba(255,255,255,0.12)` |
 
@@ -282,32 +315,49 @@ flowchart TB
 | Superfície 2 / campos | ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | ![#2A2A2C](https://img.shields.io/badge/%232A2A2C-2A2A2C?style=flat-square) `#2A2A2C` |
 | Barra lateral | ![#F1F3F5](https://img.shields.io/badge/%23F1F3F5-F1F3F5?style=flat-square) `#F1F3F5` | ![#171719](https://img.shields.io/badge/%23171719-171719?style=flat-square) `#171719` |
 | Texto | ![#16181C](https://img.shields.io/badge/%2316181C-16181C?style=flat-square) `#16181C` | ![#F2F2F7](https://img.shields.io/badge/%23F2F2F7-F2F2F7?style=flat-square) `#F2F2F7` |
+| Linhas e bordas | `rgba(22,24,28,0.12)` | `rgba(255,255,255,0.14)` |
 | Fundo da página pública | ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | ![#000000](https://img.shields.io/badge/%23000000-000000?style=flat-square) `#000000` |
 
-O tema é ativado por atributo (`data-theme="dark"`) e o código só troca variáveis de neutros; nenhuma cor de marca é redefinida (ver [seção 14](#14-tokens-css-para-implementação)).
+**Como o tema é ativado.** No Pague Zero (Home, carrinho, conta etc.) o tema escuro é ativado pelo atributo `data-theme="dark"` e o código só troca variáveis de neutros e tons de apoio. No Dashboard, o modo escuro é uma escolha **independente**, ativada pela classe `edit-dark-mode`, e só afeta as telas de edição (ver [seção 14](#14-tokens-css-para-implementação)). Em nenhum dos dois casos o verde da marca é redefinido.
 
 ---
 
 ## 4. Cor personalizável do estabelecimento (Dashboard)
 
-No Dashboard, o estabelecimento pode **escolher a cor de destaque das suas telas de edição** com um seletor de cor livre: qualquer cor é permitida, e não apenas uma lista fixa. **Por padrão, a cor é o Verde Pague Zero** (`#14653F`).
+No Dashboard, o estabelecimento pode **escolher a cor de destaque das suas telas de edição**. **Por padrão, a cor é o Verde Pague Zero** (`#03A057`, com tom escuro `#028046` e texto branco).
 
-A escolha vale **somente para as telas de edição** e não altera o site público do estabelecimento nem a identidade do Pague Zero. Para que qualquer cor funcione sem quebrar a leitura, o sistema **deriva automaticamente** dois valores a partir da cor escolhida:
+A escolha vale **somente para as telas de edição** e não altera o site público do estabelecimento nem a identidade do Pague Zero. Dentro do Dashboard, os tokens da interface (`--pz-primary`, `--pz-field-bg`, `--pz-border` etc.) passam a apontar para a cor de destaque e para as superfícies de edição, então os mesmos componentes se recolorem sozinhos.
 
-1. **Tom escuro** (hover e estado pressionado): cada canal RGB da cor é multiplicado por **0,78**.
-2. **Cor do texto sobre a cor escolhida**: o sistema calcula o contraste do texto branco (`#FFFFFF`) e do texto escuro (`#16181C`) contra a cor escolhida e usa **o que tiver maior contraste**. Na prática, o texto fica escuro quando a luminância relativa da cor passa de cerca de 0,18. Assim, um amarelo nunca recebe texto branco, e um azul nunca recebe texto preto.
+O seletor oferece três caminhos:
 
-| Cor escolhida | Cor | Tom escuro (×0,78) | Texto automático | Contraste do texto |
-| --- | --- | --- | --- | --- |
-| Verde Pague Zero (padrão) | ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) `#14653F` | ![#104F31](https://img.shields.io/badge/%23104F31-104F31?style=flat-square) `#104F31` | `#FFFFFF` | 7,09:1 |
-| Azul | ![#1266E0](https://img.shields.io/badge/%231266E0-1266E0?style=flat-square) `#1266E0` | ![#0E50AF](https://img.shields.io/badge/%230E50AF-0E50AF?style=flat-square) `#0E50AF` | `#FFFFFF` | 5,25:1 |
-| Amarelo | ![#D9A404](https://img.shields.io/badge/%23D9A404-D9A404?style=flat-square) `#D9A404` | ![#A98003](https://img.shields.io/badge/%23A98003-A98003?style=flat-square) `#A98003` | `#16181C` | 7,84:1 |
-| Rosa | ![#E0368C](https://img.shields.io/badge/%23E0368C-E0368C?style=flat-square) `#E0368C` | ![#AF2A6D](https://img.shields.io/badge/%23AF2A6D-AF2A6D?style=flat-square) `#AF2A6D` | `#16181C` | 4,30:1 |
-| Cinza | ![#6B7280](https://img.shields.io/badge/%236B7280-6B7280?style=flat-square) `#6B7280` | ![#535964](https://img.shields.io/badge/%23535964-535964?style=flat-square) `#535964` | `#FFFFFF` | 4,83:1 |
+1. **Cores de atalho**, com 9 opções prontas (tabela abaixo).
+2. **Seletor de cor livre** (`input type="color"`): qualquer cor é permitida.
+3. **Preto e branco ("mono")**: no tema claro o destaque vira preto (`#16181C`, tom escuro `#000000`, texto branco); no tema escuro vira branco (`#FFFFFF`, tom escuro `#D8D8D8`, texto `#16181C`).
 
-**Atalhos rápidos.** O seletor oferece também atalhos para cores comuns (azul `#1266E0`, amarelo `#D9A404`, laranja `#E8710A`, vermelho `#D93025`, rosa `#E0368C`, roxo `#7B3FE4`, marrom `#8B5E34` e cinza `#6B7280`), além de preto e branco. O atalho de verde corresponde ao Verde Pague Zero. Os atalhos são só conveniência: a regra de derivação acima vale para **qualquer** cor.
+> **Verdes antigos.** Qualquer verde salvo anteriormente (`#1C9346`, `#1E9E4B`, `#14653F`, `#4CB784`) é convertido automaticamente para o Verde Pague Zero (`#03A057`). O atalho "verde" do seletor corresponde, portanto, ao verde da marca.
 
-**Modo escuro e vidro.** Nas telas de edição, o estabelecimento também pode ativar modo escuro e efeito translúcido (vidro). Eles mudam apenas fundo e superfícies, como na [seção 3](#3-modo-claro-e-modo-escuro); a cor de destaque escolhida permanece.
+Para que qualquer cor funcione sem quebrar a leitura, o sistema **deriva automaticamente** dois valores a partir da cor escolhida:
+
+1. **Tom escuro** (hover e estado pressionado): para as cores de atalho, usa-se um tom escuro predefinido (coluna da tabela); para uma cor livre, cada canal RGB é multiplicado por **0,78**.
+2. **Cor do texto sobre a cor escolhida**: o sistema calcula a **luminância relativa** da cor. Se ela for **maior que 0,5**, o texto é escuro (`#16181C`); caso contrário, é branco (`#FFFFFF`). Na prática, só cores muito claras (amarelos e tons pastel intensos) recebem texto escuro.
+
+| Cor escolhida | Cor | Tom escuro | Luminância | Texto automático | Contraste do texto |
+| --- | --- | --- | --- | --- | --- |
+| Verde Pague Zero (padrão) | ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` | ![#028046](https://img.shields.io/badge/%23028046-028046?style=flat-square) `#028046` | 0,258 | `#FFFFFF` | 3,40:1 |
+| Azul | ![#1266E0](https://img.shields.io/badge/%231266E0-1266E0?style=flat-square) `#1266E0` | ![#0B4FB0](https://img.shields.io/badge/%230B4FB0-0B4FB0?style=flat-square) `#0B4FB0` | 0,150 | `#FFFFFF` | 5,25:1 |
+| Amarelo | ![#D9A404](https://img.shields.io/badge/%23D9A404-D9A404?style=flat-square) `#D9A404` | ![#A87F03](https://img.shields.io/badge/%23A87F03-A87F03?style=flat-square) `#A87F03` | 0,413 | `#FFFFFF` | 2,27:1 |
+| Laranja | ![#E8710A](https://img.shields.io/badge/%23E8710A-E8710A?style=flat-square) `#E8710A` | ![#B85809](https://img.shields.io/badge/%23B85809-B85809?style=flat-square) `#B85809` | 0,290 | `#FFFFFF` | 3,09:1 |
+| Vermelho | ![#D93025](https://img.shields.io/badge/%23D93025-D93025?style=flat-square) `#D93025` | ![#A82720](https://img.shields.io/badge/%23A82720-A82720?style=flat-square) `#A82720` | 0,170 | `#FFFFFF` | 4,77:1 |
+| Rosa | ![#E0368C](https://img.shields.io/badge/%23E0368C-E0368C?style=flat-square) `#E0368C` | ![#B02870](https://img.shields.io/badge/%23B02870-B02870?style=flat-square) `#B02870` | 0,204 | `#FFFFFF` | 4,14:1 |
+| Roxo | ![#7B3FE4](https://img.shields.io/badge/%237B3FE4-7B3FE4?style=flat-square) `#7B3FE4` | ![#5D2EB3](https://img.shields.io/badge/%235D2EB3-5D2EB3?style=flat-square) `#5D2EB3` | 0,134 | `#FFFFFF` | 5,72:1 |
+| Marrom | ![#8B5E34](https://img.shields.io/badge/%238B5E34-8B5E34?style=flat-square) `#8B5E34` | ![#6B4726](https://img.shields.io/badge/%236B4726-6B4726?style=flat-square) `#6B4726` | 0,137 | `#FFFFFF` | 5,60:1 |
+| Cinza | ![#6B7280](https://img.shields.io/badge/%236B7280-6B7280?style=flat-square) `#6B7280` | ![#4B5563](https://img.shields.io/badge/%234B5563-4B5563?style=flat-square) `#4B5563` | 0,167 | `#FFFFFF` | 4,83:1 |
+
+> Os contrastes acima são os que o sistema produz hoje. O limiar de luminância 0,5 deixa texto branco sobre amarelo, laranja e verde com contraste abaixo de 4,5:1 (ver [seção 8](#8-acessibilidade-e-contraste), pontos de atenção).
+
+**Menu do Dashboard.** A ordem das abas é: **Ajustes, Relatórios, Insights, Cadastro, Doação, Meus anúncios, Home e Notas**, com o botão **Sair** na barra superior. O menu pode ficar na **esquerda, direita, topo ou rodapé** e pode ser **expandido** (ícone e nome) ou **compacto** ("rail", só ícones). O item ativo usa a cor de destaque com o texto automático.
+
+**Modo escuro e vidro.** Nas telas de edição, o estabelecimento também pode ativar modo escuro e efeito translúcido (vidro). Eles mudam apenas fundo e superfícies, como na [seção 3](#3-modo-claro-e-modo-escuro); a cor de destaque escolhida permanece. Quando o vidro está ativo, a Home do Pague Zero aparece ao fundo.
 
 ---
 
@@ -319,21 +369,18 @@ Cada cor foi escolhida para provocar uma **sensação específica** e reforçar 
 %%{init: {'theme':'base','themeVariables': {'fontFamily':'Roboto, Arial, sans-serif','lineColor':'#8B949E','primaryTextColor':'#16181C'}}}%%
 flowchart LR
     ROOT["<b>O que a pessoa deve sentir</b><br/>Confiança · Acolhimento · Clareza · Urgência sem pânico"]
-    V["<b>Verde</b><br/>#14653F<br/>cuidado, renovação, prosperidade"]
-    VV["<b>Verde vivo</b><br/>#22C55E<br/>sucesso, vitalidade"]
+    V["<b>Verde</b><br/>#03A057<br/>cuidado, renovação, sucesso"]
     M["<b>Amarelo Mercado</b><br/>#F5B700<br/>alegria, dinamismo"]
     D["<b>Laranja Drogaria</b><br/>#FF7A00<br/>energia, calor, cuidado"]
     R["<b>Vermelho</b><br/>#E5383B<br/>urgência, energia"]
     A["<b>Azul Voucher</b><br/>#2F5DFF<br/>compromisso, estabilidade, fidelidade"]
     ROOT --> V
-    ROOT --> VV
     ROOT --> M
     ROOT --> D
     ROOT --> R
     ROOT --> A
     style ROOT fill:#F6F8FA,stroke:#8B949E,stroke-width:1px,color:#16181C
-    style V fill:#14653F,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
-    style VV fill:#22C55E,stroke:#8B949E,stroke-width:1px,color:#16181C
+    style V fill:#03A057,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
     style M fill:#F5B700,stroke:#8B949E,stroke-width:1px,color:#16181C
     style D fill:#FF7A00,stroke:#8B949E,stroke-width:1px,color:#16181C
     style R fill:#E5383B,stroke:#8B949E,stroke-width:1px,color:#FFFFFF
@@ -342,8 +389,7 @@ flowchart LR
 
 | Cor | Sentimento associado | Papel no Pague Zero | Onde aparece |
 | --- | --- | --- | --- |
-| ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) **Verde** | Natureza, cura, renovação, prosperidade, relacionamento. Na versão profunda, estabilidade e credibilidade. | Identidade e ação principal. Liga o produto ao ciclo do alimento e ao cuidado com as pessoas. | Marca, cabeçalho, botão primário, filtro ativo. |
-| ![#22C55E](https://img.shields.io/badge/%2322C55E-22C55E?style=flat-square) **Verde vivo** | Vitalidade, otimismo, "deu certo". | Confirmar que algo foi concluído ou está pronto para ser enviado. | "Postar" e "Doar" habilitados, mensagens de sucesso. |
+| ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) **Verde** | Natureza, cura, renovação, prosperidade, relacionamento. No tom vivo e levemente azulado, vitalidade com credibilidade. | Identidade, ação principal e confirmação. Liga o produto ao ciclo do alimento e ao cuidado com as pessoas; também sinaliza que algo foi concluído ou está pronto para enviar. | Marca, logo, cabeçalho, botão primário, filtro ativo, "Postar" e "Doar" habilitados. |
 | ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) **Amarelo** | Alegria, satisfação, dinamismo, atenção. | Identifica Mercado e sinaliza prazo ainda folgado. | Botão Mercado, estrelas, tarja longa. |
 | ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) **Laranja** | Energia, entusiasmo, calor, cuidado. | Identifica Drogaria e pede para agir logo. | Botão Drogaria, tarja média. |
 | ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) **Vermelho** | Urgência, energia, necessidade de ação imediata. | O único "alarme" do sistema, usado com moderação para ter impacto. | Tarja de até 5 dias, erros, exclusão, notificações não lidas. |
@@ -369,14 +415,14 @@ As cores do Pague Zero não foram sorteadas: elas se organizam em **relações p
 ### 6.1 Onde cada cor do produto está na roda
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#FF7A00','pie2':'#F5B700','pie3':'#B1DD2C','pie4':'#59DD2C','pie5':'#22C55E','pie6':'#14653F','pie7':'#2CB1DD','pie8':'#2F5DFF','pie9':'#592CDD','pie10':'#B12CDD','pie11':'#DD2CB1','pie12':'#E5383B','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#FF7A00','pie2':'#F5B700','pie3':'#B1DD2C','pie4':'#59DD2C','pie5':'#2CDD59','pie6':'#03A057','pie7':'#2CB1DD','pie8':'#2F5DFF','pie9':'#592CDD','pie10':'#B12CDD','pie11':'#DD2CB1','pie12':'#E5383B','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "★ Drogaria #FF7A00 (29°) · 0°–30°" : 12.00
     "★ Mercado #F5B700 (45°) · 30°–60°" : 11.99
     "Amarelo-esverdeado · 60°–90°" : 11.98
     "Verde-limão · 90°–120°" : 11.97
-    "★ Verde vivo #22C55E (142°) · 120°–150°" : 11.96
-    "★ Verde Pague Zero #14653F (152°) · 150°–180°" : 11.95
+    "Verde · 120°–150°" : 11.96
+    "★ Verde Pague Zero #03A057 (152°) · 150°–180°" : 11.95
     "Ciano · 180°–210°" : 11.94
     "★ Voucher #2F5DFF (227°) · 210°–240°" : 11.93
     "Azul-violeta · 240°–270°" : 11.92
@@ -390,26 +436,24 @@ pie
 | ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) Perigo | 359° | Vermelho |
 | ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) Drogaria | 29° | Laranja |
 | ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) Mercado | 45° | Amarelo-alaranjado (âmbar) |
-| ![#22C55E](https://img.shields.io/badge/%2322C55E-22C55E?style=flat-square) Verde vivo | 142° | Verde |
-| ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) Verde Pague Zero | 152° | Verde-primavera (entre o verde e o ciano) |
-| ![#1B8A5A](https://img.shields.io/badge/%231B8A5A-1B8A5A?style=flat-square) Verde do logo | 154° | Verde-primavera |
+| ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) Verde Pague Zero (marca e logo) | 152° | Verde-primavera (entre o verde e o ciano) |
 | ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) Voucher | 227° | Azul |
 
-O Verde Pague Zero está perto do centro do setor 150°–180°: é um **verde levemente azulado**, mais frio e sério que um verde-folha, o que reforça a sensação de confiança. Já o vermelho está do lado quase exatamente oposto da roda, o que explica o contraste forte entre os dois.
+O Verde Pague Zero está perto do centro do setor 150°–180°: é um **verde vivo levemente azulado**, mais frio e sério que um verde-folha, o que reforça a sensação de confiança. O vermelho de perigo está do lado oposto da roda (cerca de 207° de distância), o que explica o contraste forte entre os dois.
 
 ### 6.2 Cores análogas: a base de conforto (verdes vizinhos)
 
 **O que é:** cores lado a lado na roda. Combinam com facilidade porque quase não há contraste entre elas.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#A8A394','pie3':'#A3A894','pie4':'#99A894','pie5':'#22C55E','pie6':'#14653F','pie7':'#1399B8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#A394A8','pie11':'#A894A3','pie12':'#A89499','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#A8A394','pie3':'#A3A894','pie4':'#99A894','pie5':'#2CB85A','pie6':'#03A057','pie7':'#1399B8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#A394A8','pie11':'#A894A3','pie12':'#A89499','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "Vermelho-alaranjado · 0°–30°" : 12.00
     "Laranja-amarelado · 30°–60°" : 11.99
     "Amarelo-esverdeado · 60°–90°" : 11.98
     "Verde-limão · 90°–120°" : 11.97
-    "★ Verde vivo #22C55E · 120°–150°" : 11.96
-    "★ Verde Pague Zero #14653F · 150°–180°" : 11.95
+    "★ Verde (extensão possível) · 120°–150°" : 11.96
+    "★ Verde Pague Zero #03A057 · 150°–180°" : 11.95
     "★ Ciano (extensão possível) · 180°–210°" : 11.94
     "Azul-céu · 210°–240°" : 11.93
     "Azul-violeta · 240°–270°" : 11.92
@@ -418,7 +462,7 @@ pie
     "Rosa-avermelhado · 330°–360°" : 11.89
 ```
 
-**No Pague Zero:** toda a escala de verdes (Verde 900, Pague Zero, logo, vivo, 400 e as tintas) vive nessa vizinhança. O resultado é **unidade, suavidade e coerência**: a interface parece uma coisa só. É a base de quase todas as telas. O ciano aparece como extensão possível (por exemplo, em gráficos), pois é o vizinho natural do verde-primavera.
+**No Pague Zero:** o verde da marca, seu hover e as tintas suaves (todos do mesmo matiz) vivem nessa vizinhança. O resultado é **unidade, suavidade e coerência**: a interface parece uma coisa só. É a base de quase todas as telas. Os setores vizinhos (verde e ciano) ficam como extensões possíveis, por exemplo em gráficos.
 
 **Cuidado:** como as análogas quase não contrastam entre si, nunca se usa verde sobre verde para comunicar estados diferentes.
 
@@ -427,14 +471,14 @@ pie
 **O que é:** duas cores em lados opostos da roda. Geram o **maior contraste possível** entre si.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#A8A394','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#14653F','pie7':'#94A3A8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#A394A8','pie11':'#A894A3','pie12':'#E5383B','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#A8A394','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#03A057','pie7':'#94A3A8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#A394A8','pie11':'#A894A3','pie12':'#E5383B','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "Vermelho-alaranjado · 0°–30°" : 12.00
     "Laranja-amarelado · 30°–60°" : 11.99
     "Amarelo-esverdeado · 60°–90°" : 11.98
     "Verde-limão · 90°–120°" : 11.97
     "Verde · 120°–150°" : 11.96
-    "★ Verde Pague Zero #14653F (152°) · 150°–180°" : 11.95
+    "★ Verde Pague Zero #03A057 (152°) · 150°–180°" : 11.95
     "Ciano · 180°–210°" : 11.94
     "Azul-céu · 210°–240°" : 11.93
     "Azul-violeta · 240°–270°" : 11.92
@@ -443,23 +487,23 @@ pie
     "★ Perigo #E5383B (359°) · 330°–360°" : 11.89
 ```
 
-**No Pague Zero:** o vermelho de perigo é praticamente o complemento do verde da marca. Como a interface é majoritariamente verde e neutra, o vermelho **salta aos olhos** quando aparece, e é por isso que ele é ideal para o alerta de "vence em até 5 dias". Quanto menos se usa, mais impacto tem.
+**No Pague Zero:** o vermelho de perigo fica no lado quase oposto ao verde da marca (cerca de 207° de distância). Como a interface é majoritariamente verde e neutra, o vermelho **salta aos olhos** quando aparece, e é por isso que ele é ideal para o alerta de "vence em até 5 dias". Quanto menos se usa, mais impacto tem.
 
-**Cuidado importante:** verde e vermelho são justamente o par que pessoas com **daltonismo (deuteranopia e protanopia)** mais confundem. Por isso o produto **nunca depende só da cor**: toda tarja traz o número de dias em texto e um ícone.
+**Cuidado importante:** verde e vermelho são justamente o par que pessoas com **daltonismo (deuteranopia e protanopia)** mais confundem. Por isso o produto **nunca depende só da cor**: toda tarja traz o número de dias em texto.
 
 ### 6.4 Complementares divididas: o alerta sem agressividade
 
 **O que é:** em vez da cor oposta, usam-se as **duas vizinhas da oposta**. Mantém o contraste, com menos tensão.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#FF7A00','pie2':'#A8A394','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#14653F','pie7':'#94A3A8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#A394A8','pie11':'#E0368C','pie12':'#A89499','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#FF7A00','pie2':'#A8A394','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#03A057','pie7':'#94A3A8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#A394A8','pie11':'#E0368C','pie12':'#A89499','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "★ Drogaria #FF7A00 (29°) · 0°–30°" : 12.00
     "Laranja-amarelado · 30°–60°" : 11.99
     "Amarelo-esverdeado · 60°–90°" : 11.98
     "Verde-limão · 90°–120°" : 11.97
     "Verde · 120°–150°" : 11.96
-    "★ Verde Pague Zero #14653F · 150°–180°" : 11.95
+    "★ Verde Pague Zero #03A057 · 150°–180°" : 11.95
     "Ciano · 180°–210°" : 11.94
     "Azul-céu · 210°–240°" : 11.93
     "Azul-violeta · 240°–270°" : 11.92
@@ -475,14 +519,14 @@ pie
 **O que é:** três cores igualmente espaçadas (120°). Muito colorido e equilibrado ao mesmo tempo.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#F5B700','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#14653F','pie7':'#94A3A8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#9B4FD8','pie11':'#A894A3','pie12':'#A89499','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#F5B700','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#03A057','pie7':'#94A3A8','pie8':'#9499A8','pie9':'#9994A8','pie10':'#9B4FD8','pie11':'#A894A3','pie12':'#A89499','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "Vermelho-alaranjado · 0°–30°" : 12.00
     "★ Mercado #F5B700 (45°) · 30°–60°" : 11.99
     "Amarelo-esverdeado · 60°–90°" : 11.98
     "Verde-limão · 90°–120°" : 11.97
     "Verde · 120°–150°" : 11.96
-    "★ Verde Pague Zero #14653F · 150°–180°" : 11.95
+    "★ Verde Pague Zero #03A057 · 150°–180°" : 11.95
     "Ciano · 180°–210°" : 11.94
     "Azul-céu · 210°–240°" : 11.93
     "Azul-violeta · 240°–270°" : 11.92
@@ -498,14 +542,14 @@ pie
 **O que é:** quatro cores formadas por **dois pares de complementares**. É o esquema mais rico, mas exige disciplina para não virar bagunça.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#F5B700','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#14653F','pie7':'#94A3A8','pie8':'#2F5DFF','pie9':'#9994A8','pie10':'#A394A8','pie11':'#A894A3','pie12':'#E5383B','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#A89994','pie2':'#F5B700','pie3':'#A3A894','pie4':'#99A894','pie5':'#94A899','pie6':'#03A057','pie7':'#94A3A8','pie8':'#2F5DFF','pie9':'#9994A8','pie10':'#A394A8','pie11':'#A894A3','pie12':'#E5383B','pieStrokeColor':'#7D8590','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "Vermelho-alaranjado · 0°–30°" : 12.00
     "★ Mercado #F5B700 (45°) · 30°–60°" : 11.99
     "Amarelo-esverdeado · 60°–90°" : 11.98
     "Verde-limão · 90°–120°" : 11.97
     "Verde · 120°–150°" : 11.96
-    "★ Verde Pague Zero #14653F (152°) · 150°–180°" : 11.95
+    "★ Verde Pague Zero #03A057 (152°) · 150°–180°" : 11.95
     "Ciano · 180°–210°" : 11.94
     "★ Voucher #2F5DFF (227°) · 210°–240°" : 11.93
     "Azul-violeta · 240°–270°" : 11.92
@@ -517,7 +561,7 @@ pie
 **No Pague Zero:** as quatro cores principais do produto formam, de fato, um retângulo na roda:
 
 - **Mercado (45°) ↔ Voucher (227°)**: complementares praticamente exatos (diferença de 182°). Por isso o voucher azul se destaca com força quando aparece ao lado de um item do Mercado.
-- **Verde Pague Zero (152°) ↔ Perigo (359°)**: complementares aproximados.
+- **Verde Pague Zero (152°) ↔ Perigo (359°)**: complementares aproximados (diferença de cerca de 207°).
 
 A disciplina que mantém esse esquema organizado é a [proporção 60-30-10](#7-proporção-de-uso-das-cores): o verde domina, e as outras três aparecem em doses pequenas e com função fixa.
 
@@ -525,21 +569,21 @@ A disciplina que mantém esse esquema organizado é a [proporção 60-30-10](#7-
 
 **O que é:** uma só cor, variando **luminosidade e saturação**. É o esquema mais seguro e elegante.
 
-**No Pague Zero:** a escala de verdes da [seção 2.1](#21-cor-primária-e-escala-de-verdes) cobre do `#0E4A32` (muito escuro) ao `#F2FAF6` (quase branco). Ela permite criar hierarquia (fundo, destaque, hover, texto) **sem precisar de uma segunda cor**, e é o que mantém telas simples limpas.
+**No Pague Zero:** o verde único se desdobra em **hover** (`#028046`, mais escuro) e em **tintas** feitas por mistura com o fundo: `#E1F4EB` e `#F0F9F5` no claro, `#012313` e `#00130A` no escuro (ver [seção 2.1](#21-cor-primária-o-verde-único)). Isso permite criar hierarquia (fundo, destaque, hover) **sem precisar de uma segunda cor**, e é o que mantém telas simples limpas.
 
 ### 6.8 Temperatura: frias acalmam, quentes avisam
 
 **O que é:** a roda se divide em lado **quente** (vermelhos, laranjas, amarelos) e lado **frio** (verdes azulados, azuis, violetas).
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#FF7A00','pie2':'#F5B700','pie3':'#B1DD2C','pie4':'#59DD2C','pie5':'#22C55E','pie6':'#14653F','pie7':'#2CB1DD','pie8':'#2F5DFF','pie9':'#592CDD','pie10':'#B12CDD','pie11':'#DD2CB1','pie12':'#E5383B','pieStrokeColor':'#8B949E','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#FF7A00','pie2':'#F5B700','pie3':'#B1DD2C','pie4':'#59DD2C','pie5':'#2CDD59','pie6':'#03A057','pie7':'#2CB1DD','pie8':'#2F5DFF','pie9':'#592CDD','pie10':'#B12CDD','pie11':'#DD2CB1','pie12':'#E5383B','pieStrokeColor':'#8B949E','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "★ Drogaria #FF7A00 (29°) · QUENTE" : 12.00
     "★ Mercado #F5B700 (45°) · QUENTE" : 11.99
     "Amarelo-esverdeado · 60°–90° · QUENTE" : 11.98
     "Verde-limão · 90°–120° · neutra" : 11.97
-    "★ Verde vivo #22C55E (142°) · neutra" : 11.96
-    "★ Verde Pague Zero #14653F (152°) · FRIA" : 11.95
+    "Verde · 120°–150° · neutra" : 11.96
+    "★ Verde Pague Zero #03A057 (152°) · FRIA" : 11.95
     "Ciano · 180°–210° · FRIA" : 11.94
     "★ Voucher #2F5DFF (227°) · FRIA" : 11.93
     "Azul-violeta · 240°–270° · FRIA" : 11.92
@@ -554,12 +598,12 @@ pie
 
 | Esquema | Cores do Pague Zero | Efeito | Onde se vê |
 | --- | --- | --- | --- |
-| **Análogas** | Verdes da escala | Unidade e conforto | Marca, cabeçalho, botões |
+| **Análogas** | Verde, hover e tintas | Unidade e conforto | Marca, cabeçalho, botões |
 | **Complementares** | Verde × Vermelho | Contraste máximo para alerta | Tarja de até 5 dias, erros |
 | **Complementares divididas** | Verde + Laranja (+ Rosa) | Alerta com transição suave | Escala de validade |
 | **Tríade** | Verde + Âmbar (+ Violeta) | Equilíbrio vibrante | Gráficos do Dashboard |
 | **Retângulo** | Âmbar, Verde, Azul, Vermelho | Riqueza com função fixa | Visão geral do produto |
-| **Monocromática** | Escala de verdes | Hierarquia sem ruído | Fundos, hover, estados |
+| **Monocromática** | Verde, hover e tintas | Hierarquia sem ruído | Fundos, hover, estados |
 | **Temperatura** | Frio (marca) × Quente (prazo) | Intuição imediata | Todas as telas |
 | **Quadrada** | Não utilizada | Quatro cores igualmente espaçadas competiriam entre si | n/a |
 
@@ -570,7 +614,7 @@ pie
 Para manter o equilíbrio visual, vale a regra **60-30-10**:
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'pie1':'#E8E8E8','pie2':'#14653F','pie3':'#F5B700','pieStrokeColor':'#8B949E','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','pieSectionTextSize':'18px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables': {'pie1':'#E8E8E8','pie2':'#03A057','pie3':'#F5B700','pieStrokeColor':'#8B949E','pieStrokeWidth':'1px','pieOuterStrokeWidth':'0px','pieOpacity':'1','pieSectionTextColor':'#00000000','pieLegendTextColor':'#7D8590','pieLegendTextSize':'15px','pieSectionTextSize':'18px','fontFamily':'Roboto, Arial, sans-serif'}}}%%
 pie
     "Neutros: fundos, cartões, leitura (60%)" : 60
     "Verde Pague Zero: marca e ações (30%)" : 30
@@ -580,8 +624,8 @@ pie
 | Proporção | Cor | Onde aparece |
 | --- | --- | --- |
 | **60%** | Neutros (branco e cinzas no claro; preto e cinzas no escuro) | Fundos, áreas de leitura, cartões |
-| **30%** | Verde Pague Zero | Cabeçalho, menu, botões principais, filtro ativo |
-| **10%** | Amarelo, laranja, vermelho, azul do voucher e verde vivo | Categorias, tarjas, alertas, voucher e confirmações |
+| **30%** | Verde Pague Zero | Cabeçalho, menu, botões principais, filtro ativo, confirmações |
+| **10%** | Amarelo, laranja, vermelho e azul do voucher | Categorias, tarjas, alertas e voucher |
 
 Como os alertas aparecem pouco, **quando aparecem têm muito mais impacto**.
 
@@ -589,43 +633,58 @@ Como os alertas aparecem pouco, **quando aparecem têm muito mais impacto**.
 
 ## 8. Acessibilidade e contraste
 
-O mínimo recomendado pela WCAG 2.1 é **4,5:1** para texto normal e **3:1** para texto grande (a partir de 18,7 px em negrito ou 24 px). Os valores abaixo foram **calculados** com a fórmula oficial de luminância relativa.
+O mínimo recomendado pela WCAG 2.1 é **4,5:1** para texto normal e **3:1** para texto grande (a partir de 18,7 px em negrito ou 24 px). Os valores abaixo foram **calculados** com a fórmula oficial de luminância relativa, usando as cores reais do protótipo.
 
 | Fundo | Texto | Uso | Contraste | Resultado | Observação |
 | --- | --- | --- | --- | --- | --- |
-| ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) `#14653F` | `#FFFFFF` | Botão primário, cabeçalho | **7,09:1** | ✅ AAA | Texto branco sobre a cor primária. |
-| ![#0E4A32](https://img.shields.io/badge/%230E4A32-0E4A32?style=flat-square) `#0E4A32` | `#FFFFFF` | Hover do botão primário | **10,27:1** | ✅ AAA | Mais contraste ainda. |
-| ![#22C55E](https://img.shields.io/badge/%2322C55E-22C55E?style=flat-square) `#22C55E` | `#12211A` | Botão "Postar" / "Doar" habilitado | **7,32:1** | ✅ AAA | Usar texto escuro. Texto branco aqui daria 2,28:1. |
-| ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` | `#362700` | Mercado e tarja longa | **8,05:1** | ✅ AAA | Usar o texto escuro do par. |
-| ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) `#FF7A00` | `#361C00` | Drogaria e tarja média | **6,07:1** | ✅ AA | Usar o texto escuro do par. |
-| ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B` | `#FFFFFF` | Tarja de até 5 dias, botão de urgência | **4,23:1** | ⚠️ AA só para texto grande | Branco dá 4,23:1, abaixo de 4,5:1 para texto pequeno. Por isso a tarja sempre leva ícone e o prazo escrito ("Vence em 3 dias"), nunca só a cor. |
-| ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) `#2F5DFF` | `#FFFFFF` | Voucher | **5,08:1** | ✅ AA | Texto e número do voucher. |
-| ![#1E3FB0](https://img.shields.io/badge/%231E3FB0-1E3FB0?style=flat-square) `#1E3FB0` | `#FFFFFF` | Histórico ativo | **8,78:1** | ✅ AAA | Contraste alto. |
+| ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057` | `#FFFFFF` | Botão primário, filtro ativo, menu ativo | **3,40:1** | ⚠️ AA só para texto grande | Ver pontos de atenção abaixo. |
+| ![#028046](https://img.shields.io/badge/%23028046-028046?style=flat-square) `#028046` | `#FFFFFF` | Tom de hover do verde | **5,03:1** | ✅ AA | Passa no mínimo para texto normal. |
+| ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | `#03A057` | Nome "Pague Zero" no claro (1,32 rem, peso 800) | **3,40:1** | ✅ AA texto grande | Texto grande e em negrito. |
+| ![#000000](https://img.shields.io/badge/%23000000-000000?style=flat-square) `#000000` | `#03A057` | Verde como texto/ícone no escuro | **6,17:1** | ✅ AA | Sem necessidade de tom alternativo. |
+| ![#1C1C1C](https://img.shields.io/badge/%231C1C1C-1C1C1C?style=flat-square) `#1C1C1C` | `#03A057` | Verde sobre superfície escura | **5,01:1** | ✅ AA | |
+| ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` | `#362700` | Botão Mercado (claro) | **8,05:1** | ✅ AAA | Usar o texto escuro do par. |
+| ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) `#FF7A00` | `#361C00` | Botão Drogaria (claro) | **6,07:1** | ✅ AA | Usar o texto escuro do par. |
+| ![#F5B700](https://img.shields.io/badge/%23F5B700-F5B700?style=flat-square) `#F5B700` | `#FFFFFF` | Tarja longe | **1,80:1** | ❌ Reprovado | Ver pontos de atenção abaixo. |
+| ![#FF7A00](https://img.shields.io/badge/%23FF7A00-FF7A00?style=flat-square) `#FF7A00` | `#FFFFFF` | Tarja média | **2,61:1** | ❌ Reprovado | Ver pontos de atenção abaixo. |
+| ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B` | `#FFFFFF` | Tarja de até 5 dias, botão de perigo | **4,23:1** | ⚠️ AA só para texto grande | A tarja leva sempre o prazo escrito ("Vence em 3 dias"), nunca só a cor. |
+| ![#D32F2F](https://img.shields.io/badge/%23D32F2F-D32F2F?style=flat-square) `#D32F2F` | `#FFFFFF` | Selo de notificação | **4,98:1** | ✅ AA | |
+| ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) `#2F5DFF` | `#FFFFFF` | Voucher (claro) | **5,08:1** | ✅ AA | Texto e número do voucher. |
+| ![#1E3FB0](https://img.shields.io/badge/%231E3FB0-1E3FB0?style=flat-square) `#1E3FB0` | `#FFFFFF` | Voucher (escuro), histórico ativo (claro) | **8,78:1** | ✅ AAA | Contraste alto. |
+| ![#FFC72C](https://img.shields.io/badge/%23FFC72C-FFC72C?style=flat-square) `#FFC72C` | `#FFFFFF` | Mercado ativo no menu (escuro) | **1,56:1** | ❌ Reprovado | Ver pontos de atenção abaixo. |
+| ![#FF9436](https://img.shields.io/badge/%23FF9436-FF9436?style=flat-square) `#FF9436` | `#FFFFFF` | Drogaria ativo no menu (escuro) | **2,20:1** | ❌ Reprovado | Ver pontos de atenção abaixo. |
 | ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | `#12211A` | Texto no modo claro | **16,69:1** | ✅ AAA | Leitura confortável. |
 | ![#FFFFFF](https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | `#4C5C54` | Texto suave no modo claro | **7,08:1** | ✅ AAA | Para legendas e apoio. |
 | ![#F2F2F2](https://img.shields.io/badge/%23F2F2F2-F2F2F2?style=flat-square) `#F2F2F2` | `#4C5C54` | Texto suave sobre superfície clara | **6,32:1** | ✅ AA | Ainda acima do mínimo. |
 | ![#000000](https://img.shields.io/badge/%23000000-000000?style=flat-square) `#000000` | `#EDEDED` | Texto no modo escuro | **17,94:1** | ✅ AAA | Leitura confortável. |
 | ![#1C1C1C](https://img.shields.io/badge/%231C1C1C-1C1C1C?style=flat-square) `#1C1C1C` | `#EDEDED` | Texto sobre superfície escura | **14,56:1** | ✅ AAA | Leitura confortável. |
 | ![#1C1C1C](https://img.shields.io/badge/%231C1C1C-1C1C1C?style=flat-square) `#1C1C1C` | `#A0A0A0` | Texto suave no modo escuro | **6,52:1** | ✅ AA | Para legendas e apoio. |
-| ![#000000](https://img.shields.io/badge/%23000000-000000?style=flat-square) `#000000` | `#4CB784` | Verde como texto/ícone no escuro | **8,41:1** | ✅ AAA | Versão clara do verde para o modo escuro. |
-| ![#000000](https://img.shields.io/badge/%23000000-000000?style=flat-square) `#000000` | `#14653F` | Verde primário como texto no escuro | **2,96:1** | ❌ Reprovado | Não usar: use o Verde 400. |
 | ![#000000](https://img.shields.io/badge/%23000000-000000?style=flat-square) `#000000` | `#6C8CFF` | Azul como texto/ícone no escuro | **6,83:1** | ✅ AA | Versão clara do azul para o modo escuro. |
 | ![#000000](https://img.shields.io/badge/%23000000-000000?style=flat-square) `#000000` | `#E5383B` | Perigo como texto no escuro | **4,96:1** | ✅ AA | Aceitável. |
 
 **Regras que decorrem desses números:**
 
-1. **Cor nunca é a única informação.** Todo estado de urgência traz texto ("Vence hoje"), ícone e, quando possível, a posição na lista.
-2. **Cada preenchimento tem seu texto**: branco sobre verde, azul e vermelho; escuro sobre amarelo, laranja e verde vivo.
-3. **No escuro, o texto verde e azul usa a versão clara** (Verde 400 e azul claro).
-4. **A cor de destaque do Dashboard escolhe sozinha o texto** (preto ou branco) pela luminância, então qualquer cor escolhida mantém a leitura.
-5. **Alvos de toque grandes**: botões com 48 px de altura e filtros com 40 px.
+1. **Cor nunca é a única informação.** Todo estado de urgência traz texto ("Vence hoje") e, quando possível, a posição na lista.
+2. **Cada preenchimento tem seu texto**: branco sobre verde, azul e vermelho; texto escuro (par `-ink`) sobre amarelo e laranja nos botões de categoria do modo claro.
+3. **O azul usa a versão clara no escuro** (`#6C8CFF`); o verde da marca não precisa de versão alternativa.
+4. **A cor de destaque do Dashboard escolhe sozinha o texto** (preto ou branco) pela luminância relativa, com limiar em 0,5.
+5. **Alvos de toque grandes**: botões com 48 px de altura, filtros com 40 px, botões do menu entre 34 e 44 px e botões redondos entre 40 e 52 px (encolhem junto com a largura do menu).
 6. **Respeito a `prefers-reduced-motion`**: animações (como o ícone e os pop-ups) são reduzidas para quem pede menos movimento.
+7. **Foco visível**: botões, links e campos mostram um contorno de 2 px na cor primária, com 2 px de afastamento, ao receber foco pelo teclado.
+
+### Pontos de atenção do estado atual
+
+Estes itens vêm direto do protótipo e ficam registrados para a equipe decidir se mantém ou ajusta antes da implementação final:
+
+- **Texto branco sobre o verde `#03A057` (3,40:1).** Passa só como texto grande. Em botões e filtros, que usam 1,1 rem em peso 600, está abaixo de 4,5:1. O tom de hover (`#028046`, 5,03:1) passaria no mínimo.
+- **Texto branco nas tarjas amarela (1,80:1) e laranja (2,61:1).** A sombra do texto ajuda um pouco, mas não resolve. Como a regra "nunca só cor" já é cumprida (o prazo vem escrito), o risco está na legibilidade do texto, não na informação.
+- **Texto branco nos botões Mercado e Drogaria ativos do modo escuro (1,56:1 e 2,20:1).** No modo claro esses botões usam o par escuro (`-ink`), que passa com folga.
+- **Texto automático do Dashboard com limiar 0,5.** Amarelo (2,27:1), laranja (3,09:1) e o próprio verde (3,40:1) recebem texto branco abaixo de 4,5:1. Escolher o texto de maior contraste (em vez de um limiar fixo) resolveria os três casos.
 
 ---
 
 ## 9. Tipografia
 
-A aplicação usa a **mesma família do Dashboard**: **Roboto**, com alternativas do sistema caso não carregue.
+A aplicação usa a **mesma família do Dashboard**: **Roboto**, com alternativas do sistema caso não carregue. A Roboto (variável, pesos 100 a 900) e a IBM Plex Mono (pesos 500 e 600) são **embutidas no próprio arquivo**, então a aplicação não depende de fontes externas.
 
 ```css
 font-family: Roboto, 'Noto Sans', 'Droid Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
@@ -633,18 +692,19 @@ font-family: Roboto, 'Noto Sans', 'Droid Sans', system-ui, -apple-system, 'Segoe
 
 | Uso | Peso | Observação |
 | --- | --- | --- |
-| Marca "Pague Zero" ao lado do ícone | 800 (extra-negrito) | Em Verde Pague Zero |
-| Títulos (h1, h2, h3) | 600 (seminegrito) | Mesma família do texto |
-| Botões e rótulos | 600 a 700 | Rótulos de campo em maiúsculas pequenas |
-| Texto corrido | 400 (regular) | |
-| Código do voucher | Monoespaçada | Única exceção: facilita ler e digitar o código (`IBM Plex Mono`, com `Courier New` de reserva) |
+| Marca "Pague Zero" ao lado do ícone | 800 (extra-negrito) | Em Verde Pague Zero, 1,32 rem |
+| Títulos (h1 a h4) | 700 (negrito) na aplicação; 600 (seminegrito) no Dashboard | Mesma família do texto |
+| Botões | 600 | Estado ativo do menu e filtros em 700 |
+| Rótulos de campo | 600 | Maiúsculas pequenas (0,85 rem, espaçamento de 0,03 em) |
+| Texto corrido | 400 (regular) | Tamanho padrão de 1,1 rem e entrelinha de 1,45 |
+| Código do voucher e números | Monoespaçada, peso 600 | Única exceção: facilita ler e digitar o código (`IBM Plex Mono`, com `Courier New` de reserva), com algarismos tabulares |
 
 **Escala de tamanhos** (em `rem`, relativa ao tamanho de fonte do navegador, respeitando a preferência do usuário):
 
 | Token | Tamanho | Uso típico |
 | --- | --- | --- |
 | `--pz-fs-xs` | 0,85 rem | Tarjas, rótulos de campo, mensagens de erro |
-| `--pz-fs-sm` | 0,98 rem | Texto secundário, alertas |
+| `--pz-fs-sm` | 0,98 rem | Texto secundário, alertas, filtros |
 | `--pz-fs-md` | 1,10 rem | Texto padrão, botões |
 | `--pz-fs-lg` | 1,32 rem | Marca no cabeçalho, subtítulos |
 | `--pz-fs-xl` | 1,72 rem | Títulos de tela |
@@ -660,10 +720,10 @@ font-family: Roboto, 'Noto Sans', 'Droid Sans', system-ui, -apple-system, 'Segoe
 | --- | --- | --- |
 | `--pz-space-1` | 4 px | Folga mínima entre elementos |
 | `--pz-space-2` | 8 px | Entre ícone e texto, entre pílulas |
-| `--pz-space-3` | 12 px | Padding de cabeçalho e voucher |
+| `--pz-space-3` | 12 px | Padding de cabeçalho e voucher, espaço entre cards |
 | `--pz-space-4` | 16 px | Padding padrão de cartões |
 | `--pz-space-5` | 24 px | Padding de botões, respiros |
-| `--pz-space-6` | 32 px | Distância entre blocos |
+| `--pz-space-6` | 32 px | Distância entre blocos, afastamento do aviso rápido |
 | `--pz-space-7` | 48 px | Respiro de seções |
 
 **Raios de borda** (cantos sempre arredondados: é parte do tom acolhedor):
@@ -671,11 +731,13 @@ font-family: Roboto, 'Noto Sans', 'Droid Sans', system-ui, -apple-system, 'Segoe
 | Token | Valor | Uso |
 | --- | --- | --- |
 | `--pz-radius-sm` | 10 px | Voucher, selos pequenos |
-| `--pz-radius-md` | 16 px | Alertas, campos |
+| `--pz-radius-md` | 16 px | Alertas, cards de anúncio, área de texto |
+| `--radius-field` (Dashboard) | 16 px | Campos do Dashboard |
 | `--radius-md` (Dashboard) | 18 px | Painéis de edição |
-| `--pz-radius-lg` | 24 px | Cartões e painéis grandes |
+| `--pz-radius-lg` | 24 px | Cartões e painéis grandes, ilhas do cabeçalho em paisagem |
 | `--radius-card` (Dashboard) | 32 px | Cartões do Dashboard |
-| `--pz-radius-pill` | 999 px | Botões, filtros, tarjas, cabeçalho e menu (formato de pílula) |
+| `--radius-avatar` (Dashboard) | 36% | Avatares |
+| `--pz-radius-pill` | 999 px | Botões, **campos de texto**, filtros, tarjas, cabeçalho em retrato e menu (formato de pílula) |
 
 **Sombras:**
 
@@ -686,13 +748,15 @@ font-family: Roboto, 'Noto Sans', 'Droid Sans', system-ui, -apple-system, 'Segoe
 | `--pz-glass-shadow` (claro) | `0 8px 32px rgba(18, 33, 26, 0.14)` |
 | `--pz-glass-shadow` (escuro) | `0 8px 32px rgba(0, 0, 0, 0.6)` |
 
-**Vidro (*liquid glass*).** Cabeçalho, menu e pop-ups usam fundo translúcido com desfoque (`blur 18 px`, saturação 160%) e um brilho fino na borda superior. Isso deixa o conteúdo "respirar" por trás e dá a sensação de leveza, sem criar barras sólidas pesadas sobre os anúncios.
+**Vidro (*liquid glass*).** Menu, aviso rápido, pop-ups e o cabeçalho em retrato usam fundo translúcido com desfoque (`blur 18 px`, saturação 160%), uma borda fina translúcida e um brilho interno na borda superior. Isso deixa o conteúdo "respirar" por trás e dá a sensação de leveza, sem criar barras sólidas pesadas sobre os anúncios. Existe ainda uma **variante suave** (`pz-glass-soft`: fundo branco a 28%, `blur 10 px`, saturação 140%) usada sobre fotos, como nas tarjas do carrossel.
+
+**Barras de rolagem.** A rolagem funciona em todas as áreas, mas as barras ficam **ocultas** em toda a aplicação, para manter o visual limpo.
 
 ---
 
 ## 11. Layout e responsividade
 
-O layout **não depende de larguras fixas em pixels**: ele muda pela **orientação da janela**. Se a largura for maior que a altura, é paisagem; caso contrário, é retrato. Isso cobre smartphone, tablet e desktop com a mesma lógica.
+O layout **não depende de larguras fixas em pixels**: ele muda pela **orientação da janela**. Se a largura for maior que a altura, é paisagem; se for menor ou igual (proporção largura/altura ≤ 1), é retrato. Isso cobre smartphone, tablet e desktop com a mesma lógica.
 
 Todas as páginas compartilham a mesma estrutura: **cabeçalho** (marca, conta, notificações), **conteúdo** (a página selecionada) e **menu de navegação**.
 
@@ -707,12 +771,12 @@ flowchart TB
     style A1 fill:#E8E8E8,stroke:#7D8590,stroke-width:1px,color:#16181C
     H1["<b>Home</b><br/>3/4 da tela (75%)"]
     style H1 fill:#F2F2F2,stroke:#7D8590,stroke-width:1px,color:#16181C
-    HD1["<b>Cabeçalho</b><br/>barra no topo<br/>marca, conta e sino"]
-    style HD1 fill:#14653F,stroke:#7D8590,stroke-width:1px,color:#FFFFFF
+    HD1["<b>Cabeçalho em ilhas</b><br/>faixa transparente, sem vidro<br/>marca à esquerda · conta à direita<br/>ilhas sólidas de 52 px"]
+    style HD1 fill:#FFFFFF,stroke:#7D8590,stroke-width:1px,color:#16181C
     CT1["<b>Conteúdo</b><br/>anúncios, filtros<br/>e carrossel"]
     style CT1 fill:#FFFFFF,stroke:#7D8590,stroke-width:1px,color:#16181C
-    MN1["<b>Menu flutuante</b><br/>vidro sobre<br/>o conteúdo"]
-    style MN1 fill:#E4F5EC,stroke:#7D8590,stroke-width:1px,color:#16181C
+    MN1["<b>Menu central</b><br/>ilha flutuante de até 540 px<br/>sino, Mercados/Drogarias, lupa"]
+    style MN1 fill:#E1F4EB,stroke:#7D8590,stroke-width:1px,color:#16181C
     R1 --> A1
     R1 --> H1
     H1 --> HD1
@@ -725,18 +789,18 @@ flowchart TB
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'fontFamily':'Roboto, Arial, sans-serif','lineColor':'#8B949E','primaryTextColor':'#16181C'}}}%%
 flowchart TB
-    R2["<b>Tela em retrato</b><br/>altura maior ou igual à largura<br/>smartphone"]
+    R2["<b>Tela em retrato</b><br/>largura menor ou igual à altura<br/>smartphone"]
     style R2 fill:#F6F8FA,stroke:#7D8590,stroke-width:1px,color:#16181C
     H2["<b>Home em tela cheia</b>"]
     style H2 fill:#F2F2F2,stroke:#7D8590,stroke-width:1px,color:#16181C
-    A2["<b>Painel administrativo</b><br/>sobe como gaveta (0,28 s)<br/>pelo botão redondo à esquerda"]
+    A2["<b>Painel administrativo</b><br/>sobe como gaveta (0,28 s)<br/>tela cheia, com botão redondo de fechar"]
     style A2 fill:#E8E8E8,stroke:#7D8590,stroke-width:1px,color:#16181C
-    HD2["<b>Cabeçalho</b><br/>pílula flutuante<br/>no topo"]
-    style HD2 fill:#14653F,stroke:#7D8590,stroke-width:1px,color:#FFFFFF
+    HD2["<b>Cabeçalho</b><br/>pílula flutuante de vidro<br/>marca, conta e menu da Home"]
+    style HD2 fill:#E1F4EB,stroke:#7D8590,stroke-width:1px,color:#16181C
     CT2["<b>Conteúdo</b><br/>anúncios, filtros<br/>e carrossel"]
     style CT2 fill:#FFFFFF,stroke:#7D8590,stroke-width:1px,color:#16181C
-    MN2["<b>Menu inferior</b><br/>botões redondos<br/>e ilha central"]
-    style MN2 fill:#E4F5EC,stroke:#7D8590,stroke-width:1px,color:#16181C
+    MN2["<b>Menu inferior</b><br/>fixo no rodapé, em vidro<br/>botões redondos e ilha central"]
+    style MN2 fill:#E1F4EB,stroke:#7D8590,stroke-width:1px,color:#16181C
     R2 --> H2
     R2 --> A2
     H2 --> HD2
@@ -746,9 +810,16 @@ flowchart TB
 
 | Dispositivo | Orientação | Comportamento |
 | --- | --- | --- |
-| Smartphone | Retrato | Home em tela cheia; área administrativa abre como gaveta de baixo para cima. |
-| Tablet | Paisagem | Painel administrativo (25%) e Home (75%) lado a lado. |
-| Desktop | Paisagem | Mesma divisão 25% e 75%, com mais espaço para a grade de anúncios. |
+| Smartphone | Retrato | Home em tela cheia; área administrativa abre como gaveta de baixo para cima; cabeçalho é uma pílula flutuante de vidro; notificações abrem em tela cheia. |
+| Tablet | Paisagem | Painel administrativo (25%) e Home (75%) lado a lado; cabeçalho em ilhas sólidas. |
+| Desktop | Paisagem | Mesma divisão 25% e 75%, com mais espaço para a grade de anúncios; notificações abrem em um pop-up pequeno logo abaixo do sino. |
+
+**Detalhes do cabeçalho:**
+
+- **Retrato:** pílula flutuante de vidro, com 12 px de afastamento do topo e 16 px das laterais, cantos totalmente arredondados, borda e sombra de vidro.
+- **Paisagem:** a faixa inteira fica **transparente, sem vidro, sem borda e sem sombra**. Só a **marca** (ícone e nome) e o **menu** (sino, Mercados/Drogarias, lupa) ganham, cada um, seu contêiner de **52 px de altura**, com fundo sólido na cor da página (`--pz-bg`) e cantos de 24 px. O botão de conta fica na ponta direita. O menu flutua na coluna central, com largura máxima de 540 px.
+
+**Grade de anúncios:** até **4 colunas** (cada card com no mínimo 220 px), reduzindo para 3 e 2 conforme a tela estreita, **nunca menos de 2 colunas** (os cards "encolhem" em vez de quebrar). O espaço entre cards é de 12 px. A página de loja do estabelecimento usa sempre 2 colunas. O carrossel de destaques rola na horizontal, com encaixe suave e setas que só aparecem quando ainda há para onde rolar.
 
 <!-- COLE_AQUI: as três capturas abaixo (retrato, tablet, desktop) -->
 <p align="center">
@@ -767,21 +838,27 @@ Todos os componentes seguem os mesmos tokens: cantos arredondados, cores com fun
 
 | Componente | Especificação | Quando usar |
 | --- | --- | --- |
-| **Botão primário** | Altura 48 px, formato pílula, fundo ![#14653F](https://img.shields.io/badge/%2314653F-14653F?style=flat-square) `#14653F`, texto branco. Desabilitado: opacidade 45%. | Ação principal da tela (um por contexto). |
-| **Botão "Postar" / "Doar"** | Mesmo formato. Desabilitado fica no verde fosco; **habilitado** vira ![#22C55E](https://img.shields.io/badge/%2322C55E-22C55E?style=flat-square) `#22C55E` com texto escuro. | Enviar quando o formulário está válido. |
+| **Botão primário** | Altura 48 px, formato pílula, padding lateral de 24 px, fundo ![#03A057](https://img.shields.io/badge/%2303A057-03A057?style=flat-square) `#03A057`, texto branco. Pressionado: escala 0,98. Desabilitado: opacidade 45%. | Ação principal da tela (um por contexto). |
+| **Botão "Postar" / "Doar"** | Mesmo formato e mesmo verde. **Desabilitado**: opacidade 45% (verde fosco). **Habilitado**: opacidade total. | Enviar quando o formulário está válido. |
 | **Botão secundário** | Altura 48 px, pílula, fundo `--pz-surface-2`, texto `--pz-ink`. | Ações de apoio ("Voltar", "Cancelar"). |
-| **Botão de urgência** | Pílula, fundo ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B`, texto branco em negrito. | Exclusão e ações irreversíveis, com moderação. |
-| **Filtro (pílula)** | Altura 40 px, pílula, fundo `--pz-surface-2`, texto suave. **Ativo:** fundo Verde Pague Zero e texto branco. Mercado e Drogaria usam suas cores de categoria. | Filtrar a lista de anúncios. |
-| **Tarja de validade** | Pílula, texto de 0,85 rem em negrito. Cor pela [escala de validade](#23-escala-de-validade-as-tarjas), sempre com o número de dias em texto. | Sobre cada anúncio. |
-| **Voucher** | Fundo ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) `#2F5DFF`, texto branco, raio 10 px, código em fonte monoespaçada. | Comprovante da reserva e da retirada. |
-| **Campo de formulário** | Rótulo em maiúsculas pequenas (0,85 rem, peso 600, texto suave); campo com fundo `--pz-field-bg`. **Erro:** borda e mensagem em ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B`. | Cadastros, login, anúncio. |
+| **Botão de urgência** | Pílula, fundo ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B`, texto branco. Desabilitado: opacidade 45%. | Exclusão, "Cancelar" de risco e ações irreversíveis, com moderação. |
+| **Botão discreto** | Sem fundo, texto suave sublinhado. | Links de apoio dentro de formulários. |
+| **Botão "Continuar com Google"** | Fundo `--pz-surface`, borda `--pz-border`, centralizado, largura ajustada ao texto (mínimo de 260 px, nunca estoura a tela); o texto quebra entre "Continuar" e "com Google". O botão "Entrar" tem a mesma largura. | Login e cadastro. |
+| **Filtro (pílula)** | Altura 40 px, pílula, fundo `--pz-surface-2`, texto suave. **Ativo:** fundo Verde Pague Zero e texto branco. Filtros de lista (Local, Estabelecimento, Categoria etc.) mostram o valor escolhido com uma setinha. | Filtrar a lista de anúncios. |
+| **Botões do menu (Mercados, Drogarias, Meus anúncios)** | Pílula de 34 a 44 px de altura, texto de 0,76 a 1,1 rem (encolhem com a largura do menu). **Ativo:** vidro verde; Mercado e Drogaria usam suas cores (ver [seção 2.2](#22-cores-de-categoria)); "Meus anúncios" usa verde sólido. | Navegar entre as listas da Home. |
+| **Botão redondo do menu** | Círculo de 40 a 52 px, ícone de 16 a 22 px. | Sino, conta, lupa e ações do menu. |
+| **Tarja de validade** | Pílula, texto de 0,85 rem em negrito (0,76 rem na versão pequena), texto branco com sombra leve. Cor pela [escala de validade](#23-escala-de-validade-as-tarjas), sempre com o número de dias em texto. | Sobre cada anúncio. |
+| **Voucher** | Fundo ![#2F5DFF](https://img.shields.io/badge/%232F5DFF-2F5DFF?style=flat-square) `#2F5DFF` no claro e `#1E3FB0` no escuro, texto branco, raio 10 px, código em fonte monoespaçada, botão de copiar em pílula. | Comprovante da reserva e da retirada. |
+| **Campo de formulário** | Rótulo em maiúsculas pequenas (0,85 rem, peso 600, texto suave); campo em **formato de pílula** com borda de 1 px, fundo `--pz-field-bg` e padding de 12 × 16 px. A área de texto longo ("Observações") tem cantos de 16 px, não tem alça de redimensionar e cresce conforme o usuário escreve. **Erro:** borda e mensagem em ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B`. | Cadastros, login, anúncio. |
 | **Caixa de erro** | Raio 16 px, fundo vermelho a 12% de opacidade, texto ![#E5383B](https://img.shields.io/badge/%23E5383B-E5383B?style=flat-square) `#E5383B`. | Falhas e validações. |
 | **Caixa informativa** | Raio 16 px, fundo `--pz-surface-2`, texto suave. | Avisos neutros. |
-| **Aviso rápido (toast)** | Pílula de vidro, 32 px acima da base, aparece e some sozinho. | Confirmações ("Reserva feita"). |
-| **Selo de notificação** | Círculo de 16 px, cor de Perigo, número em branco. | Notificações não lidas no sino. |
-| **Cabeçalho** | Vidro; pílula flutuante no retrato, barra no topo na paisagem. Marca à esquerda, conta e sino à direita. | Todas as páginas. |
-| **Menu de navegação** | Vidro; botões redondos de 52 px e uma "ilha" central, flutuando sobre o conteúdo. | Todas as páginas. |
-| **Ícones** | Estilo simples e minimalista (traço), herdando a cor do texto do contexto. | Reconhecimento rápido das ações. |
+| **Aviso rápido (toast)** | Pílula de vidro centralizada, a 32 px acima da base, aparece e some sozinho em 0,2 s. | Confirmações ("Reserva feita"). |
+| **Selo de notificação** | Círculo de 16 px (mínimo), cor ![#D32F2F](https://img.shields.io/badge/%23D32F2F-D32F2F?style=flat-square) `#D32F2F`, número branco de 0,72 rem, no canto do sino. | Notificações não lidas. |
+| **Pop-up de notificações** | Em paisagem, pop-up pequeno logo abaixo do sino, com a opção de limpar notificações. Em retrato, abre em tela cheia. | Lista de notificações. |
+| **Card de anúncio** | Raio 16 px, foto, nome, estabelecimento, quantidade, tarja de validade e botão "+" na mesma linha; encolhe junto com a largura do card. | Home, loja do estabelecimento, carrinho. |
+| **Cabeçalho** | Retrato: pílula flutuante de vidro. Paisagem: faixa transparente com ilhas sólidas de 52 px. Marca à esquerda, conta e sino. | Todas as páginas. |
+| **Menu de navegação** | Vidro; botões redondos de até 52 px e uma "ilha" central, flutuando sobre o conteúdo (menu inferior em retrato, ilha central no topo em paisagem). | Todas as páginas. |
+| **Ícones** | Estilo simples e minimalista (traço), herdando a cor do texto do contexto (nunca com cor fixa dentro do SVG). | Reconhecimento rápido das ações. |
 
 <!-- COLE_AQUI: captura dos componentes (botões, filtros, tarjas, voucher, campos, caixas) -->
 <p align="center">
@@ -800,7 +877,7 @@ Login e cadastro dos três perfis (pessoa, entidade parceira e estabelecimento),
 <p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela de login e cadastro" width="700" /></p>
 
 ### Home
-Grade de anúncios com filtros Mercado e Drogaria, carrossel de destaques, tarjas de validade e menu flutuante.
+Grade de anúncios com filtros, menu Mercados/Drogarias, carrossel de destaques, tarjas de validade e menu flutuante.
 
 <p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela Home" width="700" /></p>
 
@@ -843,23 +920,30 @@ Página do estabelecimento e editor com cor de destaque personalizável, modo es
 
 ## 14. Tokens CSS para implementação
 
-Esta é a referência única para o front-end (C#/Razor com CSS em `wwwroot`). **Nenhuma cor de marca é redefinida no modo escuro**; só os neutros e os "tons para texto".
+Esta é a referência única para o front-end (C#/Razor com CSS em `wwwroot`). **Nenhuma cor de marca é redefinida no modo escuro**; só os neutros, o vidro, as tintas e os tons de apoio do azul.
 
 ```css
 :root {
-  /* ---------- Marca ---------- */
-  --pz-green-900:  #0E4A32;   /* hover / pressionado */
-  --pz-green-700:  #14653F;   /* COR PRIMÁRIA (marca, botões, cabeçalho) */
-  --pz-green-600:  #1B8A5A;   /* cor do logo estático */
-  --pz-green-vivid:#22C55E;   /* sucesso / ação habilitada */
-  --pz-green-400:  #4CB784;   /* verde para texto e ícone no escuro */
-  --pz-green-100:  #E4F5EC;   /* fundo suave */
-  --pz-green-50:   #F2FAF6;   /* fundo mais suave */
+  /* ---------- Marca: UM ÚNICO VERDE ---------- */
+  --pz-brand:        #03A057;   /* COR PRIMÁRIA (marca, logo, botões, cabeçalho, sucesso) */
+  --pz-brand-rgb:    3, 160, 87;
+  --pz-brand-hover:  #028046;   /* hover / pressionado */
+  --pz-brand-ink:    #FFFFFF;   /* texto sobre fundo verde */
 
-  --pz-primary:       var(--pz-green-700);
-  --pz-primary-hover: var(--pz-green-900);
-  --pz-primary-ink:   #FFFFFF;
-  --pz-primary-text:  var(--pz-green-700);   /* verde usado como texto/ícone */
+  /* Tintas do verde (mistura com o fundo) */
+  --pz-green-100: color-mix(in srgb, var(--pz-brand) 12%, #FFFFFF);   /* #E1F4EB */
+  --pz-green-50:  color-mix(in srgb, var(--pz-brand) 6%,  #FFFFFF);   /* #F0F9F5 */
+
+  /* Apelidos de compatibilidade: todos resolvem para o verde único */
+  --pz-primary:       var(--pz-brand);
+  --pz-primary-hover: var(--pz-brand-hover);
+  --pz-primary-ink:   var(--pz-brand-ink);
+  --pz-primary-text:  var(--pz-brand);        /* verde usado como texto/ícone */
+  --pz-green-900:     var(--pz-brand-hover);
+  --pz-green-700:     var(--pz-brand);
+  --pz-green-600:     var(--pz-brand);        /* logo */
+  --pz-green-vivid:   var(--pz-brand);        /* sucesso / ação habilitada */
+  --pz-green-400:     var(--pz-brand);
 
   /* ---------- Categorias ---------- */
   --pz-mercado:       #F5B700;
@@ -869,20 +953,22 @@ Esta é a referência única para o front-end (C#/Razor com CSS em `wwwroot`). *
   --pz-star:          #F5B700;
 
   /* ---------- Validade (tarjas) ---------- */
-  --pz-tarja-longe:   #F5B700;   /* mais de 1 mês */
+  --pz-tarja-longe:   #F5B700;   /* mais de 30 dias */
   --pz-tarja-media:   #FF7A00;   /* 6 a 30 dias */
   --pz-tarja-perto:   #E5383B;   /* até 5 dias */
 
-  /* ---------- Voucher ---------- */
+  /* ---------- Voucher e Histórico ---------- */
   --pz-voucher-bg:      #2F5DFF;
   --pz-voucher-bg-dark: #1E3FB0;
   --pz-voucher-ink:     #FFFFFF;
   --pz-blue-700:        #1E3FB0;
   --pz-blue-100:        #DCE4FF;
+  --pz-blue-ink:        #1E3FB0;
   --pz-blue-text:       #1E3FB0;   /* azul usado como texto/ícone */
 
   /* ---------- Estados ---------- */
   --pz-danger:        #E5383B;
+  /* selo de notificação: #D32F2F (valor fixo no componente) */
 
   /* ---------- Neutros (modo claro) ---------- */
   --pz-bg:         #FFFFFF;
@@ -903,7 +989,7 @@ Esta é a referência única para o front-end (C#/Razor com CSS em `wwwroot`). *
   /* ---------- Tipografia ---------- */
   --pz-font-body:    Roboto, 'Noto Sans', 'Droid Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --pz-font-display: var(--pz-font-body);
-  --pz-font-mono:    'IBM Plex Mono', 'Courier New', monospace;   /* só no código do voucher */
+  --pz-font-mono:    'IBM Plex Mono', 'Courier New', monospace;   /* só no código do voucher e em números */
   --pz-fs-xs: 0.85rem;  --pz-fs-sm: 0.98rem;  --pz-fs-md: 1.1rem;
   --pz-fs-lg: 1.32rem;  --pz-fs-xl: 1.72rem;  --pz-fs-xxl: 2.3rem;
 
@@ -920,14 +1006,26 @@ Esta é a referência única para o front-end (C#/Razor com CSS em `wwwroot`). *
   --pz-menu-height: 72px;
 
   /* ---------- Dashboard: cor de destaque (padrão = verde da marca) ---------- */
-  --color-accent:          #14653F;
-  --color-accent-dark:     #104F31;   /* canais RGB x 0,78 (calculado) */
-  --color-accent-ink:      #FFFFFF;     /* calculado pelo maior contraste */
-  --color-accent-rgb:      20, 101, 63;
-  --color-accent-dark-rgb: 16, 79, 49;
+  --color-accent:          #03A057;
+  --color-accent-dark:     #028046;   /* presets: tom predefinido; cor livre: canais RGB x 0,78 */
+  --color-accent-ink:      #FFFFFF;   /* #16181C quando a luminância relativa da cor passa de 0,5 */
+  --color-accent-rgb:      3, 160, 87;
+  --color-accent-dark-rgb: 2, 128, 70;
+
+  /* ---------- Dashboard: formas e cores base ---------- */
+  --color-card:    #FFFFFF;
+  --color-ink:     #16181C;
+  --color-sienna:  #D93025;                 /* perigo no Dashboard */
+  --color-line:    rgba(22, 24, 28, 0.12);
+  --radius-card:   32px;
+  --radius-lg:     24px;
+  --radius-md:     18px;
+  --radius-field:  16px;
+  --radius-pill:   999px;
+  --radius-avatar: 36%;
 }
 
-/* ---------- Modo escuro: SOMENTE neutros e tons para texto ---------- */
+/* ---------- Modo escuro: SOMENTE neutros, vidro, tintas e tons de apoio ---------- */
 [data-theme="dark"] {
   --pz-bg:         #000000;
   --pz-surface:    #1C1C1C;
@@ -937,11 +1035,16 @@ Esta é a referência única para o front-end (C#/Razor com CSS em `wwwroot`). *
   --pz-ink:        #EDEDED;
   --pz-ink-soft:   #A0A0A0;
 
-  --pz-green-100:  #163425;     /* tintas de fundo escurecem */
-  --pz-green-50:   #10261A;
-  --pz-primary-text: var(--pz-green-400);   /* verde como texto no escuro */
-  --pz-blue-text:    #6C8CFF;          /* azul como texto no escuro */
-  --pz-blue-100:     rgba(108, 140, 255, 0.22);
+  /* O verde da marca (--pz-brand) NÃO muda: é o mesmo tom exato. */
+  --pz-green-100:  color-mix(in srgb, var(--pz-brand) 22%, #000000);   /* #012313 */
+  --pz-green-50:   color-mix(in srgb, var(--pz-brand) 12%, #000000);   /* #00130A */
+
+  /* Voucher e Histórico */
+  --pz-blue-700:   #6C8CFF;
+  --pz-blue-100:   rgba(108, 140, 255, 0.22);
+  --pz-blue-ink:   #B9C8FF;
+  --pz-blue-text:  #6C8CFF;
+  /* .pz-voucher { background: var(--pz-voucher-bg-dark); } */
 
   --pz-glass-bg:        rgba(20, 20, 20, 0.55);
   --pz-glass-border:    rgba(255, 255, 255, 0.12);
@@ -949,10 +1052,23 @@ Esta é a referência única para o front-end (C#/Razor com CSS em `wwwroot`). *
   --pz-glass-shadow:    0 8px 32px rgba(0, 0, 0, 0.6);
 }
 
+/* ---------- Dashboard: modo escuro independente (só telas de edição) ---------- */
+body.edit-dark-mode {
+  --home-bg:        #000000;
+  --home-page-bg:   #000000;
+  --edit-bg:        #121214;
+  --edit-surface:   #1E1E20;
+  --edit-surface-2: #2A2A2C;
+  --edit-input-bg:  #2A2A2C;
+  --edit-sidebar:   #171719;
+  --edit-ink:       #F2F2F7;
+  --edit-line:      rgba(255, 255, 255, 0.14);
+  --edit-logout-ink:#FF6B5B;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 ```
 
 ---
-
