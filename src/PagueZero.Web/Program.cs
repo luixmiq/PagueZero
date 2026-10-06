@@ -8,19 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<DashboardDbContext>(opcoes =>
 {
     var conexao = builder.Configuration.GetConnectionString("Dashboard");
-
-    switch (builder.Configuration["BancoDeDados:Provedor"])
-    {
-        case "Postgres":
-            opcoes.UseNpgsql(conexao);
-            break;
-        case "SqlServer":
-            opcoes.UseSqlServer(conexao);
-            break;
-        default:
-            opcoes.UseSqlite(conexao);
-            break;
-    }
+    opcoes.UseSqlServer(conexao);
 });
 builder.Services.AddScoped<ImportacaoService>();
 builder.Services.AddScoped<ArmazenamentoService>();
