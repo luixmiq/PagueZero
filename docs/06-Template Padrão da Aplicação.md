@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="img/PagueZero-logo-animado.gif" alt="Ícone animado do Pague Zero: setas de ciclo, sacola, cápsula e cifrão" width="200" />
+  <img src="img/video.gif" alt="Template Padrão da Aplicação - Pague Zero" width="1600" />
 </p>
 
 # Template Padrão da Aplicação
@@ -48,7 +48,7 @@ O nome resume a ideia: o produto que perderia o valor comercial chega a quem pre
 O ícone do Pague Zero é **animado**: duas setas formam um ciclo (a redistribuição), que se transforma em uma **sacola** (Mercado), depois em uma **cápsula** (Drogaria) e volta às setas, enquanto o **cifrão** gira e some e reaparece (o valor que é zerado). O ciclo completo dura 8 segundos.
 
 <p align="center">
-  <img src="img/PagueZero-logo-animado.gif" alt="Ícone animado do Pague Zero" width="220" />
+  <img src="img/PagueZero-logo-animado.gif" alt="Ícone animado do Pague Zero" width="380" />
 </p>
 
 O ícone aparece em dois tamanhos, sempre com a mesma animação:
