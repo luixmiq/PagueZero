@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="img/logo-animado.gif" alt="Ícone animado do Pague Zero: setas de ciclo, sacola, cápsula e cifrão" width="200" />
+  <img src="img/PagueZero-logo-animado.gif" alt="Ícone animado do Pague Zero: setas de ciclo, sacola, cápsula e cifrão" width="200" />
 </p>
 
 # Template Padrão da Aplicação
@@ -48,7 +48,7 @@ O nome resume a ideia: o produto que perderia o valor comercial chega a quem pre
 O ícone do Pague Zero é **animado**: duas setas formam um ciclo (a redistribuição), que se transforma em uma **sacola** (Mercado), depois em uma **cápsula** (Drogaria) e volta às setas, enquanto o **cifrão** gira e some e reaparece (o valor que é zerado). O ciclo completo dura 8 segundos.
 
 <p align="center">
-  <img src="img/logo-animado.gif" alt="Ícone animado do Pague Zero" width="220" />
+  <img src="img/PagueZero-logo-animado.gif" alt="Ícone animado do Pague Zero" width="220" />
 </p>
 
 O ícone aparece em dois tamanhos, sempre com a mesma animação:
@@ -879,7 +879,7 @@ Login e cadastro dos três perfis (pessoa, entidade parceira e estabelecimento),
 ### Home
 Grade de anúncios com filtros, menu Mercados/Drogarias, carrossel de destaques, tarjas de validade e menu flutuante.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela Home" width="700" /></p>
+<p align="center"><img src="img/2_%20Home_%20Mercados%20%28Modo%20claro%29.png" alt="Tela Home" width="700" /></p>
 
 ### Anúncio e loja do estabelecimento
 Detalhe do produto, perfil público e loja do estabelecimento.
