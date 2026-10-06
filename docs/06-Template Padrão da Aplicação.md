@@ -871,15 +871,10 @@ Todos os componentes seguem os mesmos tokens: cantos arredondados, cores com fun
 
 As telas abaixo seguem este template.
 
-### Entrada: login e cadastros
-Login e cadastro dos três perfis (pessoa, entidade parceira e estabelecimento), com o ícone animado em destaque.
+### Entrada e Home: login, cadastros e grade de anúncios
+Login e cadastro dos três perfis (pessoa, entidade parceira e estabelecimento), com o ícone animado em destaque, ao lado da Home, com grade de anúncios, filtros, menu Mercados/Drogarias, carrossel de destaques, tarjas de validade e menu flutuante. A imagem traz ainda a paleta de cores aplicada em cada elemento da tela.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela de login e cadastro" width="700" /></p>
-
-### Home
-Grade de anúncios com filtros, menu Mercados/Drogarias, carrossel de destaques, tarjas de validade e menu flutuante.
-
-<p align="center"><img src="img/2_%20Home_%20Mercados%20%28Modo%20claro%29.png" alt="Tela Home" width="700" /></p>
+<p align="center"><img src="2_%20Home_%20Mercados%20%28Modo%20claro%29.png" alt="Tela de login e Home com a paleta de cores aplicada" width="100%" /></p>
 
 ### Anúncio e loja do estabelecimento
 Detalhe do produto, perfil público e loja do estabelecimento.
