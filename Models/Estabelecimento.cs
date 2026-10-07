@@ -86,4 +86,4 @@ namespace PagueZero.Web.Models
         Mercado,
         Drogaria
     }
-};
+};  
