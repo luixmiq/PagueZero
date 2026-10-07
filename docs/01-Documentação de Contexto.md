@@ -10,7 +10,7 @@ Diante disso, este projeto propõe o **Pague Zero**, uma plataforma digital de r
 
 O problema central que este projeto busca solucionar é a **dificuldade para conectar, em tempo hábil, estabelecimentos que possuem produtos ainda adequados ao uso, mas próximos do vencimento, a potenciais beneficiários e entidades aptas a recebê-los, contribuindo para que itens potencialmente aproveitáveis sejam descartados.**
 
-No contexto do varejo, a proximidade da data de validade frequentemente força o descarte de itens perfeitamente seguros, simplesmente pela ausência de uma logística de redistribuição rápida o suficiente. Para itens sujeitos a legislações rigorosas, como alimentos, medicamentos e insumos veterinários, esse repasse exige segurança, rastreabilidade e respeito às regras de armazenamento. Atualmente, o receio legal e a burocracia desmotivam a doação direta e avulsa por parte dos lojistas, culminando no desperdício.
+No contexto do varejo, a proximidade da data de validade frequentemente força o descarte de produtos que ainda podem ser consumidos. Para itens sujeitos a legislações rigorosas, como alimentos, medicamentos e insumos veterinários, esse repasse exige segurança, rastreabilidade e respeito às regras de armazenamento. Atualmente, o receio legal e a burocracia desmotivam a doação direta e avulsa por parte dos lojistas, culminando no desperdício. ⁷
 
 ## Objetivos
 
