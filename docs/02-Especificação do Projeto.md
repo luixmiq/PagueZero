@@ -119,8 +119,8 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RNF-04** | A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial. | Segurança | Alta |
 | **RNF-05** | A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. | Banco de Dados | Alta |
 | **RNF-06** | A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. | Usabilidade | Média |
-| **RNF-07** | A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). | Média |
-| **RNF-08** | A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro. | Baixa |
+| **RNF-07** | A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). | Usabilidade | Média |
+| **RNF-08** | A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro. | Usabilidade | Baixa |
 
 ---
 
