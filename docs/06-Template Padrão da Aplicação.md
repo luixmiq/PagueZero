@@ -912,7 +912,8 @@ flowchart TB
 
 **Grade de anúncios:** até **4 colunas** (cada card com no mínimo 220 px), reduzindo para 3 e 2 conforme a tela estreita, **nunca menos de 2 colunas** (os cards "encolhem" em vez de quebrar). O espaço entre cards é de 12 px. A página de loja do estabelecimento usa sempre 2 colunas. O carrossel de destaques rola na horizontal, com encaixe suave e setas que só aparecem quando ainda há para onde rolar.
 
-<!-- COLE_AQUI: as três capturas abaixo (retrato, tablet, desktop) -->
+<img width="1000" height="100" alt="imagem de botoes" src="https://github.com/user-attachments/assets/ae1e719e-93e3-4d47-96d2-953606fb753b" />
+
 <p align="center">
   <img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Template padrão em smartphone, orientação retrato" width="260" />
   <img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Template padrão em tablet, orientação paisagem" width="420" />
@@ -966,17 +967,17 @@ As telas abaixo seguem este template.
 ### Entrada e Home: login, cadastros e grade de anúncios
 Login e cadastro dos três perfis (pessoa, entidade parceira e estabelecimento), com o ícone animado em destaque, ao lado da Home, com grade de anúncios, filtros, menu Mercados/Drogarias, carrossel de destaques, tarjas de validade e menu flutuante. A imagem traz ainda a paleta de cores aplicada em cada elemento da tela.
 
-<p align="center"><img src="2_%20Home_%20Mercados%20%28Modo%20claro%29.png" alt="Tela de login e Home com a paleta de cores aplicada" width="100%" /></p>
+<img width="5517" height="3612" alt="2_ Home_ Mercados (Modo claro)" src="https://github.com/user-attachments/assets/eb3fc1d6-79ab-410d-a127-60dfcfa2b00f" />
 
 ### Anúncio e loja do estabelecimento
 Detalhe do produto, perfil público e loja do estabelecimento.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela de anúncio e loja do estabelecimento" width="700" /></p>
+<img width="5517" height="3612" alt="Anúncio e loja do estabelecimento (1)" src="https://github.com/user-attachments/assets/bf99dce1-2b9d-427d-895b-c179b1d9cb93" />
 
 ### Reservas, voucher e histórico
 Carrinho de reservas, voucher em azul e histórico.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela de reservas, voucher e histórico" width="700" /></p>
+<img width="5517" height="3612" alt="Reservas, voucher e histórico (1)" src="https://github.com/user-attachments/assets/de4b3b6e-c0a7-431a-81b3-0ceec2ed441b" />
 
 ### Doar (retirada)
 Validação do voucher na retirada, sem acesso a dados pessoais do beneficiário.
