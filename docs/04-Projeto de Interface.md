@@ -13,10 +13,10 @@
 ### Fluxograma PagZero - Estabelecimento
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 12, "rankSpacing": 30, "padding": 6, "useMaxWidth": true}, "themeVariables": {"fontSize": "15px"}}}%%
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 35, "padding": 8, "useMaxWidth": true}, "themeVariables": {"fontSize": "16px"}}}%%
 flowchart TD
     classDef inicio fill:#f4a47c,stroke:#333,color:#333
-    classDef tela fill:#f6d97a,stroke:#333,color:#333
+    classDef tela fill:#1e3a8a,stroke:#93c5fd,stroke-width:2px,color:#ffffff
     classDef acao fill:#a6d8f5,stroke:#333,color:#333
     classDef junc fill:#e0a3bd,stroke:#333,color:#333
 
@@ -44,17 +44,21 @@ flowchart TD
     PCD --> J4{" "}:::junc
     J4 --> CV["Confirmação<br/>de voncher"]:::acao
     J4 --> PR["Pré-visualizar<br/>relatório de<br/>produtos doados"]:::acao
+    CV ~~~ PR
     PR --> GR["Gerar relatorio<br/>de doação"]:::acao
     GR --> T
 
     VPC --> J5{" "}:::junc
     J5 --> AH["Acessar o histórico<br/>de produtos<br/>cadastrados"]:::acao
     J5 --> AP["Alterar produtos<br/>cadastrados"]:::acao
+    AH ~~~ AP
 
     PF --> J6{" "}:::junc
     J6 --> EP["Editar<br/>perfil"]:::acao
     J6 --> SP["Sair do<br/>perfil"]:::acao
     J6 --> EC["Excluir<br/>conta"]:::acao
+    EP ~~~ SP
+    SP ~~~ EC
     SP --> T
 ```
 
@@ -63,10 +67,10 @@ flowchart TD
 ### Fluxograma PagZero - Beneficiário
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 12, "rankSpacing": 30, "padding": 6, "useMaxWidth": true}, "themeVariables": {"fontSize": "15px"}}}%%
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 35, "padding": 8, "useMaxWidth": true}, "themeVariables": {"fontSize": "16px"}}}%%
 flowchart TD
     classDef inicio fill:#f4a47c,stroke:#333,color:#333
-    classDef tela fill:#f6d97a,stroke:#333,color:#333
+    classDef tela fill:#1e3a8a,stroke:#93c5fd,stroke-width:2px,color:#ffffff
     classDef acao fill:#a6d8f5,stroke:#333,color:#333
     classDef junc fill:#e0a3bd,stroke:#333,color:#333
 
@@ -102,6 +106,8 @@ flowchart TD
     J6 --> EP["Editar<br/>perfil"]:::acao
     J6 --> SP["Sair do<br/>perfil"]:::acao
     J6 --> EC["Excluir<br/>conta"]:::acao
+    EP ~~~ SP
+    SP ~~~ EC
     SP --> T
 ```
 
