@@ -26,15 +26,15 @@
 
 <br>
 
-### Persona 03: Entidade Parceira
+### Persona 03: Cidadã Beneficiária
 
 | Perfil | Informações Pessoais |
 | :--- | :--- |
-| <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero/blob/main/docs/img/persona%203.jpeg?raw=true" width="200" alt="Fernanda Souza"> | **Nome:** Fernanda Souza<br>**Idade:** 42 anos<br>**Profissão:** Veterinária e Coordenadora de Entidade Parceira<br>**Localização:** Campinas - SP<br>**Formação:** Medicina Veterinária<br>**Objetivo:** Arrecadar rações de forma institucional para ajudar animais de rua. |
+| <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero/blob/main/docs/img/persona%203.jpeg?raw=true" width="200" alt="Fernanda Souza"> | **Nome:** Fernanda Souza<br>**Idade:** 42 anos<br>**Profissão:** Veterinária e Auxiliar de ONG<br>**Localização:** Campinas - SP<br>**Formação:** Medicina Veterinária<br>**Objetivo:** Arrecadar rações para ajudar animais de rua. |
 
 | Descrição | Dores | Expectativas |
 | :--- | :--- | :--- |
-| Fernanda atende em sua clínica veterinária e coordena uma entidade parceira (ONG) de proteção animal com CNPJ registrado. Por conta de seu ofício, ela sempre ajuda animais em situação de rua. Em casos mais sensíveis, seu estabelecimento muitas vezes usa dinheiro do próprio caixa. | Fernanda percebe que, por questões financeiras, não pode ajudar sempre usando recursos próprios. Ela enfrenta grande dificuldade para captar um volume consistente de insumos e rações de maneira oficial para a entidade parceira. | Fernanda quer garantir que rações mesmo que próximo da data de vencimento sejam recolhidas por sua entidade parceira e usadas para alimentar animais de rua da sua região, comprovando sua finalidade solidária. |
+| Fernanda atende em sua clínica veterinária e também é auxiliar em uma ONG de proteção animal com CNPJ registrado. Por conta de seu ofício, ela sempre ajuda animais em situação de rua. Em casos mais sensíveis, faltam recursos na organização em que Fernanda trabalha, dificultando o cuidado de todos os animais acolhidos. | Fernanda percebe que, por questões financeiras, não pode tirar todo o financiamento adicional do próprio bolso, por mais que queira ajudar. Ela enfrenta grande dificuldade para captar um volume consistente de insumos e rações de maneira oficial para a entidade parceira. | Fernanda quer garantir que rações, mesmo que próximo da data de vencimento, sejam recolhidas pela organização que ela auxilia e sejam usadas para alimentar animais de rua da sua região. |
 
 ---
 
@@ -56,14 +56,6 @@
 1. Visualizar um catálogo digital com os itens disponíveis por região.
 2. Consultar os requisitos (documentação) e orientações para a retirada segura.
 3. Reservar itens e gerenciar seus vouchers ativos, identificando a situação e o prazo limite.
-
-### Perfil 03: Entidade Parceira (ONG)
-**Descrição:** Instituições beneficentes com CNPJ e atuação comprovada que recebem cotas de insumos para preparo de refeições ou uso veterinário.
-
-**Necessidades:**
-1. Enviar informações e documentos necessários à comprovação de sua finalidade institucional.
-2. Solicitar/reservar cotas de doação destinadas a entidades.
-3. Receber notificações sobre novos produtos compatíveis com seus interesses.
 
 ---
 
@@ -92,29 +84,28 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 
 | ID | Descrição | Prioridade |
 | :--- | :--- | :--- |
-| **RF-01** | A aplicação deve permitir que beneficiários (pessoas físicas) cadastrem e gerenciem seus próprios perfis. | Alta |
+| **RF-01** | A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. | Alta |
 | **RF-02** | A aplicação deve permitir que representantes de estabelecimentos comerciais (supermercados e drogarias) cadastrem e gerenciem os perfis de seus respectivos estabelecimentos. | Alta |
-| **RF-03** | A aplicação deve permitir que entidades parceiras (ONGs) cadastrem e gerenciem seus próprios perfis. | Alta |
-| **RF-04** | A aplicação deve permitir que o estabelecimento comercial autenticado acesse sua página de gerenciamento de forma direta após o login. | Alta |
-| **RF-05** | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando: nome do produto, quantidade (maior que zero), categoria, data de vencimento (mínimo de 48 horas para o vencimento), local de retirada (extraído do endereço do estabelecimento), imagem (máximo 1, formato PNG), regra para retirada (opcional), limite por beneficiário, limite por entidade parceira e observações. | Alta |
-| **RF-06** | A aplicação deve permitir que o usuário (beneficiário ou entidade parceira) visualize os detalhes de um anúncio de doação, incluindo: produto, quantidade, validade, documento exigido, endereço, contato, avaliação do estabelecimento e a opção de realizar a reserva. | Alta |
-| **RF-07** | A aplicação deve permitir que o usuário (beneficiário ou entidade parceira) acesse a página do estabelecimento comercial a partir de um anúncio. | Alta |
-| **RF-08** | A aplicação deve permitir que o usuário (beneficiário ou entidade parceira) reúna os itens selecionados para reserva adicionando-os ao carrinho. | Alta |
-| **RF-09** | A aplicação deve permitir que o usuário confirme a reserva dos itens selecionados no carrinho. | Alta |
-| **RF-10** | A aplicação deve gerar um voucher individual após a confirmação da reserva do produto, contendo data de validade de 24 horas. | Alta |
-| **RF-11** | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada física de uma reserva validando o voucher gerado. | Alta |
-| **RF-12** | A aplicação deve atualizar a quantidade disponível do anúncio após a confirmação da reserva ou da retirada física, conforme as regras de controle de estoque. | Alta |
-| **RF-13** | A aplicação deve remover automaticamente da listagem de doações os anúncios de produtos cuja data de validade tenha sido atingida. | Alta |
-| **RF-14** | A aplicação deve enviar notificações aos usuários sobre eventos relevantes, como: criação, expiração ou invalidação de vouchers; cadastro de novos produtos por estabelecimentos comerciais; e alertas de segurança de conta (como alteração de senha). | Alta |
-| **RF-15** | A aplicação deve disponibilizar a página do estabelecimento comercial contendo: imagem de identificação (logo/fachada), informações de contato, endereço, horário de funcionamento e catálogo de produtos ativos. | Alta |
-| **RF-16** | A aplicação deve permitir que os usuários (beneficiários e entidades parceiras) filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e documento exigido. | Alta |
-| **RF-17** | A aplicação deve exibir as informações do anúncio (incluindo as informações de retirada) para o estabelecimento durante o resgate do voucher. | Média |
-| **RF-18** | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
-| **RF-19** | A aplicação deve permitir que usuários (beneficiários e entidades parceiras) avaliem o estabelecimento comercial, APÓS a confirmação da retirada física, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. | Média |
-| **RF-20** | A aplicação deve permitir que o estabelecimento comercial gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. | Média |
-| **RF-21** | A aplicação deve permitir que o estabelecimento comercial consulte o histórico de anúncios, filtrando-os pela situação: ativos, doados ou vencidos. | Média |
-| **RF-22** | A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. | Baixa |
-| **RF-23** | A aplicação deve destacar anúncios com validade igual ou inferior a três dias, informando o prazo restante para o vencimento. | Baixa |
+| **RF-03** | A aplicação deve permitir que o estabelecimento comercial autenticado acesse sua página de gerenciamento de forma direta após o login. | Alta |
+| **RF-04** | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando: nome do produto, quantidade (maior que zero), categoria, data de vencimento (mínimo de 48 horas para o vencimento), local de retirada (extraído do endereço do estabelecimento), imagem (máximo 1, formato PNG), regra para retirada (opcional), limite por beneficiário, limite por entidade parceira e observações. | Alta |
+| **RF-05** | A aplicação deve permitir que o beneficiário visualize os detalhes de um anúncio de doação, incluindo: produto, quantidade, validade, documento exigido, endereço, contato, avaliação do estabelecimento e a opção de realizar a reserva. | Alta |
+| **RF-06** | A aplicação deve permitir que o beneficiário acesse a página do estabelecimento comercial a partir de um anúncio. | Alta |
+| **RF-07** | A aplicação deve permitir que o beneficiário reúna os itens selecionados para reserva adicionando-os ao carrinho. | Alta |
+| **RF-08** | A aplicação deve permitir que o beneficiário confirme a reserva dos itens selecionados no carrinho. | Alta |
+| **RF-09** | A aplicação deve gerar um voucher individual após a confirmação da reserva do produto, contendo data de validade de 24 horas. | Alta |
+| **RF-10** | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada física de uma reserva validando o voucher gerado. | Alta |
+| **RF-11** | A aplicação deve atualizar a quantidade disponível do anúncio após a confirmação da reserva ou da retirada física, conforme as regras de controle de estoque. | Alta |
+| **RF-12** | A aplicação deve remover automaticamente da listagem de doações os anúncios de produtos cuja data de validade tenha sido atingida. | Alta |
+| **RF-13** | A aplicação deve enviar notificações aos usuários (beneficiários e estabelecimentos) sobre eventos relevantes, como: criação, expiração ou invalidação de vouchers; cadastro de novos produtos por estabelecimentos comerciais; e alertas de segurança de conta (como alteração de senha). | Alta |
+| **RF-14** | A aplicação deve disponibilizar a página do estabelecimento comercial contendo: imagem de identificação (logo/fachada), informações de contato, endereço, horário de funcionamento e catálogo de produtos ativos. | Alta |
+| **RF-15** | A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e documento exigido. | Alta |
+| **RF-16** | A aplicação deve exibir as informações do anúncio (incluindo as informações de retirada) para o estabelecimento durante o resgate do voucher. | Média |
+| **RF-17** | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
+| **RF-18** | A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada física, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. | Média |
+| **RF-19** | A aplicação deve permitir que o estabelecimento comercial gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. | Média |
+| **RF-20** | A aplicação deve permitir que o estabelecimento comercial consulte o histórico de anúncios, filtrando-os pela situação: ativos, doados ou vencidos. | Média |
+| **RF-21** | A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. | Baixa |
+| **RF-22** | A aplicação deve destacar anúncios com validade igual ou inferior a três dias, informando o prazo restante para o vencimento. | Baixa |
 
 ---
 
@@ -125,7 +116,7 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RNF-01** | A aplicação deverá ser desenvolvida utilizando a linguagem C#. | Tecnologia | Alta |
 | **RNF-02** | A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. | Usabilidade | Alta |
 | **RNF-03** | As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro. | Segurança | Alta |
-| **RNF-04** | A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do usuário no momento da avaliação perante o estabelecimento comercial. | Segurança | Alta |
+| **RNF-04** | A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial. | Segurança | Alta |
 | **RNF-05** | A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. | Banco de Dados | Alta |
 | **RNF-06** | A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. | Usabilidade | Média |
 | **RNF-07** | A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). | Média |
@@ -142,7 +133,7 @@ O projeto está restrito pelos itens apresentados na tabela a seguir, que delimi
 | **01** | O projeto deverá ser concluído e entregue dentro do período letivo da disciplina. |
 | **02** | A aplicação não deverá realizar pagamentos ou qualquer tipo de transação financeira, pois os produtos disponibilizados serão destinados exclusivamente à doação. |
 | **03** | A aplicação não deverá realizar a entrega ou o transporte dos produtos, ficando a retirada física sob total responsabilidade do beneficiário ou entidade parceira no endereço do estabelecimento comercial. |
-| **04** | A aplicação não garantirá a disponibilidade contínua dos produtos para os usuários, uma vez que o catálogo depende exclusivamente dos itens excedentes cadastrados pelos estabelecimentos comerciais. |
+| **04** | A aplicação não garantirá a disponibilidade contínua dos produtos para os beneficiários, uma vez que o catálogo depende exclusivamente dos itens excedentes cadastrados pelos estabelecimentos comerciais. |
 
 ---
 
