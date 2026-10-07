@@ -26,14 +26,14 @@ Desenvolver uma aplicação web que facilite a redistribuição segura de produt
 
 ## Justificativa
 
-A criação do Pague Zero justifica-se pela urgência ambiental e social de mitigar o desperdício, amparada legalmente pela **Lei nº 15.224/2025**<sup>4</sup>, que instituiu a Política Nacional de Combate à Perda e ao Desperdício de Alimentos. A referida lei menciona expressamente o incentivo ao uso de aplicativos e plataformas digitais para aproximar quem deseja doar de quem precisa receber.
+A criação do Pague Zero justifica-se pela urgência ambiental e social de mitigar o desperdício e destribuir produtos que não teriam utilidades no estabelecimento, amparado legalmente pela **Lei nº 15.224/2025**<sup>4</sup>, que instituiu a Política Nacional de Combate à Perda e ao Desperdício de Alimentos. A referida lei menciona expressamente o incentivo ao uso de aplicativos e plataformas digitais para aproximar quem deseja doar de quem precisa receber. Os medicamentos seguem outras normas sanitarias de fiscalização, assim o estabelecimento será encarregado de assumir toda a responsabilidade de avaliar se o seu medicamento se enquadra nas restrições regulamentadas da lei.
 
 Soluções tradicionais, como os bancos de alimentos, realizam um trabalho indispensável, porém frequentemente esbarram em limitações logísticas para coletar pequenos volumes de produtos que vencem em prazos muito curtos (ex: 2 a 5 dias). O Pague Zero atua como uma solução complementar: ao permitir a **retirada direta** no estabelecimento, elimina-se o gargalo do transporte intermediário.
 
 A plataforma oferece benefícios claros para todos os atores:
 1. **Para os estabelecimentos comerciais:** Redução de custos operacionais com descarte e destinação de resíduos, além do fortalecimento da responsabilidade social corporativa de forma rastreável.
 2. **Para os beneficiários de alimentos:** Acesso facilitado, digno e rápido a produtos essenciais em sua própria região.
-3. **Beneficiarios de medicamentos :** Alinhada às normas da Anvisa, o usuário poderá receber um medicamento, no entanto o mesmo estará sujeito as restrições e controle rigoroso de elegibilidade, supervisão e retenção de receita médica quando aplicável.
+3. **Beneficiarios de medicamentos :** Alinhada às normas, o usuário poderá receber um medicamento, no entanto o mesmo estará sujeito as restrições e controle rigoroso de elegibilidade, supervisão e retenção de receita médica quando aplicável e especificada pelo estabelecimento doador.
 
 A aplicação vai além de um simples classificado digital, assumindo responsabilidades sistêmicas sobre limites de volume, controle de validade em tempo real e verificação de elegibilidade, respeitando a legislação vigente para cada categoria de produto.
 
