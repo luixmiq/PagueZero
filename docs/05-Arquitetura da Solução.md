@@ -15,9 +15,7 @@ Abaixo, apresentamos o resultado final desta modelagem:
 classDiagram
     class Cliente {
         -id : int
-        -tipo : TipoCliente
-        -cpf? : string
-        -cnpj? : string
+        -cpf : string
         -nome : string
         -email : string  
         -senha : string
@@ -39,11 +37,6 @@ classDiagram
         -Numero : int 
         -Cidade : string
         -Estado : string 
-}
-
-    class TipoCliente <<enum>> {
-        pessoaFisica : string
-        ONG : string
 }
 
     class Estabelecimento {
@@ -115,7 +108,6 @@ classDiagram
         CANCELADO : string
 }
 
-    Cliente "1" *-- "1" TipoCliente
     Cliente "1" *-- "1" Endereco
     Estabelecimento "1" *-- "1" Endereco
     Estabelecimento "1" *-- "0..*" Produto
@@ -152,9 +144,7 @@ erDiagram
         string email
         string senha
         string telefone
-        string tipoConta
         string cpf
-        string cnpj
     }
 
     ESTABELECIMENTO {
@@ -229,9 +219,7 @@ erDiagram
         string email
         string senha
         string telefone
-        string tipoConta
         string cpf
-        string cnpj
         int id_endereco FK
     }
 
