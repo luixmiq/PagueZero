@@ -18,10 +18,11 @@ No contexto do varejo, a proximidade da data de validade frequentemente força o
 Desenvolver uma aplicação web que facilite a redistribuição segura de produtos ainda adequados ao uso e próximos ao vencimento, conectando estabelecimentos comerciais a beneficiários e entidades parceiras, contribuindo ativamente para a redução do desperdício.
 
 **Objetivos Específicos**
-*   **Otimizar a conexão direta** entre o varejo local e a comunidade, reduzindo o tempo entre a disponibilização do produto e sua retirada física.
-*   **Garantir a rastreabilidade e segurança** das doações por meio de um sistema integrado de reservas e validação por vouchers.
-*   **Fomentar o cumprimento de critérios de elegibilidade** de forma sistêmica, direcionando doações ao público adequado sem onerar a operação do estabelecimento comercial.
-*   **Promover a transparência e a gestão de dados**, fornecendo aos estabelecimentos comerciais relatórios precisos sobre o volume de produtos salvos do descarte.
+*   **Otimizar a conexão direta** Facilitar a conexão entre estabelecimentos comerciais, beneficiários e entidades parceiras para a redistribuição de produtos próximos ao vencimento.
+*   **Garantir a rastreabilidade e segurança** Apoiar a realização segura e rastreável das doações, permitindo acompanhar sua disponibilização, reserva e retirada.
+*   **Fomentar o cumprimento de critérios de elegibilidade** Favorecer o atendimento aos critérios de elegibilidade definidos para o recebimento dos produtos disponibilizados.
+*   **Promover a transparência e a gestão de dados**, Disponibilizar informações consolidadas sobre as doações realizadas, apoiando o acompanhamento das ações pelos estabelecimentos participantes.
+
 
 ## Justificativa
 
