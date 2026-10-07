@@ -13,6 +13,7 @@
 ### Fluxograma PagZero - Estabelecimento
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 12, "rankSpacing": 30, "padding": 6, "useMaxWidth": true}, "themeVariables": {"fontSize": "15px"}}}%%
 flowchart TD
     classDef inicio fill:#f4a47c,stroke:#333,color:#333
     classDef tela fill:#f6d97a,stroke:#333,color:#333
@@ -23,37 +24,37 @@ flowchart TD
     T --> J1{" "}:::junc
 
     J1 --> PC{{"Possui cadastro?"}}:::tela
-    J1 --> VA["Visualizar anuncios em destaque"]:::acao
+    J1 --> VA["Visualizar anuncios<br/>em destaque"]:::acao
 
-    VA --> FA["Filtrar anuncios"]:::acao
-    VA --> AC["Adicionar produto ao carrinho"]:::acao
+    VA --> FA["Filtrar<br/>anuncios"]:::acao
+    VA --> AC["Adicionar produto<br/>ao carrinho"]:::acao
     AC --> PC
 
     PC --> J2{" "}:::junc
-    J2 -- "Não" --> FC["Fazer o cadastro no site"]:::acao
-    FC --> TA["Tutorial de acesso"]:::acao
+    J2 -- "Não" --> FC["Fazer o cadastro<br/>no site"]:::acao
+    FC --> TA["Tutorial de<br/>acesso"]:::acao
     J2 -- "Sim" --> FL["Fazer o login"]:::acao
 
     FL --> J3{" "}:::junc
-    J3 --> PCD{{"Pagina de confirmação de doação"}}:::tela
-    J3 --> VPC{{"Visualizar pagina de cadastro pra doação"}}:::tela
-    J3 --> VN["Visualiar notificação"]:::acao
+    J3 --> PCD{{"Pagina de<br/>confirmação<br/>de doação"}}:::tela
+    J3 --> VPC{{"Visualizar pagina<br/>de cadastro<br/>pra doação"}}:::tela
+    J3 --> VN["Visualiar<br/>notificação"]:::acao
     J3 --> PF{{"Perfil"}}:::tela
 
     PCD --> J4{" "}:::junc
-    J4 --> CV["Confirmação de voncher"]:::acao
-    J4 --> PR["Pré-visualizar relatório de produtos doados"]:::acao
-    PR --> GR["Gerar relatorio de doação"]:::acao
+    J4 --> CV["Confirmação<br/>de voncher"]:::acao
+    J4 --> PR["Pré-visualizar<br/>relatório de<br/>produtos doados"]:::acao
+    PR --> GR["Gerar relatorio<br/>de doação"]:::acao
     GR --> T
 
     VPC --> J5{" "}:::junc
-    J5 --> AH["Acessar o histórico de produtos cadastrados"]:::acao
-    J5 --> AP["Alterar produtos cadastrados"]:::acao
+    J5 --> AH["Acessar o histórico<br/>de produtos<br/>cadastrados"]:::acao
+    J5 --> AP["Alterar produtos<br/>cadastrados"]:::acao
 
     PF --> J6{" "}:::junc
-    J6 --> EP["Editar perfil"]:::acao
-    J6 --> SP["Sair do perfil"]:::acao
-    J6 --> EC["Excluir conta"]:::acao
+    J6 --> EP["Editar<br/>perfil"]:::acao
+    J6 --> SP["Sair do<br/>perfil"]:::acao
+    J6 --> EC["Excluir<br/>conta"]:::acao
     SP --> T
 ```
 
@@ -62,6 +63,7 @@ flowchart TD
 ### Fluxograma PagZero - Beneficiário
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 12, "rankSpacing": 30, "padding": 6, "useMaxWidth": true}, "themeVariables": {"fontSize": "15px"}}}%%
 flowchart TD
     classDef inicio fill:#f4a47c,stroke:#333,color:#333
     classDef tela fill:#f6d97a,stroke:#333,color:#333
@@ -72,34 +74,34 @@ flowchart TD
     T --> J1{" "}:::junc
 
     J1 --> PC{{"Possui cadastro?"}}:::tela
-    J1 --> VA["Visualizar anuncios em destaque"]:::acao
+    J1 --> VA["Visualizar anuncios<br/>em destaque"]:::acao
 
-    VA --> FA["Filtrar anuncios"]:::acao
-    VA --> AC["Adicionar produto ao carrinho"]:::acao
+    VA --> FA["Filtrar<br/>anuncios"]:::acao
+    VA --> AC["Adicionar produto<br/>ao carrinho"]:::acao
     AC --> PC
 
     PC --> J2{" "}:::junc
-    J2 -- "Não" --> FC["Fazer o cadastro no site"]:::acao
-    FC --> TA["Tutorial de acesso"]:::acao
+    J2 -- "Não" --> FC["Fazer o cadastro<br/>no site"]:::acao
+    FC --> TA["Tutorial de<br/>acesso"]:::acao
     J2 -- "Sim" --> FL["Fazer o login"]:::acao
 
     FL --> J3{" "}:::junc
-    J3 --> VAN{{"Visualizar anuncios"}}:::tela
-    J3 --> PP["Pesquisar produto"]:::acao
-    J3 --> VN["Visualiar notificação"]:::acao
+    J3 --> VAN{{"Visualizar<br/>anuncios"}}:::tela
+    J3 --> PP["Pesquisar<br/>produto"]:::acao
+    J3 --> VN["Visualiar<br/>notificação"]:::acao
     J3 --> PF{{"Perfil"}}:::tela
 
-    VAN --> APC1["Adicionar produto no carrinho"]:::acao
-    PP --> APC2["Adicionar produto no carrinho"]:::acao
-    APC1 --> RP["Reservar produto(s)"]:::acao
+    VAN --> APC1["Adicionar produto<br/>no carrinho"]:::acao
+    PP --> APC2["Adicionar produto<br/>no carrinho"]:::acao
+    APC1 --> RP["Reservar<br/>produto(s)"]:::acao
     APC2 --> RP
-    RP --> GV["Gerar voucher"]:::acao
+    RP --> GV["Gerar<br/>voucher"]:::acao
     GV --> T
 
     PF --> J6{" "}:::junc
-    J6 --> EP["Editar perfil"]:::acao
-    J6 --> SP["Sair do perfil"]:::acao
-    J6 --> EC["Excluir conta"]:::acao
+    J6 --> EP["Editar<br/>perfil"]:::acao
+    J6 --> SP["Sair do<br/>perfil"]:::acao
+    J6 --> EC["Excluir<br/>conta"]:::acao
     SP --> T
 ```
 
