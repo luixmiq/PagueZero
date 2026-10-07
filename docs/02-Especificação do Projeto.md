@@ -22,7 +22,7 @@
 
 | Descrição | Dores | Expectativas |
 | :--- | :--- | :--- |
-| Camila é uma trabalhadora autônoma e sustenta seu filho Pedro (4 anos). Por estar inscrita no CadÚnico (o que a torna elegível para programas sociais), ela procura alternativas para cobrir a alimentação em sua casa, pois muitas vezes o seu salário não é o suficiente. | A doação de alimentos e produtos é uma das soluções mais práticas e viáveis para o problema da Camila, porém ela tem muita dificuldade em encontrá-las de maneira rápida e confiável em sua região. | Camila quer encontrar doações mais facilmente em sua região para conseguir complementar os mantimentos necessários à sua família de forma digna e sem excesso de burocracia. |
+| Camila é uma trabalhadora autônoma e sustenta seu filho Pedro (4 anos). Por estar inscrita no CadÚnico (o que a torna elegível para programas sociais), ela procura alternativas para cobrir a alimentação em sua casa, pois muitas vezes o seu salário não é o suficiente. | Camila vê as doações de produtos como uma boa solução para trazer mais recursos para sua casa, porém ela tem muita dificuldade em encontrá-las de maneira rápida e confiável em sua região. | Camila quer encontrar doações mais facilmente em sua região para conseguir complementar os mantimentos necessários à sua família de forma digna e sem excesso de burocracia. |
 
 <br>
 
@@ -46,7 +46,7 @@
 **Necessidades:**
 1. Cadastrar produtos, validades, quantidades e regras de retirada.
 2. Acompanhar o histórico, os anúncios ativos e o impacto das doações realizadas.
-3. Validar a elegibilidade do beneficiário na retirada e ler o voucher para decremento do estoque.
+3. Validar os vouchers no momento da entrega e registrar as doações.
 4. Determinar se o produto pode ser retirado por entidade parceira e delimitar a quantidade.
 
 ### Perfil 02: Beneficiário (Pessoa Física)
@@ -96,7 +96,7 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RF-02** | A aplicação deve permitir que representantes de estabelecimentos comerciais (supermercados e drogarias) cadastrem e gerenciem os perfis de seus respectivos estabelecimentos. | Alta |
 | **RF-03** | A aplicação deve permitir que entidades parceiras (ONGs) cadastrem e gerenciem seus próprios perfis. | Alta |
 | **RF-04** | A aplicação deve permitir que o estabelecimento comercial autenticado acesse sua página de gerenciamento de forma direta após o login. | Alta |
-| **RF-05** | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando: nome do produto, quantidade (maior que zero), categoria, data de vencimento (máximo de 48 horas para o vencimento), local de retirada (extraído do endereço do estabelecimento), imagem (máximo 1, formato PNG), regra para retirada (opcional), limite por beneficiário, limite por entidade parceira e observações. | Alta |
+| **RF-05** | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando: nome do produto, quantidade (maior que zero), categoria, data de vencimento (mínimo de 48 horas para o vencimento), local de retirada (extraído do endereço do estabelecimento), imagem (máximo 1, formato PNG), regra para retirada (opcional), limite por beneficiário, limite por entidade parceira e observações. | Alta |
 | **RF-06** | A aplicação deve permitir que o usuário (beneficiário ou entidade parceira) visualize os detalhes de um anúncio de doação, incluindo: produto, quantidade, validade, documento exigido, endereço, contato, avaliação do estabelecimento e a opção de realizar a reserva. | Alta |
 | **RF-07** | A aplicação deve permitir que o usuário (beneficiário ou entidade parceira) acesse a página do estabelecimento comercial a partir de um anúncio. | Alta |
 | **RF-08** | A aplicação deve permitir que o usuário (beneficiário ou entidade parceira) reúna os itens selecionados para reserva adicionando-os ao carrinho. | Alta |
@@ -108,14 +108,13 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RF-14** | A aplicação deve enviar notificações aos usuários sobre eventos relevantes, como: criação, expiração ou invalidação de vouchers; cadastro de novos produtos por estabelecimentos comerciais; e alertas de segurança de conta (como alteração de senha). | Alta |
 | **RF-15** | A aplicação deve disponibilizar a página do estabelecimento comercial contendo: imagem de identificação (logo/fachada), informações de contato, endereço, horário de funcionamento e catálogo de produtos ativos. | Alta |
 | **RF-16** | A aplicação deve permitir que os usuários (beneficiários e entidades parceiras) filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e documento exigido. | Alta |
-| **RF-17** | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
-| **RF-18** | A aplicação deve permitir que usuários (beneficiários e entidades parceiras) avaliem o estabelecimento comercial, APÓS a confirmação da retirada física, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. | Média |
-| **RF-19** | A aplicação deve permitir que o estabelecimento comercial gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. | Média |
-| **RF-20** | A aplicação deve permitir que o estabelecimento comercial consulte o histórico de anúncios, filtrando-os pela situação: ativos, doados ou vencidos. | Média |
-| **RF-21** | A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. | Baixa |
-| **RF-22** | A aplicação deve destacar anúncios com validade igual ou inferior a três dias, informando o prazo restante para o vencimento. | Baixa |
-| **RF-23** | A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). | Baixa |
-| **RF-24** | A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro. | Baixa |
+| **RF-17** | A aplicação deve exibir as informações do anúncio (incluindo as informações de retirada) para o estabelecimento durante o resgate do voucher. | Média |
+| **RF-18** | A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. | Média |
+| **RF-19** | A aplicação deve permitir que usuários (beneficiários e entidades parceiras) avaliem o estabelecimento comercial, APÓS a confirmação da retirada física, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. | Média |
+| **RF-20** | A aplicação deve permitir que o estabelecimento comercial gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. | Média |
+| **RF-21** | A aplicação deve permitir que o estabelecimento comercial consulte o histórico de anúncios, filtrando-os pela situação: ativos, doados ou vencidos. | Média |
+| **RF-22** | A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. | Baixa |
+| **RF-23** | A aplicação deve destacar anúncios com validade igual ou inferior a três dias, informando o prazo restante para o vencimento. | Baixa |
 
 ---
 
@@ -129,6 +128,8 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RNF-04** | A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do usuário no momento da avaliação perante o estabelecimento comercial. | Segurança | Alta |
 | **RNF-05** | A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. | Banco de Dados | Alta |
 | **RNF-06** | A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. | Usabilidade | Média |
+| **RNF-07** | A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). | Média |
+| **RNF-08** | A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro. | Baixa |
 
 ---
 
