@@ -8,6 +8,103 @@
 
 <img width="1587" height="2245" alt="Fluxograma Pague Zero - Estabelecimento Comercial" src="https://github.com/user-attachments/assets/aefa35b2-e474-469f-b0b7-115a3c03376d" />
 
+---
+
+### Fluxograma PagZero - Estabelecimento
+
+```mermaid
+flowchart TD
+    classDef inicio fill:#f4a47c,stroke:#333,color:#333
+    classDef tela fill:#f6d97a,stroke:#333,color:#333
+    classDef acao fill:#a6d8f5,stroke:#333,color:#333
+    classDef junc fill:#e0a3bd,stroke:#333,color:#333
+
+    S((" ")):::inicio --> T{{"Tela inicial"}}:::tela
+    T --> J1{" "}:::junc
+
+    J1 --> PC{{"Possui cadastro?"}}:::tela
+    J1 --> VA["Visualizar anuncios em destaque"]:::acao
+
+    VA --> FA["Filtrar anuncios"]:::acao
+    VA --> AC["Adicionar produto ao carrinho"]:::acao
+    AC --> PC
+
+    PC --> J2{" "}:::junc
+    J2 -- "Não" --> FC["Fazer o cadastro no site"]:::acao
+    FC --> TA["Tutorial de acesso"]:::acao
+    J2 -- "Sim" --> FL["Fazer o login"]:::acao
+
+    FL --> J3{" "}:::junc
+    J3 --> PCD{{"Pagina de confirmação de doação"}}:::tela
+    J3 --> VPC{{"Visualizar pagina de cadastro pra doação"}}:::tela
+    J3 --> VN["Visualiar notificação"]:::acao
+    J3 --> PF{{"Perfil"}}:::tela
+
+    PCD --> J4{" "}:::junc
+    J4 --> CV["Confirmação de voncher"]:::acao
+    J4 --> PR["Pré-visualizar relatório de produtos doados"]:::acao
+    PR --> GR["Gerar relatorio de doação"]:::acao
+    GR --> T
+
+    VPC --> J5{" "}:::junc
+    J5 --> AH["Acessar o histórico de produtos cadastrados"]:::acao
+    J5 --> AP["Alterar produtos cadastrados"]:::acao
+
+    PF --> J6{" "}:::junc
+    J6 --> EP["Editar perfil"]:::acao
+    J6 --> SP["Sair do perfil"]:::acao
+    J6 --> EC["Excluir conta"]:::acao
+    SP --> T
+```
+
+---
+
+### Fluxograma PagZero - Beneficiário
+
+```mermaid
+flowchart TD
+    classDef inicio fill:#f4a47c,stroke:#333,color:#333
+    classDef tela fill:#f6d97a,stroke:#333,color:#333
+    classDef acao fill:#a6d8f5,stroke:#333,color:#333
+    classDef junc fill:#e0a3bd,stroke:#333,color:#333
+
+    S((" ")):::inicio --> T{{"Tela inicial"}}:::tela
+    T --> J1{" "}:::junc
+
+    J1 --> PC{{"Possui cadastro?"}}:::tela
+    J1 --> VA["Visualizar anuncios em destaque"]:::acao
+
+    VA --> FA["Filtrar anuncios"]:::acao
+    VA --> AC["Adicionar produto ao carrinho"]:::acao
+    AC --> PC
+
+    PC --> J2{" "}:::junc
+    J2 -- "Não" --> FC["Fazer o cadastro no site"]:::acao
+    FC --> TA["Tutorial de acesso"]:::acao
+    J2 -- "Sim" --> FL["Fazer o login"]:::acao
+
+    FL --> J3{" "}:::junc
+    J3 --> VAN{{"Visualizar anuncios"}}:::tela
+    J3 --> PP["Pesquisar produto"]:::acao
+    J3 --> VN["Visualiar notificação"]:::acao
+    J3 --> PF{{"Perfil"}}:::tela
+
+    VAN --> APC1["Adicionar produto no carrinho"]:::acao
+    PP --> APC2["Adicionar produto no carrinho"]:::acao
+    APC1 --> RP["Reservar produto(s)"]:::acao
+    APC2 --> RP
+    RP --> GV["Gerar voucher"]:::acao
+    GV --> T
+
+    PF --> J6{" "}:::junc
+    J6 --> EP["Editar perfil"]:::acao
+    J6 --> SP["Sair do perfil"]:::acao
+    J6 --> EC["Excluir conta"]:::acao
+    SP --> T
+```
+
+---
+
 ## Wireframes
 
 ![Capa do Projeto de Interface](img/capa%20projeto%20interface.gif)
