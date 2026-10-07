@@ -36,7 +36,7 @@ namespace PagueZero.Web.Migrations
 
                     b.HasKey("Chave");
 
-                    b.ToTable("Registros");
+                    
                 });
 #pragma warning restore 612, 618
         }

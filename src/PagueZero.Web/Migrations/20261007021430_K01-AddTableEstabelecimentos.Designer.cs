@@ -12,8 +12,8 @@ using PagueZero.Web.Data;
 namespace PagueZero.Web.Migrations
 {
     [DbContext(typeof(DashboardDbContext))]
-    [Migration("20261006234110_K01-AddTableEstabelecimento")]
-    partial class K01AddTableEstabelecimento
+    [Migration("20261007021430_K01-AddTableEstabelecimentos")]
+    partial class K01AddTableEstabelecimentos
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
