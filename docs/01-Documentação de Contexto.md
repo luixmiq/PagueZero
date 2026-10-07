@@ -4,7 +4,7 @@
 
 O desperdício de produtos ainda adequados ao consumo é um desafio crítico ao longo da cadeia de abastecimento global e nacional<sup>1</sup>. Dados do Pacto Contra a Fome indicam que milhões de toneladas de alimentos são perdidas anualmente no Brasil em diversas etapas do ciclo produtivo e comercial<sup>2</sup>. Embora já existam iniciativas essenciais, como bancos de alimentos e instituições solidárias, há uma oportunidade valiosa de utilizar a tecnologia para facilitar e ampliar a conexão direta entre estabelecimentos comerciais e a população.
 
-Diante disso, este projeto propõe o **Pague Zero**, uma plataforma digital de redistribuição solidária. O **foco primordial da plataforma é a redução do desperdício** no varejo (supermercados e drogarias)<sup>3</sup>, gerando, como consequência direta, a assistência social. A solução visa criar um canal ágil para que produtos próximos ao vencimento, que perderam valor comercial mas mantêm sua segurança e qualidade, cheguem rapidamente a beneficiários elegíveis e entidades parceiras.
+Diante disso, este projeto propõe o **Pague Zero**, uma plataforma digital de redistribuição solidária. O **foco primordial da plataforma é contribuir para a redução do desperdício** no varejo (supermercados e drogarias)<sup>3</sup>, gerando, como consequência direta, a assistência social. A solução visa criar um canal ágil para que produtos próximos ao vencimento, que perderam valor comercial mas mantêm sua segurança e qualidade, cheguem rapidamente a beneficiários elegíveis e entidades parceiras.
 
 ## Problema
 
