@@ -33,7 +33,7 @@ Soluções tradicionais, como os bancos de alimentos, realizam um trabalho indis
 A plataforma oferece benefícios claros para todos os atores:
 1. **Para os estabelecimentos comerciais:** Redução de custos operacionais com descarte e destinação de resíduos, além do fortalecimento da responsabilidade social corporativa de forma rastreável.
 2. **Para os beneficiários de alimentos:** Acesso facilitado, digno e rápido a produtos essenciais em sua própria região.
-3. **Beneficiarios de medicamentos :** Alinhada às normas da Anvisa, exigindo controle rigoroso de elegibilidade, supervisão e retenção de receita médica quando aplicável.
+3. **Beneficiarios de medicamentos :** Alinhada às normas da Anvisa, o usuário poderá receber um medicamento, no entanto o mesmo estará sujeito as restrições e controle rigoroso de elegibilidade, supervisão e retenção de receita médica quando aplicável.
 
 A aplicação vai além de um simples classificado digital, assumindo responsabilidades sistêmicas sobre limites de volume, controle de validade em tempo real e verificação de elegibilidade, respeitando a legislação vigente para cada categoria de produto.
 
