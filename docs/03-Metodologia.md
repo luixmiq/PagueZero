@@ -1,7 +1,7 @@
 # Metodologia
 
 
-A metodologia adotada neste projeto baseia-se em princípios ágeis, focando em entregas contínuas e na organização estruturada das tarefas. Utilizamos práticas de gestão à vista através de quadros Kanban e controle de versão rigoroso para o desenvolvimento colaborativo. O ambiente de trabalho é totalmente remoto e integrado por meio de plataformas digitais de comunicação, versionamento de código e prototipagem.
+A metodologia adotada neste projeto baseia-se em princípios ágeis, focando em entregas contínuas e na organização estruturada das tarefas. Utilizamos práticas de gestão à vista através de quadros Kanban, Google Documentos, controle de versão rigoroso para o desenvolvimento colaborativo e tags no Visual Studio para a marcação de ponto de retorno do código. O ambiente de trabalho é totalmente remoto via Teams e integrado por meio de plataformas digitais de comunicação, versionamento de código e prototipagem.
 
 ## Controle de Versão
 
@@ -12,32 +12,24 @@ foi utilizado para hospedagem do repositório.
 O projeto segue a seguinte convenção para o nome de branches:
 
 - `main`: versão testada e validada do software.
-- `dev(nome)`: cada developer tem sua branch individual para trabalhar na aplicação.
-
-Quanto à gerência de issues, o projeto adota a seguinte convenção para
-etiquetas:
-
-- `documentation`: melhorias ou acréscimos à documentação
-- `feature`: uma nova funcionalidade precisa ser introduzida
-- `bug`: uma funcionalidade encontra-se com problemas
+- `dev(nome)`: cada desenvolvedor tem sua branch individual para trabalhar na aplicação.
 
 **Configuração e Fluxo de Trabalho (Workflow):**
-A configuração do projeto no GitHub foi realizada a partir da criação de um repositório central. O fluxo de trabalho colaborativo baseia-se em ramificações (*branches*). Toda nova funcionalidade, correção ou documentação é iniciada a partir da branch `dev`do membro responsável. Os *commits* seguem um padrão descritivo para facilitar o rastreio das alterações (ex: "Fix typos and enhance clarity in project documentation").
-
-O processo de *merge* (integração) para a branch `main` ocorre apenas após a validação do grupo (Code Review informal e verificação dos requisitos). A gerência de *issues* é feita diretamente no painel do GitHub, onde cada tarefa é etiquetada conforme a convenção acima e atribuída ao membro responsável, refletindo imediatamente no quadro de acompanhamento do projeto.
+A configuração do projeto no GitHub foi realizada a partir da criação de um repositório central. O fluxo de trabalho colaborativo baseia-se em ramificações (*branches*). Toda nova funcionalidade, correção ou documentação é iniciada a partir da branch `dev`do membro responsável. Os *commits* seguem um padrão descritivo para facilitar o rastreio das alterações (ex: "Adicionamento de botões").
+O processo de *merge* (integração) para a branch `main` ocorre apenas após a validação do grupo (Code Review informal e verificação dos requisitos). 
 
 ## Gerenciamento de Projeto
 
 ### Divisão de Papéis
 
-A equipe está organizada de forma multidisciplinar, dividindo as responsabilidades para cobrir todas as frentes (Documentação, Design, Dados e Front-end). A divisão de papéis é a seguinte:
+A equipe está organizada de forma multidisciplinar, dividindo as responsabilidades para cobrir todas as frentes (Documentação, Design, Dados, Front-end e Back-end). A divisão de papéis é a seguinte:
 
-* **Emily Alves Costa:** Reformulação da Introdução / Referências Bibliográficas / Co-desenvolvimento do Diagrama do Sistema.
-* **Gustavo Henrique Carvalho Ferreira:** Documentação da ideia da aplicação e do README / Documentação dos Requisitos Funcionais e Não Funcionais / Designer de Interface (UI/UX) / Protótipo Figma e WireFrames / Diagrama de Banco de Dados / Gestão do Repositório.
-* **Kaique Gabriel da Silva Paiva:** Definição do Escopo da Plataforma (Inclusão de ONGs) / Documentação de Requisitos Não Funcionais.
-* **Kaique Silveira Sampaio:** Histórias de Usuário (User Stories) / Casos de Uso / Co-desenvolvimento do Diagrama do Sistema.
-* **Kauan de Sousa Vilaça:** Documentação de Requisitos Não Funcionais / Revisão e elaboração do Diagrama do Sistema.
-* **Luiz Miguel de Lira Sá:** Criação de Personas / Histórias de Usuário (User Stories) / Casos de Uso / Atualização e versionamento da Documentação no GitHub.
+* **Emily Alves Costa:** 
+* **Gustavo Henrique Carvalho Ferreira:** 
+* **Kaique Gabriel da Silva Paiva:** 
+* **Kaique Silveira Sampaio:**
+* **Kauan de Sousa Vilaça:** CRUD de estabelecimento
+* **Luiz Miguel de Lira Sá:**
 
 *(Nota: Como a metodologia ágil promove colaboração, todos os membros também atuam de forma cruzada em discussões gerais de codificação e escrita da documentação de contexto).*
 
@@ -57,17 +49,14 @@ A equipe realiza reuniões de alinhamento periodicamente para discutir o progres
 
 ### Ferramentas
 
-As ferramentas empregadas no projeto são:
-
-- Editor de código.
-- Ferramentas de comunicação.
-- Ferramentas de desenho de tela (*wireframing*).
-
-O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essas ferramentas por melhor captar as necessidades da nossa solução.
-
 **Relação de ferramentas utilizadas:**
-* **Editor de Código - Visual Studio Code (VS Code):** Escolhido por sua leveza, vasta biblioteca de extensões (como o *Live Server*, fundamental para emular o ambiente de testes do `localStorage` sem backend próprio) e forte integração nativa com o Git/GitHub.
-* **Ferramentas de Comunicação - Discord e WhatsApp:** Utilizados para reuniões de alinhamento por áudio/vídeo, compartilhamento de tela para *pair programming* e decisões rápidas no dia a dia.
+* **Editor de Código - Microsoft Visual Studio:** Escolhido por possuir as dependências necessárias para implementação do padrão MVC e a impedância dos dados utilizando o entity framework core (ORM)
+* **Ferramentas de Comunicação - Teams e WhatsApp:** Utilizados para reuniões de alinhamento por áudio/vídeo, compartilhamento de tela para *pair programming* e decisões rápidas no dia a dia.
 * **Desenho de Tela e Prototipagem - Figma:** Utilizado por permitir trabalho colaborativo simultâneo e em nuvem. Foi essencial para a construção do protótipo interativo de alta fidelidade.
 * **Diagramação e Arquitetura - Lucidchart / Draw.io:** Escolhidos pela facilidade técnica na elaboração dos Diagramas de Fluxo, Diagrama de Classes UML e Modelo Entidade-Relacionamento (MER).
 * **Gestão do Projeto - GitHub Projects:** Utilizado para concentrar o código (repositório) e a gestão das tarefas (Issues e Quadro Kanban) em uma única plataforma unificada, garantindo a rastreabilidade das entregas.
+* **Banco de dados SQL Server:** Para definição e visualização das tabelas foi utilizado o SGBD do SQL Server Management Studio.
+* **Serviço de hospedagem do Banco de dados em nuvem:**
+* **Serviço de hospedagem da Aplicação Web:**
+
+
