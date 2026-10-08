@@ -250,53 +250,57 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais.
 * **[RNF-06]**: A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro.
 
+### 15. Guia da aplicação
+<img width="7680" height="3532" alt="Guia" src="https://github.com/user-attachments/assets/b0820a19-c1f8-4491-927a-b37dfdc9c5d8" />
 
-### 15. Painel de Relatório do Estabelecimento Comercial
+* **[RF-23]**: A aplicação deve ter uma tela para que o usuário repita o tour inicial.
+
+### 16. Painel de Relatório do Estabelecimento Comercial
 <img width="7680" height="3532" alt="relatorio" src="https://github.com/user-attachments/assets/be11e00b-67f4-4e45-9bd5-134a8365d4c6" />
 
-**Figura 15:** Relatorios das ações na conta e das doações
+**Figura 16:** Relatorios das ações na conta e das doações
 * **[RF-19]**: Gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos.
 * **[RF-20]**: Exibição de uma lista interativa contendo o histórico de anúncios da loja, com filtros por situação (ativos, doados e vencidos).
 
 
-### 16. Cadastro de Produtos e Histórico
+### 17. Cadastro de Produtos e Histórico
 <img width="7680" height="3532" alt="cadastrar anuncio" src="https://github.com/user-attachments/assets/23fc1874-80a6-4213-a5e1-e9ae565ed7f3" />
 
-**Figura 16:** Ferramentas de criação de anúncios e gestão de histórico.
+**Figura 17:** Ferramentas de criação de anúncios e gestão de histórico.
 * **[RF-05]**: Formulário para criação e gerenciamento de anúncios de doação contendo campos obrigatórios (produto, quantidade, categoria, validade em até 48h, local de retirada, upload de imagem PNG e limites por perfil).
 * **[RF-17]**: Reutilizar dados de anúncios anteriores por meio de um histórico para criar novos anúncios.
 * **[RF-20]**: Exibição de uma lista interativa contendo o histórico de anúncios da loja, com filtros por situação (ativos, doados e vencidos).
 * **[RNF-02]**: Adaptação de tabelas e formulários para garantir preenchimento ergonômico em dispositivos móveis.
 
 
-### 17. Confirmação de Doação e Relatórios
+### 18. Confirmação de Doação e Relatórios
 <img width="7680" height="3532" alt="doar" src="https://github.com/user-attachments/assets/c944978d-5b10-46ce-8030-978ec8393d47" />
 
-**Figura 17:** Interface para validação de vouchers e geração de relatórios.
+**Figura 18:** Interface para validação de vouchers e geração de relatórios.
 * **[RF-11]**: Funcionalidade de validação do voucher apresentado pelo beneficiário ou entidade parceira para confirmar a retirada física.
 * **[RF-12]**: Atualização imediata do estoque após a confirmação da retirada.
 * **[RF-19]**: Componente para seleção de período e geração de relatórios contendo anúncios cadastrados, doações efetivadas e produtos vencidos.
 * **[RNF-02]**: Layout simplificado para garantir agilidade na conferência de balcão.
 
 
-### 18. Perfil Público do Estabelecimento e Reputação
+### 19. Perfil Público do Estabelecimento e Reputação
 ![Figura 13: Perfil Público do Estabelecimento](img/perfil%20publico%20estabelecimento.png)
 
-**Figura 18:** Exibição da nota de avaliação do local.
+**Figura 19:** Exibição da nota de avaliação do local.
 * **[RF-18]**: Exibição da nota média acumulada de avaliações (escala de 1 a 5 estrelas) recebidas pelo estabelecimento comercial após as retiradas.
 * **[RNF-02]**: Distribuição harmoniosa dos elementos visuais evitando truncamento de textos longos em telas menores.
 
-### 19. Tour Interativo (Onboarding)
+### 20. Tour Interativo (Onboarding)
 ![Figura 14: Tour Interativo](img/tutorial.png)
 
-**Figura 19:** Guia de orientação inicial.
+**Figura 20:** Guia de orientação inicial.
 * **[RF-21]**: Camada de tour inicial de orientação disponibilizada para guiar os usuários recém-cadastrados pelas funções centrais da aplicação.
 * **[RNF-02]**: Posicionamento inteligente das caixas explicativas para garantir que permaneçam visíveis em qualquer resolução.
 
-### 20. Sistema de Feedbacks Visuais
+### 21. Sistema de Feedbacks Visuais
 ![Figura 15: Sistema de Feedbacks Visuais](img/feedbacks1.png)
 ![Figura 15.1: Variações de Feedbacks](img/Feedbacks2.png)
 
-**Figura 20:** Notificações de sistema e indicadores de estado.
+**Figura 21:** Notificações de sistema e indicadores de estado.
 * **[RF-23]**: Apresentação de mensagens e alertas visuais/textuais para notificar o usuário sobre os estados de erro, sucesso, carregamento, expiração e indisponibilidade das operações.
 * **[RNF-02]**: Posicionamento responsivo dos avisos para não interromper a navegação principal do usuário.
