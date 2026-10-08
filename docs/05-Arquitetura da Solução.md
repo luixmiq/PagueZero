@@ -260,7 +260,7 @@ erDiagram
         int id_estabelecimento FK
     }
 
-    VOUCHER {
+    CODIGO DO CARRINHO {
         int id_produto PK, FK
         int id_cliente PK, FK
         int codigo
