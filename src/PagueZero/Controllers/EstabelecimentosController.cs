@@ -94,23 +94,7 @@ namespace PagueZero.Controllers
             {
                 try
                 {
-                    // Busca o registo original no banco (AsNoTracking evita conflitos com o Update)
-                    var estabelecimentoExistente = await _context.Estabelecimentos.AsNoTracking().FirstOrDefaultAsync(e => e.Id == id);
-                    if (estabelecimentoExistente == null)
-                    {
-                        return NotFound();
-                    }
-
-                    // Se a senha veio vazia do formulário, mantém a senha antiga
-                    if (string.IsNullOrEmpty(estabelecimento.Senha))
-                    {
-                        estabelecimento.Senha = estabelecimentoExistente.Senha;
-                    }
-                    else // Se digitou uma senha nova, encripta antes de salvar
-                    {
-                        estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
-                    }
-
+                    estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
                     _context.Update(estabelecimento);
                     await _context.SaveChangesAsync();
                 }
