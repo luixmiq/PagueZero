@@ -912,8 +912,6 @@ flowchart TB
 
 **Grade de anúncios:** até **4 colunas** (cada card com no mínimo 220 px), reduzindo para 3 e 2 conforme a tela estreita, **nunca menos de 2 colunas** (os cards "encolhem" em vez de quebrar). O espaço entre cards é de 12 px. A página de loja do estabelecimento usa sempre 2 colunas. O carrossel de destaques rola na horizontal, com encaixe suave e setas que só aparecem quando ainda há para onde rolar.
 
-<img width="1000" height="100" alt="imagem de botoes" src="https://github.com/user-attachments/assets/ae1e719e-93e3-4d47-96d2-953606fb753b" />
-
 <p align="center">
   <img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Template padrão em smartphone, orientação retrato" width="260" />
   <img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Template padrão em tablet, orientação paisagem" width="420" />
@@ -955,7 +953,8 @@ Todos os componentes seguem os mesmos tokens: cantos arredondados, cores com fun
 
 <!-- COLE_AQUI: captura dos componentes (botões, filtros, tarjas, voucher, campos, caixas) -->
 <p align="center">
-  <img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Componentes padrão: botões, filtros, tarjas, voucher, campos e caixas de mensagem" width="700" />
+  <img width="1000" height="100" alt="imagem de botoes" src="https://github.com/user-attachments/assets/ae1e719e-93e3-4d47-96d2-953606fb753b" />
+
 </p>
 
 ---
