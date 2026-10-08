@@ -87,7 +87,7 @@ classDiagram
         +AlterarQuantidade() void
 }
 
-    class Voucher {
+    class Código do Carrinho {
         -codigo : int
         -quantidade : int
         -criadoEm : DateTime 
@@ -180,7 +180,7 @@ erDiagram
         int regraRetirada
     }
 
-    VOUCHER {
+    CODIGO DO CARRINHO {
         int codigo
         int quantidade
         date criadoEm
@@ -208,7 +208,6 @@ erDiagram
     ESTABELECIMENTO ||--o{ PRODUTO : anuncia
     ITEM_CARRINHO }o--|| PRODUTO : referência
     CLIENTE ||--o{ ITEM_CARRINHO : possui
-    PRODUTO ||--o{ VOUCHER : referência
     CLIENTE }o--|| VOUCHER : possui
     CLIENTE ||--o{ NOTIFICACAO : recebe
     ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
