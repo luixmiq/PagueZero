@@ -1,13 +1,13 @@
 # Plano de Testes de Software
 
-Este documento detalha o plano de execução passo a passo para a validação sistêmica da aplicação. O objetivo principal é atestar o correto funcionamento das regras de negócio e garantir a integridade dos fluxos cruzados entre os diferentes tipos de usuários (Estabelecimentos, Clientes e ONGs).
+Este documento detalha o plano de execução passo a passo para a validação sistêmica da aplicação. O objetivo principal é atestar o correto funcionamento das regras de negócio e garantir a integridade dos fluxos cruzados entre os diferentes tipos de usuários (Estabelecimentos e Beneficiarios).
 
 ---
 
 
 # Plano de Testes de Software
 
-Este documento detalha o plano de execução passo a passo para a validação sistêmica da aplicação. O objetivo principal é atestar o correto funcionamento das regras de negócio e garantir a integridade dos fluxos cruzados entre os diferentes tipos de usuários (Estabelecimentos, Clientes e ONGs).
+Este documento detalha o plano de execução passo a passo para a validação sistêmica da aplicação. O objetivo principal é atestar o correto funcionamento das regras de negócio e garantir a integridade dos fluxos cruzados entre os diferentes tipos de usuários (Estabelecimentos e Beneficiarios).
 
 ---
 
