@@ -987,12 +987,12 @@ Validação do voucher na retirada, sem acesso a dados pessoais do beneficiário
 ### Notificações
 Lista e pop-up de notificações.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela de notificações" width="700" /></p>
+<img width="5517" height="3612" alt="Notificação" src="https://github.com/user-attachments/assets/48a525d8-9275-4927-a202-56c6a72956eb" />
 
 ### Conta
 Visualização, edição e exclusão da conta.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela de conta" width="700" /></p>
+<img width="5517" height="3612" alt="Conta" src="https://github.com/user-attachments/assets/9eda9933-bd58-460b-8e34-856e7f57c86a" />
 
 ### Painel do estabelecimento e gerência de produtos
 Cadastro de produtos, quantidades, validade e relatórios.
