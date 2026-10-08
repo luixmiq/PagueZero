@@ -974,15 +974,15 @@ Detalhe do produto, perfil público e loja do estabelecimento.
 
 <img width="5517" height="3612" alt="Anúncio e loja do estabelecimento (1)" src="https://github.com/user-attachments/assets/bf99dce1-2b9d-427d-895b-c179b1d9cb93" />
 
-### Reservas, voucher e histórico
-Carrinho de reservas, voucher em azul e histórico.
+### Reservas, voucher e lista de carrinho
+Carrinho de reservas, voucher e histórico.
 
-<img width="5517" height="3612" alt="Reservas, voucher e histórico (1)" src="https://github.com/user-attachments/assets/de4b3b6e-c0a7-431a-81b3-0ceec2ed441b" />
+<img width="1839" height="1204" alt="Group 20" src="https://github.com/user-attachments/assets/69efdf7f-a052-4aa6-9fe2-1873acfc2898" />
 
 ### Doar (retirada)
 Validação do voucher na retirada, sem acesso a dados pessoais do beneficiário.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Tela Doar" width="700" /></p>
+<img width="5517" height="3612" alt="Doar (retirada) (2)" src="https://github.com/user-attachments/assets/f40e719e-e117-4225-86fd-71e9f3fe2287" />
 
 ### Notificações
 Lista e pop-up de notificações.
