@@ -36,7 +36,7 @@ namespace PagueZero.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("CNPJ")
+                    b.Property<string>("CNPJ")
                         .HasColumnType("int");
 
                     b.Property<int>("Cep")

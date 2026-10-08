@@ -18,7 +18,7 @@ namespace PagueZero.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Perfil = table.Column<int>(type: "int", nullable: true),
                     NomeEstabelecimento = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CNPJ = table.Column<int>(type: "int", nullable: false),
+                    CNPJ = table.Column<string>(type: "int", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Cep = table.Column<int>(type: "int", nullable: false),
                     Numero = table.Column<int>(type: "int", nullable: false),
