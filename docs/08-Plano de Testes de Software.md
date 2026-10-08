@@ -33,14 +33,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - Clicar em Criar Conta (quando em modo retrato)<br>- Selecionar Pessoa Física<br>- Não Preencher CPF<br>- Confirmar |
 | Critério de Êxito | - A aplicação deve informar para digitar os dados. |
 
-🔴 | Caso de Teste | CT-04 - Fazer login com dados corretos como Cliente PF |
+| 🔴Caso de Teste | CT-04 - Fazer login com dados corretos como Cliente PF |
 | :--- | :--- |
 | Requisito Associado | RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
 | Objetivo do Teste | Verificar: Fazer login com dados corretos como Cliente PF |
 | Passos | - **Pré-condição:** Conta cadastrada<br>- Clicar em Login (quando em modo retrato)<br>- Preencher com dados corretos<br>- Confirmar |
 | Critério de Êxito | - A aplicação deve efetuar o login com sucesso. |
 
-🔴 | Caso de Teste | CT-05 - Fazer login com dados incorretos como Cliente PF |
+| 🔴Caso de Teste | CT-05 - Fazer login com dados incorretos como Cliente PF |
 | :--- | :--- |
 | Requisito Associado | RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
 | Objetivo do Teste | Verificar: Fazer login com dados incorretos como Cliente PF |
@@ -89,14 +89,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - Clicar em Criar Conta (quando em modo retrato)<br>- Selecionar Estabelecimento<br>- Confirmar |
 | Critério de Êxito | - A aplicação deve informar para digitar os dados. |
 
-🔴| Caso de Teste | CT-12 - Fazer login com dados corretos como Administrador |
+|🔴 Caso de Teste | CT-12 - Fazer login com dados corretos como Administrador |
 | :--- | :--- |
 | Requisito Associado | RF-02 - A aplicação deve permitir que representantes de estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis. |
 | Objetivo do Teste | Verificar: Fazer login com dados corretos como Administrador |
 | Passos | - **Pré-condição:** Conta cadastrada<br>- Clicar em Login (quando em modo retrato)<br>- Preencher com dados corretos<br>- Confirmar |
 | Critério de Êxito | - A aplicação deve efetuar o login com sucesso. |
 
-🔴| Caso de Teste | CT-13 - Fazer login com dados incorretos como Administrador |
+| 🔴 Caso de Teste | CT-13 - Fazer login com dados incorretos como Administrador |
 | :--- | :--- |
 | Requisito Associado | RF-02 - A aplicação deve permitir que representantes de estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis. |
 | Objetivo do Teste | Verificar: Fazer login com dados incorretos como Administrador |
@@ -377,7 +377,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Beneficiário com itens no carrinho e retirada ainda não confirmada<br>- Procurar a opção de avaliar o estabelecimento |
 | Critério de Êxito | - O sistema não permite a avaliação antes da confirmação da retirada. |
     
-🔴 | Caso de Teste | CT-62 - Estabelecimento visualiza a avaliação do seu estabelecimento |
+|🔴 Caso de Teste | CT-62 - Estabelecimento visualiza a avaliação do seu estabelecimento |
 | :--- | :--- |
 | Requisito Associado | RF-17 - A aplicação deve ter uma tela para que o estabelecimento visualize a avaliação do seu estabelecimento. |
 | Objetivo do Teste | Verificar: Estabelecimento visualiza a avaliação do seu estabelecimento |
@@ -601,5 +601,3 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Estabelecimento logado com doações e produtos<br>-Acessar a aba "insigths"<br>-Clicar em "Exportar" <br>-Abrir a pasta 'Downloads' do dispositivo <br>-Verificar a extensão do arquivo e abri-lo em um leitor de PDF |
 | Critério de Êxito | - O arquivo baixado tem extensão .pdf e abre normalmente em um leitor de PDF. |
 
-
-- Os textos e elementos apresentam contraste adequado no tema escuro.<br>- As informações permanecem legíveis em todas as telas. |
