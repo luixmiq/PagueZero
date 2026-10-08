@@ -979,11 +979,6 @@ Carrinho de reservas, voucher e histórico.
 
 <img width="1839" height="1204" alt="Group 20" src="https://github.com/user-attachments/assets/69efdf7f-a052-4aa6-9fe2-1873acfc2898" />
 
-### Doar (retirada)
-Validação do voucher na retirada, sem acesso a dados pessoais do beneficiário.
-
-<img width="5517" height="3612" alt="Doar (retirada) (2)" src="https://github.com/user-attachments/assets/f40e719e-e117-4225-86fd-71e9f3fe2287" />
-
 ### Notificações
 Lista e pop-up de notificações.
 
@@ -994,15 +989,20 @@ Visualização, edição e exclusão da conta.
 
 <img width="5517" height="3612" alt="Conta" src="https://github.com/user-attachments/assets/9eda9933-bd58-460b-8e34-856e7f57c86a" />
 
+### Doar (retirada)
+Validação do voucher na retirada, sem acesso a dados pessoais do beneficiário.
+
+<img width="5517" height="3612" alt="Doar (retirada) (2)" src="https://github.com/user-attachments/assets/f40e719e-e117-4225-86fd-71e9f3fe2287" />
+
 ### Painel do estabelecimento e gerência de produtos
 Cadastro de produtos, quantidades, validade e relatórios.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Painel do estabelecimento" width="700" /></p>
+<img width="5517" height="3612" alt="Painel do estabelecimento" src="https://github.com/user-attachments/assets/0b067efe-35bd-46d3-9a92-caa72fd670bb" />
 
 ### Dashboard do estabelecimento (página pública e editor)
-Página do estabelecimento e editor com cor de destaque personalizável, modo escuro e vidro.
+Página do estabelecimento e editor com cor de destaque personalizáve.
 
-<p align="center"><img src="COLE_AQUI_O_LINK_DA_IMAGEM" alt="Dashboard do estabelecimento" width="700" /></p>
+<img width="5517" height="3612" alt="Dashboard do estabelecimento" src="https://github.com/user-attachments/assets/5261ecf9-f444-4fb2-8f7e-376f4f95138b" />
 
 ---
 
