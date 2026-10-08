@@ -86,8 +86,7 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RF-04** | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando: nome do produto, quantidade (maior que zero), categoria, data de vencimento (mínimo de 24 horas para o vencimento), local de retirada (extraído do endereço do estabelecimento), imagem (máximo 1, formato PNG), regra para retirada (opcional), limite por beneficiário e observações. | Alta |
 | **RF-05** | A aplicação deve permitir que o beneficiário visualize os detalhes de um anúncio de doação, incluindo: produto, quantidade, validade, regra de retirada, endereço, contato e avaliação do estabelecimento. | Alta |
 | **RF-06** | A aplicação deve permitir que o beneficiário acesse a página do estabelecimento comercial a partir de um anúncio. | Alta |
-| **RF-07** | A aplicação deve permitir que o beneficiário reúna os itens selecionados e adicionando-os ao carrinho. | Alta |
-| **RF-07** | A aplicação deve permitir que o beneficiário reúna os itens selecionados e remova-os do carrinho. | Alta |
+| **RF-07** | A aplicação deve permitir que o beneficiário reúna os itens selecionados, adicionando-os ou remova-os do carrinho. | Alta |
 | **RF-08** | A aplicação deve gerar um código individual do carrinho para cada usuário.| Alta |
 | **RF-09** | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. | Alta |
 | **RF-10** | A aplicação deve atualizar a quantidade disponível do anúncio após a retirada do produto. | Alta |
@@ -120,6 +119,8 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RNF-06** | A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. | Usabilidade | Média |
 | **RNF-07** | A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). | Usabilidade | Média |
 | **RNF-08** | A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro. | Usabilidade | Baixa |
+| **RNF-09** | A aplicação deve gerar relatórios pelo estabelecimento comercial em formato PDF | Usabilidade | Baixa |
+
 
 ---
 
