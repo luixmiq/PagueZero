@@ -2,6 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Web.Models;
 using PagueZero.Models;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using System.Linq.Expressions;
 
 namespace PagueZero.Controllers
 {
@@ -19,6 +22,72 @@ namespace PagueZero.Controllers
         {
             return View(await _context.Estabelecimentos.ToListAsync());
         }
+
+        public IActionResult Login()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Login(Estabelecimento estabelecimento)
+        {
+            var dados = await _context.Estabelecimentos
+                .FindAsync(estabelecimento.Id);
+
+            if (dados == null)
+            {
+                ViewBag.Message = "Usuário ou senha incorretos";
+                return View();
+            }
+
+            try
+            {
+                bool senhaValida = BCrypt.Net.BCrypt.Verify(estabelecimento.Senha, dados.Senha);
+
+                if (senhaValida)
+                {
+                    var claims = new List<Claim>
+                {
+                    new Claim(ClaimTypes.Name, dados.NomeEstabelecimento),
+                    new Claim(ClaimTypes.NameIdentifier, dados.Id.ToString()),
+                    new Claim(ClaimTypes.Role, dados.Perfil.ToString())
+                };
+
+                    var estabelecimentoIdentity = new ClaimsIdentity(claims, "login");
+                    ClaimsPrincipal principal = new ClaimsPrincipal(estabelecimentoIdentity);
+
+                    var props = new AuthenticationProperties
+                    {
+                        AllowRefresh = true,
+                        ExpiresUtc = DateTime.UtcNow.ToLocalTime().AddHours(8),
+                        IsPersistent = true,
+                    };
+
+                    await HttpContext.SignInAsync(principal, props);
+
+                    return Redirect("/");
+                }
+
+                else
+                {
+                    ViewBag.Message = "Usuário ou senha incorretos";
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Message = "Usuário ou senha incorretos";
+        }
+
+            return View();
+        }
+        
+
+        public async Task<IActionResult> Logout()
+        {
+            await HttpContext.SignOutAsync();
+
+            return RedirectToAction("Login", "Estabelecimentos");
+        }
+
 
         // GET: ESTABELECIMENTOS/Details/5
         public async Task<IActionResult> Details(int? id)
