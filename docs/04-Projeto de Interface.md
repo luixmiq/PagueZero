@@ -1,13 +1,6 @@
 # Projeto de Interface
 
 ## Diagrama de Fluxo
-
-<img width="1587" height="2245" alt="Diagrama de Fluxo - Beneficiário e Entidade Parceira" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
-
----
-
-<img width="1587" height="2245" alt="Fluxograma Pague Zero - Estabelecimento Comercial" src="https://github.com/user-attachments/assets/aefa35b2-e474-469f-b0b7-115a3c03376d" />
-
 ---
 
 ### Fluxograma PagZero - Estabelecimento
