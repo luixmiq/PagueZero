@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace PagueZero.Controllers
 {
 
-    [Authorize(Roles = "Estabelecimento")]
+   // [Authorize(Roles = "Estabelecimento")]
     public class EstabelecimentosController : Controller
     {
         private readonly AppDbContext _context;

@@ -18,8 +18,8 @@ builder.Services.Configure<CookiePolicyOptions>(options =>
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.AccessDeniedPath = "/Usuarios/AccessDenied/";
-        options.LoginPath = "/Usuarios/Login/";
+        options.AccessDeniedPath = "/Estabelecimentos/AccessDenied/";
+        options.LoginPath = "/Estabelecimentos/Login/";
     });
 
 
