@@ -81,7 +81,7 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | ID | Descrição | Prioridade |
 | :--- | :--- | :--- |
 | **RF-01** | A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. | Alta |
-| **RF-02** | A aplicação deve permitir que representantes de estabelecimentos comerciais (supermercados, drogarias e casas de rações) cadastrem e gerenciem os perfis de seus respectivos estabelecimentos. | Alta |
+| **RF-02** | A aplicação deve permitir que representantes de estabelecimentos comerciais (supermercados, drogarias) cadastrem e gerenciem os perfis de seus respectivos estabelecimentos. | Alta |
 | **RF-03** | A aplicação deve permitir que o estabelecimento comercial autenticado acesse sua página de gerenciamento de forma direta após o login. | Alta |
 | **RF-04** | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando: nome do produto, quantidade (maior que zero), categoria, data de vencimento (mínimo de 24 horas para o vencimento), local de retirada (extraído do endereço do estabelecimento), imagem (máximo 1, formato PNG), regra para retirada (opcional), limite por beneficiário e observações. | Alta |
 | **RF-05** | A aplicação deve permitir que o beneficiário visualize os detalhes de um anúncio de doação, incluindo: produto, quantidade, validade, regra de retirada, endereço, contato e avaliação do estabelecimento. | Alta |
