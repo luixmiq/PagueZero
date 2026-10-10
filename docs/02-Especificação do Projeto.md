@@ -107,6 +107,7 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RF-25** | A aplicação deve destacar anúncios em ordem crescente para vencimento. | Baixa |
 | **RF-26** | A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro, cores padrão, e leyout do menu) | Baixa |
 | **RF-27** | A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas | Baixa |
+| **RF-28** | A aplicação deve exibir para o beneficiario o historico de produtos recebidos  | Baixa |
 ---
 
 ### Requisitos Não Funcionais
