@@ -26,4 +26,8 @@
     <Folder Include="Views\Estabelecimento\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="wwwroot\css\Fontes.css" />
+  </ItemGroup>
+
 </Project>

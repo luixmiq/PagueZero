@@ -1,0 +1,17 @@
+﻿body {
+}
+
+.Font1 {
+    font-family: 'Arial', sans-serif;
+    font-size: 22px;
+    color: #03A057;
+    font-weight: bold;
+}
+.Font2 {
+    font-size: 16px;
+    color: #3A3A3A;
+}
+.Font3 {
+    font-size: 18px;
+    color: #3A3A3A;
+}
