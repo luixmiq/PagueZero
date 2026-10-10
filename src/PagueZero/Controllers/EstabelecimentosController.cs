@@ -5,9 +5,12 @@ using PagueZero.Models;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using System.Linq.Expressions;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PagueZero.Controllers
 {
+
+    [Authorize(Roles = "Estabelecimento")]
     public class EstabelecimentosController : Controller
     {
         private readonly AppDbContext _context;
@@ -22,12 +25,18 @@ namespace PagueZero.Controllers
         {
             return View(await _context.Estabelecimentos.ToListAsync());
         }
-
+        [AllowAnonymous]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+        [AllowAnonymous]
         public IActionResult Login()
         {
             return View();
         }
         [HttpPost]
+        [AllowAnonymous]
         public async Task<IActionResult> Login(Estabelecimento estabelecimento)
         {
             var dados = await _context.Estabelecimentos
@@ -79,8 +88,8 @@ namespace PagueZero.Controllers
 
             return View();
         }
-        
 
+        [AllowAnonymous]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync();
