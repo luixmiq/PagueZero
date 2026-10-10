@@ -9,6 +9,202 @@ Obs.: os nomes dos menus abaixo estão em inglês. Se o seu Visual Studio estive
 
 ---
 
+# 🎨 Guia de Ícones – Pague Zero
+
+Este guia explica **onde ficam os ícones animados do projeto**, **como estão organizados** e **como usá-los** nas telas. Foi escrito para quem está começando: siga a ordem e você não vai se perder.
+
+---
+
+## 📍 1. Onde os ícones ficam no projeto
+
+Todos os ícones estão dentro da pasta `wwwroot`, que é a pasta pública do site (tudo que o navegador precisa enxergar fica ali).
+
+```
+VisualStudio/
+└── src/
+    └── PagueZero/
+        └── wwwroot/
+            ├── css/
+            ├── js/
+            └── img/
+                ├── logo-pague-zero-animado.svg
+                ├── ÍconesAbas/
+                ├── ÍconesDashboard/
+                └── ÍconesDiversos/
+```
+
+**Caminho completo no computador:**
+`src/PagueZero/wwwroot/img/`
+
+> 💡 **Por que `wwwroot`?** O site só consegue mostrar arquivos que estão dentro dessa pasta. Um ícone colocado em qualquer outro lugar do projeto dará erro 404 (imagem quebrada).
+
+---
+
+## 🗂️ 2. Lógica das pastas
+
+Os 37 ícones foram separados por **onde são usados** no app:
+
+| Pasta | Para que serve | Qtd. |
+|---|---|---|
+| `ÍconesDashboard` | Ícones do menu e das telas do painel (Dashboard) | 7 |
+| `ÍconesAbas` | Ícones das abas e de elementos gerais da interface | 9 |
+| `ÍconesDiversos` | Ícones das categorias de serviços e informações (Saúde, Obras, Educação…) | 21 |
+
+Além deles, existe o `logo-pague-zero-animado.svg`, que fica solto na raiz da pasta `img`.
+
+### Regra dos nomes
+- Cada arquivo tem **só o nome do ícone**, sem prefixo (`saude.svg`, e não `pasta-saude.svg`).
+- Tudo em **minúsculas**, sem espaços, com **hífen** entre palavras (`meus-anuncios.svg`).
+- Todos são `.svg` e **já têm a animação gravada dentro do arquivo**. Não precisa de JavaScript nem de CSS extra.
+
+---
+
+## 🚀 3. Como usar um ícone (passo a passo)
+
+### Passo 1 – Descubra o caminho
+O caminho sempre segue este padrão:
+
+```
+~/img/NomeDaPasta/nome-do-icone.svg
+```
+
+### Passo 2 – Use a tag `<img>` num arquivo `.cshtml`
+
+```html
+<img src="~/img/ÍconesDiversos/saude.svg" alt="Saúde" style="width:48px; height:48px;">
+```
+
+### Passo 3 – Rode o projeto
+Aperte **F5** no Visual Studio. Se o navegador mostrar um ícone antigo ou nada, aperte **Ctrl + F5**.
+
+### Exemplo dentro de um menu
+
+```html
+<a asp-controller="Dashboard" asp-action="Ajustes">
+    <img src="~/img/ÍconesDashboard/ajustes.svg" alt="Ajustes" style="width:24px; height:24px;">
+    Ajustes
+</a>
+```
+
+### ⚠️ Regras importantes
+
+1. **Use sempre `<img>`.** A animação só funciona quando o SVG é carregado como imagem. Não use `<object>` nem `background-image` esperando o mesmo efeito.
+2. **O `~/` só funciona em arquivos `.cshtml`.** Em arquivos `.css` ou `.js`, use `/img/...` no lugar (por exemplo, `/img/ÍconesDiversos/saude.svg`).
+3. **Sempre preencha o `alt`.** Ele descreve o ícone para leitores de tela e aparece se a imagem falhar.
+4. **Os tamanhos são livres.** Sugestão: `24px` para menus e abas, `48px` para categorias. Como é SVG, não perde qualidade ao ampliar.
+5. **O ícone aparece onde a tag for colocada.** Não existe um "ativar global": em cada lugar do app, troque o ícone antigo pela tag `<img>`.
+
+---
+
+## 📋 4. Lista completa de ícones
+
+### 📊 ÍconesDashboard (7)
+
+| Arquivo | Descrição | Tag |
+|---|---|---|
+| `ajustes.svg` | Engrenagem girando | `<img src="~/img/ÍconesDashboard/ajustes.svg" alt="Ajustes">` |
+| `cadastro.svg` | Cadastro | `<img src="~/img/ÍconesDashboard/cadastro.svg" alt="Cadastro">` |
+| `doacao.svg` | Doação | `<img src="~/img/ÍconesDashboard/doacao.svg" alt="Doação">` |
+| `insights.svg` | Insights | `<img src="~/img/ÍconesDashboard/insights.svg" alt="Insights">` |
+| `meus-anuncios.svg` | Toldo e porta | `<img src="~/img/ÍconesDashboard/meus-anuncios.svg" alt="Meus anúncios">` |
+| `novo-cadastro.svg` | Novo cadastro | `<img src="~/img/ÍconesDashboard/novo-cadastro.svg" alt="Novo cadastro">` |
+| `relatorios.svg` | Relatórios | `<img src="~/img/ÍconesDashboard/relatorios.svg" alt="Relatórios">` |
+
+### 🗂️ ÍconesAbas (9)
+
+| Arquivo | Descrição | Tag |
+|---|---|---|
+| `filtros.svg` | Bolinhas deslizando | `<img src="~/img/ÍconesAbas/filtros.svg" alt="Filtros">` |
+| `loja-produtos.svg` | Loja e produtos | `<img src="~/img/ÍconesAbas/loja-produtos.svg" alt="Loja e produtos">` |
+| `notas.svg` | Caneta escrevendo | `<img src="~/img/ÍconesAbas/notas.svg" alt="Notas">` |
+| `olho.svg` | Olho piscando (Home do Dashboard) | `<img src="~/img/ÍconesAbas/olho.svg" alt="Olho">` |
+| `ouvidoria.svg` | Ouvidoria | `<img src="~/img/ÍconesAbas/ouvidoria.svg" alt="Ouvidoria">` |
+| `pasta.svg` | Pasta padrão, com folha subindo | `<img src="~/img/ÍconesAbas/pasta.svg" alt="Pasta">` |
+| `seguranca.svg` | Segurança | `<img src="~/img/ÍconesAbas/seguranca.svg" alt="Segurança">` |
+| `tendencia-alta.svg` | Seta de tendência para cima | `<img src="~/img/ÍconesAbas/tendencia-alta.svg" alt="Tendência de alta">` |
+| `tendencia-baixa.svg` | Seta de tendência para baixo | `<img src="~/img/ÍconesAbas/tendencia-baixa.svg" alt="Tendência de baixa">` |
+
+### 🏛️ ÍconesDiversos (21)
+
+| Arquivo | Descrição | Tag |
+|---|---|---|
+| `agenda-eventos.svg` | Agenda e eventos | `<img src="~/img/ÍconesDiversos/agenda-eventos.svg" alt="Agenda e eventos">` |
+| `agricultura.svg` | Agricultura | `<img src="~/img/ÍconesDiversos/agricultura.svg" alt="Agricultura">` |
+| `agua-saneamento.svg` | Água e saneamento | `<img src="~/img/ÍconesDiversos/agua-saneamento.svg" alt="Água e saneamento">` |
+| `animais.svg` | Patinhas | `<img src="~/img/ÍconesDiversos/animais.svg" alt="Animais">` |
+| `assistencia-social.svg` | Assistência social | `<img src="~/img/ÍconesDiversos/assistencia-social.svg" alt="Assistência social">` |
+| `cultura.svg` | Cultura | `<img src="~/img/ÍconesDiversos/cultura.svg" alt="Cultura">` |
+| `editais.svg` | Editais | `<img src="~/img/ÍconesDiversos/editais.svg" alt="Editais">` |
+| `educacao.svg` | Educação | `<img src="~/img/ÍconesDiversos/educacao.svg" alt="Educação">` |
+| `empregos.svg` | Empregos | `<img src="~/img/ÍconesDiversos/empregos.svg" alt="Empregos">` |
+| `energia-iluminacao.svg` | Energia e iluminação | `<img src="~/img/ÍconesDiversos/energia-iluminacao.svg" alt="Energia e iluminação">` |
+| `esporte.svg` | Esporte | `<img src="~/img/ÍconesDiversos/esporte.svg" alt="Esporte">` |
+| `financas-tributos.svg` | Finanças e tributos | `<img src="~/img/ÍconesDiversos/financas-tributos.svg" alt="Finanças e tributos">` |
+| `licitacoes.svg` | Licitações | `<img src="~/img/ÍconesDiversos/licitacoes.svg" alt="Licitações">` |
+| `meio-ambiente.svg` | Meio ambiente | `<img src="~/img/ÍconesDiversos/meio-ambiente.svg" alt="Meio ambiente">` |
+| `noticias-documentos.svg` | Notícias e documentos | `<img src="~/img/ÍconesDiversos/noticias-documentos.svg" alt="Notícias e documentos">` |
+| `obras.svg` | Obras | `<img src="~/img/ÍconesDiversos/obras.svg" alt="Obras">` |
+| `saude.svg` | Coração pulsando | `<img src="~/img/ÍconesDiversos/saude.svg" alt="Saúde">` |
+| `shows-festivais.svg` | Shows e festivais | `<img src="~/img/ÍconesDiversos/shows-festivais.svg" alt="Shows e festivais">` |
+| `transparencia.svg` | Transparência | `<img src="~/img/ÍconesDiversos/transparencia.svg" alt="Transparência">` |
+| `transporte.svg` | Transporte | `<img src="~/img/ÍconesDiversos/transporte.svg" alt="Transporte">` |
+| `turismo-locais.svg` | Turismo e locais | `<img src="~/img/ÍconesDiversos/turismo-locais.svg" alt="Turismo e locais">` |
+
+### 🏷️ Logo
+
+| Arquivo | Tag |
+|---|---|
+| `logo-pague-zero-animado.svg` | `<img src="~/img/logo-pague-zero-animado.svg" alt="Pague Zero" style="height:48px;">` |
+
+> Nas tabelas, o atributo `style` foi omitido para ficar mais curto. Acrescente `style="width:24px; height:24px;"` (ou `48px`) conforme o local de uso.
+
+---
+
+## ➕ 5. Como adicionar um ícone novo
+
+1. Salve o arquivo `.svg` com nome em **minúsculas**, sem acento e sem espaços (ex.: `novo-icone.svg`).
+2. Copie-o para a pasta que combina com o uso (`ÍconesDashboard`, `ÍconesAbas` ou `ÍconesDiversos`).
+   - Dica: no Visual Studio, clique com o botão direito em `wwwroot` → **Abrir pasta no Gerenciador de Arquivos** → entre em `img`.
+3. Não precisa "incluir no projeto": tudo dentro de `wwwroot` já conta.
+4. Use a tag `<img src="~/img/NomeDaPasta/novo-icone.svg" alt="...">`.
+5. Faça o commit no Git.
+
+---
+
+## 🛠️ 6. Problemas comuns
+
+| Problema | Causa provável | Solução |
+|---|---|---|
+| Ícone quebrado (imagem com X) | Nome da pasta ou do arquivo diferente do real | Confira letra por letra no Explorador de Arquivos |
+| Ícone aparece, mas não anima | Foi usado `<object>`, `<embed>` ou `background-image` | Troque por `<img src="...">` |
+| Ícone antigo aparece | Cache do navegador | Aperte **Ctrl + F5** |
+| Não funciona em `.css` ou `.js` | O `~/` só existe no Razor | Use `/img/NomeDaPasta/arquivo.svg` |
+| Erro só depois de publicar o site | Servidor Linux diferencia maiúsculas e minúsculas, e o acento no "Í" pode falhar | Renomeie as pastas (veja abaixo) |
+| Dois arquivos parecidos (`saude.svg` e `saude - Copia.svg`) | Pasta colada duas vezes | Apague os `- Copia.svg` |
+
+### 💡 Recomendação: pastas sem acento
+
+Para evitar problemas de URL e de hospedagem, o ideal é renomear as pastas para minúsculas e sem acento:
+
+| Nome atual | Nome recomendado |
+|---|---|
+| `ÍconesAbas` | `icones-abas` |
+| `ÍconesDashboard` | `icones-dashboard` |
+| `ÍconesDiversos` | `icones-diversos` |
+
+Renomeie pelo **Gerenciador de Soluções** do Visual Studio (botão direito → **Renomear**) e depois troque o prefixo nos caminhos das telas, por exemplo:
+`~/img/ÍconesDiversos/saude.svg` → `~/img/icones-diversos/saude.svg`
+
+---
+
+## 📌 Resumo rápido
+
+- 📁 Local: `src/PagueZero/wwwroot/img/`
+- 🗂️ 3 pastas: Dashboard (7), Abas (9), Diversos (21), mais o logo
+- 🏷️ Padrão: `~/img/NomeDaPasta/nome-do-icone.svg`
+- 🖼️ Use sempre `<img>` para a animação funcionar
+- 🔁 Testou e não mudou? **Ctrl + F5**
+
 ## 1. Antes de começar
 
 Precisa ter instalado:
