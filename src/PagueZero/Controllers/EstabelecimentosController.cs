@@ -100,7 +100,7 @@ namespace PagueZero.Controllers
         {
             await HttpContext.SignOutAsync();
 
-            return RedirectToAction("Login", "Estabelecimentos");
+            return RedirectToAction("Index","Home");
         }
 
 
