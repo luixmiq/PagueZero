@@ -40,12 +40,18 @@ namespace PagueZero.Controllers
         public async Task<IActionResult> Login(Estabelecimento estabelecimento)
         {
             var dados = await _context.Estabelecimentos
-                .FindAsync(estabelecimento.Id);
+                .FirstOrDefaultAsync(e => e.Email == estabelecimento.Email);
 
-            if (dados == null)
+            if (dados == null || string.IsNullOrEmpty(estabelecimento.Senha))
             {
                 ViewBag.Message = "Usuário ou senha incorretos";
                 return View();
+            }
+
+            if (string.IsNullOrEmpty(dados.Senha))
+            {
+                ViewBag.Message = "Usuário ou senha incorretos";
+                return View(estabelecimento);
             }
 
             try
@@ -86,7 +92,7 @@ namespace PagueZero.Controllers
                 ViewBag.Message = "Usuário ou senha incorretos";
         }
 
-            return View();
+            return View(estabelecimento);
         }
 
         [AllowAnonymous]
@@ -94,7 +100,7 @@ namespace PagueZero.Controllers
         {
             await HttpContext.SignOutAsync();
 
-            return RedirectToAction("Login", "Estabelecimentos");
+            return RedirectToAction("Index","Home");
         }
 
 

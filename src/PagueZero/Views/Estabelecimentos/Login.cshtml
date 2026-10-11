@@ -2,42 +2,45 @@
 
 @{
     ViewData["Title"] = "Login";
+    Layout = null;
 }
 
-<h1>Login</h1>
+<h1 class="d-flex align-items-center justify-content-center"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:40px; height:40px;"></h1>
+<h2 class="Font1 d-flex align-items-center justify-content-center">Pague Zero</h2>
 
-<h4>Estabelecimento</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Login" method="post">
+<h4 class="Font2 d-flex align-items-center justify-content-center ">Doe antes de vencer.</h4>
+
+<div class="row d-flex align-items-center justify-content-center w-100">
+    <div class="col-12 px-4">
+        <form asp-controller="Estabelecimentos" asp-action="Login" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="form-group">
-                <label asp-for="Id" class="control-label"></label>
-                <input asp-for="Id" class="form-control" />
-                <span asp-validation-for="Id" class="text-danger"></span>
+            <div class="form-group FontCinza  " >
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control Camp_Login" />
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
            
 
             
 
-            <div class="form-group">
+            <div class="form-group FontCinza">
                 <label asp-for="Senha" class="control-label"></label>
-                <input asp-for="Senha" class="form-control" />
+                <input asp-for="Senha" class="form-control Camp_Login" />
                 <span asp-validation-for="Senha" class="text-danger"></span>
             </div>
 
            
-            <div class="form-group">
-                <input type="submit" value="Acessar" class="btn btn-success" />
+            <div class="form-group d-flex justify-content-center">
+                <input type="submit" value="Entrar" class="btn btn-success mt-3  BotaoVerde " />
             </div>
+            
         </form>
          <h3>@ViewBag.Message</h3>
     </div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <p class="d-flex align-items-center justify-content-center">Ainda não tem conta? <a asp-action="Create" class="Link_verde">Criar conta</a></p>
 </div>

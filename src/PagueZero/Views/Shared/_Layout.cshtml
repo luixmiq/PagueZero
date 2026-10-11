@@ -8,8 +8,19 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/PagueZero.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Fontes.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Campos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Botao.css" asp-append-version="true" />
 </head>
 <body>
+    <div class="container-fluid p-0">
+        <div class="row g-0 min-vh-100">
+
+            <div class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm z-1">
+                <partial name="~/Views/Estabelecimentos/Login.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
+                
+            </div>
+            <div class="col-md-7 col-lg-9 d-flex flex-column bg-light">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
@@ -38,19 +49,14 @@
                                 Olá, @User.Identity.Name <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Logout">Sair</a>
                             </li>
                         }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Login">Login</a>
-                            </li>
-                        }
+                       
 
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
+    <div class="container-fluid">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
