@@ -2,9 +2,10 @@
 body {
 }
 
-.Camp_Login{
+.Camp_Login {
     border-radius: 30px;
- }
+    background-color: #f2f2f2;
+}
 
 .Camp_Login:focus {
     border-color: #03A057; /* Muda a borda para o seu verde */

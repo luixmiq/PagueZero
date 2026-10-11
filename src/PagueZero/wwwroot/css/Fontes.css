@@ -11,7 +11,14 @@
     font-size: 16px;
     color: #3A3A3A;
 }
-.Font3 {
+.FontCinza {
+    font-weight: bold;
     font-size: 18px;
     color: #3A3A3A;
+}
+
+.Link_verde {
+    color: #03A057; /* Aplica o mesmo verde que já está a usar */
+    text-decoration-color: #03A057; /* Garante que a linha também é verde */
+
 }
