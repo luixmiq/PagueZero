@@ -22,3 +22,8 @@
     text-decoration-color: #03A057; /* Garante que a linha também é verde */
 
 }
+
+.Link_Cinza {
+    color: #3A3A3A; 
+    text-decoration-color: #3A3A3A;
+}

@@ -13,6 +13,7 @@ namespace PagueZero.Web.Models
         public Perfil? Perfil { get; set; }
 
         [Required(ErrorMessage = "O nome é obrigatório")]
+        [Display(Name = "Nome do Estabelecimento")]
         public string NomeEstabelecimento { get; set; }
 
         [Required(ErrorMessage = "O CNPJ é obrigatório")]
