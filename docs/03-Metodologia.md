@@ -24,12 +24,12 @@ O processo de *merge* (integração) para a branch `main` ocorre apenas após a 
 
 A equipe está organizada de forma multidisciplinar, dividindo as responsabilidades para cobrir todas as frentes (Documentação, Design, Dados, Front-end e Back-end). A divisão de papéis é a seguinte:
 
-* **Emily Alves Costa:** 
-* **Gustavo Henrique Carvalho Ferreira:** 
-* **Kaique Gabriel da Silva Paiva:** 
-* **Kaique Silveira Sampaio:**
-* **Kauan de Sousa Vilaça:** CRUD de estabelecimento
-* **Luiz Miguel de Lira Sá:**
+* **Emily Alves Costa:** Responsável por supervisionar e organizar a documentação do projeto, incluindo vídeos. Desenvolvedora e documentadora 
+* **Gustavo Henrique Carvalho Ferreira:** Responsável pela definição da lógica de negócio (Product Owner) e pelo desenvolvimento da proposta de solução. Desenvolvedor, documentador, designer de interface e coordenador da equipe durante o processo. 
+* **Kaique Gabriel da Silva Paiva:** Responsável pela criação do modelo inicial da base de dados. Desenvolvedor, documentador, arquiteto de dados.
+* **Kaique Silveira Sampaio:** Responsável por coordenar a implementação da proposta de solução e auxiliar com experiência técnica. Desenvolvedor, documentador e arquiteto de dados.
+* **Kauan de Sousa Vilaça:** Responsável por coordenar a implementação da proposta de solução e projetar a experiência de usuário na aplicação. Desenvolvedor, documentador, designer ux.
+* **Luiz Miguel de Lira Sá:** Responsável pela administração das atividades e prazos de entrega (Scrum master). Desenvolvedor, documentador e arquiteto de dados.
 
 *(Nota: Como a metodologia ágil promove colaboração, todos os membros também atuam de forma cruzada em discussões gerais de codificação e escrita da documentação de contexto).*
 
@@ -38,14 +38,14 @@ A equipe está organizada de forma multidisciplinar, dividindo as responsabilida
 O grupo adotou práticas ágeis inspiradas no Scrum e organizadas através do **Kanban**, utilizando o **GitHub Projects** para o acompanhamento do andamento, a execução das tarefas e o status de desenvolvimento da solução.
 
 O fluxo de trabalho foi estruturado em um quadro (board) com as seguintes colunas:
-- **Backlog:** Etapas futuras do projeto (ex: Etapa 3, 4, 5). Reúne os macro-entregáveis que serão desenvolvidos ao longo do semestre.
-- **Backlog da Sprint:** Representa a etapa atual de trabalho focado (ex: Etapa 2).
+- **Backlog:** Coleção das etapas do processo, definidas previamente pela coordenação do curso (ex: Etapas 1 a 5). Reúne os macro-entregáveis que serão desenvolvidos ao longo do semestre.
+- **Backlog da Sprint:** Enfoca a etapa de desenvolvimento em que a equipe está trabalhando atualmente (ex: Etapa 2).
 - **A fazer:** Atividades específicas e priorizadas da etapa atual que estão prontas para serem iniciadas (ex: a escrita de Planos de Testes e Documentação da Metodologia).
 - **Em progresso:** Atividades que os membros da equipe já assumiram e estão desenvolvendo no momento (ex: modelagem de Diagrama de Fluxo).
 - **Pronto para validação:** Atividades que já foram desenvolvidas pelos seus responsáveis e estão prontas para serem avaliadas e validadas pelo resto da equipe (ex: Diagrama de classes, diagrama de fluxo). 
 - **Pronto:** Atividades totalmente concluídas, validadas pela equipe e prontas para entrega (ex: Wireframes Interativos, Diagramas UML e Projeto da Base de Dados).
 
-A equipe realiza reuniões de alinhamento periodicamente para discutir o progresso das tarefas no quadro, revisar diagramas e apontar possíveis impedimentos.
+A equipe realiza reuniões de alinhamento semanalmente (ou com maior frequência, caso necessário) para discutir o progresso das tarefas no quadro, revisar diagramas e apontar possíveis impedimentos.
 
 ### Ferramentas
 
