@@ -161,7 +161,7 @@ classDiagram
     Carrinho "1" -- "0..*" Produto : Possui/Pertence
     Avaliacao "0..*" -- "1" Beneficiario : Escreve
     Avaliacao "0..*" -- "1" Estabelecimento : Recebe
-    Avaliacao "0..*" -- "1" Produto : Referência
+    Avaliacao "0..*" -- "1" Anuncio : Referência
     Beneficiario "1" *-- "0..*" Notificacao : Recebe
     Estabelecimento "1" *-- "0..*" Notificacao : Recebe
 ```
@@ -174,15 +174,17 @@ O Diagrama ER representa como as entidades (coisas, objetos) se relacionam entre
 ```mermaid
 
 erDiagram
-    CLIENTE ||--|| ENDERECO : possui
+    BENEFICIARIO ||--|| ENDERECO : possui
     ESTABELECIMENTO ||--|| ENDERECO : possui
-    ESTABELECIMENTO ||--o{ PRODUTO : anuncia
-    ITEM_CARRINHO }o..|| PRODUTO : referência
-    CLIENTE ||..o{ ITEM_CARRINHO : possui
-    PRODUTO ||..o{ VOUCHER : referência
-    CLIENTE }O..|| VOUCHER : possui
-    CLIENTE ||--o{ NOTIFICACAO : recebe
+    ESTABELECIMENTO ||--o{ ANUNCIO : possui
+    PRODUTO }o..|| ANUNCIO : referência
+    BENEFICIARIO ||..o{ CARRINHO : possui
+    PRODUTO }o..|| CARRINHO : contém
+    BENEFICIARIO ||--o{ NOTIFICACAO : recebe
     ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
+    AVALIACAO }o--|| BENEFICIARIO : escreve
+    AVALIACAO }o--|| ESTABELECIMENTO : recebe
+    AVALIACAO }o--|| ANUNCIO : referência
 
     BENEFICIARIO {
         int id PK
@@ -265,22 +267,25 @@ O projeto da base de dados corresponde à representação das entidades e relaci
 ```mermaid
 
 erDiagram
-    CLIENTE ||--|| ENDERECO : possui
+    BENEFICIARIO ||--|| ENDERECO : possui
     ESTABELECIMENTO ||--|| ENDERECO : possui
-    ESTABELECIMENTO ||--o{ PRODUTO : anuncia
-    ITEM_CARRINHO }o--|| PRODUTO : referência
-    CLIENTE ||--o{ ITEM_CARRINHO : possui
-    CLIENTE }o--|| VOUCHER : possui
-    CLIENTE ||--o{ NOTIFICACAO : recebe
+    BENEFICIARIO ||--|| CARRINHO : possui
+    ESTABELECIMENTO ||--o{ ANUNCIO : anuncia
+    PRODUTO }o--|| ANUNCIO : referência
+    CARRINHO ||--o{ PRODUTO : contém
+    BENEFICIARIO ||--o{ NOTIFICACAO : recebe
     ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
+    BENEFICIARIO ||--o{ AVALIACAO : escreve
+    ESTABELECIMENTO ||--o{ AVALIACAO : recebe
+    ANUNCIO ||--o{ AVALIACAO : referência
 
-    CLIENTE {
-        int id_cliente PK
+    BENEFICIARIO {
+        int id_beneficiario PK
         string nome
+        string cpf
         string email
         string senha
         string telefone
-        string cpf
         int id_endereco FK
     }
 
@@ -288,6 +293,7 @@ erDiagram
         int id_estabelecimento PK
         string cnpj
         string nome
+        string perfil
         string email
         string senha
         string telefone
@@ -298,47 +304,60 @@ erDiagram
     ENDERECO {
         int id_endereco PK
         string cep
-        string rua
+        string logradouro
         string bairro
         string cidade
         string estado
         int numero
     }
 
-    ITEM_CARRINHO {
-        int id_produto PK, FK
-        int id_cliente PK, FK
+    ANUNCIO {
+        int id_anuncio PK
+        string nome
+        string descricao
+        date data_vencimento
+        date data_cadastrado
+        string categoria
         int quantidade
-}
+        int limite_retirada
+        string regraRetirada
+        string imagem
+        int id_estabelecimento FK
+    }
 
     PRODUTO {
         int id_produto PK
-        string descricao
-        date dataVencimento
-        string categoria
-        int quantidade
-        int regraRetirada
-        int id_estabelecimento FK
-    }
-
-    CODIGO DO CARRINHO {
-        int id_produto PK, FK
-        int id_cliente PK, FK
-        int codigo
-        int quantidade
-        date criadoEm
-        date expiraEm
-        date resgatadoEm
+        int quantidade_produto
         string status
+        date data_resgatado
+        int id_anuncio FK
+        int id_carrinho FK
+}
+
+    CARRINHO {
+        int id_carrinho PK
+        string codigo
+        int id_beneficiario FK
     }
 
     NOTIFICACAO {
-        string id_notificacao PK
+        int id_notificacao PK
         string titulo
         string texto
-        int id_cliente FK
+        bool visualizada
+        int id_beneficiario FK
         int id_estabelecimento FK
     }
+
+    AVALIACAO {
+        int id_avaliacao PK
+        string texto
+        itn nota
+        date data_avaliado
+        int id_beneficiario FK
+        int id_estabelecimento FK
+        int id_anuncio FK
+}
 ```
 
 
