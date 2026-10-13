@@ -13,7 +13,7 @@ Abaixo, apresentamos o resultado final desta modelagem:
 
 ```mermaid
 classDiagram
-    class Cliente {
+    class Beneficiario {
         -id : int
         -cpf : string
         -nome : string
@@ -22,13 +22,12 @@ classDiagram
         -endereco : Endereco
         -telefone : string
         
-        +CadastrarCliente() void
-        +AlterarCliente() void
-        +ExcluirCliente() void
-        +VisualizarCliente() void
-        +AdicionarProduto() void
-        +RemoverProduto() void
-        +ConfirmarPedido() void   
+        +CadastrarBeneficiario() void
+        +AlterarBeneficiario() void
+        +ExcluirBeneficiario() void
+        +VisualizarBeneficiario() void
+        +Login() void
+        +Logout() void
     }
 
     class Endereco <<ValueObject>>{
@@ -37,6 +36,19 @@ classDiagram
         -Numero : int 
         -Cidade : string
         -Estado : string 
+}
+
+    class Carrinho {
+        -id : int
+        -codigo : string
+        -itens : Produto[]
+
+        +CriarCarrinho() void
+        +ExcluirCarrinho() void
+        +VisualizarCarrinho() void
+        +AdicionarProduto() void
+        +RemoverProduto() void
+        +AtualizarCodigo() string
 }
 
     class Estabelecimento {
@@ -53,71 +65,98 @@ classDiagram
         +AlterarEstabelecimento() void
         +ExcluirEstabelecimento() void
         +VisualizarEstabelecimento() void
-        +AvaliarEstabelecimento() double
+        +Login() void
+        +Logout() void
+        +ReceberAvaliacao() double
 }
 
-    class Produto {
+    class Anuncio {
         -id : int
+        -nome : string
         -descricao : string
+        -status : StatusAnuncio
         -dataVencimento : Date
+        -dataCadastro : Date
         -categoria : string
-        -Quantidade : int
+        -quantidade : int
+        -limiteRetirada : int 
         -regraRetirada : string
+        -imagem : string
 
-        +CadastrarProduto() void
-        +AlterarProduto()void
-        +ExcluirProduto()void
-        +VisualizarProduto() void
+        +CadastrarAnuncio() void
+        +AlterarAnuncio()void
+        +ExcluirAnuncio()void
+        +VisualizarAnuncio() void
         +ConferirValidade() Date
         +BaixarEstoque() int
     }
 
-       class Notificacao {
-        -id : string
-        -titulo : string
-        -texto : string
-
-        +Notificar() void
-
-    }
-
-    class ItemCarrinho {
-        -quantidadeSelecionada : int
-
-        +AlterarQuantidade() void
-}
-
-    class Código do Carrinho {
-        -codigo : int
-        -quantidade : int
-        -criadoEm : DateTime 
-        -expiraEm : DateTime
-        -resgatadoEm : DateTime
-        -status : StatusVoucher
-
-        +GerarVouncher() void
-        +ExcluirVoucher() void
-        +VerificarStatus() string
-        +AlterarStatus() void
-    }
-
-    class StatusVoucher <<enum>>{
+    class StatusAnuncio <<enum>>{
         ATIVO : string
-        RESGATADO : string
-        EXPIRADO : string
+        DOADO : string
+        VENCIDO : string
         CANCELADO : string
 }
 
-    Cliente "1" *-- "1" Endereco
-    Estabelecimento "1" *-- "1" Endereco
-    Estabelecimento "1" *-- "0..*" Produto
-    Produto "1" .. "0..*" ItemCarrinho : Referência
-    Cliente "1" .. "0..*" ItemCarrinho : Possui
-    Produto "1" .. "0..*" Voucher : Referência
-    Cliente "1" .. "0..*" Voucher : Possui
-    Voucher "1" *-- "1" StatusVoucher
-    Cliente "1" -- "0..*" Notificacao : Recebe/Manda
-    Estabelecimento "1" -- "0..*" Notificacao : Recebe/Manda
+    class Produto {
+        -quantidade : int
+        -status : StatusProduto
+        -dataResgatado : Date
+
+        +CriarProduto() void
+        +ExcluirProduto() void
+        +VisualizarProduto void    
+        +AlterarProduto() void
+        +ConfirmarResgate() void  
+}
+
+    class StatusProduto <<enum>>{
+        SELECIONADO : string
+        REMOVIDO : string
+        VENCIDO : string
+        RESGATADO : string
+}
+
+    class Notificacao {
+        -id : string
+        -titulo : string
+        -texto : string
+        -destinatarioBeneficiario : Beneficiario
+        -destinatarioEstabelecimento : Estabelecimento
+        -dataNotificacao : Date
+        -visualizada: bool
+
+        +CriarNotificacao() void
+        +ExcluirNotificacao() void
+        +VisualizarNotificacao() void
+        +Notificar() void
+    }
+
+    class Avaliacao {
+        -id : string
+        -texto : string
+        -nota : int
+        -dataAvaliado : Date
+
+        +CriarAvaliacao() void
+        +EditarAvaliacao() void
+        +ExcluirAvlaiacao() void
+        +VisualizarAvaliacao() void
+}    
+
+    Beneficiario "1" *-- "1" Endereco : Compõe
+    Beneficiario "1" *-- "1" Carrinho : Compõe
+    Estabelecimento "1" *-- "1" Endereco : Compõe
+    Anuncio "1" *-- "1" StatusAnuncio : Compõe
+    Produto "1" *-- "1" StatusProduto : Compõe
+    Estabelecimento "1" *-- "0..*" Anuncio : Possui/Pertence
+    Anuncio "1" .. "0..*" Produto : Referência
+    Carrinho "1" -- "0..*" Produto : Possui/Pertence
+    Avaliacao "0..*" -- "1" Beneficiario : Escreve
+    Avaliacao "0..*" -- "1" Estabelecimento : Recebe
+    Avaliacao "0..*" -- "1" Produto : Referência
+    Beneficiario "1" *-- "0..*" Notificacao : Recebe
+    Estabelecimento "1" *-- "0..*" Notificacao : Recebe
 ```
 
 
