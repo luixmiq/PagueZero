@@ -31,7 +31,7 @@ classDiagram
     }
 
     class Endereco <<ValueObject>>{
-        -Rua : string
+        -Logradouro : string
         -Bairro : string
         -Numero : int 
         -Cidade : string
@@ -41,7 +41,6 @@ classDiagram
     class Carrinho {
         -id : int
         -codigo : string
-        -itens : Produto[]
 
         +CriarCarrinho() void
         +ExcluirCarrinho() void
@@ -55,6 +54,7 @@ classDiagram
         -id : int
         -cnpj : string
         -nome: string
+        -perfil : PerfilEstabelecimento
         -email : string
         -senha : string
         -endereco : Endereco
@@ -68,6 +68,11 @@ classDiagram
         +Login() void
         +Logout() void
         +ReceberAvaliacao() double
+}
+
+    class PerfilEstabelecimento <<enum>> {
+        Mercado : string
+        Drogaria : string
 }
 
     class Anuncio {
@@ -99,13 +104,14 @@ classDiagram
 }
 
     class Produto {
+        -id : int
         -quantidade : int
         -status : StatusProduto
         -dataResgatado : Date
 
         +CriarProduto() void
         +ExcluirProduto() void
-        +VisualizarProduto void    
+        +VisualizarProduto() void    
         +AlterarProduto() void
         +ConfirmarResgate() void  
 }
@@ -121,8 +127,8 @@ classDiagram
         -id : string
         -titulo : string
         -texto : string
-        -destinatarioBeneficiario : Beneficiario
-        -destinatarioEstabelecimento : Estabelecimento
+        -destinatarioBeneficiario? : Beneficiario
+        -destinatarioEstabelecimento? : Estabelecimento
         -dataNotificacao : Date
         -visualizada: bool
 
@@ -147,6 +153,7 @@ classDiagram
     Beneficiario "1" *-- "1" Endereco : Compõe
     Beneficiario "1" *-- "1" Carrinho : Compõe
     Estabelecimento "1" *-- "1" Endereco : Compõe
+    Estabelecimento "1" *-- "1" PerfilEstabelecimento : Compõe
     Anuncio "1" *-- "1" StatusAnuncio : Compõe
     Produto "1" *-- "1" StatusProduto : Compõe
     Estabelecimento "1" *-- "0..*" Anuncio : Possui/Pertence
@@ -177,19 +184,20 @@ erDiagram
     CLIENTE ||--o{ NOTIFICACAO : recebe
     ESTABELECIMENTO ||--o{ NOTIFICACAO : recebe
 
-    CLIENTE {
+    BENEFICIARIO {
         int id PK
         string nome
+        string cpf
         string email
         string senha
         string telefone
-        string cpf
     }
 
     ESTABELECIMENTO {
         int id PK
         string cnpj
         string nome
+        string perfil
         string email
         string senha
         string telefone
@@ -199,40 +207,55 @@ erDiagram
     ENDERECO {
         int id PK
         string cep
-        string rua
+        string logradouro
         string bairro
         string cidade
         string estado
         int numero
     }
 
-    ITEM_CARRINHO {
-        int quantidadeSelecionada
-}
+    ANUNCIO {
+        int id PK
+        string nome
+        string descricao
+        string status
+        Date dataVencimento
+        Date dataCadastro 
+        string categoria
+        int quantidade
+        int limiteRetirada
+        string regraRetirada
+        string imagem
+    }
 
     PRODUTO {
         int id PK
-        string descricao
-        date dataVencimento
-        string categoria
         int quantidade
-        int regraRetirada
-    }
-
-    CODIGO DO CARRINHO {
-        int codigo
-        int quantidade
-        date criadoEm
-        date expiraEm
-        date resgatadoEm
         string status
+        Date dataResgatado
+        
+}
+
+    CARRINHO {
+        int id
+        int codigo
     }
 
     NOTIFICACAO {
         string id PK
         string titulo
         string texto
+        Date data
+        bool visualizada
+        
     }
+
+    AVALIACAO {
+        int id PK
+        string texto
+        int nota
+        Date dataAvaliado
+}
 ```
 
 ## Projeto da Base de Dados (Projeto Lógico)
