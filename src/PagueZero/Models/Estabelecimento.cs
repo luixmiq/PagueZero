@@ -8,44 +8,45 @@ namespace PagueZero.Web.Models
     public class Estabelecimento
     {
         [Key]
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         public Perfil? Perfil { get; set; }
 
         [Required(ErrorMessage = "O nome é obrigatório")]
         [Display(Name = "Nome do Estabelecimento")]
-        public string NomeEstabelecimento { get; set; }
+        public string? NomeEstabelecimento { get; set; }
 
         [Required(ErrorMessage = "O CNPJ é obrigatório")]
-        public int CNPJ { get; set; }
+        public string? CNPJ { get; set; }
 
 
         [Required(ErrorMessage = "O email é obrigatório")]
-        public string Email { get; set; }
+        public string? Email { get; set; }
 
         [Required(ErrorMessage = "O CEP é obrigatório")]
-        public int Cep { get; set; }
+        public string? Cep { get; set; }
         [Required(ErrorMessage = "O número é obrigatório")]
-        public int Numero { get; set; }
+        public int? Numero { get; set; }
 
         [Required(ErrorMessage = "O logradouro é obrigatório")]
-        public string Logradouro { get; set; }
+        public string? Logradouro { get; set; }
 
         [Required(ErrorMessage = "O bairro é obrigatório")]
-        public string Bairro { get; set; }
+        public string? Bairro { get; set; }
 
         [Required(ErrorMessage = "A cidade é obrigatório")]
-        public string Cidade { get; set; }
+        public string? Cidade { get; set; }
 
         public Estado? Estado { get; set; }
 
         [Required(ErrorMessage = "A senha é obrigatória")]
         [DataType(DataType.Password)]
-        public string Senha { get; set; }
+        public string? Senha { get; set; }
 
-        [Required(ErrorMessage = "A senha é obrigatória")]
+        [Required(ErrorMessage = "A confirmação da senha é obrigatória.")]
         [DataType(DataType.Password)]
-        public string SenhaConfirmacao { get; set; }
+        [Compare("Senha", ErrorMessage = "As senhas não coincidem.")]
+        public string? SenhaConfirmacao { get; set; }
 
 
     }
