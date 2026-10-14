@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 builder.Services.AddDbContext<AppDbContext>(options => 
-        options.UseSqlServer(connectionString.GetConnectionString("DefaultConnection"), sql => sql.EnableRetryOnFailure()));
+        options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 
 builder.Services.Configure<CookiePolicyOptions>(options =>
 {
