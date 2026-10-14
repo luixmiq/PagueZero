@@ -17,7 +17,7 @@
     <div class="container-fluid p-0">
         <div class="row g-0 min-vh-100">
 
-            @if (ViewContext.RouteData.Values["action"]?.ToString() != "Create" && ViewContext.RouteData.Values["action"]?.ToString() != "Login")
+            @if (ViewContext.RouteData.Values["action"]?.ToString() != "Login")
             {
                 <div class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm z-1">
                     <partial name="~/Views/Estabelecimentos/Login.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
@@ -49,7 +49,7 @@
                     </ul>
                     <ul class="navbar-nav">
 
-                        @if (User.Identity.IsAuthenticated)
+                        @if (User.Identity.IsAuthenticated  == true)
                         {
                             <li class="nav-item">
                                 Olá, @User.Identity.Name <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Logout">Sair</a>
@@ -73,9 +73,43 @@
             &copy; 2026 - PagueZero - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+            </div>
+        </div>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function () {
+            // Intercetar o evento submit do formulário dentro do offcanvas
+            $(document).on('submit', '#offcanvasCriarConta form', function (e) {
+                e.preventDefault(); // Impede o formulário de recarregar a página inteira
+
+                var form = $(this);
+                var url = form.attr('action');
+                var formData = form.serialize();
+
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: formData,
+                    success: function (response) {
+                        // Se a resposta for JSON com success = true
+                        if (response.success) {
+                            window.location.href = response.redirectUrl; // Redireciona
+                        } 
+                        else {
+                            // Se a resposta for HTML (a PartialView com erros), substitui o conteúdo
+                            $('#offcanvasCreateBody').html(response);
+                        }
+                    },
+                    error: function () {
+                        alert("Ocorreu um erro ao processar o pedido.");
+                    }
+                });
+            });
+        });
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

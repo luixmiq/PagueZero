@@ -44,13 +44,11 @@ namespace PagueZero.Controllers
 
             if (dados == null || string.IsNullOrEmpty(estabelecimento.Senha))
             {
-                ViewBag.Message = "Usuário ou senha incorretos";
-                return View();
+                return View(estabelecimento);
             }
 
             if (string.IsNullOrEmpty(dados.Senha))
             {
-                ViewBag.Message = "Usuário ou senha incorretos";
                 return View(estabelecimento);
             }
 
@@ -62,9 +60,9 @@ namespace PagueZero.Controllers
                 {
                     var claims = new List<Claim>
                 {
-                    new Claim(ClaimTypes.Name, dados.NomeEstabelecimento),
-                    new Claim(ClaimTypes.NameIdentifier, dados.Id.ToString()),
-                    new Claim(ClaimTypes.Role, dados.Perfil.ToString())
+                    new Claim(ClaimTypes.Name, dados.NomeEstabelecimento ?? ""),
+                    new Claim(ClaimTypes.NameIdentifier, dados.Id?.ToString()?? ""),
+                    new Claim(ClaimTypes.Role, dados.Perfil?.ToString()?? "")
                 };
 
                     var estabelecimentoIdentity = new ClaimsIdentity(claims, "login");
@@ -84,13 +82,15 @@ namespace PagueZero.Controllers
 
                 else
                 {
-                    ViewBag.Message = "Usuário ou senha incorretos";
+                    TempData["Message"] = "Usuário ou senha incorretos";
+                    return RedirectToAction("Index", "Home");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                ViewBag.Message = "Usuário ou senha incorretos";
-        }
+                TempData["Message"] = "Usuário ou senha incorretos";
+                return RedirectToAction("Index", "Home");
+            }
 
             return View(estabelecimento);
         }
@@ -141,8 +141,19 @@ namespace PagueZero.Controllers
 
                 _context.Add(estabelecimento);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+
+                if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                {
+                    return Json(new { success = true, redirectUrl = Url.Action("Index", "Home") });
+                }
+
+                return RedirectToAction("Index", "Home");
             }
+            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            {
+                return PartialView("Create", estabelecimento);
+            }
+
             return View(estabelecimento);
         }
 
