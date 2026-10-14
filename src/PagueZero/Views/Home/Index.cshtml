@@ -1,9 +1,32 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-        <div class="text-center">
-            <h1 class="display-4">Welcome</h1>
-            <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div style="overflow-x: hidden;">
+    <section class="mb-4">
+        <h2>Destaques</h2>
+        <div class="d-flex flex-nowrap overflow-auto" style="gap: 0.75rem; scrollbar-width: none;">
+            @for (var i = 0; i < 10; i++)
+            {
+                <div class="flex-shrink-0 border p-2" style="width: 40%; min-width: 280px;">
+                    <h5>Produto</h5>
+                    <p class="mb-0">Validade</p>
+                </div>
+            }
         </div>
-   
+    </section>
+
+    <section>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 gy-3" style="--bs-gutter-x: 0.75rem;">
+            @for (var i = 0; i < 15; i++)
+            {
+                <div class="col">
+                    <div class="border p-2 h-100">
+                        <h5>Produto</h5>
+                        <p class="mb-0">Validade</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+</div>
