@@ -6,6 +6,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace PagueZero.Controllers
 {
@@ -38,20 +39,26 @@ namespace PagueZero.Controllers
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Login(Estabelecimento estabelecimento)
-        {
+        {  //Verifica se e AJAX
+            bool isAjax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
+            // Se os campos vierem vazios (erros de validação como "O email é obrigatório")
+            if (!ModelState.IsValid && string.IsNullOrEmpty(estabelecimento.Email) && string.IsNullOrEmpty(estabelecimento.Senha))
+            {
+                if (isAjax) return PartialView("Login", estabelecimento);
+                return View(estabelecimento);
+            }
+
             var dados = await _context.Estabelecimentos
                 .FirstOrDefaultAsync(e => e.Email == estabelecimento.Email);
 
-            if (dados == null || string.IsNullOrEmpty(estabelecimento.Senha))
+            if (dados == null || string.IsNullOrEmpty(estabelecimento.Senha) || string.IsNullOrEmpty(dados.Senha))
             {
                 ViewBag.Message = "Usuário ou senha incorretos";
-                return View();
-            }
+                if (isAjax) return PartialView("Login", estabelecimento);
 
-            if (string.IsNullOrEmpty(dados.Senha))
-            {
-                ViewBag.Message = "Usuário ou senha incorretos";
-                return View(estabelecimento);
+                TempData["Message"] = "Usuário ou senha incorretos";
+                return RedirectToAction("Index", "Home");
             }
 
             try
@@ -61,13 +68,14 @@ namespace PagueZero.Controllers
                 if (senhaValida)
                 {
                     var claims = new List<Claim>
-                {
-                    new Claim(ClaimTypes.Name, dados.NomeEstabelecimento),
-                    new Claim(ClaimTypes.NameIdentifier, dados.Id.ToString()),
-                    new Claim(ClaimTypes.Role, dados.Perfil.ToString())
-                };
+                    {
+                        new Claim(ClaimTypes.Name, dados.NomeEstabelecimento ?? ""),
+                        new Claim(ClaimTypes.NameIdentifier, dados.Id?.ToString() ?? ""),
+                        new Claim(ClaimTypes.Role, dados.Perfil?.ToString() ?? "")
+                    };
 
-                    var estabelecimentoIdentity = new ClaimsIdentity(claims, "login");
+                    // Substituímos "login" pelo esquema oficial de Cookies do ASP.NET
+                    var estabelecimentoIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                     ClaimsPrincipal principal = new ClaimsPrincipal(estabelecimentoIdentity);
 
                     var props = new AuthenticationProperties
@@ -77,7 +85,10 @@ namespace PagueZero.Controllers
                         IsPersistent = true,
                     };
 
-                    await HttpContext.SignInAsync(principal, props);
+                    // ---> A LINHA QUE FALTAVA PARA FAZER O LOGIN REAL <---
+                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, props);
+
+                    if (isAjax) return Json(new { success = true, redirectUrl = "/" });
 
                     return Redirect("/");
                 }
@@ -85,14 +96,19 @@ namespace PagueZero.Controllers
                 else
                 {
                     ViewBag.Message = "Usuário ou senha incorretos";
+                    if (isAjax) return PartialView("Login", estabelecimento);
+
+                    TempData["Message"] = "Usuário ou senha incorretos";
+                    return RedirectToAction("Index", "Home");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                ViewBag.Message = "Usuário ou senha incorretos";
-        }
+                TempData["Message"] = "Usuário ou senha incorretos";
+                return RedirectToAction("Index", "Home");
+            }
 
-            return View(estabelecimento);
+            
         }
 
         [AllowAnonymous]
@@ -123,6 +139,7 @@ namespace PagueZero.Controllers
         }
 
         // GET: ESTABELECIMENTOS/Create
+        [AllowAnonymous]
         public IActionResult Create()
         {
             return View();
@@ -132,6 +149,7 @@ namespace PagueZero.Controllers
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
+        [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao")] Estabelecimento estabelecimento)
         {
@@ -141,8 +159,19 @@ namespace PagueZero.Controllers
 
                 _context.Add(estabelecimento);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+
+                if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                {
+                    return Json(new { success = true, redirectUrl = Url.Action("Index", "Home") });
+                }
+
+                return RedirectToAction("Index", "Home");
             }
+            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            {
+                return PartialView("Create", estabelecimento);
+            }
+
             return View(estabelecimento);
         }
 

@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Login";
-    Layout = null;
+    
 }
 
 <h1 class="d-flex align-items-center justify-content-center"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:40px; height:40px;"></h1>
@@ -12,7 +12,7 @@
 
 <div class="row d-flex align-items-center justify-content-center w-100">
     <div class="col-12 px-4">
-        <form asp-controller="Estabelecimentos" asp-action="Login" method="post">
+        <form id="formLogin" asp-controller="Estabelecimentos" asp-action="Login" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="form-group FontCinza  " >
@@ -31,24 +31,26 @@
                 <span asp-validation-for="Senha" class="text-danger"></span>
             </div>
 
-           
+            <h5 class="text-danger text-center mt-3">@(ViewBag.Message ?? TempData["Message"])</h5>
             <div class="form-group d-flex justify-content-center">
                 <input type="submit" value="Entrar" class="btn btn-success mt-3  BotaoVerde " />
             </div>
             
         </form>
-         <h3>@ViewBag.Message</h3>
+        
     </div>
 </div>
+@if (!User.Identity.IsAuthenticated)
+{
 
 <div>
     <p class="d-flex align-items-center justify-content-center">Ainda não tem conta? 
         <a href="#offcanvasCriarConta" data-bs-toggle="offcanvas" class="Link_verde ms-1">Criar conta</a>
 </div>
-
+    }
 <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasCriarConta" style="width: 100%; max-width: 500px;">
     
-    <div class="offcanvas-body">
+    <div class="offcanvas-body" id="offcanvasCreateBody">
         
         <partial name="~/Views/Estabelecimentos/Create.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
     </div>

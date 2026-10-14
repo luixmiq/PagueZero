@@ -35,19 +35,19 @@ Obs.: os nomes dos menus abaixo estão em inglês. Se o seu Visual Studio estive
   - [2.6 Live Share](#26-live-share)
   - [2.7 Regras de ouro](#27-regras-de-ouro)
   - [2.8 Só para quem é dono do repositório: proteger a main (recomendado)](#28-só-para-quem-é-dono-do-repositório-proteger-a-main-recomendado)
-- [Parte 3: Guia de ícones](#parte-3-guia-de-ícones)
-  - [3.1 Onde os ícones ficam no projeto](#31-onde-os-ícones-ficam-no-projeto)
-  - [3.2 Lógica das pastas](#32-lógica-das-pastas)
-  - [3.3 Como usar um ícone (passo a passo)](#33-como-usar-um-ícone-passo-a-passo)
-  - [3.4 Lista completa de ícones](#34-lista-completa-de-ícones)
+- [Parte 4: Guia de ícones](#parte-4-guia-de-ícones)
+  - [4.1 Onde os ícones ficam no projeto](#41-onde-os-ícones-ficam-no-projeto)
+  - [4.2 Lógica das pastas](#42-lógica-das-pastas)
+  - [4.3 Como usar um ícone (passo a passo)](#43-como-usar-um-ícone-passo-a-passo)
+  - [4.4 Lista completa de ícones](#44-lista-completa-de-ícones)
     - [icones-dashboard (7)](#icones-dashboard-7)
     - [icones-abas (9)](#icones-abas-9)
     - [icones-diversos (21)](#icones-diversos-21)
     - [Logo](#logo)
-  - [3.5 Ícone que só anima quando o item é clicado](#35-ícone-que-só-anima-quando-o-item-é-clicado)
-  - [3.6 Como adicionar um ícone novo](#36-como-adicionar-um-ícone-novo)
-  - [3.7 Problemas comuns](#37-problemas-comuns)
-  - [3.8 Resumo rápido](#38-resumo-rápido)
+  - [4.5 Ícone que só anima quando o item é clicado](#45-ícone-que-só-anima-quando-o-item-é-clicado)
+  - [4.6 Como adicionar um ícone novo](#46-como-adicionar-um-ícone-novo)
+  - [4.7 Problemas comuns](#47-problemas-comuns)
+  - [4.8 Resumo rápido](#48-resumo-rápido)
 
 ---
 
@@ -462,11 +462,123 @@ No GitHub: **Settings > Branches > Add branch ruleset** (ou *Branch protection r
 
 ---
 
-# Parte 3: Guia de ícones
+# Parte 3: Migração do BD para o Azure
+
+Nosso banco de dados saiu do LocalDB de cada um e agora fica no Azure. Todo mundo da equipe passa a usar **o mesmo banco**. Isso significa que um dado cadastrado por você aparece para todos, e o mesmo vale para uma tabela criada por você.
+
+> **Dados do banco** (você vai usar nos próximos passos)
+> - Servidor: `paguezero-sql-server.database.windows.net`
+> - Banco: `paguezeroDB`
+
+---
+
+## 3.1 Peça o seu acesso
+
+O Azure bloqueia qualquer computador que não esteja liberado, então antes de tudo você precisa de duas coisas: o seu **IP liberado** e um **usuário SQL só seu**.
+
+1. Descubra o seu IP público: acesse [https://www.whatismyip.com](https://www.whatismyip.com) (ou pesquise "qual é meu ip" no Google) e copie o endereço **IPv4**, algo como `189.45.123.10`.
+2. Mande esse IP para o administrador e peça para ele criar o seu usuário (se puder, também escolha uma senha).
+3. Você será informado quando o usuário for criado, anote a senha e o nome de usuário que receber
+
+🔒 **Nunca compartilhe a sua senha** no grupo, no GitHub ou em arquivos do projeto.
+
+---
+
+## 3.2 Configure o Visual Studio
+
+Você vai guardar a conexão com o banco num lugar seguro chamado **User Secrets**. Ele é um arquivo que fica no seu computador, **fora da pasta do projeto**, então a sua senha nunca vai para o Git.
+
+1. Abra a solução do PagueZero no Visual Studio.
+2. No **Gerenciador de Soluções**, clique com o botão direito no projeto **PagueZero** e escolha **Manage User Secrets** (ou _Gerenciar Segredos do Usuário_).
+3. Vai abrir um arquivo chamado `secrets.json`. Apague tudo que estiver nele e cole isto:
+
+```
+{  "ConnectionStrings": {    "DefaultConnection": "Server=tcp:paguezero-sql-server.database.windows.net,1433;Initial Catalog=paguezeroDB;Persist Security Info=False;User ID=SEU_USUARIO;Password=SUA_SENHA;MultipleActiveResultSets=True;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;"  }}
+```
+
+4. Troque `SEU_USUARIO` e `SUA_SENHA` pelos dados que o administrador te mandou.
+5. Salve o arquivo (**Ctrl + S**).
+
+⚠️ **Atenção ao colar.** Esse é o ponto onde mais dá erro:
+
+- Tudo depois de `"DefaultConnection":` tem que ser **um único texto entre aspas**. Na linha inteira, conte: devem existir **exatamente 4 aspas** `"`.
+- Às vezes o Visual Studio "ajuda" e quebra o texto em pedaços com aspas a mais. Se isso acontecer, cole primeiro no **Bloco de Notas** e copie de lá. Outra opção: digite `"DefaultConnection": ""`, coloque o cursor entre as duas aspas vazias e cole.
+- Se a sua senha tiver `"` ou `\`, escreva `\"` ou `\\` no lugar.
+
+🚫 **Nunca** coloque essa connection string no `appsettings.json`. Esse arquivo vai para o GitHub, e a sua senha iria junto.
+
+---
+
+## 3.3 Teste a conexão
+
+1. Rode o projeto normalmente (**F5**).
+2. Tente fazer o login (ou cadastro se não tiver) de um estabelecimento e acesse a aba de estabelecimento
+
+Se a página carregar, está tudo certo!
+
+⏳ **A primeira conexão pode demorar até um minuto.** Nosso banco usa a versão gratuita do Azure, que "dorme" quando fica um tempo sem uso. Se der timeout, espere um pouco e tente de novo.
+
+---
+
+## Regras da equipe para migrations
+
+Como agora o banco é **compartilhado**, uma migration aplicada por você muda o banco de todo mundo. Por isso, siga este combinado:
+
+1. Criou uma migration (`Add-Migration Nome`)? Faça commit e push dela **junto com o código** que depende dela.
+2. Só rode `Update-Database` **depois** que a migration estiver na branch principal. Assim ninguém aplica no banco compartilhado algo que ainda não foi integrado.
+3. Deu `git pull` e vieram migrations novas? **Você não precisa rodar nada**, porque quem aplicou já atualizou o banco.
+4. **Nunca apague nem edite** uma migration que já foi aplicada no Azure. Se precisar corrigir algo, crie uma migration nova.
+
+---
+
+## Deu erro? Veja aqui
+
+| Se aparecer...                                                    | O que está acontecendo                          | O que fazer                                                        |
+| ----------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
+| `Client with IP address 'x.x.x.x' is not allowed`                 | Seu IP não está liberado                        | Mande esse IP para o administrador                                 |
+| `Login failed for user '...'`                                     | Senha errada                                    | Confira a senha ou peça para o administrador criar um novo usuário |
+| Timeout na primeira conexão                                       | O banco estava "dormindo"                       | Espere alguns segundos e tente de novo                             |
+| `Connection string 'DefaultConnection' not found` ou valor `null` | O `secrets.json` está vazio ou com aspas a mais | Refaça o Passo 2 com calma                                         |
+
+Se travar em algo que não está aqui, mande a mensagem de erro completa no grupo (**sem a sua senha!**).
+
+---
+
+## 3.4 Para quem quiser administrar o banco
+
+Para cada colega novo:
+
+**Liberar o IP no firewall**
+
+Portal → **SQL servers** → `paguezero-sql-server` → **Security › Networking** → **Firewall rules** → **+ Add a firewall rule**. Use o nome do usuário (por exemplo: luiz-miguel) como nome da regra, coloque o IP dele em **Start IP** e **End IP** e clique em **Save**.
+
+**Criar o usuário SQL**
+
+Portal → **SQL databases** → `paguezeroDB` → **Query editor (preview)** → entre com o login de administrador e rode:
+
+
+-- usuário "contido": existe só neste banco, não precisa de login no master
+CREATE USER [aluno] WITH PASSWORD = 'senha';
+-- ler dados
+ALTER ROLE db_datareader ADD MEMBER [aluno];  
+-- gravar dados
+ALTER ROLE db_datawriter ADD MEMBER [aluno]; 
+ -- rodar migrations (opcional)
+ALTER ROLE db_ddladmin   ADD MEMBER [aluno]; 
+
+
+
+A senha precisa ter no mínimo 8 caracteres, com 3 destes 4 tipos: maiúscula, minúscula, número e símbolo.
+
+**Enviar usuário e senha ao colega em mensagem privada.**
+
+Para remover o acesso de alguém: `DROP USER [aluno];`
+
+# Parte 4: Guia de ícones
 
 Esta parte explica **onde ficam os ícones do projeto**, **como estão organizados** e **como usá-los** nas telas. Foi escrita para quem está começando: siga a ordem e você não vai se perder.
 
-## 3.1 Onde os ícones ficam no projeto
+## 4.1 Onde os ícones ficam no projeto
 
 Todos os ícones estão dentro da pasta `wwwroot`, que é a pasta pública do site (tudo que o navegador precisa enxergar fica ali).
 
@@ -497,7 +609,7 @@ VisualStudio/
 
 ---
 
-## 3.2 Lógica das pastas
+## 4.2 Lógica das pastas
 
 São **37 ícones**, e cada um existe em **duas versões**:
 
@@ -524,7 +636,7 @@ Além deles, existe o `logo-pague-zero-animado.svg`, que fica solto na raiz da p
 
 ---
 
-## 3.3 Como usar um ícone (passo a passo)
+## 4.3 Como usar um ícone (passo a passo)
 
 ### Passo 1 – Descubra o caminho
 
@@ -568,7 +680,7 @@ Se o navegador mostrar um ícone antigo ou nada, volte para a aba do navegador e
 
 ---
 
-## 3.4 Lista completa de ícones
+## 4.4 Lista completa de ícones
 
 O caminho de cada ícone animado está na tabela. Para o estático, troque `icones-animados` por `icones-estaticos`.
 
@@ -636,7 +748,7 @@ O caminho de cada ícone animado está na tabela. Para o estático, troque `icon
 
 ---
 
-## 3.5 Ícone que só anima quando o item é clicado
+## 4.5 Ícone que só anima quando o item é clicado
 
 Por padrão, o ícone animado se mexe sem parar. Para ele **ficar parado e só animar quando o item está ativo** (aba aberta ou item de menu clicado), usamos as **duas versões juntas**.
 
@@ -722,7 +834,7 @@ Confira se o `site.js` é carregado na página (normalmente já é, pelo `_Layou
 
 ---
 
-## 3.6 Como adicionar um ícone novo
+## 4.6 Como adicionar um ícone novo
 
 1. Salve o arquivo `.svg` com nome em **minúsculas**, sem acento e sem espaços (ex.: `novo-icone.svg`).
 2. Copie-o para a pasta que combina com o uso (`icones-dashboard`, `icones-abas` ou `icones-diversos`), dentro de `icones-animados`. Se tiver uma versão parada, coloque-a em `icones-estaticos`, na mesma pasta e **com o mesmo nome**.
@@ -733,7 +845,7 @@ Confira se o `site.js` é carregado na página (normalmente já é, pelo `_Layou
 
 ---
 
-## 3.7 Problemas comuns
+## 4.7 Problemas comuns
 
 | Problema | Causa provável | Solução |
 |---|---|---|
@@ -748,7 +860,7 @@ Confira se o `site.js` é carregado na página (normalmente já é, pelo `_Layou
 
 ---
 
-## 3.8 Resumo rápido
+## 4.8 Resumo rápido
 
 - 📁 Local: `src/PagueZero/wwwroot/img/ico/`
 - 🎞️ Duas versões: `icones-animados` (se mexe) e `icones-estaticos` (parado), com os mesmos nomes

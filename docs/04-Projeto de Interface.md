@@ -3,22 +3,13 @@
 ## Diagrama de Fluxo
 ---
 
-<table width="100%">
-  <tr>
-    <td><h3>FLUXOGRAMA<br/>PAGUE ZERO — ESTABELECIMENTO</h3></td>
-    <td align="right" width="120">
-      <img src="img/PagueZero-logo-animado.gif" alt="Ícone animado do Pague Zero" width="100" />
-    </td>
-  </tr>
-</table>
-
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 38, "padding": 8, "useMaxWidth": true, "curve": "basis"}, "themeVariables": {"fontSize": "16px"}}}%%
 flowchart TD
-    classDef inicio fill:#a3e635,fill-opacity:0.85,stroke:#65a30d,stroke-width:2px
+    classDef inicio fill:#03A057,fill-opacity:0.85,stroke:#03A057,stroke-width:2px
     classDef tela fill:#03A057,fill-opacity:0.55,stroke:#03A057,stroke-width:2px
-    classDef acao fill:#34d399,fill-opacity:0.25,stroke:#03A057,stroke-width:1.5px
-    classDef junc fill:#22c55e,fill-opacity:0.9,stroke:#15803d,stroke-width:1.5px
+    classDef acao fill:#03A057,fill-opacity:0.25,stroke:#03A057,stroke-width:1.5px
+    classDef junc fill:#03A057,fill-opacity:0.9,stroke:#03A057,stroke-width:1.5px
 
     S((" ")):::inicio --> T{{"Tela inicial"}}:::tela
     T --> J1{" "}:::junc
@@ -58,7 +49,6 @@ flowchart TD
     J6 --> AA["Alterar aparência<br/>da aplicação"]:::acao
     J6 --> TA["Tutorial de<br/>acesso"]:::acao
 ```
-
 ---
 
 <table width="100%">

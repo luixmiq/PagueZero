@@ -37,7 +37,7 @@
 
             <div class="form-group">
                 <label asp-for="CNPJ" class="control-label"></label>
-                <input asp-for="CNPJ" class="form-control Camp_Login" />
+                <input asp-for="CNPJ" type="text" maxlength="18" oninput="mascaraCNPJ(this)" class="form-control Camp_Login" /> 
                 <span asp-validation-for="CNPJ" class="text-danger"></span>
             </div>
 
@@ -48,8 +48,8 @@
             </div>
             <div class="row">
             <div class="col-md-6 form-group">
-                <label asp-for="Cep" class="control-label"></label>
-                <input asp-for="Cep" class="form-control Camp_Login" />
+                <label asp-for="Cep" class="control-label">CEP</label>
+                <input asp-for="Cep" type="text" maxlength="9" oninput="formatarCEP(this)" class="form-control Camp_Login" />
                 <span asp-validation-for="Cep" class="text-danger"></span>
             </div>
 
