@@ -1,12 +1,114 @@
 # Projeto de Interface
 
 ## Diagrama de Fluxo
-
-<img width="1587" height="2245" alt="Diagrama de Fluxo - Beneficiário e Entidade Parceira" src="https://github.com/user-attachments/assets/d719aaf7-c95e-41a0-a822-aba64e2edd3d" />
-
 ---
 
-<img width="1587" height="2245" alt="Fluxograma Pague Zero - Estabelecimento Comercial" src="https://github.com/user-attachments/assets/aefa35b2-e474-469f-b0b7-115a3c03376d" />
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 38, "padding": 8, "useMaxWidth": true, "curve": "basis"}, "themeVariables": {"fontSize": "16px"}}}%%
+flowchart TD
+    classDef inicio fill:#03A057,fill-opacity:0.85,stroke:#03A057,stroke-width:2px
+    classDef tela fill:#03A057,fill-opacity:0.55,stroke:#03A057,stroke-width:2px
+    classDef acao fill:#03A057,fill-opacity:0.25,stroke:#03A057,stroke-width:1.5px
+    classDef junc fill:#03A057,fill-opacity:0.9,stroke:#03A057,stroke-width:1.5px
+
+    S((" ")):::inicio --> T{{"Tela inicial"}}:::tela
+    T --> J1{" "}:::junc
+
+    J1 --> PC{{"Possui<br/>cadastro?"}}:::tela
+    J1 --> VA["Visualizar anúncios<br/>em destaque"]:::acao
+    VA --> FA["Filtrar<br/>anúncios"]:::acao
+    VA --> AC["Adicionar produto<br/>ao carrinho"]:::acao
+    AC --> PC
+
+    PC --> J2{" "}:::junc
+    J2 -- "Não" --> FC["Fazer o cadastro<br/>no site"]:::acao
+    J2 -- "Sim" --> FL["Fazer o<br/>login"]:::acao
+    FC --> FL
+
+    FL --> J3{" "}:::junc
+    J3 --> MA["Página de<br/>meus anúncios"]:::acao
+    J3 --> PCD{{"Página de<br/>confirmação<br/>de doação"}}:::tela
+    J3 --> VPC{{"Visualizar página<br/>de cadastro<br/>pra doação"}}:::tela
+    J3 --> PR["Página de<br/>relatórios"]:::acao
+    J3 --> SP["Sair do<br/>perfil"]:::acao
+    J3 --> AJ{{"Ajustes"}}:::tela
+
+    SP --> T
+
+    PCD --> J4{" "}:::junc
+    J4 --> CV["Confirmação<br/>de voucher"]:::acao
+    J4 --> VH["Visualizar histórico<br/>de doações"]:::acao
+
+    VPC --> J5{" "}:::junc
+    J5 --> AH["Acessar o histórico de<br/>produtos cadastrados"]:::acao
+    J5 --> AP["Alterar produtos<br/>cadastrados"]:::acao
+
+    AJ <--> NT["Notas"]:::acao
+    AJ --> J6{" "}:::junc
+    J6 --> GP["Gerenciar<br/>perfil"]:::acao
+    J6 --> AA["Alterar aparência<br/>da aplicação"]:::acao
+    J6 --> TA["Tutorial de<br/>acesso"]:::acao
+```
+---
+
+<table width="100%">
+  <tr>
+    <td><h3>FLUXOGRAMA<br/>PAGUE ZERO — BENEFICIÁRIO</h3></td>
+    <td align="right" width="120">
+      <img src="img/PagueZero-logo-animado.gif" alt="Ícone animado do Pague Zero" width="100" />
+    </td>
+  </tr>
+</table>
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 38, "padding": 8, "useMaxWidth": true, "curve": "basis"}, "themeVariables": {"fontSize": "16px"}}}%%
+flowchart TD
+    classDef inicio fill:#a3e635,fill-opacity:0.85,stroke:#65a30d,stroke-width:2px
+    classDef tela fill:#03A057,fill-opacity:0.55,stroke:#03A057,stroke-width:2px
+    classDef acao fill:#34d399,fill-opacity:0.25,stroke:#03A057,stroke-width:1.5px
+    classDef junc fill:#22c55e,fill-opacity:0.9,stroke:#15803d,stroke-width:1.5px
+
+    S((" ")):::inicio --> T{{"Tela inicial"}}:::tela
+    T --> J1{" "}:::junc
+
+    J1 --> PC{{"Possui<br/>cadastro?"}}:::tela
+    J1 --> VA["Visualizar anúncios<br/>em destaque"]:::acao
+    VA --> FA["Filtrar<br/>anúncios"]:::acao
+    VA --> AC["Adicionar produto<br/>ao carrinho"]:::acao
+    AC --> PC
+
+    PC --> J2{" "}:::junc
+    J2 -- "Não" --> FC["Fazer o cadastro<br/>no site"]:::acao
+    FC --> TA["Tutorial de<br/>acesso"]:::acao
+    FC --> FL
+    J2 -- "Sim" --> FL["Fazer o<br/>login"]:::acao
+    TA --> J3
+
+    FL --> J3{" "}:::junc
+    J3 --> VAN{{"Visualizar anúncios<br/>em destaque"}}:::tela
+    J3 --> PP["Pesquisar<br/>produto"]:::acao
+    J3 --> VN["Visualizar<br/>notificação"]:::acao
+    J3 --> AJ{{"Ajustes"}}:::tela
+
+    VAN --> J7{" "}:::junc
+    J7 --> CP["Consultar página do<br/>estabelecimento"]:::acao
+    J7 --> APC1["Adicionar produto<br/>no carrinho"]:::acao
+    PP --> APC1
+    APC1 --> VC["Visualizar o código do carrinho<br/>e os produtos no carrinho"]:::acao
+    VC --> RS["Retirar produto no<br/>supermercado"]:::acao
+    RS --> T
+
+    VN --> AE["Avaliar<br/>estabelecimentos"]:::acao
+
+    AJ --> J6{" "}:::junc
+    J6 --> EP["Editar<br/>perfil"]:::acao
+    J6 --> SP["Sair do<br/>perfil"]:::acao
+    J6 --> EC["Excluir<br/>conta"]:::acao
+    SP --> T
+    EC --> T
+```
+
+---
 
 ## Wireframes
 
@@ -110,48 +212,92 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RF-23]**: Incorporação de avisos visuais claros e informativos sobre o status das operações processadas pelo sistema.
 * **[RNF-02]**: Painel fluido que exibe as notificações adaptando-se às dimensões da tela.
 
-### 10. Painel Inicial do Estabelecimento Comercial
-![Figura 10: Home do Estabelecimento](img/home%20do%20usuario%20estabelecimento.png)
+### 10. Pagina Inicial do Estabelecimento Comercial
+<img width="7680" height="3532" alt="oi (3)" src="https://github.com/user-attachments/assets/b6ae649c-4414-4445-8cb1-cc9d8b5a535e" />
 
 **Figura 10:** Dashboard principal sob a visão do lojista autenticado.
 * **[RF-04]**: Mecanismo que reconhece o estabelecimento comercial autenticado e exibe diretamente sua página de gerenciamento de forma direta após o login.
 * **[RNF-02]**: Painel estruturado para exibir dados e métricas de forma legível em smartphones ou computadores.
 
-### 11. Cadastro de Produtos e Histórico
-![Figura 11: Cadastro de Produtos e Histórico](img/cadastro%20de%20produtos.png)
+### 11. Painel de Atualizar dados do Estabelecimento Comercial
+<img width="7680" height="3532" alt="ajustes (1)" src="https://github.com/user-attachments/assets/73eba7dd-1075-426f-a60f-824f41188004" />
 
-**Figura 11:** Ferramentas de criação de anúncios e gestão de histórico.
+**Figura 11:** Painel para alterar dados cadastrais.
+* **[RF-01]**: A aplicação deve permitir que beneficiários (pessoas físicas) cadastrem e gerenciem seus próprios perfis.
+* **[RNF-02]**: Interface resposiva na alteração de dados
+
+### 12. Alterar senha
+<img width="7680" height="3532" alt="alterar senha" src="https://github.com/user-attachments/assets/4a2cc96e-b8e6-4156-88d5-152e678254f8" />
+
+**Figura 12:** Atualização de senha da conta do Estabelecimento Comercial.
+* **[RF-01]**: A aplicação deve permitir que beneficiários (pessoas físicas) cadastrem e gerenciem seus próprios perfis.
+* **[RNF-03]**: As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro.
+
+### 13. Modo Claro e Escuro
+<img width="7680" height="3532" alt="CORES" src="https://github.com/user-attachments/assets/439c0987-c175-497a-a137-59fa79a7e77c" />
+
+**Figura 13:** Alternância entre os modos de exibição claro e escuro.
+* **[RF-24]**: A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro.
+* **[RNF-06]**: A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro.
+
+### 14. Menu de Ajustes
+<img width="7680" height="3532" alt="AJUSTES (2)" src="https://github.com/user-attachments/assets/dcdf4b37-14cf-47d2-94a2-ace2f9e87fb9" />
+
+**Figura 14:** Ferramentas de personalização da interface.
+* **[RNF-02]**: Interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais.
+* **[RNF-06]**: A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro.
+
+### 15. Guia da aplicação
+<img width="7680" height="3532" alt="Guia" src="https://github.com/user-attachments/assets/b0820a19-c1f8-4491-927a-b37dfdc9c5d8" />
+
+* **[RF-23]**: A aplicação deve ter uma tela para que o usuário repita o tour inicial.
+
+### 16. Painel de Relatório do Estabelecimento Comercial
+<img width="7680" height="3532" alt="relatorio" src="https://github.com/user-attachments/assets/be11e00b-67f4-4e45-9bd5-134a8365d4c6" />
+
+**Figura 16:** Relatorios das ações na conta e das doações
+* **[RF-19]**: Gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos.
+* **[RF-20]**: Exibição de uma lista interativa contendo o histórico de anúncios da loja, com filtros por situação (ativos, doados e vencidos).
+
+
+### 17. Cadastro de Produtos e Histórico
+<img width="7680" height="3532" alt="cadastrar anuncio" src="https://github.com/user-attachments/assets/23fc1874-80a6-4213-a5e1-e9ae565ed7f3" />
+
+**Figura 17:** Ferramentas de criação de anúncios e gestão de histórico.
 * **[RF-05]**: Formulário para criação e gerenciamento de anúncios de doação contendo campos obrigatórios (produto, quantidade, categoria, validade em até 48h, local de retirada, upload de imagem PNG e limites por perfil).
+* **[RF-17]**: Reutilizar dados de anúncios anteriores por meio de um histórico para criar novos anúncios.
 * **[RF-20]**: Exibição de uma lista interativa contendo o histórico de anúncios da loja, com filtros por situação (ativos, doados e vencidos).
 * **[RNF-02]**: Adaptação de tabelas e formulários para garantir preenchimento ergonômico em dispositivos móveis.
 
-### 12. Confirmação de Doação e Relatórios
-![Figura 12: Confirmação de Doação e Relatórios](img/doa%C3%A7%C3%A3o%20e%20historico%20de%20doa%C3%A7%C3%B5es.png)
 
-**Figura 12:** Interface para validação de vouchers e geração de relatórios.
+### 18. Confirmação de Doação e Relatórios
+<img width="7680" height="3532" alt="doar" src="https://github.com/user-attachments/assets/c944978d-5b10-46ce-8030-978ec8393d47" />
+
+**Figura 18:** Interface para validação de vouchers e geração de relatórios.
 * **[RF-11]**: Funcionalidade de validação do voucher apresentado pelo beneficiário ou entidade parceira para confirmar a retirada física.
 * **[RF-12]**: Atualização imediata do estoque após a confirmação da retirada.
 * **[RF-19]**: Componente para seleção de período e geração de relatórios contendo anúncios cadastrados, doações efetivadas e produtos vencidos.
 * **[RNF-02]**: Layout simplificado para garantir agilidade na conferência de balcão.
 
-### 13. Perfil Público do Estabelecimento e Reputação
+
+### 19. Perfil Público do Estabelecimento e Reputação
 ![Figura 13: Perfil Público do Estabelecimento](img/perfil%20publico%20estabelecimento.png)
 
-**Figura 13:** Exibição da nota de avaliação do local.
+**Figura 19:** Exibição da nota de avaliação do local.
 * **[RF-18]**: Exibição da nota média acumulada de avaliações (escala de 1 a 5 estrelas) recebidas pelo estabelecimento comercial após as retiradas.
 * **[RNF-02]**: Distribuição harmoniosa dos elementos visuais evitando truncamento de textos longos em telas menores.
 
-### 14. Tour Interativo (Onboarding)
+### 20. Tour Interativo (Onboarding)
 ![Figura 14: Tour Interativo](img/tutorial.png)
 
-**Figura 14:** Guia de orientação inicial.
+**Figura 20:** Guia de orientação inicial.
 * **[RF-21]**: Camada de tour inicial de orientação disponibilizada para guiar os usuários recém-cadastrados pelas funções centrais da aplicação.
 * **[RNF-02]**: Posicionamento inteligente das caixas explicativas para garantir que permaneçam visíveis em qualquer resolução.
 
-### 15. Sistema de Feedbacks Visuais
+### 21. Sistema de Feedbacks Visuais
 ![Figura 15: Sistema de Feedbacks Visuais](img/feedbacks1.png)
 ![Figura 15.1: Variações de Feedbacks](img/Feedbacks2.png)
 
-**Figura 15:** Notificações de sistema e indicadores de estado.
+**Figura 21:** Notificações de sistema e indicadores de estado.
 * **[RF-23]**: Apresentação de mensagens e alertas visuais/textuais para notificar o usuário sobre os estados de erro, sucesso, carregamento, expiração e indisponibilidade das operações.
 * **[RNF-02]**: Posicionamento responsivo dos avisos para não interromper a navegação principal do usuário.

@@ -1,0 +1,14 @@
+﻿using Microsoft.EntityFrameworkCore;
+using PagueZero.Web.Models;
+
+namespace PagueZero.Models
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+        }
+        public DbSet<Estabelecimento> Estabelecimentos { get; set; }
+        public DbSet<Usuario> Usuarios { get; set; }
+    }
+}
