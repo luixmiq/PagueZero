@@ -17,14 +17,14 @@ namespace PagueZero.Web.Models
         public string? NomeEstabelecimento { get; set; }
 
         [Required(ErrorMessage = "O CNPJ é obrigatório")]
-        public int? CNPJ { get; set; }
+        public string? CNPJ { get; set; }
 
 
         [Required(ErrorMessage = "O email é obrigatório")]
         public string? Email { get; set; }
 
         [Required(ErrorMessage = "O CEP é obrigatório")]
-        public int? Cep { get; set; }
+        public string? Cep { get; set; }
         [Required(ErrorMessage = "O número é obrigatório")]
         public int? Numero { get; set; }
 
@@ -43,8 +43,9 @@ namespace PagueZero.Web.Models
         [DataType(DataType.Password)]
         public string? Senha { get; set; }
 
-        [Required(ErrorMessage = "A senha é obrigatória")]
+        [Required(ErrorMessage = "A confirmação da senha é obrigatória.")]
         [DataType(DataType.Password)]
+        [Compare("Senha", ErrorMessage = "As senhas não coincidem.")]
         public string? SenhaConfirmacao { get; set; }
 
 

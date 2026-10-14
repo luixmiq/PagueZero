@@ -11,6 +11,34 @@
     <link rel="stylesheet" href="~/css/Fontes.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Campos.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Botao.css" asp-append-version="true" />
+    <script>
+            function formatarCEP(campo) {
+                var v = campo.value.replace(/\D/g, ""); // Remove tudo o que não for número
+
+                if (v.length > 8) v = v.substring(0, 8); // Limita a 8 números no máximo
+
+                // Aplica a formatação: 00000-000
+                v = v.replace(/^(\d{5})(\d)/, "$1-$2");
+
+                campo.value = v; // Escreve o resultado no campo
+            }
+
+            // --- FUNÇÃO DA MÁSCARA GLOBAL E NATIVA ---
+            // Fica fora do $(document).ready para estar sempre disponível para o 'oninput'
+            function mascaraCNPJ(campo) {
+                var v = campo.value.replace(/\D/g, ""); // Remove letras
+
+                if (v.length > 14) v = v.substring(0, 14); // Limita o tamanho a 14 números
+
+                // Aplica os pontos e a barra
+                v = v.replace(/^(\d{2})(\d)/, "$1.$2");
+                v = v.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+                v = v.replace(/\.(\d{3})(\d)/, ".$1/$2");
+                v = v.replace(/(\d{4})(\d)/, "$1-$2");
+
+                campo.value = v; // Atualiza o texto na tela
+            }
+    </script>
 </head>
 <body>
 
@@ -19,7 +47,7 @@
 
             @if (ViewContext.RouteData.Values["action"]?.ToString() != "Login")
             {
-                <div class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm z-1">
+                <div id="loginContainer" class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm z-1">
                     <partial name="~/Views/Estabelecimentos/Login.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
                 </div>
             }
@@ -80,35 +108,64 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
-        $(document).ready(function () {
-            // Intercetar o evento submit do formulário dentro do offcanvas
-            $(document).on('submit', '#offcanvasCriarConta form', function (e) {
-                e.preventDefault(); // Impede o formulário de recarregar a página inteira
+            
+            $(document).ready(function() {
 
-                var form = $(this);
-                var url = form.attr('action');
-                var formData = form.serialize();
+                // --- SCRIPT DO CREATE ---
+                // Intercetar o evento submit do formulário dentro do offcanvas
+                $(document).on('submit', '#offcanvasCriarConta form', function(e) {
+                    e.preventDefault(); // Impede o formulário de recarregar a página inteira
 
-                $.ajax({
-                    type: "POST",
-                    url: url,
-                    data: formData,
-                    success: function (response) {
-                        // Se a resposta for JSON com success = true
-                        if (response.success) {
-                            window.location.href = response.redirectUrl; // Redireciona
-                        } 
-                        else {
-                            // Se a resposta for HTML (a PartialView com erros), substitui o conteúdo
-                            $('#offcanvasCreateBody').html(response);
+                    var form = $(this);
+                    var url = form.attr('action');
+                    var formData = form.serialize();
+
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        data: formData,
+                        success: function(response) {
+                            // Se a resposta for JSON com success = true
+                            if (response.success) {
+                                window.location.href = response.redirectUrl; // Redireciona
+                            }
+                            else {
+                                // Se a resposta for HTML (a PartialView com erros), substitui o conteúdo
+                                $('#offcanvasCreateBody').html(response);
+                            }
+                        },
+                        error: function() {
+                            alert("Ocorreu um erro ao processar o pedido.");
                         }
-                    },
-                    error: function () {
-                        alert("Ocorreu um erro ao processar o pedido.");
-                    }
+                    });
                 });
-            });
-        });
+
+                // --- SCRIPT DO LOGIN ---
+                $(document).on('submit', '#formLogin', function(e) {
+                    e.preventDefault(); // Impede a página de recarregar
+
+                    var form = $(this);
+                    var url = form.attr('action');
+                    var formData = form.serialize();
+
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        data: formData,
+                        success: function(response) {
+                            if (response.success) {
+                                window.location.href = response.redirectUrl;
+                            } else {
+                                // Atualiza apenas a barra lateral esquerda
+                                $('#loginContainer').html(response);
+                            }
+                        },
+                        error: function() {
+                            alert("Ocorreu um erro ao processar o login.");
+                        }
+                    });
+                });
+            }); // <- Fecho único do $(document).ready
     </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
