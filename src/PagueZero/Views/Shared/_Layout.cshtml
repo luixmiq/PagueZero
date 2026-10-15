@@ -11,6 +11,34 @@
     <link rel="stylesheet" href="~/css/Fontes.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Campos.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Botao.css" asp-append-version="true" />
+    <script>
+            function formatarCEP(campo) {
+                var v = campo.value.replace(/\D/g, ""); // Remove tudo o que não for número
+
+                if (v.length > 8) v = v.substring(0, 8); // Limita a 8 números no máximo
+
+                // Aplica a formatação: 00000-000
+                v = v.replace(/^(\d{5})(\d)/, "$1-$2");
+
+                campo.value = v; // Escreve o resultado no campo
+            }
+
+            // --- FUNÇÃO DA MÁSCARA GLOBAL E NATIVA ---
+            // Fica fora do $(document).ready para estar sempre disponível para o 'oninput'
+            function mascaraCNPJ(campo) {
+                var v = campo.value.replace(/\D/g, ""); // Remove letras
+
+                if (v.length > 14) v = v.substring(0, 14); // Limita o tamanho a 14 números
+
+                // Aplica os pontos e a barra
+                v = v.replace(/^(\d{2})(\d)/, "$1.$2");
+                v = v.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+                v = v.replace(/\.(\d{3})(\d)/, ".$1/$2");
+                v = v.replace(/(\d{4})(\d)/, "$1-$2");
+
+                campo.value = v; // Atualiza o texto na tela
+            }
+    </script>
 </head>
 <body>
 
@@ -23,8 +51,7 @@
                     <partial name="~/Views/Estabelecimentos/Login.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
                 </div>
             }
-        </div>
-        <div class="col-md-7 col-lg-9 d-flex flex-column bg-light"> </div>
+            <div class="col-md-7 col-lg-9 d-flex flex-column bg-light">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
@@ -40,12 +67,6 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                             <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Index">Estabelecimentos</a>
-                        </li>
-                        <li class="nav-item">
-                              <a class="nav-link text-dark" asp-area="" asp-controller="Usuarios" asp-action="Index">Usuarios</a>
                         </li>
                         
                     </ul>
