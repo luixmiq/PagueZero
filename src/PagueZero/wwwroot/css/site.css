@@ -18,14 +18,24 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
+}
+
+body {
+    margin-bottom: 90px; /* Aumentado de 60px para 90px para dar espaço à barra flutuante */
+}
+
+@media (min-width: 768px) {
+    body {
+        margin-bottom: 60px; /* No desktop (onde a barra não existe) volta ao normal */
+    }
 }
