@@ -1,0 +1,213 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PagueZero.Models;
+using PagueZero.Web.Models;
+using System.Security.Claims;
+
+namespace PagueZero.Controllers
+{
+    [Authorize]
+    public class AnunciosController : Controller
+    {
+        private readonly AppDbContext _context;
+        private readonly IWebHostEnvironment _env;
+
+        public AnunciosController(AppDbContext context, IWebHostEnvironment env)
+        {
+            _context = context;
+            _env = env;
+        }
+
+        private int? EstabelecimentoLogadoId()
+        {
+            var valor = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            return int.TryParse(valor, out var id) ? id : null;
+        }
+
+
+        private async Task<Anuncio?> BuscarMeuAnuncio(int? id)
+        {
+            var meuId = EstabelecimentoLogadoId();
+            if (id == null || meuId == null) return null;
+            return await _context.Anuncios
+                .FirstOrDefaultAsync(a => a.Id == id && a.EstabelecimentoId == meuId);
+        }
+
+
+        private async Task CarregarLocalRetirada()
+        {
+            var meuId = EstabelecimentoLogadoId();
+            var e = await _context.Estabelecimentos.FirstOrDefaultAsync(x => x.Id == meuId);
+            ViewBag.LocalRetirada = e == null
+                ? ""
+                : $"{e.Logradouro}, {e.Numero} - {e.Bairro}, {e.Cidade}/{e.Estado} - CEP {e.Cep}";
+        }
+
+        private void ValidarRegras(Anuncio a, bool imagemObrigatoria)
+        {
+            var agora = DateTime.Now;
+            if (a.DataVencimento <= agora)
+                ModelState.AddModelError(nameof(a.DataVencimento), "A data de vencimento deve ser no futuro.");
+            else if (a.DataVencimento > agora.AddHours(24))
+                ModelState.AddModelError(nameof(a.DataVencimento), "O produto deve vencer em no máximo 24 horas.");
+
+            if (a.QuantidadePorBeneficiario > a.Quantidade)
+                ModelState.AddModelError(nameof(a.QuantidadePorBeneficiario), "A quantidade por beneficiário não pode ser maior que a quantidade total.");
+
+            if (a.Imagem == null)
+            {
+                if (imagemObrigatoria)
+                    ModelState.AddModelError(nameof(a.Imagem), "Envie uma imagem do produto.");
+            }
+            else
+            {
+                var ext = Path.GetExtension(a.Imagem.FileName).ToLowerInvariant();
+                if (ext != ".png" && ext != ".jpg" && ext != ".jpeg")
+                    ModelState.AddModelError(nameof(a.Imagem), "A imagem deve ser PNG ou JPG.");
+                else if (a.Imagem.Length > 2 * 1024 * 1024)
+                    ModelState.AddModelError(nameof(a.Imagem), "A imagem deve ter no máximo 2 MB.");
+            }
+        }
+
+        private async Task<string> SalvarImagem(IFormFile arquivo)
+        {
+            var pasta = Path.Combine(_env.WebRootPath, "uploads", "anuncios");
+            Directory.CreateDirectory(pasta);
+            var nome = Guid.NewGuid() + Path.GetExtension(arquivo.FileName).ToLowerInvariant();
+            using var stream = new FileStream(Path.Combine(pasta, nome), FileMode.Create);
+            await arquivo.CopyToAsync(stream);
+            return "/uploads/anuncios/" + nome;
+        }
+
+        // GET: Anuncios  (meus anúncios)
+        public async Task<IActionResult> Index()
+        {
+            var meuId = EstabelecimentoLogadoId();
+            var anuncios = await _context.Anuncios
+                .Where(a => a.EstabelecimentoId == meuId)
+                .OrderBy(a => a.DataVencimento)
+                .ToListAsync();
+
+            // Anúncios ativos que passaram do vencimento viram "Vencido"
+            var agora = DateTime.Now;
+            foreach (var a in anuncios.Where(a => a.Status == StatusAnuncio.Ativo && a.DataVencimento < agora))
+                a.Status = StatusAnuncio.Vencido;
+            await _context.SaveChangesAsync();
+
+            return View(anuncios);
+        }
+
+        // GET: Anuncios/Details/5  
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var anuncio = await _context.Anuncios
+                .Include(a => a.Estabelecimento)
+                .FirstOrDefaultAsync(a => a.Id == id);
+            if (anuncio == null) return NotFound();
+
+            return View(anuncio);
+        }
+
+        // GET: Anuncios/Create
+        public async Task<IActionResult> Create()
+        {
+            await CarregarLocalRetirada();
+            return View(new Anuncio { DataVencimento = DateTime.Now.AddHours(12) });
+        }
+
+        // POST: Anuncios/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("Nome,Categoria,Quantidade,DataVencimento,QuantidadePorBeneficiario,RegraRetirada,Observacoes,Imagem")] Anuncio anuncio)
+        {
+            var meuId = EstabelecimentoLogadoId();
+            if (meuId == null) return Challenge();
+
+            ValidarRegras(anuncio, imagemObrigatoria: true);
+
+            if (ModelState.IsValid)
+            {
+                anuncio.EstabelecimentoId = meuId.Value;
+                anuncio.Status = StatusAnuncio.Ativo;
+                anuncio.DataCadastro = DateTime.Now;
+                anuncio.ImagemCaminho = await SalvarImagem(anuncio.Imagem!);
+
+                _context.Add(anuncio);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Details), new { id = anuncio.Id });
+            }
+
+            await CarregarLocalRetirada();
+            return View(anuncio);
+        }
+
+        // GET: Anuncios/Edit/5
+        public async Task<IActionResult> Edit(int? id)
+        {
+            var anuncio = await BuscarMeuAnuncio(id);
+            if (anuncio == null) return NotFound();
+
+            await CarregarLocalRetirada();
+            return View(anuncio);
+        }
+
+        // POST: Anuncios/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int? id, [Bind("Id,Nome,Categoria,Quantidade,DataVencimento,QuantidadePorBeneficiario,RegraRetirada,Observacoes,Imagem")] Anuncio form)
+        {
+            if (id != form.Id) return NotFound();
+
+            var anuncio = await BuscarMeuAnuncio(id);
+            if (anuncio == null) return NotFound();
+
+            ValidarRegras(form, imagemObrigatoria: false);
+
+            if (!ModelState.IsValid)
+            {
+                form.ImagemCaminho = anuncio.ImagemCaminho;
+                await CarregarLocalRetirada();
+                return View(form);
+            }
+
+            anuncio.Nome = form.Nome;
+            anuncio.Categoria = form.Categoria;
+            anuncio.Quantidade = form.Quantidade;
+            anuncio.DataVencimento = form.DataVencimento;
+            anuncio.QuantidadePorBeneficiario = form.QuantidadePorBeneficiario;
+            anuncio.RegraRetirada = form.RegraRetirada;
+            anuncio.Observacoes = form.Observacoes;
+            if (form.Imagem != null)
+                anuncio.ImagemCaminho = await SalvarImagem(form.Imagem);
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Details), new { id = anuncio.Id });
+        }
+
+        // GET: Anuncios/Delete/5 
+        public async Task<IActionResult> Delete(int? id)
+        {
+            var anuncio = await BuscarMeuAnuncio(id);
+            if (anuncio == null) return NotFound();
+            return View(anuncio);
+        }
+
+        // POST: Anuncios/Delete/5  
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int? id)
+        {
+            var anuncio = await BuscarMeuAnuncio(id);
+            if (anuncio != null)
+            {
+                anuncio.Status = StatusAnuncio.Cancelado;
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}
