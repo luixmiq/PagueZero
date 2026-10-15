@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var mostrarPainel = ViewContext.RouteData.Values["action"]?.ToString() != "Login";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -45,63 +48,71 @@
     <div class="container-fluid p-0">
         <div class="row g-0 min-vh-100">
 
-            @if (ViewContext.RouteData.Values["action"]?.ToString() != "Login")
+            @if (mostrarPainel)
             {
-                <div id="loginContainer" class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm z-1">
-                    <partial name="~/Views/Estabelecimentos/Login.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
+                <div class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm offcanvas-md offcanvas-start" tabindex="-1" id="painelLateral">
+                    <div class="offcanvas-header w-100">
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#painelLateral" aria-label="Fechar"></button>
+                    </div>
+                    <div id="loginContainer" class="offcanvas-body d-flex flex-column align-items-center justify-content-center w-100">
+                        <partial name="~/Views/Estabelecimentos/Login.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
+                    </div>
                 </div>
             }
             <div class="col-md-7 col-lg-9 d-flex flex-column bg-light">
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:32px; height:32px;">PagueZero</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                             <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Index">Estabelecimentos</a>
-                        </li>
-                        <li class="nav-item">
-                              <a class="nav-link text-dark" asp-area="" asp-controller="Usuarios" asp-action="Index">Usuarios</a>
-                        </li>
-                        
-                    </ul>
-                    <ul class="navbar-nav">
+                <header>
+                    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+                        <div class="container-fluid">
+                            <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:32px; height:32px;">PagueZero</a>
+                            @if (mostrarPainel)
+                            {
+                                <button class="btn btn-success d-md-none ms-auto me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#painelLateral" aria-controls="painelLateral">Entrar</button>
+                            }
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                                    aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                                <ul class="navbar-nav flex-grow-1">
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Index">Estabelecimentos</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark" asp-area="" asp-controller="Beneficiarios" asp-action="Index">Beneficiarios</a>
+                                    </li>
+                                </ul>
+                                <ul class="navbar-nav">
 
-                        @if (User.Identity.IsAuthenticated  == true)
-                        {
-                            <li class="nav-item">
-                                Olá, @User.Identity.Name <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Logout">Sair</a>
-                            </li>
-                        }
+                                    @if (User.Identity.IsAuthenticated == true)
+                                    {
+                                        <li class="nav-item">
+                                            Olá, @User.Identity.Name <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Logout">Sair</a>
+                                        </li>
+                                    }
+
                        
-
-                    </ul>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+                </header>
+                <div class="container-fluid">
+                    <main role="main" class="pb-3">
+                        @RenderBody()
+                    </main>
                 </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container-fluid">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - PagueZero - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+                <footer class="border-top footer text-muted">
+                    <div class="container">
+                        &copy; 2026 - PagueZero - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    </div>
+                </footer>
             </div>
         </div>
     </div>
@@ -109,7 +120,7 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
-            
+
             $(document).ready(function() {
 
                 // --- SCRIPT DO CREATE ---
