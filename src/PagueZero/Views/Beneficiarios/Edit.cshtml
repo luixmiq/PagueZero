@@ -10,29 +10,29 @@
 
 <h4 class="Font2 d-flex align-items-center justify-content-center ">Editar dados do usuário</h4>
 <hr />
-<div class="row">
+<div class="row d-flex align-items-center justify-content-center">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
             <div class="form-group">
                 <label asp-for="NomeCompleto" class="control-label"></label>
-                <input asp-for="NomeCompleto" class="form-control" />
+                <input asp-for="NomeCompleto" class="form-control Camp_Login" />
                 <span asp-validation-for="NomeCompleto" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="NomeUsuario" class="control-label"></label>
-                <input asp-for="NomeUsuario" class="form-control" />
+                <input asp-for="NomeUsuario" class="form-control Camp_Login" />
                 <span asp-validation-for="NomeUsuario" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="EmailUsuario" class="control-label"></label>
-                <input asp-for="EmailUsuario" class="form-control" />
+                <input asp-for="EmailUsuario" class="form-control Camp_Login" />
                 <span asp-validation-for="EmailUsuario" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="SenhalUsuario" class="control-label"></label>
-                <input asp-for="SenhalUsuario" class="form-control" />
+                <input asp-for="SenhalUsuario" class="form-control Camp_Login" />
                 <span asp-validation-for="SenhalUsuario" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -43,7 +43,7 @@
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-controller="Home" asp-action="Index" class="d-flex align-items-center justify-content-center  Link_Cinza">Cancelar</a>
 </div>
 
 @section Scripts {
