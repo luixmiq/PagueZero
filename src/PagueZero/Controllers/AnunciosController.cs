@@ -19,6 +19,7 @@ namespace PagueZero.Controllers
             _env = env;
         }
 
+
         private int? EstabelecimentoLogadoId()
         {
             var valor = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -44,16 +45,25 @@ namespace PagueZero.Controllers
                 : $"{e.Logradouro}, {e.Numero} - {e.Bairro}, {e.Cidade}/{e.Estado} - CEP {e.Cep}";
         }
 
+        private async Task CarregarHistorico()
+        {
+            var meuId = EstabelecimentoLogadoId();
+            ViewBag.Historico = await _context.Anuncios
+                .Where(a => a.EstabelecimentoId == meuId)
+                .OrderByDescending(a => a.DataCadastro)
+                .ToListAsync();
+        }
+
         private void ValidarRegras(Anuncio a, bool imagemObrigatoria)
         {
-            var agora = DateTime.Now;
-            if (a.DataVencimento <= agora)
-                ModelState.AddModelError(nameof(a.DataVencimento), "A data de vencimento deve ser no futuro.");
-            else if (a.DataVencimento > agora.AddHours(24))
-                ModelState.AddModelError(nameof(a.DataVencimento), "O produto deve vencer em no máximo 24 horas.");
+
+            if (a.DataVencimento.Date < DateTime.Today.AddDays(1))
+                ModelState.AddModelError(nameof(a.DataVencimento),
+                    "O produto não pode vencer nas próximas 24 horas. Informe uma data a partir de amanhã.");
 
             if (a.QuantidadePorBeneficiario > a.Quantidade)
-                ModelState.AddModelError(nameof(a.QuantidadePorBeneficiario), "A quantidade por beneficiário não pode ser maior que a quantidade total.");
+                ModelState.AddModelError(nameof(a.QuantidadePorBeneficiario),
+                    "A quantidade por beneficiário não pode ser maior que a quantidade total.");
 
             if (a.Imagem == null)
             {
@@ -89,9 +99,8 @@ namespace PagueZero.Controllers
                 .OrderBy(a => a.DataVencimento)
                 .ToListAsync();
 
-            // Anúncios ativos que passaram do vencimento viram "Vencido"
-            var agora = DateTime.Now;
-            foreach (var a in anuncios.Where(a => a.Status == StatusAnuncio.Ativo && a.DataVencimento < agora))
+  
+            foreach (var a in anuncios.Where(a => a.Status == StatusAnuncio.Ativo && a.DataVencimento.Date < DateTime.Today))
                 a.Status = StatusAnuncio.Vencido;
             await _context.SaveChangesAsync();
 
@@ -116,7 +125,8 @@ namespace PagueZero.Controllers
         public async Task<IActionResult> Create()
         {
             await CarregarLocalRetirada();
-            return View(new Anuncio { DataVencimento = DateTime.Now.AddHours(12) });
+            await CarregarHistorico();
+            return View(new Anuncio { DataVencimento = DateTime.Today.AddDays(1) });
         }
 
         // POST: Anuncios/Create
@@ -142,6 +152,7 @@ namespace PagueZero.Controllers
             }
 
             await CarregarLocalRetirada();
+            await CarregarHistorico();
             return View(anuncio);
         }
 
@@ -152,17 +163,16 @@ namespace PagueZero.Controllers
             if (anuncio == null) return NotFound();
 
             await CarregarLocalRetirada();
+            await CarregarHistorico();
             return View(anuncio);
         }
 
-        // POST: Anuncios/Edit/5
+        // POST: Anuncios/Edit 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, [Bind("Id,Nome,Categoria,Quantidade,DataVencimento,QuantidadePorBeneficiario,RegraRetirada,Observacoes,Imagem")] Anuncio form)
+        public async Task<IActionResult> Edit([Bind("Id,Nome,Categoria,Quantidade,DataVencimento,QuantidadePorBeneficiario,RegraRetirada,Observacoes,Imagem")] Anuncio form)
         {
-            if (id != form.Id) return NotFound();
-
-            var anuncio = await BuscarMeuAnuncio(id);
+            var anuncio = await BuscarMeuAnuncio(form.Id);
             if (anuncio == null) return NotFound();
 
             ValidarRegras(form, imagemObrigatoria: false);
@@ -171,6 +181,7 @@ namespace PagueZero.Controllers
             {
                 form.ImagemCaminho = anuncio.ImagemCaminho;
                 await CarregarLocalRetirada();
+                await CarregarHistorico();
                 return View(form);
             }
 
@@ -188,7 +199,7 @@ namespace PagueZero.Controllers
             return RedirectToAction(nameof(Details), new { id = anuncio.Id });
         }
 
-        // GET: Anuncios/Delete/5 
+        // GET: Anuncios/Delete/5  (tela de confirmação)
         public async Task<IActionResult> Delete(int? id)
         {
             var anuncio = await BuscarMeuAnuncio(id);

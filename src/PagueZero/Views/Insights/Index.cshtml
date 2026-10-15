@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Insights";
+    Layout = "~/Views/Shared/_LayoutPainel.cshtml";
+
+    string periodo = ViewBag.Periodo;
+    var rotulos = (List<string>)ViewBag.Rotulos;
+    var valores = (List<int>)ViewBag.Valores;
+
+    int total = (int)ViewBag.TotalAnuncios;
+    int ativos = (int)ViewBag.Ativos;
+    int criados = (int)ViewBag.CriadosNoPeriodo;
+    int doados = (int)ViewBag.DoadosNoPeriodo;
+
+    int maximo = valores.Max() == 0 ? 1 : valores.Max();
+
+    var opcoes = new[]
+    {
+        ("24h", "24 horas"),
+        ("7d", "7 dias"),
+        ("1m", "1 mês"),
+        ("1a", "1 ano")
+    };
+
+    string Botao(string p) => p == periodo ? "btn btn-sm btn-success" : "btn btn-sm btn-outline-success";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">Insights</h4>
+
+    <div class="d-flex gap-2">
+        @foreach (var o in opcoes)
+        {
+            <a asp-action="Index" asp-route-periodo="@o.Item1" class="@Botao(o.Item1)">@o.Item2</a>
+        }
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="small text-muted text-uppercase">Total de anúncios</div>
+                <div class="display-6 fw-bold">@total</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="small text-muted text-uppercase">Ativos agora</div>
+                <div class="display-6 fw-bold text-success">@ativos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="small text-muted text-uppercase">Cadastrados no período</div>
+                <div class="display-6 fw-bold">@criados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="small text-muted text-uppercase">Doados no período</div>
+                <div class="display-6 fw-bold text-primary">@doados</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">Anúncios cadastrados</h6>
+
+        <div class="d-flex align-items-end gap-1 border-bottom" style="height:220px;">
+            @for (int i = 0; i < valores.Count; i++)
+            {
+                int altura = valores[i] * 85 / maximo;
+
+                <div class="flex-fill h-100 d-flex flex-column justify-content-end align-items-center"
+                     title="@rotulos[i]: @valores[i]">
+                    @if (valores[i] > 0)
+                    {
+                        <small class="text-muted">@valores[i]</small>
+                    }
+                    <div class="bg-success w-100 rounded-top" style="height:@(altura)%;"></div>
+                </div>
+            }
+        </div>
+
+        <div class="d-flex gap-1 mt-1">
+            @for (int i = 0; i < rotulos.Count; i++)
+            {
+                <div class="flex-fill text-center text-muted" style="font-size:10px;">
+                    @(rotulos.Count <= 12 || i % 4 == 0 ? rotulos[i] : "")
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h6 class="fw-bold mb-1">Avaliações</h6>
+        <p class="text-muted small mb-0">Ainda não disponíveis.</p>
+    </div>
+</div>

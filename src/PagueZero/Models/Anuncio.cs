@@ -14,16 +14,18 @@ namespace PagueZero.Web.Models
         [Display(Name = "Nome do produto")]
         public string Nome { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Selecione uma categoria")]
-        public CategoriaAnuncio? Categoria { get; set; }
+        // Categoria digitada pelo estabelecimento (texto livre)
+        [Required(ErrorMessage = "Informe a categoria")]
+        [StringLength(60, ErrorMessage = "A categoria deve ter no máximo 60 caracteres")]
+        public string Categoria { get; set; } = string.Empty;
 
         [Range(1, int.MaxValue, ErrorMessage = "A quantidade deve ser maior que zero")]
         public int Quantidade { get; set; }
 
         [Required(ErrorMessage = "A data de vencimento é obrigatória")]
-        [DataType(DataType.DateTime)]
-        [DisplayFormat(DataFormatString = "{0:yyyy-MM-ddTHH:mm}", ApplyFormatInEditMode = true)]
-        [Display(Name = "Data de vencimento")]
+        [DataType(DataType.Date)]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+        [Display(Name = "Vencimento")]
         public DateTime DataVencimento { get; set; }
 
         [Range(1, int.MaxValue, ErrorMessage = "Informe a quantidade por beneficiário")]
@@ -38,6 +40,7 @@ namespace PagueZero.Web.Models
 
         public string? ImagemCaminho { get; set; }
 
+
         [NotMapped]
         [Display(Name = "Imagem")]
         public IFormFile? Imagem { get; set; }
@@ -50,7 +53,6 @@ namespace PagueZero.Web.Models
         public Estabelecimento? Estabelecimento { get; set; }
     }
 
-    public enum CategoriaAnuncio { Alimentos, Bebidas, Higiene, Medicamentos, Racao, Outros }
     public enum RegraRetiradaAnuncio { Nenhuma, CPF, CadUnico }
     public enum StatusAnuncio { Ativo, Doado, Vencido, Cancelado }
 }
