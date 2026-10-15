@@ -29,12 +29,3 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
-body {
-    margin-bottom: 90px; /* Aumentado de 60px para 90px para dar espaço à barra flutuante */
-}
-
-@media (min-width: 768px) {
-    body {
-        margin-bottom: 60px; /* No desktop (onde a barra não existe) volta ao normal */
-    }
-}

@@ -2,23 +2,24 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
+using PagueZero.Web.Models;
 
-public class UsuariosController : Controller
+public class BeneficiariosController : Controller
 {
     private readonly AppDbContext _context;
 
-    public UsuariosController(AppDbContext context)
+    public BeneficiariosController(AppDbContext context)
     {
         _context = context;
     }
 
-    // GET: USUARIOS
+    // GET: Beneficiarios
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Usuarios.ToListAsync());
+        return View(await _context.Beneficiarios.ToListAsync());
     }
 
-    // GET: USUARIOS/Details/5
+    // GET: Beneficiarios/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -26,39 +27,39 @@ public class UsuariosController : Controller
             return NotFound();
         }
 
-        var usuario = await _context.Usuarios
+        var beneficiario = await _context.Beneficiarios
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (usuario == null)
+        if (beneficiario == null)
         {
             return NotFound();
         }
 
-        return View(usuario);
+        return View(beneficiario);
     }
 
-    // GET: USUARIOS/Create
+    // GET: Beneficiarios/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: USUARIOS/Create
+    // POST: Beneficiarios/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,NomeCompleto,NomeUsuario,EmailUsuario,SenhalUsuario")] Usuario usuario)
+    public async Task<IActionResult> Create([Bind("Id,NomeCompleto,Nomebeneficiario,Emailbeneficiario,Senhalbeneficiario")] Beneficiario beneficiario)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(usuario);
+            _context.Add(beneficiario);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(usuario);
+        return View(beneficiario);
     }
 
-    // GET: USUARIOS/Edit/5
+    // GET: Beneficiarios/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -66,22 +67,22 @@ public class UsuariosController : Controller
             return NotFound();
         }
 
-        var usuario = await _context.Usuarios.FindAsync(id);
-        if (usuario == null)
+        var beneficiario = await _context.Beneficiarios.FindAsync(id);
+        if (beneficiario == null)
         {
             return NotFound();
         }
-        return View(usuario);
+        return View(beneficiario);
     }
 
-    // POST: USUARIOS/Edit/5
+    // POST: Beneficiarios/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,NomeCompleto,NomeUsuario,EmailUsuario,SenhalUsuario")] Usuario usuario)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,NomeCompleto,Nomebeneficiario,Emailbeneficiario,Senhalbeneficiario")] Beneficiario beneficiario)
     {
-        if (id != usuario.Id)
+        if (id != beneficiario.Id)
         {
             return NotFound();
         }
@@ -90,12 +91,12 @@ public class UsuariosController : Controller
         {
             try
             {
-                _context.Update(usuario);
+                _context.Update(beneficiario);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!UsuarioExists(usuario.Id))
+                if (!beneficiarioExists(beneficiario.Id))
                 {
                     return NotFound();
                 }
@@ -106,10 +107,10 @@ public class UsuariosController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
-        return View(usuario);
+        return View(beneficiario);
     }
 
-    // GET: USUARIOS/Delete/5
+    // GET: Beneficiarios/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -117,33 +118,33 @@ public class UsuariosController : Controller
             return NotFound();
         }
 
-        var usuario = await _context.Usuarios
+        var beneficiario = await _context.Beneficiarios
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (usuario == null)
+        if (beneficiario == null)
         {
             return NotFound();
         }
 
-        return View(usuario);
+        return View(beneficiario);
     }
 
-    // POST: USUARIOS/Delete/5
+    // POST: Beneficiarios/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
-        var usuario = await _context.Usuarios.FindAsync(id);
-        if (usuario != null)
+        var beneficiario = await _context.Beneficiarios.FindAsync(id);
+        if (beneficiario != null)
         {
-            _context.Usuarios.Remove(usuario);
+            _context.Beneficiarios.Remove(beneficiario);
         }
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool UsuarioExists(int? id)
+    private bool beneficiarioExists(int? id)
     {
-        return _context.Usuarios.Any(e => e.Id == id);
+        return _context.Beneficiarios.Any(e => e.Id == id);
     }
 }

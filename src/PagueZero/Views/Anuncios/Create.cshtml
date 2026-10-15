@@ -1,0 +1,93 @@
+@using PagueZero.Web.Models
+@model Anuncio
+@{
+    ViewData["Title"] = "Cadastro";
+    Layout = "~/Views/Shared/_LayoutPainel.cshtml";
+    ViewData["Acao"] = "Create";
+    var historico = ViewBag.Historico as IEnumerable<Anuncio> ?? new List<Anuncio>();
+
+    string CorStatus(StatusAnuncio s)
+    {
+        if (s == StatusAnuncio.Ativo) return "success";
+        if (s == StatusAnuncio.Doado) return "primary";
+        if (s == StatusAnuncio.Vencido) return "secondary";
+        return "danger";
+    }
+}
+
+<div class="row g-4">
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Histórico</h5>
+
+                @if (!historico.Any())
+                {
+                    <p class="text-muted small mb-0">Você ainda não postou nenhum anúncio.</p>
+                }
+                else
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var h in historico)
+                        {
+                            <a asp-action="Details" asp-route-id="@h.Id"
+                               class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0">
+
+                                @if (!string.IsNullOrEmpty(h.ImagemCaminho))
+                                {
+                                    <img src="@h.ImagemCaminho" alt="@h.Nome" width="56" height="56"
+                                         class="rounded object-fit-cover" />
+                                }
+                                else
+                                {
+                                    <div class="rounded bg-light" style="width:56px;height:56px;"></div>
+                                }
+
+                                <div class="flex-fill">
+                                    <div class="fw-bold">@h.Nome</div>
+                                    <div class="small text-muted">@h.Categoria &middot; @h.Quantidade un.</div>
+                                </div>
+
+                                <span class="@("badge text-bg-" + CorStatus(h.Status))">@h.Status</span>
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Novo anúncio</h5>
+                <partial name="_FormAnuncio" model="Model" view-data="ViewData" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        var fotoInput = document.getElementById('fotoInput');
+        var fotoBox = document.getElementById('fotoBox');
+
+        if (fotoInput && fotoBox) {
+            fotoInput.addEventListener('change', function () {
+                var arquivo = fotoInput.files[0];
+                if (!arquivo) return;
+
+                Array.from(fotoBox.children).forEach(function (c) {
+                    if (c !== fotoInput) c.classList.add('d-none');
+                });
+
+                fotoBox.style.backgroundImage = 'url(' + URL.createObjectURL(arquivo) + ')';
+                fotoBox.style.backgroundSize = 'cover';
+                fotoBox.style.backgroundPosition = 'center';
+            });
+        }
+    </script>
+}
