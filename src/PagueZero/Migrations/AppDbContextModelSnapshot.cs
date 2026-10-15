@@ -21,7 +21,7 @@ namespace PagueZero.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("PagueZero.Models.Usuario", b =>
+            modelBuilder.Entity("PagueZero.Models.Beneficiario", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -47,7 +47,7 @@ namespace PagueZero.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Usuario");
+                    b.ToTable("Beneficiarios");
                 });
 
             modelBuilder.Entity("PagueZero.Web.Models.Estabelecimento", b =>
