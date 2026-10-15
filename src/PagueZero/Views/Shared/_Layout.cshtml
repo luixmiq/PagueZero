@@ -48,8 +48,13 @@
     <div class="container-fluid p-0">
         <div class="row g-0 min-vh-100">
 
+           <div id="loginContainer" class="col-md-5 col-lg-3 border-end d-none d-md-flex flex-column align-items-center justify-content-center bg-white shadow-sm z-1">
+            
+            @if (!User.Identity.IsAuthenticated && ViewContext.RouteData.Values["action"]?.ToString() != "Login")
             @if (mostrarPainel)
             {
+                <!-- Mostra o Login apenas quando o utilizador NÃO estiver autenticado -->
+                <partial name="~/Views/Estabelecimentos/Login.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
                 <div class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm offcanvas-md offcanvas-start" tabindex="-1" id="painelLateral">
                     <div class="offcanvas-header w-100">
                         <button type="button" class="btn-close ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#painelLateral" aria-label="Fechar"></button>
@@ -59,6 +64,12 @@
                     </div>
                 </div>
             }
+            else if (User.Identity.IsAuthenticated)
+            {
+                <!-- Pessoal quem for fazer a navbar lateral coloca ela aqui por favor-->
+            }
+
+        </div>
             <div class="col-md-7 col-lg-9 d-flex flex-column bg-light">
                 <header>
                     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
@@ -180,5 +191,31 @@
             }); // <- Fecho único do $(document).ready
     </script>
     @await RenderSectionAsync("Scripts", required: false)
+<div class="d-flex d-md-none fixed-bottom justify-content-between align-items-center bg-white shadow rounded-pill p-1 mb-4 mx-3" style="z-index: 1050;">
+        
+        <!-- Botão de Perfil / Login -->
+        <!-- Se o usuário não estiver logado, vai para a tela de login. Senão, pode ir para o perfil -->
+        <a asp-controller="Estabelecimentos" asp-action="Login" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background-color: #f8f9fa;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#555" class="bi bi-person" viewBox="0 0 16 16">
+                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+            </svg>
+        </a>
+
+       <div class="toggle-perfil-container">
+        <input type="radio" name="filtroPerfilMobile" value="0" id="filtro_mercado_mobile" class="perfil-radio" checked />
+        <label for="filtro_mercado_mobile" class="perfil-label">Mercados</label>
+
+        <input type="radio" name="filtroPerfilMobile" value="1" id="filtro_drogaria_mobile" class="perfil-radio" />
+        <label for="filtro_drogaria_mobile" class="perfil-label">Drogarias</label>
+    </div>
+
+        <!-- Botão de Pesquisa -->
+        <button type="button" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background-color: #f8f9fa;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#555" class="bi bi-search" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+            </svg>
+        </button>
+
+    </div>
 </body>
 </html>
