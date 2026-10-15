@@ -1,111 +1,93 @@
-@model PagueZero.Web.Models.Anuncio
-
+@using PagueZero.Web.Models
+@model Anuncio
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Cadastro";
+    Layout = "~/Views/Shared/_LayoutPainel.cshtml";
+    ViewData["Acao"] = "Create";
+    var historico = ViewBag.Historico as IEnumerable<Anuncio> ?? new List<Anuncio>();
+
+    string CorStatus(StatusAnuncio s)
+    {
+        if (s == StatusAnuncio.Ativo) return "success";
+        if (s == StatusAnuncio.Doado) return "primary";
+        if (s == StatusAnuncio.Vencido) return "secondary";
+        return "danger";
+    }
 }
 
-<h2></h2>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create" enctype="multipart/form-data">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-4">
 
-            <div class="form-group">
-                <label asp-for="Nome" class="control-label"></label>
-                <input asp-for="Nome" class="form-control" />
-                <span asp-validation-for="Nome" class="text-danger"></span>
-            </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Histórico</h5>
 
-            <div class="form-group">
-                <label asp-for="Categoria" class="control-label"></label>
-                <input asp-for="Categoria" class="form-control" />
-                <span asp-validation-for="Categoria" class="text-danger"></span>
-            </div>
+                @if (!historico.Any())
+                {
+                    <p class="text-muted small mb-0">Você ainda não postou nenhum anúncio.</p>
+                }
+                else
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var h in historico)
+                        {
+                            <a asp-action="Details" asp-route-id="@h.Id"
+                               class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0">
 
-            <div class="form-group">
-                <label asp-for="Quantidade" class="control-label"></label>
-                <input asp-for="Quantidade" class="form-control" />
-                <span asp-validation-for="Quantidade" class="text-danger"></span>
-            </div>
+                                @if (!string.IsNullOrEmpty(h.ImagemCaminho))
+                                {
+                                    <img src="@h.ImagemCaminho" alt="@h.Nome" width="56" height="56"
+                                         class="rounded object-fit-cover" />
+                                }
+                                else
+                                {
+                                    <div class="rounded bg-light" style="width:56px;height:56px;"></div>
+                                }
 
-            <div class="form-group">
-                <label asp-for="DataVencimento" class="control-label"></label>
-                <input asp-for="DataVencimento" class="form-control" />
-                <span asp-validation-for="DataVencimento" class="text-danger"></span>
-            </div>
+                                <div class="flex-fill">
+                                    <div class="fw-bold">@h.Nome</div>
+                                    <div class="small text-muted">@h.Categoria &middot; @h.Quantidade un.</div>
+                                </div>
 
-            <div class="form-group">
-                <label asp-for="QuantidadePorBeneficiario" class="control-label"></label>
-                <input asp-for="QuantidadePorBeneficiario" class="form-control" />
-                <span asp-validation-for="QuantidadePorBeneficiario" class="text-danger"></span>
+                                <span class="@("badge text-bg-" + CorStatus(h.Status))">@h.Status</span>
+                            </a>
+                        }
+                    </div>
+                }
             </div>
-
-            <div class="form-group">
-                <label asp-for="RegraRetirada" class="control-label"></label>
-                <input asp-for="RegraRetirada" class="form-control" />
-                <span asp-validation-for="RegraRetirada" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Imagem" class="control-label"></label>
-                <input asp-for="Imagem" class="form-control" accept=".png,.jpg,.jpeg" />
-                <span asp-validation-for="Imagem" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label class="control-label">Local de retirada</label>
-                <input class="form-control" value="@ViewBag.LocalRetirada" disabled />
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Observacoes" class="control-label"></label>
-                <input asp-for="Observacoes" class="form-control" />
-                <span asp-validation-for="Observacoes" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="ImagemCaminho" class="control-label"></label>
-                <input asp-for="ImagemCaminho" class="form-control" />
-                <span asp-validation-for="ImagemCaminho" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Imagem" class="control-label"></label>
-                <input asp-for="Imagem" class="form-control" />
-                <span asp-validation-for="Imagem" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Status" class="control-label"></label>
-                <input asp-for="Status" class="form-control" />
-                <span asp-validation-for="Status" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="DataCadastro" class="control-label"></label>
-                <input asp-for="DataCadastro" class="form-control" />
-                <span asp-validation-for="DataCadastro" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="EstabelecimentoId" class="control-label"></label>
-                <input asp-for="EstabelecimentoId" class="form-control" />
-                <span asp-validation-for="EstabelecimentoId" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Estabelecimento" class="control-label"></label>
-                <input asp-for="Estabelecimento" class="form-control" />
-                <span asp-validation-for="Estabelecimento" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
+
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Novo anúncio</h5>
+                <partial name="_FormAnuncio" model="Model" view-data="ViewData" />
+            </div>
+        </div>
+    </div>
+
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        var fotoInput = document.getElementById('fotoInput');
+        var fotoBox = document.getElementById('fotoBox');
+
+        if (fotoInput && fotoBox) {
+            fotoInput.addEventListener('change', function () {
+                var arquivo = fotoInput.files[0];
+                if (!arquivo) return;
+
+                Array.from(fotoBox.children).forEach(function (c) {
+                    if (c !== fotoInput) c.classList.add('d-none');
+                });
+
+                fotoBox.style.backgroundImage = 'url(' + URL.createObjectURL(arquivo) + ')';
+                fotoBox.style.backgroundSize = 'cover';
+                fotoBox.style.backgroundPosition = 'center';
+            });
+        }
+    </script>
+}

@@ -9,7 +9,7 @@ namespace PagueZero.Models
         {
         }
         public DbSet<Estabelecimento> Estabelecimentos { get; set; }
-        public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<Beneficiario> Beneficiarios { get; set; }
         public DbSet<Anuncio> Anuncios { get; set; }
     }
 }
