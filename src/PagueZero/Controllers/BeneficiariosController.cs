@@ -48,7 +48,7 @@ public class BeneficiariosController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,NomeCompleto,Nomebeneficiario,Emailbeneficiario,Senhalbeneficiario")] Beneficiario beneficiario)
+    public async Task<IActionResult> Create(Beneficiario beneficiario)
     {
         if (ModelState.IsValid)
         {
@@ -80,7 +80,7 @@ public class BeneficiariosController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,NomeCompleto,Nomebeneficiario,Emailbeneficiario,Senhalbeneficiario")] Beneficiario beneficiario)
+    public async Task<IActionResult> Edit(int? id, Beneficiario beneficiario)
     {
         if (id != beneficiario.Id)
         {
