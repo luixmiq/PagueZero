@@ -88,9 +88,9 @@ namespace PagueZero.Controllers
                     // ---> A LINHA QUE FALTAVA PARA FAZER O LOGIN REAL <---
                     await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, props);
 
-                    if (isAjax) return Json(new { success = true, redirectUrl = Url.Action("Index", "Insights") });
+                    if (isAjax) return Json(new { success = true, redirectUrl = "/" });
 
-                    return RedirectToAction("Index", "Insights");
+                    return Redirect("/");
                 }
 
                 else

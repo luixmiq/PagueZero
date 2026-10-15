@@ -1,13 +1,10 @@
-@model IEnumerable<PagueZero.Models.Beneficiario>
+@model IEnumerable<PagueZero.Models.Usuario>
 
 @{
     ViewData["Title"] = "Index";
 }
 
-<h1 class="d-flex align-items-center justify-content-center"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:40px; height:40px;"></h1>
-<h2 class="Font1 d-flex align-items-center justify-content-center">Pague Zero</h2>
-
-<h4 class="Font2 d-flex align-items-center justify-content-center ">Lista dos usuários cadastrados</h4>
+<h1>Index</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
@@ -24,6 +21,10 @@
             <th>
                 @Html.DisplayNameFor(model => model.EmailUsuario)
             </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SenhalUsuario)
+            </th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -37,6 +38,9 @@
             </td>
             <td>
                 @Html.DisplayFor(model => item.EmailUsuario)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.SenhalUsuario)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |

@@ -1,10 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using PagueZero.Web.Models;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PagueZero.Models
 {
-    [Table("Beneficiarios")]
-    public class Beneficiario
+    [Table("Usuario")]
+    public class Usuario
     {
         [Key]
         public int Id { get; set; }
