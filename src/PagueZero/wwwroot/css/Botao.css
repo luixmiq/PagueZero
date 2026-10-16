@@ -7,3 +7,30 @@
     border-radius: 30px;
     margin-top: 20px;
 }
+
+.icone-aba {
+        position: relative;
+        display: inline-block;
+        width: 30px;
+        height: 24px;
+        vertical-align: middle;
+    }
+
+        .icone-aba img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* normal: só o parado aparece */
+        .icone-aba .animado {
+            display: none;
+        }
+    /* ativo: troca para o animado */
+    .item-menu.ativo .icone-aba .animado {
+        display: block;
+    }
+
+    .item-menu.ativo .icone-aba .parado {
+        display: none;
+    }

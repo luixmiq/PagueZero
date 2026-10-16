@@ -21,4 +21,23 @@ $(document).ready(function () {
         $(this).val(v);
     });
 
+
+    document.querySelectorAll('.item-menu').forEach(function (item) {
+        item.addEventListener('click', function () {
+
+            document.querySelectorAll('.item-menu.ativo').forEach(function (i) {
+                i.classList.remove('ativo');
+            });
+
+            item.classList.add('ativo');
+        });
+    });
+
+    // Card de anotacoes
+    document.querySelectorAll('.card-notas').forEach(function (item) {
+        item.addEventListener('click', function () {
+            item.classList.add('ativo');
+        });
+    });
+
 });
