@@ -7,7 +7,8 @@ using System.Security.Claims;
 
 namespace PagueZero.Controllers
 {
-    [Authorize]
+    [AllowAnonymous]
+    //[Authorize]
     public class InsightsController : Controller
     {
         private readonly AppDbContext _context;
