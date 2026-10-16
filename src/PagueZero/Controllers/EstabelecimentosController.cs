@@ -140,6 +140,28 @@ namespace PagueZero.Controllers
             return View(estabelecimento);
         }
 
+        public async Task<IActionResult> Perfil(int? id)
+        {
+            Estabelecimento? estabelecimento;
+
+            if(id == null)
+            {
+                if (!User.IsInRole("Estabelecimento"))
+                    return NotFound();
+                else
+                    estabelecimento = await ObterLogadoAsync();
+            }
+
+            else
+            {
+                estabelecimento = await _context.Estabelecimentos.FirstOrDefaultAsync(e => e.Id == id);
+            }
+
+            if (estabelecimento == null) return NotFound();
+
+            return View(estabelecimento);
+        }
+
         [AllowAnonymous]
         public IActionResult Create()
         {

@@ -6,7 +6,8 @@
     bool ehInsights = ctrl == "Insights";
     bool ehCadastro = ctrl == "Anuncios" && acao == "Create";
     bool ehMeus = ctrl == "Anuncios" && acao == "Index";
-    bool ehHome = ctrl == "Home";
+    bool ehPerfil = ctrl == "Estabelecimentos" && acao == "Perfil";
+    bool ehHome = ctrl == "Home" && acao == "Index";
 
     string Link(bool ativo) => ativo ? "nav-link active" : "nav-link text-dark";
 }
@@ -46,7 +47,9 @@
                 <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">Cadastro</a>
                 <a class="@Link(false)" href="#">Doação</a>
                 <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">Meus anúncios</a>
+                <a class="@Link(ehPerfil)" asp-controller="Estabelecimentos" asp-action="Perfil">Perfil</a>
                 <a class="@Link(ehHome)" asp-controller="Home" asp-action="Index">Home</a>
+
             </nav>
 
             <button class="card-notas" type="button">
