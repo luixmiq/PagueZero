@@ -1,8 +1,12 @@
 
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
 using PagueZero.Web.Models;
+using System.Security.Claims;
 
 public class BeneficiariosController : Controller
 {
@@ -146,5 +150,88 @@ public class BeneficiariosController : Controller
     private bool beneficiarioExists(int? id)
     {
         return _context.Beneficiarios.Any(e => e.Id == id);
+    }
+
+    [HttpPost]
+    [AllowAnonymous]
+    public async Task<IActionResult> Login(Beneficiario beneficiario)
+    {  //Verifica se e AJAX
+        bool isAjax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
+        // Se os campos vierem vazios (erros de validação como "O email é obrigatório")
+        if (!ModelState.IsValid && string.IsNullOrEmpty(beneficiario.EmailUsuario) && string.IsNullOrEmpty(beneficiario.SenhalUsuario))
+        {
+            if (isAjax) return PartialView("Login", beneficiario);
+            return View(beneficiario);
+        }
+
+        var dados = await _context.Estabelecimentos
+            .FirstOrDefaultAsync(e => e.Email == beneficiario.EmailUsuario);
+
+        if (dados == null || string.IsNullOrEmpty(beneficiario.SenhalUsuario) || string.IsNullOrEmpty(dados.Senha))
+        {
+            ViewBag.Message = "Usuário ou senha incorretos";
+            if (isAjax) return PartialView("Login", beneficiario);
+
+            TempData["Message"] = "Usuário ou senha incorretos";
+            return RedirectToAction("Index", "Home");
+        }
+
+        try
+        {
+            bool senhaValida = BCrypt.Net.BCrypt.Verify(beneficiario.SenhalUsuario, dados.Senha);
+
+            if (senhaValida)
+            {
+                var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.Name, dados.NomeEstabelecimento ?? ""),
+                        new Claim(ClaimTypes.NameIdentifier, dados.Id?.ToString() ?? ""),
+                        new Claim(ClaimTypes.Role, dados.Perfil?.ToString() ?? "")
+                    };
+
+                // Substituímos "login" pelo esquema oficial de Cookies do ASP.NET
+                var estabelecimentoIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                ClaimsPrincipal principal = new ClaimsPrincipal(estabelecimentoIdentity);
+
+                var props = new AuthenticationProperties
+                {
+                    AllowRefresh = true,
+                    ExpiresUtc = DateTime.UtcNow.ToLocalTime().AddHours(8),
+                    IsPersistent = true,
+                };
+
+                // ---> A LINHA QUE FALTAVA PARA FAZER O LOGIN REAL <---
+                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, props);
+
+                if (isAjax) return Json(new { success = true, redirectUrl = Url.Action("Index", "Insights") });
+
+                return RedirectToAction("Index", "Insights");
+            }
+
+            else
+            {
+                ViewBag.Message = "Usuário ou senha incorretos";
+                if (isAjax) return PartialView("Login", beneficiario);
+
+                TempData["Message"] = "Usuário ou senha incorretos";
+                return RedirectToAction("Index", "Home");
+            }
+        }
+        catch (Exception)
+        {
+            TempData["Message"] = "Usuário ou senha incorretos";
+            return RedirectToAction("Index", "Home");
+        }
+
+
+    }
+
+    [AllowAnonymous]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync();
+
+        return RedirectToAction("Index", "Home");
     }
 }
