@@ -39,3 +39,81 @@ body {
         margin-bottom: 60px; /* No desktop (onde a barra não existe) volta ao normal */
     }
 }
+
+/* Card de anotacoes */
+.card-notas {
+    width: 100%;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 16px;
+    background-color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    color: #6b7280;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+    /* Efeito visual ao clicar */
+    .card-notas:active {
+        transform: scale(0.98);
+    }
+
+    /* Area do icone (sem fundo, igual a imagem) */
+    .card-notas .icone-aba {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: transparent;
+    }
+
+        /* Tamanho dos SVGs */
+        .card-notas .icone-aba img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        /* Estado inicial: icone parado */
+        .card-notas .icone-aba .parado {
+            display: block;
+        }
+
+        .card-notas .icone-aba .animado {
+            display: none;
+        }
+
+    /* Estado ativado: icone animado */
+    .card-notas.ativo .icone-aba .parado {
+        display: none;
+    }
+
+    .card-notas.ativo .icone-aba .animado {
+        display: block;
+    }
+
+    /* Texto do card */
+    .card-notas .texto-notas {
+        max-width: 170px;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #6b7280;
+        overflow-wrap: break-word;
+    }
+
+    /* Card ativado */
+    .card-notas.ativo {
+        background-color: #ffffff;
+        border-color: #03A057;
+        box-shadow: 0 3px 10px rgba(3, 160, 87, 0.10);
+    }
