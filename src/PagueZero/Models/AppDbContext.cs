@@ -8,9 +8,11 @@ namespace PagueZero.Models
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
+
         public DbSet<Estabelecimento> Estabelecimentos { get; set; }
         public DbSet<Beneficiario> Beneficiarios { get; set; }
         public DbSet<Anuncio> Anuncios { get; set; }
-    } 
+        public DbSet<Carrinho> Carrinhos { get; set; }
+        public DbSet<CarrinhoItem> CarrinhoItens { get; set; }
+    }
 }
-
