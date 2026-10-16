@@ -51,6 +51,9 @@ namespace PagueZero.Web.Models
 
 
         [Required(ErrorMessage = "A senha é obrigatória")]
+        [MinLength(4, ErrorMessage = "A senha deve ter no mínimo 4 caracteres.")]
+        [RegularExpression(@"^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&#.\-_])[A-Za-z\d@$!%*?&#.\-_]{4,}$",
+            ErrorMessage = "A senha deve conter pelo menos uma letra, um número e um caractere especial.")]
         [DataType(DataType.Password)]
         public string? Senha { get; set; }
 
