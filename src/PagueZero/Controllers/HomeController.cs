@@ -10,7 +10,7 @@ namespace PagueZero.Controllers
     {
         private readonly AppDbContext _context;
 
-        public HomeController(AppDbContext context)
+        public HomeController(AppDbContext context) 
         {
             _context = context;
         }
