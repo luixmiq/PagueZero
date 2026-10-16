@@ -1,14 +1,38 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
+using PagueZero.Web.Models;
 using System.Diagnostics;
 
 namespace PagueZero.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly AppDbContext _context;
+
+        public HomeController(AppDbContext context)
         {
-            return View();
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var hoje = DateTime.Today;
+
+            var anuncios = await _context.Anuncios
+                .Include(a => a.Estabelecimento)
+                .Where(a => a.Status == StatusAnuncio.Ativo && a.Quantidade > 0 && a.DataVencimento >= hoje)
+                .OrderBy(a => a.DataVencimento)
+                .ThenBy(a => a.Id)
+                .ToListAsync();
+
+            var homeViewModel = new HomeViewModel
+            {
+                Destaques = anuncios.Take(10).ToList(),
+                Anuncios = anuncios.Skip(10).ToList()
+            };
+
+            return View(homeViewModel);
         }
 
         public IActionResult Privacy()

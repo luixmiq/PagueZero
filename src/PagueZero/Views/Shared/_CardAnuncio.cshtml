@@ -1,0 +1,24 @@
+﻿@model PagueZero.Web.Models.Anuncio
+
+@{
+    var dias = (Model.DataVencimento.Date - DateTime.Today).Days;
+}
+
+<div class="border rounded-3 bg-white overflow-hidden h-100">
+    @if (!string.IsNullOrEmpty(Model.ImagemCaminho))
+    {
+        <img src="@Model.ImagemCaminho" alt="@Model.Nome" class="w-100 object-fit-cover" style="height: 160px;" />
+    }
+    <div class="p-3">
+        <h5>@Model.Nome</h5>
+        <p class="text-muted mb-2">@(Model.Estabelecimento?.NomeEstabelecimento)</p>
+        <div class="d-flex justify-content-between align-items-center">
+            <span>@Model.Quantidade un.</span>
+            <span class="badge text-bg-@(dias <= 5 ? "danger" : "warning")">@(dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias")</span>
+            @if (User.IsInRole("Beneficiario"))
+            {
+                <button type="button" class="btn btn-success btn-sm rounded-circle btn-adicionar-carrinho" data-id="@Model.Id">+</button>
+            }
+        </div>
+    </div>
+</div>

@@ -1,4 +1,6 @@
-﻿@{
+﻿@model PagueZero.Models.HomeViewModel
+
+@{
     ViewData["Title"] = "Home";
 }
 
@@ -6,11 +8,10 @@
     <section class="mb-4">
         <h2>Destaques</h2>
         <div class="d-flex flex-nowrap overflow-auto" style="gap: 0.75rem; scrollbar-width: none;">
-            @for (var i = 0; i < 10; i++)
+            @foreach (var anuncio in Model.Destaques)
             {
-                <div class="flex-shrink-0 border p-2" style="width: 40%; min-width: 280px;">
-                    <h5>Produto</h5>
-                    <p class="mb-0">Validade</p>
+                <div class="flex-shrink-0" style="width: 40%; min-width: 280px;">
+                    <partial name="_CardAnuncio" model="anuncio" />
                 </div>
             }
         </div>
@@ -18,13 +19,10 @@
 
     <section>
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 gy-3" style="--bs-gutter-x: 0.75rem;">
-            @for (var i = 0; i < 15; i++)
+            @foreach (var anuncio in Model.Anuncios)
             {
                 <div class="col">
-                    <div class="border p-2 h-100">
-                        <h5>Produto</h5>
-                        <p class="mb-0">Validade</p>
-                    </div>
+                    <partial name="_CardAnuncio" model="anuncio" />
                 </div>
             }
         </div>
