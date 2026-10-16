@@ -1,197 +1,149 @@
 ﻿@{
-    var mostrarPainel = ViewContext.RouteData.Values["action"]?.ToString() != "Login";
+    var acao = ViewContext.RouteData.Values["action"]?.ToString();
+    var autenticado = User.Identity?.IsAuthenticated ?? false;
+    var beneficiario = User.IsInRole("Beneficiario");
+    var mostrarPainel = !autenticado && acao != "Login";
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - PagueZero</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/PagueZero.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Fontes.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Campos.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Botao.css" asp-append-version="true" />
-    <script>
-            function formatarCEP(campo) {
-                var v = campo.value.replace(/\D/g, ""); // Remove tudo o que não for número
-
-                if (v.length > 8) v = v.substring(0, 8); // Limita a 8 números no máximo
-
-                // Aplica a formatação: 00000-000
-                v = v.replace(/^(\d{5})(\d)/, "$1-$2");
-
-                campo.value = v; // Escreve o resultado no campo
-            }
-
-            // --- FUNÇÃO DA MÁSCARA GLOBAL E NATIVA ---
-            // Fica fora do $(document).ready para estar sempre disponível para o 'oninput'
-            function mascaraCNPJ(campo) {
-                var v = campo.value.replace(/\D/g, ""); // Remove letras
-
-                if (v.length > 14) v = v.substring(0, 14); // Limita o tamanho a 14 números
-
-                // Aplica os pontos e a barra
-                v = v.replace(/^(\d{2})(\d)/, "$1.$2");
-                v = v.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
-                v = v.replace(/\.(\d{3})(\d)/, ".$1/$2");
-                v = v.replace(/(\d{4})(\d)/, "$1-$2");
-
-                campo.value = v; // Atualiza o texto na tela
-            }
-    </script>
+    <script src="~/js/mascaras.js" asp-append-version="true"></script>
 </head>
 <body>
-
     <div class="container-fluid p-0">
         <div class="row g-0 min-vh-100">
-
             @if (mostrarPainel)
             {
-                <div class="col-md-5 col-lg-3 border-end d-flex flex-column align-items-center justify-content-center bg-white shadow-sm offcanvas-md offcanvas-start" tabindex="-1" id="painelLateral">
-                    <div class="offcanvas-header w-100">
+                <div class="col-md-5 col-lg-3 border-end bg-white shadow-sm offcanvas-md offcanvas-start" tabindex="-1" id="painelLateral">
+                    <div class="offcanvas-header">
                         <button type="button" class="btn-close ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#painelLateral" aria-label="Fechar"></button>
                     </div>
-                    <div id="loginContainer" class="offcanvas-body d-flex flex-column align-items-center justify-content-center w-100">
-                        <partial name="~/Views/Beneficiarios/Login.cshtml" model="new PagueZero.Models.Beneficiario()" />
+                    <div class="offcanvas-body d-flex flex-column align-items-center justify-content-center">
+                        <partial name="_Acesso" model="new PagueZero.Models.LoginViewModel()" />
                     </div>
                 </div>
             }
-            <div class="col-md-7 col-lg-9 d-flex flex-column bg-light">
+            <div class="@(mostrarPainel ? "col-md-7 col-lg-9" : "col-12") d-flex flex-column bg-light">
                 <header>
-                    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+                    <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-3">
                         <div class="container-fluid">
-                            <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:32px; height:32px;">PagueZero</a>
-                            
-                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                                    aria-expanded="false" aria-label="Toggle navigation">
+                            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                                <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:32px;height:32px;" />PagueZero
+                            </a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-label="Alternar navegação">
                                 <span class="navbar-toggler-icon"></span>
                             </button>
-                            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                            <div class="navbar-collapse collapse justify-content-between">
                                 <ul class="navbar-nav flex-grow-1">
                                     <li class="nav-item">
-                                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                                        <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
                                     </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                                    </li>
-                                   
-                                </ul>
-                                <ul class="navbar-nav">
-
-                                    @if (User.Identity.IsAuthenticated == true)
+                                    @if (beneficiario)
                                     {
                                         <li class="nav-item">
-                                            Olá, @User.Identity.Name <a class="nav-link text-dark" asp-area="" asp-controller="Estabelecimentos" asp-action="Logout">Sair</a>
+                                            <a class="nav-link text-dark" asp-controller="Perfil" asp-action="Index">Meu perfil</a>
                                         </li>
                                     }
-
-                       
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                                    </li>
                                 </ul>
+                                @if (autenticado)
+                                {
+                                    <ul class="navbar-nav">
+                                        <li class="nav-item d-flex align-items-center gap-2">
+                                            <span>Olá, @User.Identity!.Name</span>
+                                            <a class="nav-link text-dark" asp-controller="Conta" asp-action="Sair">Sair</a>
+                                        </li>
+                                    </ul>
+                                }
                             </div>
                         </div>
                     </nav>
                 </header>
-                <div class="container-fluid">
-                    <main role="main" class="pb-3">
+                <div class="container-fluid flex-grow-1">
+                    <main role="main" class="pb-5">
                         @RenderBody()
                     </main>
                 </div>
-
                 <footer class="border-top footer text-muted">
                     <div class="container">
-                        &copy; 2026 - PagueZero - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        &copy; 2026 - PagueZero - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </div>
                 </footer>
             </div>
         </div>
     </div>
-    <div class="d-flex d-md-none fixed-bottom justify-content-between align-items-center bg-white shadow rounded-pill p-1 mb-3 mx-3" style="z-index: 1050;">
-        <a asp-controller="Estabelecimentos" asp-action="Login" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background-color: #f8f9fa;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#555" class="bi bi-person" viewBox="0 0 16 16">
-                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-            </svg>
-        </a>
+
+    @if (!autenticado)
+    {
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasCriarConta" style="width:100%;max-width:500px;">
+            <div class="offcanvas-body" style="overflow-y:auto;">
+                <div class="grupo-conta" data-grupo="beneficiario">
+                    <div class="pane-conta">
+                        <partial name="~/Views/Beneficiarios/Create.cshtml" model="new PagueZero.Models.Beneficiario()" />
+                    </div>
+                    <div class="text-center mt-2 mb-4">
+                        <a href="#" class="Link_verde" data-trocar-conta="estabelecimento">Sou estabelecimento</a>
+                    </div>
+                </div>
+                <div class="grupo-conta d-none" data-grupo="estabelecimento">
+                    <div class="pane-conta">
+                        <partial name="~/Views/Estabelecimentos/Create.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
+                    </div>
+                    <div class="text-center mt-2 mb-4">
+                        <a href="#" class="Link_verde" data-trocar-conta="beneficiario">Sou beneficiário</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="d-flex d-md-none fixed-bottom justify-content-between align-items-center bg-white shadow rounded-pill p-1 mb-3 mx-3" style="z-index:1050;">
+        @if (mostrarPainel)
+        {
+            <button type="button" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:48px;height:48px;" data-bs-toggle="offcanvas" data-bs-target="#painelLateral" aria-label="Entrar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#555" viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
+                </svg>
+            </button>
+        }
+        else
+        {
+            <a asp-controller="@(beneficiario ? "Perfil" : "Conta")" asp-action="@(beneficiario ? "Index" : "Login")" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:48px;height:48px;" aria-label="Perfil">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#555" viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
+                </svg>
+            </a>
+        }
 
         <div class="toggle-perfil-container">
             <input type="radio" name="filtroPerfilMobile" value="0" id="filtro_mercado_mobile" class="perfil-radio" checked />
             <label for="filtro_mercado_mobile" class="perfil-label">Mercados</label>
-
             <input type="radio" name="filtroPerfilMobile" value="1" id="filtro_drogaria_mobile" class="perfil-radio" />
             <label for="filtro_drogaria_mobile" class="perfil-label">Drogarias</label>
         </div>
 
-        <button type="button" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background-color: #f8f9fa;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#555" class="bi bi-search" viewBox="0 0 16 16">
-                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+        <button type="button" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:48px;height:48px;" aria-label="Pesquisar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#555" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
             </svg>
         </button>
     </div>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    <script>
-
-            $(document).ready(function() {
-
-                // --- SCRIPT DO CREATE ---
-                // Intercetar o evento submit do formulário dentro do offcanvas
-                $(document).on('submit', '#offcanvasCriarConta form', function(e) {
-                    e.preventDefault(); // Impede o formulário de recarregar a página inteira
-
-                    var form = $(this);
-                    var url = form.attr('action');
-                    var formData = form.serialize();
-
-                    $.ajax({
-                        type: "POST",
-                        url: url,
-                        data: formData,
-                        success: function(response) {
-                            // Se a resposta for JSON com success = true
-                            if (response.success) {
-                                window.location.href = response.redirectUrl; // Redireciona
-                            }
-                            else {
-                                // Se a resposta for HTML (a PartialView com erros), substitui o conteúdo
-                                $('#offcanvasCreateBody').html(response);
-                            }
-                        },
-                        error: function() {
-                            alert("Ocorreu um erro ao processar o pedido.");
-                        }
-                    });
-                });
-
-                // --- SCRIPT DO LOGIN ---
-                $(document).on('submit', '#formLogin', function(e) {
-                    e.preventDefault(); // Impede a página de recarregar
-
-                    var form = $(this);
-                    var url = form.attr('action');
-                    var formData = form.serialize();
-
-                    $.ajax({
-                        type: "POST",
-                        url: url,
-                        data: formData,
-                        success: function(response) {
-                            if (response.success) {
-                                window.location.href = response.redirectUrl;
-                            } else {
-                                // Atualiza apenas a barra lateral esquerda
-                                $('#loginContainer').html(response);
-                            }
-                        },
-                        error: function() {
-                            alert("Ocorreu um erro ao processar o login.");
-                        }
-                    });
-                });
-            }); // <- Fecho único do $(document).ready
-    </script>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -2,9 +2,11 @@
     var acao = ViewContext.RouteData.Values["action"]?.ToString();
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
 
+    bool ehAjustes = ctrl == "Estabelecimentos" && acao == "Ajustes";
     bool ehInsights = ctrl == "Insights";
     bool ehCadastro = ctrl == "Anuncios" && acao == "Create";
     bool ehMeus = ctrl == "Anuncios" && acao == "Index";
+    bool ehHome = ctrl == "Home";
 
     string Link(bool ativo) => ativo ? "nav-link active" : "nav-link text-dark";
 }
@@ -17,20 +19,20 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/Fontes.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Campos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Botao.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/mascaras.js" asp-append-version="true"></script>
 </head>
 <body>
     <div class="d-flex gap-3 p-3 min-vh-100">
-
-        <aside class="bg-white border rounded-4 shadow-sm p-3 d-flex flex-column gap-3" style="width:230px;">
-
+        <aside class="flex-shrink-0 bg-white border rounded-4 shadow-sm p-3 d-flex flex-column gap-3 position-sticky align-self-start" style="width:230px;min-width:230px;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto;">
             <a asp-controller="Home" asp-action="Index" class="d-flex align-items-center gap-2 text-decoration-none">
                 <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:32px;height:32px;" />
-                <span class="fw-bold" style="color:#03A057;">PagueZero</span>
+                <span class="fw-semibold" style="color:#03A057;">PagueZero</span>
             </a>
 
             <div>
-                <div class="fw-bold">@User.Identity?.Name</div>
+                <div class="fw-semibold">@User.Identity?.Name</div>
                 <div class="small text-muted">Estabelecimento</div>
                 <a asp-controller="Estabelecimentos" asp-action="Logout" class="small">Sair</a>
             </div>
@@ -38,43 +40,32 @@
             <input type="search" class="form-control form-control-sm" placeholder="Pesquisar" />
 
             <nav class="nav nav-pills flex-column" style="--bs-nav-pills-link-active-bg:#03A057;">
-                <a class="@Link(false)" href="#">Ajustes</a>
+                <a class="@Link(ehAjustes)" asp-controller="Estabelecimentos" asp-action="Ajustes">Ajustes</a>
                 <a class="@Link(false)" href="#">Relatórios</a>
                 <a class="@Link(ehInsights)" asp-controller="Insights" asp-action="Index">Insights</a>
                 <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">Cadastro</a>
                 <a class="@Link(false)" href="#">Doação</a>
                 <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">Meus anúncios</a>
-                <a class="@Link(false)" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="@Link(ehHome)" asp-controller="Home" asp-action="Index">Home</a>
             </nav>
-            
+
             <button class="card-notas" type="button">
                 <span class="icone-aba">
-                    <!-- Icone animado -->
-                    <img class="animado"
-                         src="~/img/ico/icones-animados/icones-dashboard/relatorios.svg"
-                         alt="">
-
-                    <!-- Icone Parado -->
-                    <img class="parado"
-                         src="~/img/ico/icones-estaticos/icones-dashboard/relatorios.svg"
-                         alt="">
+                    <img class="animado" src="~/img/ico/icones-animados/icones-dashboard/relatorios.svg" alt="" />
+                    <img class="parado" src="~/img/ico/icones-estaticos/icones-dashboard/relatorios.svg" alt="" />
                 </span>
-
-                <span class="texto-notas">
-                    Faça anotações privadas e individuais
-                </span>
+                <span class="texto-notas">Faça anotações privadas e individuais</span>
             </button>
-
         </aside>
 
-        <main class="flex-fill bg-light rounded-4 shadow-sm p-4">
+        <main class="flex-grow-1 bg-light rounded-4 shadow-sm p-4" style="min-width:0;">
             @RenderBody()
         </main>
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
-<script src="~/js/site.js" asp-append-version="true"></script>
 </html>

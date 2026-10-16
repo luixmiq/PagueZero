@@ -1,0 +1,80 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model PagueZero.Web.Models.Estabelecimento
+
+@{
+    Layout = "_LayoutPainel";
+    ViewData["Title"] = "Ajustes";
+}
+
+<h3 class="mb-4">Ajustes</h3>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+<div class="row g-4">
+    <div class="col-xl-4">
+        <div class="bg-white border rounded-4 p-4 h-100">
+            <h5 class="mb-3">Acesso</h5>
+            <div class="small text-muted">E-mail de login</div>
+            <div class="mb-3">@Model.Email</div>
+            <div class="small text-muted">CNPJ</div>
+            <div class="mb-4">@Model.CNPJ</div>
+            <a asp-controller="Estabelecimentos" asp-action="Logout" class="btn btn-outline-secondary btn-sm">Sair da conta</a>
+        </div>
+    </div>
+
+    <div class="col-xl-8">
+        <form asp-action="Ajustes" method="post" class="bg-white border rounded-4 p-4">
+            <h5 class="mb-3">Perfil do estabelecimento</h5>
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label asp-for="NomeEstabelecimento" class="form-label"></label>
+                    <input asp-for="NomeEstabelecimento" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Cep" class="form-label"></label>
+                    <input asp-for="Cep" class="form-control" oninput="formatarCEP(this)" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Logradouro" class="form-label"></label>
+                    <input asp-for="Logradouro" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Numero" class="form-label"></label>
+                    <input asp-for="Numero" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Bairro" class="form-label"></label>
+                    <input asp-for="Bairro" class="form-control" />
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="Cidade" class="form-label"></label>
+                    <input asp-for="Cidade" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Estado" class="form-label"></label>
+                    <input asp-for="Estado" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label for="novaSenha" class="form-label">Nova senha (deixe em branco para manter)</label>
+                    <input id="novaSenha" name="novaSenha" type="password" class="form-control" autocomplete="new-password" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success BotaoVerde mt-4">Salvar alterações</button>
+        </form>
+    </div>
+</div>

@@ -7,7 +7,7 @@ using System.Security.Claims;
 
 namespace PagueZero.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Estabelecimento")]
     public class AnunciosController : Controller
     {
         private readonly AppDbContext _context;
@@ -19,27 +19,26 @@ namespace PagueZero.Controllers
             _env = env;
         }
 
-
         private int? EstabelecimentoLogadoId()
         {
             var valor = User.FindFirstValue(ClaimTypes.NameIdentifier);
             return int.TryParse(valor, out var id) ? id : null;
         }
 
-
         private async Task<Anuncio?> BuscarMeuAnuncio(int? id)
         {
             var meuId = EstabelecimentoLogadoId();
             if (id == null || meuId == null) return null;
+
             return await _context.Anuncios
                 .FirstOrDefaultAsync(a => a.Id == id && a.EstabelecimentoId == meuId);
         }
-
 
         private async Task CarregarLocalRetirada()
         {
             var meuId = EstabelecimentoLogadoId();
             var e = await _context.Estabelecimentos.FirstOrDefaultAsync(x => x.Id == meuId);
+
             ViewBag.LocalRetirada = e == null
                 ? ""
                 : $"{e.Logradouro}, {e.Numero} - {e.Bairro}, {e.Cidade}/{e.Estado} - CEP {e.Cep}";
@@ -48,6 +47,7 @@ namespace PagueZero.Controllers
         private async Task CarregarHistorico()
         {
             var meuId = EstabelecimentoLogadoId();
+
             ViewBag.Historico = await _context.Anuncios
                 .Where(a => a.EstabelecimentoId == meuId)
                 .OrderByDescending(a => a.DataCadastro)
@@ -56,7 +56,6 @@ namespace PagueZero.Controllers
 
         private void ValidarRegras(Anuncio a, bool imagemObrigatoria)
         {
-
             if (a.DataVencimento.Date < DateTime.Today.AddDays(1))
                 ModelState.AddModelError(nameof(a.DataVencimento),
                     "O produto não pode vencer nas próximas 24 horas. Informe uma data a partir de amanhã.");
@@ -73,6 +72,7 @@ namespace PagueZero.Controllers
             else
             {
                 var ext = Path.GetExtension(a.Imagem.FileName).ToLowerInvariant();
+
                 if (ext != ".png" && ext != ".jpg" && ext != ".jpeg")
                     ModelState.AddModelError(nameof(a.Imagem), "A imagem deve ser PNG ou JPG.");
                 else if (a.Imagem.Length > 2 * 1024 * 1024)
@@ -84,30 +84,32 @@ namespace PagueZero.Controllers
         {
             var pasta = Path.Combine(_env.WebRootPath, "uploads", "anuncios");
             Directory.CreateDirectory(pasta);
+
             var nome = Guid.NewGuid() + Path.GetExtension(arquivo.FileName).ToLowerInvariant();
+
             using var stream = new FileStream(Path.Combine(pasta, nome), FileMode.Create);
             await arquivo.CopyToAsync(stream);
+
             return "/uploads/anuncios/" + nome;
         }
 
-        // GET: Anuncios  (meus anúncios)
         public async Task<IActionResult> Index()
         {
             var meuId = EstabelecimentoLogadoId();
+
             var anuncios = await _context.Anuncios
                 .Where(a => a.EstabelecimentoId == meuId)
                 .OrderBy(a => a.DataVencimento)
                 .ToListAsync();
 
-  
             foreach (var a in anuncios.Where(a => a.Status == StatusAnuncio.Ativo && a.DataVencimento.Date < DateTime.Today))
                 a.Status = StatusAnuncio.Vencido;
+
             await _context.SaveChangesAsync();
 
             return View(anuncios);
         }
 
-        // GET: Anuncios/Details/5  
         [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
@@ -116,12 +118,12 @@ namespace PagueZero.Controllers
             var anuncio = await _context.Anuncios
                 .Include(a => a.Estabelecimento)
                 .FirstOrDefaultAsync(a => a.Id == id);
+
             if (anuncio == null) return NotFound();
 
             return View(anuncio);
         }
 
-        // GET: Anuncios/Create
         public async Task<IActionResult> Create()
         {
             await CarregarLocalRetirada();
@@ -129,7 +131,6 @@ namespace PagueZero.Controllers
             return View(new Anuncio { DataVencimento = DateTime.Today.AddDays(1) });
         }
 
-        // POST: Anuncios/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Nome,Categoria,Quantidade,DataVencimento,QuantidadePorBeneficiario,RegraRetirada,Observacoes,Imagem")] Anuncio anuncio)
@@ -148,6 +149,7 @@ namespace PagueZero.Controllers
 
                 _context.Add(anuncio);
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Details), new { id = anuncio.Id });
             }
 
@@ -156,7 +158,6 @@ namespace PagueZero.Controllers
             return View(anuncio);
         }
 
-        // GET: Anuncios/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             var anuncio = await BuscarMeuAnuncio(id);
@@ -167,7 +168,6 @@ namespace PagueZero.Controllers
             return View(anuncio);
         }
 
-        // POST: Anuncios/Edit 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([Bind("Id,Nome,Categoria,Quantidade,DataVencimento,QuantidadePorBeneficiario,RegraRetirada,Observacoes,Imagem")] Anuncio form)
@@ -192,32 +192,35 @@ namespace PagueZero.Controllers
             anuncio.QuantidadePorBeneficiario = form.QuantidadePorBeneficiario;
             anuncio.RegraRetirada = form.RegraRetirada;
             anuncio.Observacoes = form.Observacoes;
+
             if (form.Imagem != null)
                 anuncio.ImagemCaminho = await SalvarImagem(form.Imagem);
 
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Details), new { id = anuncio.Id });
         }
 
-        // GET: Anuncios/Delete/5  (tela de confirmação)
         public async Task<IActionResult> Delete(int? id)
         {
             var anuncio = await BuscarMeuAnuncio(id);
             if (anuncio == null) return NotFound();
+
             return View(anuncio);
         }
 
-        // POST: Anuncios/Delete/5  
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int? id)
         {
             var anuncio = await BuscarMeuAnuncio(id);
+
             if (anuncio != null)
             {
                 anuncio.Status = StatusAnuncio.Cancelado;
                 await _context.SaveChangesAsync();
             }
+
             return RedirectToAction(nameof(Index));
         }
     }
