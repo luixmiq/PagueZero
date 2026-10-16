@@ -18,7 +18,13 @@
         });
     }
 
-    $(document).on("submit", "#offcanvasCriarConta form", function (e) {
+    function mostrarVista(exibir, ocultar) {
+        $(ocultar).addClass("d-none");
+        $(exibir).removeClass("d-none");
+        $("#painelLateral .offcanvas-body").scrollTop(0);
+    }
+
+    $(document).on("submit", "#vistaCadastro form", function (e) {
         const formulario = $(this);
         enviar(e, formulario, function (html) {
             formulario.closest(".pane-conta").html(html);
@@ -37,6 +43,16 @@
         const alvo = $(this).data("trocar-conta");
         $(".grupo-conta").addClass("d-none");
         $('.grupo-conta[data-grupo="' + alvo + '"]').removeClass("d-none");
-        $("#offcanvasCriarConta .offcanvas-body").scrollTop(0);
+        $("#painelLateral .offcanvas-body").scrollTop(0);
+    });
+
+    $(document).on("click", "[data-abrir-cadastro]", function (e) {
+        e.preventDefault();
+        mostrarVista("#vistaCadastro", "#vistaLogin");
+    });
+
+    $(document).on("click", "[data-mostrar-login]", function (e) {
+        e.preventDefault();
+        mostrarVista("#vistaLogin", "#vistaCadastro");
     });
 });

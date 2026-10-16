@@ -20,12 +20,7 @@ namespace PagueZero.Controllers
 
         public IActionResult Login()
         {
-            if (User.Identity?.IsAuthenticated ?? false)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
-            return View(new LoginViewModel());
+            return RedirectToAction("Index", "Home");
         }
 
         [HttpPost]
