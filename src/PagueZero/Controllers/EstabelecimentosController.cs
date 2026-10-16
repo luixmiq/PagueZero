@@ -1,17 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PagueZero.Web.Models;
-using PagueZero.Models;
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
-using System.Linq.Expressions;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PagueZero.Models;
+using PagueZero.Web.Models;
 
 namespace PagueZero.Controllers
 {
-
-   // [Authorize(Roles = "Estabelecimento")]
     public class EstabelecimentosController : Controller
     {
         private readonly AppDbContext _context;
@@ -21,106 +18,110 @@ namespace PagueZero.Controllers
             _context = context;
         }
 
-        // GET: ESTABELECIMENTOS
         public async Task<IActionResult> Index()
         {
             return View(await _context.Estabelecimentos.ToListAsync());
         }
+
         [AllowAnonymous]
         public IActionResult AccessDenied()
         {
             return View();
         }
+
         [AllowAnonymous]
         public IActionResult Login()
         {
             return View();
         }
+
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Login(Estabelecimento estabelecimento)
-        {  //Verifica se e AJAX
-            bool isAjax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+        {
+            bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
-            // Se os campos vierem vazios (erros de validação como "O email é obrigatório")
-            if (!ModelState.IsValid && string.IsNullOrEmpty(estabelecimento.Email) && string.IsNullOrEmpty(estabelecimento.Senha))
+            var dados = string.IsNullOrWhiteSpace(estabelecimento.Email)
+                ? null
+                : await _context.Estabelecimentos.FirstOrDefaultAsync(e => e.Email == estabelecimento.Email);
+
+            if (dados == null || !SenhaConfere(estabelecimento.Senha, dados.Senha))
             {
-                if (isAjax) return PartialView("Login", estabelecimento);
+                ViewBag.Message = "Usuário ou senha incorretos";
+                if (ajax) return PartialView("Login", estabelecimento);
                 return View(estabelecimento);
             }
 
-            var dados = await _context.Estabelecimentos
-                .FirstOrDefaultAsync(e => e.Email == estabelecimento.Email);
+            await EntrarAsync(dados);
 
-            if (dados == null || string.IsNullOrEmpty(estabelecimento.Senha) || string.IsNullOrEmpty(dados.Senha))
-            {
-                ViewBag.Message = "Usuário ou senha incorretos";
-                if (isAjax) return PartialView("Login", estabelecimento);
-
-                TempData["Message"] = "Usuário ou senha incorretos";
-                return RedirectToAction("Index", "Home");
-            }
-
-            try
-            {
-                bool senhaValida = BCrypt.Net.BCrypt.Verify(estabelecimento.Senha, dados.Senha);
-
-                if (senhaValida)
-                {
-                    var claims = new List<Claim>
-                    {
-                        new Claim(ClaimTypes.Name, dados.NomeEstabelecimento ?? ""),
-                        new Claim(ClaimTypes.NameIdentifier, dados.Id?.ToString() ?? ""),
-                        new Claim(ClaimTypes.Role, dados.Perfil?.ToString() ?? "")
-                    };
-
-                    // Substituímos "login" pelo esquema oficial de Cookies do ASP.NET
-                    var estabelecimentoIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                    ClaimsPrincipal principal = new ClaimsPrincipal(estabelecimentoIdentity);
-
-                    var props = new AuthenticationProperties
-                    {
-                        AllowRefresh = true,
-                        ExpiresUtc = DateTime.UtcNow.ToLocalTime().AddHours(8),
-                        IsPersistent = true,
-                    };
-
-                    // ---> A LINHA QUE FALTAVA PARA FAZER O LOGIN REAL <---
-                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, props);
-
-                    if (isAjax) return Json(new { success = true, redirectUrl = Url.Action("Index", "Insights") });
-
-                    return RedirectToAction("Index", "Insights");
-                }
-
-                else
-                {
-                    ViewBag.Message = "Usuário ou senha incorretos";
-                    if (isAjax) return PartialView("Login", estabelecimento);
-
-                    TempData["Message"] = "Usuário ou senha incorretos";
-                    return RedirectToAction("Index", "Home");
-                }
-            }
-            catch (Exception)
-            {
-                TempData["Message"] = "Usuário ou senha incorretos";
-                return RedirectToAction("Index", "Home");
-            }
-
-            
+            var destino = Url.Action("Index", "Insights")!;
+            if (ajax) return Json(new { success = true, redirectUrl = destino });
+            return Redirect(destino);
         }
 
         [AllowAnonymous]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync();
-
-            return RedirectToAction("Index","Home");
+            return RedirectToAction("Index", "Home");
         }
 
+        [Authorize(Roles = "Estabelecimento")]
+        public async Task<IActionResult> Ajustes()
+        {
+            var atual = await ObterLogadoAsync();
+            if (atual == null) return RedirectToAction(nameof(Login));
+            return View(atual);
+        }
 
-        // GET: ESTABELECIMENTOS/Details/5
+        [HttpPost]
+        [Authorize(Roles = "Estabelecimento")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Ajustes(Estabelecimento modelo, string? novaSenha)
+        {
+            var atual = await ObterLogadoAsync();
+            if (atual == null) return RedirectToAction(nameof(Login));
+
+            foreach (var campo in new[] { "Id", "Perfil", "CNPJ", "Senha", "SenhaConfirmacao" })
+            {
+                ModelState.Remove(campo);
+            }
+
+            modelo.CNPJ = atual.CNPJ;
+
+            if (await _context.Estabelecimentos.AnyAsync(e => e.Email == modelo.Email && e.Id != atual.Id))
+            {
+                ModelState.AddModelError(nameof(Estabelecimento.Email), "Este e-mail já está em uso.");
+            }
+
+            if (!string.IsNullOrEmpty(novaSenha) && novaSenha.Length < 6)
+            {
+                ModelState.AddModelError(string.Empty, "A nova senha deve ter ao menos 6 caracteres.");
+            }
+
+            if (!ModelState.IsValid) return View(modelo);
+
+            atual.NomeEstabelecimento = modelo.NomeEstabelecimento;
+            atual.Email = modelo.Email;
+            atual.Cep = modelo.Cep;
+            atual.Numero = modelo.Numero;
+            atual.Logradouro = modelo.Logradouro;
+            atual.Bairro = modelo.Bairro;
+            atual.Cidade = modelo.Cidade;
+            atual.Estado = modelo.Estado;
+
+            if (!string.IsNullOrEmpty(novaSenha))
+            {
+                atual.Senha = BCrypt.Net.BCrypt.HashPassword(novaSenha);
+            }
+
+            await _context.SaveChangesAsync();
+            await EntrarAsync(atual);
+
+            TempData["Sucesso"] = "Perfil atualizado com sucesso.";
+            return RedirectToAction(nameof(Ajustes));
+        }
+
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -130,6 +131,7 @@ namespace PagueZero.Controllers
 
             var estabelecimento = await _context.Estabelecimentos
                 .FirstOrDefaultAsync(m => m.Id == id);
+
             if (estabelecimento == null)
             {
                 return NotFound();
@@ -138,21 +140,19 @@ namespace PagueZero.Controllers
             return View(estabelecimento);
         }
 
-        // GET: ESTABELECIMENTOS/Create
         [AllowAnonymous]
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: ESTABELECIMENTOS/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao")] Estabelecimento estabelecimento)
         {
+            bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
             if (ModelState.IsValid)
             {
                 estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
@@ -160,14 +160,15 @@ namespace PagueZero.Controllers
                 _context.Add(estabelecimento);
                 await _context.SaveChangesAsync();
 
-                if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                if (ajax)
                 {
                     return Json(new { success = true, redirectUrl = Url.Action("Index", "Home") });
                 }
 
                 return RedirectToAction("Index", "Home");
             }
-            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+
+            if (ajax)
             {
                 return PartialView("Create", estabelecimento);
             }
@@ -175,7 +176,6 @@ namespace PagueZero.Controllers
             return View(estabelecimento);
         }
 
-        // GET: ESTABELECIMENTOS/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -184,16 +184,15 @@ namespace PagueZero.Controllers
             }
 
             var estabelecimento = await _context.Estabelecimentos.FindAsync(id);
+
             if (estabelecimento == null)
             {
                 return NotFound();
             }
+
             return View(estabelecimento);
         }
 
-        // POST: ESTABELECIMENTOS/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int? id, [Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao")] Estabelecimento estabelecimento)
@@ -217,17 +216,16 @@ namespace PagueZero.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+
+                    throw;
                 }
+
                 return RedirectToAction(nameof(Index));
             }
+
             return View(estabelecimento);
         }
 
-        // GET: ESTABELECIMENTOS/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -237,6 +235,7 @@ namespace PagueZero.Controllers
 
             var estabelecimento = await _context.Estabelecimentos
                 .FirstOrDefaultAsync(m => m.Id == id);
+
             if (estabelecimento == null)
             {
                 return NotFound();
@@ -245,12 +244,12 @@ namespace PagueZero.Controllers
             return View(estabelecimento);
         }
 
-        // POST: ESTABELECIMENTOS/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int? id)
         {
             var estabelecimento = await _context.Estabelecimentos.FindAsync(id);
+
             if (estabelecimento != null)
             {
                 _context.Estabelecimentos.Remove(estabelecimento);
@@ -263,6 +262,51 @@ namespace PagueZero.Controllers
         private bool EstabelecimentoExists(int? id)
         {
             return _context.Estabelecimentos.Any(e => e.Id == id);
+        }
+
+        private async Task<Estabelecimento?> ObterLogadoAsync()
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id)) return null;
+            return await _context.Estabelecimentos.FirstOrDefaultAsync(e => e.Id == id);
+        }
+
+        private static bool SenhaConfere(string? informada, string? armazenada)
+        {
+            if (string.IsNullOrEmpty(informada) || string.IsNullOrEmpty(armazenada)) return false;
+
+            try
+            {
+                return BCrypt.Net.BCrypt.Verify(informada, armazenada);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        private async Task EntrarAsync(Estabelecimento dados)
+        {
+            var claims = new List<Claim>
+            {
+                new(ClaimTypes.Name, dados.NomeEstabelecimento ?? ""),
+                new(ClaimTypes.NameIdentifier, dados.Id?.ToString() ?? ""),
+                new(ClaimTypes.Role, dados.Perfil?.ToString() ?? ""),
+                new(ClaimTypes.Role, "Estabelecimento")
+            };
+
+            var identidade = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+            var propriedades = new AuthenticationProperties
+            {
+                AllowRefresh = true,
+                IsPersistent = true,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddHours(8)
+            };
+
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                new ClaimsPrincipal(identidade),
+                propriedades);
         }
     }
 }

@@ -1,253 +1,172 @@
-
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
-using PagueZero.Web.Models;
-using System.Security.Claims;
 
-public class BeneficiariosController : Controller
+namespace PagueZero.Controllers
 {
-    private readonly AppDbContext _context;
-
-    public BeneficiariosController(AppDbContext context)
+    public class BeneficiariosController : Controller
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
 
-    // GET: Beneficiarios
-    public async Task<IActionResult> Index()    
-    {
-        return View(await _context.Beneficiarios.ToListAsync());
-    }
-
-    [AllowAnonymous]
-    public IActionResult AccessDenied()
-    {
-        return View();
-    }
-
-    [AllowAnonymous]
-    public IActionResult Login()
-    {
-        return View();
-    }
-
-    [HttpPost]
-    [AllowAnonymous]
-    public async Task<IActionResult> Login(Beneficiario beneficiario)
-    {  //Verifica se e AJAX
-        bool isAjax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
-
-        // Se os campos vierem vazios (erros de validação como "O email é obrigatório")
-        if (!ModelState.IsValid && string.IsNullOrEmpty(beneficiario.EmailUsuario) && string.IsNullOrEmpty(beneficiario.SenhalUsuario))
+        public BeneficiariosController(AppDbContext context)
         {
-            if (isAjax) return PartialView("Login", beneficiario);
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            return View(await _context.Beneficiarios.ToListAsync());
+        }
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var beneficiario = await _context.Beneficiarios.FirstOrDefaultAsync(m => m.Id == id);
+
+            if (beneficiario == null)
+            {
+                return NotFound();
+            }
+
             return View(beneficiario);
         }
 
-        var dados = await _context.Beneficiarios
-            .FirstOrDefaultAsync(b => b.EmailUsuario == beneficiario.EmailUsuario);
-
-        if (dados == null || string.IsNullOrEmpty(beneficiario.SenhalUsuario) || string.IsNullOrEmpty(dados.SenhalUsuario))
+        [AllowAnonymous]
+        public IActionResult Create()
         {
-            ViewBag.Message = "Usuário ou senha incorretos";
-            if (isAjax) return PartialView("Login", beneficiario);
-
-            TempData["Message"] = "Usuário ou senha incorretos";
-            return RedirectToAction("Index", "Home");
+            return View();
         }
 
-        try
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Beneficiario beneficiario)
         {
-            bool senhaValida = BCrypt.Net.BCrypt.Verify(beneficiario.SenhalUsuario, dados.SenhalUsuario);
+            bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
-            if (senhaValida)
+            if (await _context.Beneficiarios.AnyAsync(b => b.NomeUsuario == beneficiario.NomeUsuario))
             {
-                var claims = new List<Claim>
-                    {
-                        new Claim(ClaimTypes.Name, dados.NomeUsuario ?? ""),
-                        new Claim(ClaimTypes.NameIdentifier, dados.NomeUsuario?.ToString() ?? ""),
-                        new Claim(ClaimTypes.Role, "Beneficiario")
-                    };
-
-                // Substituímos "login" pelo esquema oficial de Cookies do ASP.NET
-                var estabelecimentoIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                ClaimsPrincipal principal = new ClaimsPrincipal(estabelecimentoIdentity);
-
-                var props = new AuthenticationProperties
-                {
-                    AllowRefresh = true,
-                    ExpiresUtc = DateTime.UtcNow.ToLocalTime().AddHours(8),
-                    IsPersistent = true,
-                };
-
-                // ---> A LINHA QUE FALTAVA PARA FAZER O LOGIN REAL <---
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, props);
-
-                if (isAjax) return Json(new { success = true, redirectUrl = Url.Action("Index", "Insights") });
-
-                return RedirectToAction("Index", "Insights");
+                ModelState.AddModelError(nameof(Beneficiario.NomeUsuario), "Este nome de usuário já está em uso.");
             }
-            else
-            {
-                ViewBag.Message = "Usuário ou senha incorretos";
-                if (isAjax) return PartialView("Login", beneficiario);
 
-                TempData["Message"] = "Usuário ou senha incorretos";
+            if (await _context.Beneficiarios.AnyAsync(b => b.EmailUsuario == beneficiario.EmailUsuario))
+            {
+                ModelState.AddModelError(nameof(Beneficiario.EmailUsuario), "Este e-mail já está cadastrado.");
+            }
+
+            if (ModelState.IsValid)
+            {
+                beneficiario.SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(beneficiario.SenhalUsuario);
+
+                _context.Add(beneficiario);
+                await _context.SaveChangesAsync();
+
+                if (ajax)
+                {
+                    return Json(new { success = true, redirectUrl = Url.Action("Index", "Home") });
+                }
+
                 return RedirectToAction("Index", "Home");
             }
-        }
-        catch (Exception)
-        {
-            TempData["Message"] = "Usuário ou senha incorretos";
-            return RedirectToAction("Index", "Home");
-        }
 
+            if (ajax)
+            {
+                return PartialView("Create", beneficiario);
+            }
 
-    }
-
-    [AllowAnonymous]
-    public async Task<IActionResult> Logout()
-    {
-        await HttpContext.SignOutAsync();
-
-        return RedirectToAction("Index", "Home");
-    }
-
-
-
-    // GET: Beneficiarios/Details/5
-    public async Task<IActionResult> Details(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
+            return View(beneficiario);
         }
 
-        var beneficiario = await _context.Beneficiarios
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (beneficiario == null)
+        public async Task<IActionResult> Edit(int? id)
         {
-            return NotFound();
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var beneficiario = await _context.Beneficiarios.FindAsync(id);
+
+            if (beneficiario == null)
+            {
+                return NotFound();
+            }
+
+            return View(beneficiario);
         }
 
-        return View(beneficiario);
-    }
-
-    // GET: Beneficiarios/Create
-    public IActionResult Create()
-    {
-        return View();
-    }
-
-    // POST: Beneficiarios/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Beneficiario beneficiario)
-    {
-        if (ModelState.IsValid)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int? id, Beneficiario beneficiario)
         {
-            beneficiario.SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(beneficiario.SenhalUsuario);
+            if (id != beneficiario.Id)
+            {
+                return NotFound();
+            }
 
-            _context.Add(beneficiario);
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    beneficiario.SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(beneficiario.SenhalUsuario);
+                    _context.Update(beneficiario);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!BeneficiarioExists(beneficiario.Id))
+                    {
+                        return NotFound();
+                    }
+
+                    throw;
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(beneficiario);
+        }
+
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var beneficiario = await _context.Beneficiarios.FirstOrDefaultAsync(m => m.Id == id);
+
+            if (beneficiario == null)
+            {
+                return NotFound();
+            }
+
+            return View(beneficiario);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int? id)
+        {
+            var beneficiario = await _context.Beneficiarios.FindAsync(id);
+
+            if (beneficiario != null)
+            {
+                _context.Beneficiarios.Remove(beneficiario);
+            }
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(beneficiario);
-    }
 
-    // GET: Beneficiarios/Edit/5
-    public async Task<IActionResult> Edit(int? id)
-    {
-        if (id == null)
+        private bool BeneficiarioExists(int? id)
         {
-            return NotFound();
+            return _context.Beneficiarios.Any(e => e.Id == id);
         }
-
-        var beneficiario = await _context.Beneficiarios.FindAsync(id);
-        if (beneficiario == null)
-        {
-            return NotFound();
-        }
-        return View(beneficiario);
-    }
-
-    // POST: Beneficiarios/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, Beneficiario beneficiario)
-    {
-        if (id != beneficiario.Id)
-        {
-            return NotFound();
-        }
-
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                beneficiario.SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(beneficiario.SenhalUsuario);
-                _context.Update(beneficiario);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!beneficiarioExists(beneficiario.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(beneficiario);
-    }
-
-    // GET: Beneficiarios/Delete/5
-    public async Task<IActionResult> Delete(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
-        }
-
-        var beneficiario = await _context.Beneficiarios
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (beneficiario == null)
-        {
-            return NotFound();
-        }
-
-        return View(beneficiario);
-    }
-
-    // POST: Beneficiarios/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
-    {
-        var beneficiario = await _context.Beneficiarios.FindAsync(id);
-        if (beneficiario != null)
-        {
-            _context.Beneficiarios.Remove(beneficiario);
-        }
-
-        await _context.SaveChangesAsync();
-        return RedirectToAction(nameof(Index));
-    }
-
-    private bool beneficiarioExists(int? id)
-    {
-        return _context.Beneficiarios.Any(e => e.Id == id);
     }
 }

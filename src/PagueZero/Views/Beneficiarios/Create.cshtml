@@ -1,92 +1,90 @@
 @model PagueZero.Models.Beneficiario
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Criar conta";
 }
 
-<h1 class="d-flex align-items-center justify-content-center"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:40px; height:40px;"></h1>
-<h2 class="Font1 d-flex align-items-center justify-content-center">Pague Zero</h2>
-
-<h4 class="Font2 d-flex align-items-center justify-content-center ">Criar conta de usuario</h4>
-<hr />
-<div class="row d-flex align-items-center justify-content-center">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="form-group">
-                <label asp-for="NomeCompleto" class="control-label"></label>
-                <input asp-for="NomeCompleto" class="form-control Camp_Login" />
-                <span asp-validation-for="NomeCompleto" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="NomeUsuario" class="control-label"></label>
-                <input asp-for="NomeUsuario" class="form-control Camp_Login" />
-                <span asp-validation-for="NomeUsuario" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="EmailUsuario" class="control-label"></label>
-                <input asp-for="EmailUsuario" class="form-control Camp_Login" />
-                <span asp-validation-for="EmailUsuario" class="text-danger"></span>
-            </div>
-
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label asp-for="Cep" class="control-label">CEP</label>
-                    <input asp-for="Cep" type="text" maxlength="9" class="form-control Camp_Login" />
-                    <span asp-validation-for="Cep" class="text-danger"></span>
-                </div>
-
-                <div class="col-md-6 form-group">
-                    <label asp-for="Numero" class="control-label"></label>
-                    <input asp-for="Numero" class="form-control Camp_Login" />
-                    <span asp-validation-for="Numero" class="text-danger"></span>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Logradouro" class="control-label"></label>
-                <input asp-for="Logradouro" class="form-control Camp_Login" />
-                <span asp-validation-for="Logradouro" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Bairro" class="control-label"></label>
-                <input asp-for="Bairro" class="form-control Camp_Login" />
-                <span asp-validation-for="Bairro" class="text-danger"></span>
-            </div>
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label asp-for="Cidade" class="control-label"></label>
-                    <input asp-for="Cidade" class="form-control Camp_Login" />
-                    <span asp-validation-for="Cidade" class="text-danger"></span>
-                </div>
-
-                <div class="col-md-6 form-group">
-                    <label asp-for="Estado" class="control-label"></label>
-                    <select asp-for="Estado" class="form-control Camp_Login" asp-items="Html.GetEnumSelectList<PagueZero.Classes.Global.Estado>()">
-                        <option value="">Selecione um Estado...</option>
-                    </select>
-                    <span asp-validation-for="Estado" class="text-danger"></span>
-                </div>
-            </div>
-
-
-
-            <div class="form-group">
-                <label asp-for="SenhalUsuario" class="control-label"></label>
-                <input asp-for="SenhalUsuario" class="form-control Camp_Login" />
-                <span asp-validation-for="SenhalUsuario" class="text-danger"></span>
-            </div>
-            <div class="form-group d-flex align-items-center justify-content-center mt-3">
-                <input type="submit" value="Criar conta" class="btn btn-success BotaoVerde" />
-            </div>
-        </form>
+<div class="w-100 p-3">
+    <div class="text-center mb-4">
+        <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:40px;height:40px;" />
+        <h2 class="Font1 mt-2">Pague Zero</h2>
+        <h4 class="text-muted">Criar conta</h4>
     </div>
-</div>
+    <hr />
 
-<div>
-    <a asp-controller="Home" asp-action="Index" class="d-flex align-items-center justify-content-center  Link_Cinza">Cancelar</a>
+    <form asp-controller="Beneficiarios" asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group">
+            <label asp-for="NomeCompleto" class="control-label"></label>
+            <input asp-for="NomeCompleto" class="form-control Camp_Login" />
+            <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="NomeUsuario" class="control-label"></label>
+            <input asp-for="NomeUsuario" class="form-control Camp_Login" />
+            <span asp-validation-for="NomeUsuario" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="EmailUsuario" class="control-label"></label>
+            <input asp-for="EmailUsuario" class="form-control Camp_Login" />
+            <span asp-validation-for="EmailUsuario" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label asp-for="Cep" for="ben_Cep" class="control-label">CEP</label>
+                <input asp-for="Cep" id="ben_Cep" type="text" maxlength="9" oninput="formatarCEP(this)" class="form-control Camp_Login" />
+                <span asp-validation-for="Cep" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Numero" for="ben_Numero" class="control-label"></label>
+                <input asp-for="Numero" id="ben_Numero" class="form-control Camp_Login" />
+                <span asp-validation-for="Numero" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Logradouro" for="ben_Logradouro" class="control-label"></label>
+            <input asp-for="Logradouro" id="ben_Logradouro" class="form-control Camp_Login" />
+            <span asp-validation-for="Logradouro" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Bairro" for="ben_Bairro" class="control-label"></label>
+            <input asp-for="Bairro" id="ben_Bairro" class="form-control Camp_Login" />
+            <span asp-validation-for="Bairro" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label asp-for="Cidade" for="ben_Cidade" class="control-label"></label>
+                <input asp-for="Cidade" id="ben_Cidade" class="form-control Camp_Login" />
+                <span asp-validation-for="Cidade" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Estado" for="ben_Estado" class="control-label"></label>
+                <select asp-for="Estado" id="ben_Estado" class="form-control Camp_Login" asp-items="Html.GetEnumSelectList<PagueZero.Classes.Global.Estado>()">
+                    <option value="">Selecione um Estado...</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SenhalUsuario" class="control-label"></label>
+            <input asp-for="SenhalUsuario" type="password" class="form-control Camp_Login" autocomplete="new-password" />
+            <span asp-validation-for="SenhalUsuario" class="text-danger"></span>
+        </div>
+
+        <div class="form-group d-flex align-items-center justify-content-center mt-3">
+            <input type="submit" value="Criar conta" class="btn btn-success BotaoVerde" />
+        </div>
+    </form>
+
+    <div>
+        <a href="#" data-bs-dismiss="offcanvas" class="d-flex align-items-center justify-content-center Link_Cinza">Cancelar</a>
+    </div>
 </div>

@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Home";
+    Layout = User.IsInRole("Estabelecimento") ? "_LayoutPainel" : "_Layout";
 }
 
 <div style="overflow-x: hidden;">

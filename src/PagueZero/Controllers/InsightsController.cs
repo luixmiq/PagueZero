@@ -7,8 +7,7 @@ using System.Security.Claims;
 
 namespace PagueZero.Controllers
 {
-    [AllowAnonymous]
-    //[Authorize]
+    [Authorize(Roles = "Estabelecimento")]
     public class InsightsController : Controller
     {
         private readonly AppDbContext _context;
@@ -18,7 +17,6 @@ namespace PagueZero.Controllers
             _context = context;
         }
 
-        // GET: Insights
         public async Task<IActionResult> Index(string periodo = "7d")
         {
             var valor = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -28,7 +26,6 @@ namespace PagueZero.Controllers
                 periodo = "7d";
 
             var agora = DateTime.Now;
-
 
             var anuncios = await _context.Anuncios
                 .Where(a => a.EstabelecimentoId == meuId)
