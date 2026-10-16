@@ -73,6 +73,57 @@ namespace PagueZero.Migrations
                     b.ToTable("Beneficiarios");
                 });
 
+            modelBuilder.Entity("PagueZero.Models.Carrinho", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BeneficiarioId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiarioId")
+                        .IsUnique();
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.ToTable("Carrinhos");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.CarrinhoItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AnuncioId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CarrinhoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnuncioId");
+
+                    b.HasIndex("CarrinhoId", "AnuncioId")
+                        .IsUnique();
+
+                    b.ToTable("CarrinhoItens");
+                });
+
             modelBuilder.Entity("PagueZero.Web.Models.Anuncio", b =>
                 {
                     b.Property<int>("Id")
@@ -182,6 +233,36 @@ namespace PagueZero.Migrations
                     b.ToTable("Estabelecimentos");
                 });
 
+            modelBuilder.Entity("PagueZero.Models.Carrinho", b =>
+                {
+                    b.HasOne("PagueZero.Models.Beneficiario", "Beneficiario")
+                        .WithMany()
+                        .HasForeignKey("BeneficiarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Beneficiario");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.CarrinhoItem", b =>
+                {
+                    b.HasOne("PagueZero.Web.Models.Anuncio", "Anuncio")
+                        .WithMany()
+                        .HasForeignKey("AnuncioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PagueZero.Models.Carrinho", "Carrinho")
+                        .WithMany("Itens")
+                        .HasForeignKey("CarrinhoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Anuncio");
+
+                    b.Navigation("Carrinho");
+                });
+
             modelBuilder.Entity("PagueZero.Web.Models.Anuncio", b =>
                 {
                     b.HasOne("PagueZero.Web.Models.Estabelecimento", "Estabelecimento")
@@ -191,6 +272,11 @@ namespace PagueZero.Migrations
                         .IsRequired();
 
                     b.Navigation("Estabelecimento");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.Carrinho", b =>
+                {
+                    b.Navigation("Itens");
                 });
 #pragma warning restore 612, 618
         }

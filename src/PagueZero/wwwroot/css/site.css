@@ -1,24 +1,43 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-    margin-bottom: 60px;
+    margin-bottom: 90px;
+}
+
+@media (min-width: 768px) {
+    body {
+        margin-bottom: 60px;
+    }
+
+    #painelLateral {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+        #painelLateral .offcanvas-body {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -30,17 +49,35 @@ body {
     text-align: start;
 }
 
-body {
-    margin-bottom: 90px; /* Aumentado de 60px para 90px para dar espaço à barra flutuante */
+.carrinho-codigo {
+    background-color: #3d5afe;
+    color: #ffffff;
 }
 
-@media (min-width: 768px) {
-    body {
-        margin-bottom: 60px; /* No desktop (onde a barra não existe) volta ao normal */
+.carrinho-codigo-texto {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+}
+
+.carrinho-btn {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    border-radius: 50rem;
+}
+
+    .carrinho-btn:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+        color: #ffffff;
     }
+
+.carrinho-filtros {
+    position: sticky;
+    bottom: 0;
+    background-color: #ffffff;
+    padding: 0.75rem 0 0.25rem;
 }
 
-/* Card de anotacoes */
 .card-notas {
     width: 100%;
     min-height: 200px;
@@ -60,12 +97,10 @@ body {
     transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-    /* Efeito visual ao clicar */
     .card-notas:active {
         transform: scale(0.98);
     }
 
-    /* Area do icone (sem fundo, igual a imagem) */
     .card-notas .icone-aba {
         width: 56px;
         height: 56px;
@@ -76,14 +111,12 @@ body {
         background-color: transparent;
     }
 
-        /* Tamanho dos SVGs */
         .card-notas .icone-aba img {
             width: 48px;
             height: 48px;
             object-fit: contain;
         }
 
-        /* Estado inicial: icone parado */
         .card-notas .icone-aba .parado {
             display: block;
         }
@@ -92,7 +125,6 @@ body {
             display: none;
         }
 
-    /* Estado ativado: icone animado */
     .card-notas.ativo .icone-aba .parado {
         display: none;
     }
@@ -101,7 +133,6 @@ body {
         display: block;
     }
 
-    /* Texto do card */
     .card-notas .texto-notas {
         max-width: 170px;
         font-size: 15px;
@@ -111,7 +142,6 @@ body {
         overflow-wrap: break-word;
     }
 
-    /* Card ativado */
     .card-notas.ativo {
         background-color: #ffffff;
         border-color: #03A057;
