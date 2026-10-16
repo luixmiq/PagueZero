@@ -2,12 +2,15 @@
 
 @{
     ViewData["Title"] = "Create";
+    Layout = null;
 }
+<div class="w-100 p-3">
+<div class="text-center mb-4">
+<img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:40px; height:40px;">
+    <h2 class="Font1 mt-2">Pague Zero</h2>
 
-<h1 class="d-flex align-items-center justify-content-center"><img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:40px; height:40px;"></h1>
-<h2 class="Font1 d-flex align-items-center justify-content-center">Pague Zero</h2>
-
-<h4 class="Font2 d-flex align-items-center justify-content-center ">Criar conta de Estabelecimento</h4>
+    <h4 class="text-muted">Criar conta de Estabelecimento</h4>
+</div>
 <hr />
 <div class="row d-flex align-items-center justify-content-center">
     <div class="col-12 px-4">
@@ -101,9 +104,9 @@
                 <input type="submit" value="Criar conta" class="btn btn-success BotaoVerde" />
             </div>
         </form>
-    </div>
-</div>
-
-<div>
+        <div>
     <a asp-controller="Home" asp-action="Index" class="d-flex align-items-center justify-content-center  Link_Cinza">Cancelar</a>
+</div>
+        </div>
+    </div>
 </div>
