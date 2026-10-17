@@ -13,9 +13,12 @@ namespace PagueZero.Controllers
     {
         private readonly AppDbContext _context;
 
-        public EstabelecimentosController(AppDbContext context)
+        private readonly IWebHostEnvironment _env;
+
+        public EstabelecimentosController(AppDbContext context, IWebHostEnvironment env)
         {
             _context = context;
+            _env = env;
         }
 
         public async Task<IActionResult> Index()
@@ -99,6 +102,8 @@ namespace PagueZero.Controllers
                 ModelState.AddModelError(string.Empty, "A nova senha deve ter ao menos 6 caracteres.");
             }
 
+            ValidarImagem(modelo.Imagem);
+
             if (!ModelState.IsValid) return View(modelo);
 
             atual.NomeEstabelecimento = modelo.NomeEstabelecimento;
@@ -109,6 +114,7 @@ namespace PagueZero.Controllers
             atual.Bairro = modelo.Bairro;
             atual.Cidade = modelo.Cidade;
             atual.Estado = modelo.Estado;
+            if (modelo.Imagem != null) atual.ImagemCaminho = await SalvarImagem(modelo.Imagem);
 
             if (!string.IsNullOrEmpty(novaSenha))
             {
@@ -159,6 +165,16 @@ namespace PagueZero.Controllers
 
             if (estabelecimento == null) return NotFound();
 
+            var hoje = DateTime.Today;
+
+            ViewData["Anuncios"] = await _context.Anuncios.
+                Where(a => a.EstabelecimentoId == estabelecimento.Id && a.Status == StatusAnuncio.Ativo && a.DataVencimento >= hoje)
+                .OrderBy(a => a!.DataVencimento)
+                .ToListAsync();
+
+            ViewData["BannerUrl"] = estabelecimento.ImagemCaminho;
+
+
             return View(estabelecimento);
         }
 
@@ -171,13 +187,20 @@ namespace PagueZero.Controllers
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao")] Estabelecimento estabelecimento)
+        public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
         {
             bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
+            ValidarImagem(estabelecimento.Imagem);
 
             if (ModelState.IsValid)
             {
                 estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
+
+                if (estabelecimento.Imagem != null)
+                {
+                    estabelecimento.ImagemCaminho = await SalvarImagem(estabelecimento.Imagem);
+                }
 
                 _context.Add(estabelecimento);
                 await _context.SaveChangesAsync();
@@ -207,6 +230,7 @@ namespace PagueZero.Controllers
 
             var estabelecimento = await _context.Estabelecimentos.FindAsync(id);
 
+
             if (estabelecimento == null)
             {
                 return NotFound();
@@ -217,18 +241,31 @@ namespace PagueZero.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, [Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao")] Estabelecimento estabelecimento)
+        public async Task<IActionResult> Edit(int? id, [Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
         {
             if (id != estabelecimento.Id)
             {
                 return NotFound();
             }
 
+            ValidarImagem(estabelecimento.Imagem);
+
+            var imagemAtual = await _context.Estabelecimentos
+             .Where(e => e.Id == id)
+             .Select(e => e.ImagemCaminho)
+             .FirstOrDefaultAsync();
+
+            estabelecimento.ImagemCaminho = imagemAtual;
+
             if (ModelState.IsValid)
             {
                 try
                 {
                     estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
+                    if(estabelecimento.Imagem != null)
+                    {
+                        estabelecimento.ImagemCaminho = await SalvarImagem(estabelecimento.Imagem);
+                    }
                     _context.Update(estabelecimento);
                     await _context.SaveChangesAsync();
                 }
@@ -279,6 +316,31 @@ namespace PagueZero.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        private void ValidarImagem(IFormFile? imagem)
+        {
+            if (imagem == null) return;
+
+            var ext = Path.GetExtension(imagem.FileName).ToLowerInvariant();
+
+            if (ext != ".png" && ext != ".jpg" && ext != ".jpeg")
+                ModelState.AddModelError(nameof(Estabelecimento.Imagem), "A imagem deve ser PNG ou JPG.");
+            else if (imagem.Length > 2 * 1024 * 1024)
+                ModelState.AddModelError(nameof(Estabelecimento.Imagem), "A imagem deve ter no máximo 2 MB.");
+        }
+
+        private async Task<string> SalvarImagem(IFormFile arquivo)
+        {
+            var pasta = Path.Combine(_env.WebRootPath, "uploads", "estabelecimentos");
+            Directory.CreateDirectory(pasta);
+
+            var nome = Guid.NewGuid() + Path.GetExtension(arquivo.FileName).ToLowerInvariant();
+
+            using var stream = new FileStream(Path.Combine(pasta, nome), FileMode.Create);
+            await arquivo.CopyToAsync(stream);
+
+            return "/uploads/estabelecimentos/" + nome;
         }
 
         private bool EstabelecimentoExists(int? id)

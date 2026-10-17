@@ -30,9 +30,11 @@
     </div>
 
     <div class="col-xl-8">
-        <form asp-action="Ajustes" method="post" class="bg-white border rounded-4 p-4">
+        <form asp-action="Ajustes" method="post" enctype="multipart/form-data" class="bg-white border rounded-4 p-4">
             <h5 class="mb-3">Perfil do estabelecimento</h5>
             <div asp-validation-summary="All" class="text-danger"></div>
+
+            <partial name="~/Views/Estabelecimentos/_FotoEstabelecimento.cshtml" model="Model" />
 
             <div class="row g-3">
                 <div class="col-md-8">

@@ -1,29 +1,16 @@
 @using PagueZero.Web.Models
 @model Estabelecimento
 
-@*
-    Perfil público do estabelecimento doador.
-
-    Dados vindos do @model (Estabelecimento): nome, endereço e perfil (Mercado/Drogaria).
-
-    Dados que ainda NÃO existem no model e devem ser enviados pela action do controller via ViewData:
-      - ViewData["Anuncios"]        IEnumerable<Anuncio>  anúncios ativos do estabelecimento
-      - ViewData["BannerUrl"]       string                foto/banner do estabelecimento
-      - ViewData["Telefone"]        string                telefone já formatado, ex: "(31) 3222-1000"
-      - ViewData["NotaMedia"]       double                média das avaliações (0 a 5)
-      - ViewData["TotalAvaliacoes"] int                   quantidade de avaliações
-    Enquanto não forem enviados, a página mostra um placeholder no lugar de cada um.
-*@
-
 @{
     ViewData["Title"] = Model.NomeEstabelecimento;
     Layout = User.IsInRole("Estabelecimento") ? "_LayoutPainel" : "_Layout";
 
-    var anuncios = ViewData["Anuncios"] as IEnumerable<Anuncio> ?? Enumerable.Empty<Anuncio>();
+    var anunciosRecebidos = ViewData["Anuncios"] as IEnumerable<Anuncio>;
+    var anuncios = anunciosRecebidos ?? Enumerable.Empty<Anuncio>();
     var bannerUrl = ViewData["BannerUrl"] as string;
     var telefone = ViewData["Telefone"] as string;
-    var notaMedia = ViewData["NotaMedia"] as double?;
-    var totalAvaliacoes = ViewData["TotalAvaliacoes"] as int? ?? 0;
+    double? notaMedia = ViewData["NotaMedia"] != null ? Convert.ToDouble(ViewData["NotaMedia"]) : null;
+    var totalAvaliacoes = ViewData["TotalAvaliacoes"] != null ? Convert.ToInt32(ViewData["TotalAvaliacoes"]) : 0;
 
     var endereco = $"{Model.Logradouro}, {Model.Numero} — {Model.Bairro}, {Model.Cidade}/{Model.Estado}";
     var estrelasCheias = notaMedia.HasValue ? (int)Math.Round(notaMedia.Value) : 0;
@@ -98,83 +85,6 @@
                 </div>
             }
         </div>
-
-        <div id="semResultados" class="card border-0 shadow-sm d-none">
-            <div class="card-body text-center text-muted">Nenhum produto encontrado neste estabelecimento.</div>
-        </div>
     }
-
-    <form class="perfil-busca d-flex align-items-center gap-2" role="search" onsubmit="return false;">
-        <input id="buscaEstabelecimento" type="search" class="form-control Camp_Login shadow-sm px-4 py-2"
-               placeholder="Pesquisar neste estabelecimento..." aria-label="Pesquisar neste estabelecimento" />
-        <button type="submit" class="btn btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center flex-shrink-0"
-                style="width:48px;height:48px;" aria-label="Pesquisar">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#555" viewBox="0 0 16 16">
-                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
-            </svg>
-        </button>
-    </form>
 </div>
 
-<style>
-    .perfil-estabelecimento {
-        padding-bottom: 96px;
-    }
-
-    .perfil-banner {
-        height: 240px;
-        background-color: #dff3e8;
-    }
-
-    .perfil-estrelas {
-        color: #f5b301;
-        font-size: 1.1rem;
-        letter-spacing: 2px;
-    }
-
-    .perfil-busca {
-        position: sticky;
-        bottom: 1rem;
-        width: min(560px, 100%);
-        margin: 1.5rem auto 0;
-        z-index: 10;
-    }
-
-        .perfil-busca .Camp_Login {
-            background-color: #ffffff;
-        }
-
-    @@media (max-width: 767.98px) {
-        .perfil-banner {
-            height: 160px;
-        }
-
-        .perfil-busca {
-            bottom: 5.5rem; /* acima da barra fixa do mobile no _Layout */
-        }
-    }
-</style>
-
-@section Scripts {
-    <script>
-        (function () {
-            const campo = document.getElementById('buscaEstabelecimento');
-            const grade = document.getElementById('gradeAnuncios');
-            const vazio = document.getElementById('semResultados');
-            if (!campo || !grade) return;
-
-            campo.addEventListener('input', function () {
-                const termo = campo.value.trim().toLowerCase();
-                let visiveis = 0;
-
-                grade.querySelectorAll('[data-busca]').forEach(function (item) {
-                    const mostra = item.dataset.busca.includes(termo);
-                    item.classList.toggle('d-none', !mostra);
-                    if (mostra) visiveis++;
-                });
-
-                vazio.classList.toggle('d-none', visiveis > 0);
-            });
-        })();
-    </script>
-}
