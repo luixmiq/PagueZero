@@ -206,6 +206,9 @@ namespace PagueZero.Migrations
                     b.Property<int?>("Estado")
                         .HasColumnType("int");
 
+                    b.Property<string>("ImagemCaminho")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Logradouro")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

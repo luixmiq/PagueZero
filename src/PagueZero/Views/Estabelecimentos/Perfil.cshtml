@@ -1,0 +1,90 @@
+@using PagueZero.Web.Models
+@model Estabelecimento
+
+@{
+    ViewData["Title"] = Model.NomeEstabelecimento;
+    Layout = User.IsInRole("Estabelecimento") ? "_LayoutPainel" : "_Layout";
+
+    var anunciosRecebidos = ViewData["Anuncios"] as IEnumerable<Anuncio>;
+    var anuncios = anunciosRecebidos ?? Enumerable.Empty<Anuncio>();
+    var bannerUrl = ViewData["BannerUrl"] as string;
+    var telefone = ViewData["Telefone"] as string;
+    double? notaMedia = ViewData["NotaMedia"] != null ? Convert.ToDouble(ViewData["NotaMedia"]) : null;
+    var totalAvaliacoes = ViewData["TotalAvaliacoes"] != null ? Convert.ToInt32(ViewData["TotalAvaliacoes"]) : 0;
+
+    var endereco = $"{Model.Logradouro}, {Model.Numero} — {Model.Bairro}, {Model.Cidade}/{Model.Estado}";
+    var estrelasCheias = notaMedia.HasValue ? (int)Math.Round(notaMedia.Value) : 0;
+}
+
+<div class="perfil-estabelecimento">
+    <section class="bg-white border rounded-4 shadow-sm overflow-hidden mb-3">
+        <div class="perfil-banner">
+            @if (!string.IsNullOrEmpty(bannerUrl))
+            {
+                <img src="@bannerUrl" alt="Foto de @Model.NomeEstabelecimento" class="w-100 h-100 object-fit-cover" />
+            }
+            else
+            {
+                <div class="w-100 h-100 d-flex align-items-center justify-content-center">
+                    <img src="~/img/ico/icones-estaticos/icones-abas/loja-produtos.svg" alt="" style="width:72px;height:72px;opacity:.6;" />
+                </div>
+            }
+        </div>
+
+        <div class="text-center p-4">
+            <h4 class="fw-bold mb-1">@Model.NomeEstabelecimento</h4>
+
+            @if (Model.Perfil.HasValue)
+            {
+                <span class="badge rounded-pill text-bg-success mb-2">@Model.Perfil</span>
+            }
+
+            <div class="mb-2">
+                @if (notaMedia.HasValue)
+                {
+                    <span class="perfil-estrelas" aria-label="Nota @notaMedia.Value.ToString("0.0") de 5">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            @(i <= estrelasCheias ? "★" : "☆")
+                        }
+                    </span>
+                    <span class="text-muted">(@totalAvaliacoes @(totalAvaliacoes == 1 ? "avaliação" : "avaliações"))</span>
+                }
+                else
+                {
+                    <span class="text-muted small">Ainda sem avaliações</span>
+                }
+            </div>
+
+            <p class="mb-1 mx-auto" style="max-width:320px;">@endereco</p>
+
+            @if (!string.IsNullOrEmpty(telefone))
+            {
+                <p class="mb-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+                        <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58z" />
+                    </svg>@telefone
+                </p>
+            }
+        </div>
+    </section>
+
+    @if (!anuncios.Any())
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center text-muted">Este estabelecimento não tem anúncios disponíveis no momento.</div>
+        </div>
+    }
+    else
+    {
+        <div id="gradeAnuncios" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+            @foreach (var anuncio in anuncios)
+            {
+                <div class="col" data-busca="@($"{anuncio.Nome} {anuncio.Categoria}".ToLowerInvariant())">
+                    <partial name="_CardAnuncio" model="anuncio" />
+                </div>
+            }
+        </div>
+    }
+</div>
+

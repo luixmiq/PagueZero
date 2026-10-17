@@ -54,10 +54,32 @@
         $("#carrinhoVazio").toggleClass("d-none", visiveis > 0);
     }
 
+    let telaAtual = "carrinho";
+
+    function aplicarTela(tela) {
+        telaAtual = tela;
+
+        $("#menuCarrinho .menu-opcao")
+            .removeClass("ativo")
+            .filter("[data-tela='" + tela + "']")
+            .addClass("ativo");
+
+        $("#menuCarrinho").toggleClass("historico", tela === "historico");
+        $("#telaCarrinho").toggleClass("d-none", tela !== "carrinho");
+        $("#telaHistorico").toggleClass("d-none", tela !== "historico");
+        $("#btnBuscarCarrinho").toggleClass("invisible", tela !== "carrinho");
+
+        if (tela !== "carrinho") {
+            $("#buscaCarrinho").addClass("d-none").val("");
+            filtrarCarrinho();
+        }
+    }
+
     function atualizarCarrinho(html) {
         $("#carrinhoConteudo").html(html);
         sincronizarBotoes();
         filtrarCarrinho();
+        aplicarTela(telaAtual); 
     }
 
     if ($("#carrinhoConteudo").length) {
@@ -86,11 +108,27 @@
         });
     });
 
-    $(document).on("click", "#btnBuscarCarrinho", function () {
-        $("#buscaCarrinho").toggleClass("d-none").val("").trigger("focus");
-        filtrarCarrinho();
+    $(document).off("click.busca").on("click.busca", "#btnBuscarCarrinho", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const campo = $("#buscaCarrinho");
+
+        if (campo.hasClass("busca-oculta")) {
+            campo.removeClass("busca-oculta");
+            campo.trigger("focus");
+        } else {
+            campo.addClass("busca-oculta").val("");
+            filtrarCarrinho();
+        }
     });
 
     $(document).on("input", "#buscaCarrinho", filtrarCarrinho);
     $(document).on("change", "input[name='filtroCarrinho']", filtrarCarrinho);
+
+
+    $(document).on("click", "#menuCarrinho .menu-opcao", function () {
+        aplicarTela($(this).data("tela"));
+    });
+
 });

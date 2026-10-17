@@ -4,7 +4,9 @@
         $.ajax({
             type: "POST",
             url: formulario.attr("action"),
-            data: formulario.serialize(),
+            data: new FormData(formulario[0]),
+            processData: false,
+            contentType: false,
             success: function (resposta) {
                 if (resposta.success) {
                     window.location.href = resposta.redirectUrl;
