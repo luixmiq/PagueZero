@@ -1,6 +1,7 @@
 ﻿using PagueZero.Classes;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Http;
 
 namespace PagueZero.Web.Models
 {
@@ -62,5 +63,13 @@ namespace PagueZero.Web.Models
         [DataType(DataType.Password)]
         [Compare("Senha", ErrorMessage = "As senhas não coincidem.")]
         public string? SenhaConfirmacao { get; set; }
+
+        public string? ImagemCaminho { get; set; }
+
+
+        [NotMapped]
+        [Display(Name = "Foto do estabelecimento")]
+        public IFormFile? Imagem { get; set; }
+
     }
 };
