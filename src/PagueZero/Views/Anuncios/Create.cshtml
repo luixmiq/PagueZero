@@ -4,7 +4,10 @@
     ViewData["Title"] = "Cadastro";
     Layout = "~/Views/Shared/_LayoutPainel.cshtml";
     ViewData["Acao"] = "Create";
+
     var historico = ViewBag.Historico as IEnumerable<Anuncio> ?? new List<Anuncio>();
+    var selecionado = ViewBag.Selecionado as Anuncio;
+    var sucesso = TempData["Sucesso"] as string;
 
     string CorStatus(StatusAnuncio s)
     {
@@ -13,60 +16,139 @@
         if (s == StatusAnuncio.Vencido) return "secondary";
         return "danger";
     }
+
+    string TextoRegra(RegraRetiradaAnuncio r)
+    {
+        if (r == RegraRetiradaAnuncio.CPF) return "Apresentar CPF";
+        if (r == RegraRetiradaAnuncio.CadUnico) return "Apresentar CAD Único";
+        return "Sem exigência";
+    }
 }
 
-<div class="row g-4">
+<div class="mx-auto" style="max-width:1100px;">
+    <div class="row g-4">
 
-    <div class="col-lg-5">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="fw-bold mb-3">Histórico</h5>
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Novo anúncio</h5>
+                    <partial name="_FormAnuncio" model="Model" view-data="ViewData" />
+                </div>
+            </div>
+        </div>
 
-                @if (!historico.Any())
-                {
-                    <p class="text-muted small mb-0">Você ainda não postou nenhum anúncio.</p>
-                }
-                else
-                {
-                    <div class="list-group list-group-flush">
-                        @foreach (var h in historico)
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+
+                    <div id="painelHistorico">
+
+                  
+
+                    @if (selecionado != null)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <a asp-action="Create" class="btn btn-sm btn-outline-secondary">&larr; Voltar</a>
+                            <span class="@("badge text-bg-" + CorStatus(selecionado.Status))">@selecionado.Status</span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(selecionado.ImagemCaminho))
                         {
-                            <a asp-action="Details" asp-route-id="@h.Id"
-                               class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0">
-
-                                @if (!string.IsNullOrEmpty(h.ImagemCaminho))
-                                {
-                                    <img src="@h.ImagemCaminho" alt="@h.Nome" width="56" height="56"
-                                         class="rounded object-fit-cover" />
-                                }
-                                else
-                                {
-                                    <div class="rounded bg-light" style="width:56px;height:56px;"></div>
-                                }
-
-                                <div class="flex-fill">
-                                    <div class="fw-bold">@h.Nome</div>
-                                    <div class="small text-muted">@h.Categoria &middot; @h.Quantidade un.</div>
-                                </div>
-
-                                <span class="@("badge text-bg-" + CorStatus(h.Status))">@h.Status</span>
-                            </a>
+                            <img src="@selecionado.ImagemCaminho" alt="@selecionado.Nome"
+                                 class="w-100 rounded mb-3 object-fit-cover" style="height:200px;" />
                         }
+
+                        <h5 class="fw-bold">@selecionado.Nome</h5>
+
+                        <dl class="row small mb-3">
+                            <dt class="col-6">Categoria</dt>
+                            <dd class="col-6">@selecionado.Categoria</dd>
+
+                            <dt class="col-6">Quantidade</dt>
+                            <dd class="col-6">@selecionado.Quantidade un.</dd>
+
+                            <dt class="col-6">Por beneficiário</dt>
+                            <dd class="col-6">@selecionado.QuantidadePorBeneficiario un.</dd>
+
+                            <dt class="col-6">Vencimento</dt>
+                            <dd class="col-6">@selecionado.DataVencimento.ToString("dd/MM/yyyy")</dd>
+
+                            <dt class="col-6">Regra de retirada</dt>
+                            <dd class="col-6">@TextoRegra(selecionado.RegraRetirada)</dd>
+                        </dl>
+
+                        <div class="border rounded p-2 bg-light small">
+                            <strong>Retirada em:</strong> @ViewBag.LocalRetirada
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(selecionado.Observacoes))
+                        {
+                            <p class="small mt-3 mb-0"><strong>Observações:</strong> @selecionado.Observacoes</p>
+                        }
+                    }
+                    else
+                    {
+                        <h5 class="fw-bold mb-3">Histórico</h5>
+
+                        @if (!historico.Any())
+                        {
+                            <p class="text-muted small mb-0">Você ainda não postou nenhum anúncio.</p>
+                        }
+                        else
+                        {
+                            <div class="list-group list-group-flush" style="max-height:520px; overflow-y:auto;">
+                                @foreach (var h in historico)
+                                {
+                                    <a asp-action="Create" asp-route-ver="@h.Id"
+                                       class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0">
+
+                                        @if (!string.IsNullOrEmpty(h.ImagemCaminho))
+                                        {
+                                            <img src="@h.ImagemCaminho" alt="@h.Nome" width="56" height="56"
+                                                 class="rounded object-fit-cover" />
+                                        }
+                                        else
+                                        {
+                                            <div class="rounded bg-light" style="width:56px;height:56px;"></div>
+                                        }
+
+                                        <div class="flex-fill">
+                                            <div class="fw-bold">@h.Nome</div>
+                                            <div class="small text-muted">@h.Categoria &middot; @h.Quantidade un.</div>
+                                        </div>
+
+                                        <span class="@("badge text-bg-" + CorStatus(h.Status))">@h.Status</span>
+                                    </a>
+                                }
+                            </div>
+                        }
+                                        }
+
                     </div>
-                }
+
+                    <div id="painelPrevia" class="d-none">
+                        <h5 class="fw-bold mb-3">Prévia do anúncio</h5>
+
+                        <img id="prevImg" src="" alt="" class="w-100 rounded mb-3 object-fit-cover d-none" style="height:200px;" />
+                        <div id="prevSemFoto" class="w-100 rounded mb-3 bg-light d-flex align-items-center justify-content-center text-muted small" style="height:200px;">Sem foto</div>
+
+                        <h5 id="prevNome" class="fw-bold">Nome do produto</h5>
+                        <div class="text-muted mb-2">@User.Identity?.Name</div>
+                        <span id="prevBadge" class="badge rounded-pill text-bg-secondary mb-3 d-none"></span>
+
+                        <p class="mb-1"><strong>Categoria:</strong> <span id="prevCategoria">—</span></p>
+                        <p class="mb-1"><strong>Disponível:</strong> <span id="prevQuantidade">0</span> unidades</p>
+                        <p class="mb-1"><strong>Máx. por cliente:</strong> <span id="prevPorBeneficiario">0</span> unidade(s)</p>
+                        <p class="mb-1"><strong>Regra:</strong> <span id="prevRegra">Sem exigência</span></p>
+                        <p class="mb-1"><strong>Retirada:</strong> @ViewBag.LocalRetirada</p>
+                        <p id="prevObsLinha" class="mb-0 d-none"><strong>Observações:</strong> <span id="prevObs"></span></p>
+                    </div>
+
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-lg-7">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
-                <h5 class="fw-bold mb-3">Novo anúncio</h5>
-                <partial name="_FormAnuncio" model="Model" view-data="ViewData" />
-            </div>
-        </div>
     </div>
-
 </div>
 
 @section Scripts {
@@ -88,6 +170,60 @@
                 fotoBox.style.backgroundSize = 'cover';
                 fotoBox.style.backgroundPosition = 'center';
             });
+        }
+
+        var painelHistorico = document.getElementById('painelHistorico');
+        var painelPrevia = document.getElementById('painelPrevia');
+        var formAnuncio = document.querySelector('form[enctype="multipart/form-data"]');
+        var textosRegra = { '0': 'Sem exigência', '1': 'Apresentar CPF', '2': 'Apresentar CAD Único' };
+        var urlFoto = null;
+
+        function pegar(id) { return document.getElementById(id); }
+
+        function atualizarPrevia() {
+            painelHistorico.classList.add('d-none');
+            painelPrevia.classList.remove('d-none');
+
+            pegar('prevNome').textContent = pegar('Nome').value || 'Nome do produto';
+            pegar('prevCategoria').textContent = pegar('Categoria').value || '—';
+            pegar('prevQuantidade').textContent = pegar('Quantidade').value || '0';
+            pegar('prevPorBeneficiario').textContent = pegar('QuantidadePorBeneficiario').value || '0';
+
+            var regra = document.querySelector('input[name="RegraRetirada"]:checked');
+            pegar('prevRegra').textContent = textosRegra[regra ? regra.value : '0'];
+
+            var obs = pegar('Observacoes').value.trim();
+            pegar('prevObs').textContent = obs;
+            pegar('prevObsLinha').classList.toggle('d-none', obs === '');
+
+            var arquivo = fotoInput && fotoInput.files[0];
+            if (arquivo) {
+                if (urlFoto) URL.revokeObjectURL(urlFoto);
+                urlFoto = URL.createObjectURL(arquivo);
+                pegar('prevImg').src = urlFoto;
+            }
+            pegar('prevImg').classList.toggle('d-none', !arquivo);
+            pegar('prevSemFoto').classList.toggle('d-none', !!arquivo);
+
+            var badge = pegar('prevBadge');
+            var data = pegar('DataVencimento').value;
+            if (data) {
+                var p = data.split('-');
+                var venc = new Date(+p[0], +p[1] - 1, +p[2]);
+                var hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                var dias = Math.round((venc - hoje) / 86400000);
+
+                badge.textContent = dias <= 1 ? 'Vence amanhã' : 'Vence em ' + dias + ' dias';
+                badge.className = 'badge rounded-pill mb-3 ' + (dias <= 3 ? 'text-bg-danger' : dias <= 7 ? 'text-bg-warning' : 'text-bg-success');
+            } else {
+                badge.classList.add('d-none');
+            }
+        }
+
+        if (formAnuncio && painelPrevia) {
+            formAnuncio.addEventListener('input', atualizarPrevia);
+            formAnuncio.addEventListener('change', atualizarPrevia);
         }
     </script>
 }

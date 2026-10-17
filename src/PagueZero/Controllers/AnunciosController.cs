@@ -124,10 +124,13 @@ namespace PagueZero.Controllers
             return View(anuncio);
         }
 
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(int? ver)
         {
             await CarregarLocalRetirada();
             await CarregarHistorico();
+
+            ViewBag.Selecionado = await BuscarMeuAnuncio(ver);
+
             return View(new Anuncio { DataVencimento = DateTime.Today.AddDays(1) });
         }
 
@@ -150,7 +153,8 @@ namespace PagueZero.Controllers
                 _context.Add(anuncio);
                 await _context.SaveChangesAsync();
 
-                return RedirectToAction(nameof(Details), new { id = anuncio.Id });
+                TempData["Sucesso"] = "Anúncio publicado com sucesso!";
+                return RedirectToAction(nameof(Create), new { ver = anuncio.Id });
             }
 
             await CarregarLocalRetirada();
