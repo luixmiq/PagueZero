@@ -6,16 +6,34 @@
 
 <div id="carrinhoRaiz" class="p-3 w-100" data-ids="@string.Join(",", Model.Itens.Select(i => i.AnuncioId))">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Seu carrinho</h4>
+      <button type="button" id="btnFiltroCarrinho" class="btn btn-link text-dark text-decoration-none p-0 d-flex align-items-center me-2" aria-label="Filtrar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5" />
+        </svg>
+       </button>
+        <div class="menu-carrinho" id="menuCarrinho">
+            <span class="menu-indicador"></span>
+
+            <button type="button" class="menu-opcao ativo" data-tela="carrinho">
+                Carrinho
+            </button>
+
+            <button type="button" class="menu-opcao" data-tela="historico">
+                Doações
+            </button>
+        </div>
         <button type="button" id="btnBuscarCarrinho" class="btn btn-link text-dark text-decoration-none p-0 d-flex align-items-center gap-1">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
             </svg>
-            Buscar
         </button>
-    </div>
 
-    <input type="search" id="buscaCarrinho" class="form-control Camp_Login mb-3 d-none" placeholder="Buscar no carrinho" autocomplete="off" />
+
+    </div>
+  
+    <input type="search" id="buscaCarrinho" class="form-control Camp_Login mb-3 busca-oculta" placeholder="Buscar no carrinho" autocomplete="off" />
+
+    <div id="telaCarrinho">
 
     <div class="carrinho-codigo rounded-4 p-3 mb-3">
         <small class="d-block">CÓDIGO DO CARRINHO</small>
@@ -65,5 +83,11 @@
         <label class="btn btn-outline-success btn-sm rounded-pill" for="filtroMercados">Mercados</label>
         <input type="radio" class="btn-check" name="filtroCarrinho" id="filtroDrogarias" value="1" />
         <label class="btn btn-outline-success btn-sm rounded-pill" for="filtroDrogarias">Drogarias</label>
+    </div>
+
+    </div>
+
+    <div id="telaHistorico" class="d-none">
+        <p class="text-muted text-center mt-3">Nenhuma doação realizada ainda.</p>
     </div>
 </div>

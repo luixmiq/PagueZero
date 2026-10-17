@@ -147,12 +147,3 @@ body {
         border-color: #03A057;
         box-shadow: 0 3px 10px rgba(3, 160, 87, 0.10);
     }
-
-.perfil-estabelecimento {
-    padding-bottom: 96px;
-}
-
-.perfil-banner {
-    height: 240px;
-    background-color: #dff3e8;
-}
