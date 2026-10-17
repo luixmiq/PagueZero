@@ -90,7 +90,7 @@
     <p class="small text-muted mb-3">Retirada em: @ViewBag.LocalRetirada</p>
 
     <div class="d-flex gap-3">
-        <a asp-action="Index" class="btn btn-danger rounded-pill px-5 flex-fill">Cancelar</a>
+                <a asp-action="@(acao == "Edit" ? "Index" : "Create")" class="btn btn-danger rounded-pill px-5 flex-fill">Cancelar</a>
         <button type="submit" class="btn btn-success rounded-pill px-5 flex-fill">@rotuloBotao</button>
     </div>
 </form>

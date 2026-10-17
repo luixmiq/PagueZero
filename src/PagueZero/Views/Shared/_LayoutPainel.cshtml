@@ -1,4 +1,10 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Html
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@using PagueZero.Web.Models
+@inject PagueZero.Models.AppDbContext Db
+@{
+    
     var acao = ViewContext.RouteData.Values["action"]?.ToString();
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
 
@@ -8,8 +14,30 @@
     bool ehMeus = ctrl == "Anuncios" && acao == "Index";
     bool ehPerfil = ctrl == "Estabelecimentos" && acao == "Perfil";
     bool ehHome = ctrl == "Home" && acao == "Index";
+    string? fotoCaminho = null;
+    var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (User.IsInRole("Estabelecimento") && int.TryParse(idTexto, out var idEstab))
+    {
+        fotoCaminho = await Db.Set<Estabelecimento>()
+            .Where(e => e.Id == idEstab)
+            .Select(e => e.ImagemCaminho)
+            .FirstOrDefaultAsync();
+    }
 
-    string Link(bool ativo) => ativo ? "nav-link active" : "nav-link text-dark";
+    string Link(bool ativo) => ativo
+     ? "nav-link active d-flex align-items-center gap-2"
+     : "nav-link text-dark d-flex align-items-center gap-2";
+
+    IHtmlContent Icone(string caminho, bool ativo = false)
+    {
+        var parado = Url.Content("~/img/ico/icones-estaticos/" + caminho);
+        var animado = Url.Content("~/img/ico/icones-animados/" + caminho);
+
+        if (!ativo)
+            return new HtmlString($"<img src='{parado}' alt='' width='20' height='20' />");
+
+        return new HtmlString($"<img src='{animado}' alt='' width='20' height='20' style='filter:brightness(0) invert(1);' onerror=\"this.onerror=null;this.src='{parado}'\" />");
+    }
 }
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -25,32 +53,81 @@
     <link rel="stylesheet" href="~/css/carrinho.css" asp-append-version="true" />
     <script src="~/js/carrinho.js" asp-append-version="true"></script>
     <script src="~/js/mascaras.js" asp-append-version="true"></script>
+       <style>
+            .nav-pills .nav-link {
+                transition: transform .15s ease, background-color .15s ease;
+            }
+
+                .nav-pills .nav-link:hover {
+                    transform: scale(1.04);
+                }
+
+                .nav-pills .nav-link:not(.active):hover {
+                    background-color: #E6F6EE;
+                }
+
+                aside .form-control:focus {
+                    border-color: #03A057;
+                    box-shadow: 0 0 0 .25rem rgba(3, 160, 87, .25);
+                }
+    </style>
 </head>
 <body>
     <div class="d-flex gap-3 p-3 min-vh-100">
         <aside class="flex-shrink-0 bg-white border rounded-4 shadow-sm p-3 d-flex flex-column gap-3 position-sticky align-self-start" style="width:230px;min-width:230px;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto;">
-            <a asp-controller="Home" asp-action="Index" class="d-flex align-items-center gap-2 text-decoration-none">
-                <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" style="width:32px;height:32px;" />
-                <span class="fw-semibold" style="color:#03A057;">PagueZero</span>
-            </a>
+            
 
-            <div>
-                <div class="fw-semibold">@User.Identity?.Name</div>
-                <div class="small text-muted">Estabelecimento</div>
-                <a asp-controller="Estabelecimentos" asp-action="Logout" class="small">Sair</a>
+            <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2" style="min-width:0;">
+                    @if (!string.IsNullOrEmpty(fotoCaminho))
+                    {
+                        <img src="@Url.Content(fotoCaminho)" alt="" class="rounded-circle flex-shrink-0" style="width:40px;height:40px;object-fit:cover;" />
+                    }
+                    <div style="min-width:0;">
+                        <div class="fw-bold text-truncate">@User.Identity?.Name</div>
+                        <div class="small text-muted">Estabelecimento</div>
+                    </div>
+                </div>
+                <a asp-controller="Estabelecimentos" asp-action="Logout" class="d-flex align-items-center gap-1 text-danger text-decoration-none small fw-semibold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z" />
+                        <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
+                    </svg>
+                    Sair
+                </a>
             </div>
+
+            <hr class="my-0" />
 
             <input type="search" class="form-control form-control-sm" placeholder="Pesquisar" />
 
             <nav class="nav nav-pills flex-column" style="--bs-nav-pills-link-active-bg:#03A057;">
-                <a class="@Link(ehAjustes)" asp-controller="Estabelecimentos" asp-action="Ajustes">Ajustes</a>
-                <a class="@Link(false)" href="#">Relatórios</a>
-                <a class="@Link(ehInsights)" asp-controller="Insights" asp-action="Index">Insights</a>
-                <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">Cadastro</a>
-                <a class="@Link(false)" href="#">Doação</a>
-                <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">Meus anúncios</a>
-                <a class="@Link(ehPerfil)" asp-controller="Estabelecimentos" asp-action="Perfil">Perfil</a>
-                <a class="@Link(ehHome)" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="@Link(ehAjustes)" asp-controller="Estabelecimentos" asp-action="Ajustes">
+                    @Icone("icones-dashboard/ajustes.svg", ehAjustes) Ajustes
+                </a>
+                <a class="@Link(false)" href="#">
+                    @Icone("icones-dashboard/relatorios.svg") Relatórios
+                </a>
+                <hr class="my-2" />
+                <a class="@Link(ehInsights)" asp-controller="Insights" asp-action="Index">
+                    @Icone("icones-dashboard/insights.svg", ehInsights) Insights
+                </a>
+                <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">
+                    @Icone("icones-dashboard/cadastro.svg", ehCadastro) Cadastro
+                </a>
+                <a class="@Link(false)" href="#">
+                    @Icone("icones-dashboard/doacao.svg") Doação
+                </a>
+                <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">
+                    @Icone("icones-dashboard/meus-anuncios.svg", ehMeus) Meus anúncios
+                </a>
+                <hr class="my-2" />
+                <a class="@Link(ehPerfil)" asp-controller="Estabelecimentos" asp-action="Perfil">
+                    <span style="width:20px;display:inline-block;"></span> Perfil
+                </a>
+                <a class="@Link(ehHome)" asp-controller="Home" asp-action="Index">
+                    @Icone("icones-abas/olho.svg", ehHome) Home
+                </a>
 
             </nav>
 
