@@ -149,11 +149,60 @@ body {
     }
 
 
-.perfil-banner {
-    height: 240px;
-    background-color: #dff3e8;
+/* ALTERADO: menu Carrinho / Doações (grid de 2 colunas + indicador deslizante) */
+.menu-carrinho {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+    min-width: 0;
+    margin-right: 0.75rem;
+    position: relative;
+    padding: 4px;
+    border-radius: 50px;
+    background: #e8f0eb;
+    overflow: hidden;
+    isolation: isolate;
 }
 
-.perfil-estabelecimento {
-    padding-bottom: 96px;
+.menu-opcao {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    padding: 10px 8px;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    color: #24553d;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+    .menu-opcao.ativo {
+        color: white;
+    }
+
+.menu-indicador {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 50px;
+    background: #03A057;
+    transform: translateX(0);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.menu-carrinho.historico .menu-indicador {
+    transform: translateX(100%);
+}
+
+#buscaCarrinho.busca-oculta {
+    display: none !important;
 }
