@@ -8,12 +8,14 @@
     var anunciosRecebidos = ViewData["Anuncios"] as IEnumerable<Anuncio>;
     var anuncios = anunciosRecebidos ?? Enumerable.Empty<Anuncio>();
     var bannerUrl = ViewData["BannerUrl"] as string;
-    var telefone = ViewData["Telefone"] as string;
+    var email = ViewData["Email"] as string ?? Model.Email;
+    var endereco = $"{Model.Logradouro}, {Model.Numero} — {Model.Bairro}, {Model.Cidade}/{Model.Estado}";
+
     double? notaMedia = ViewData["NotaMedia"] != null ? Convert.ToDouble(ViewData["NotaMedia"]) : null;
     var totalAvaliacoes = ViewData["TotalAvaliacoes"] != null ? Convert.ToInt32(ViewData["TotalAvaliacoes"]) : 0;
-
-    var endereco = $"{Model.Logradouro}, {Model.Numero} — {Model.Bairro}, {Model.Cidade}/{Model.Estado}";
+    var distribuicao = ViewData["DistribuicaoNotas"] as int[] ?? new int[5];
     var estrelasCheias = notaMedia.HasValue ? (int)Math.Round(notaMedia.Value) : 0;
+    var temNota = notaMedia.HasValue && totalAvaliacoes > 0;
 }
 
 <div id="areaDetalhes" class="area-detalhes">
@@ -33,13 +35,10 @@
             }
         </div>
 
-        <div class="text-center p-4">
+        <div class="text-center p-2">
+            
+            <span class="badge rounded-pill text-bg-success mb-2">@Model.Perfil</span>
             <h4 class="fw-bold mb-1">@Model.NomeEstabelecimento</h4>
-
-            @if (Model.Perfil.HasValue)
-            {
-                <span class="badge rounded-pill text-bg-success mb-2">@Model.Perfil</span>
-            }
 
             <div class="mb-2">
                 @if (notaMedia.HasValue)
@@ -59,15 +58,9 @@
             </div>
 
             <p class="mb-1 mx-auto" style="max-width:320px;">@endereco</p>
+           
+            <p class="text-dark text-decoration-none text-break">@email</p>
 
-            @if (!string.IsNullOrEmpty(telefone))
-            {
-                <p class="mb-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" class="me-1">
-                        <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58z" />
-                    </svg>@telefone
-                </p>
-            }
         </div>
     </section>
 

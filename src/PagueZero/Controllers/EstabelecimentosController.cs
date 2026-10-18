@@ -174,6 +174,14 @@ namespace PagueZero.Controllers
 
             ViewData["BannerUrl"] = estabelecimento.ImagemCaminho;
 
+            ViewData["NotaMedia"] = null;
+
+            ViewData["TotalAvaliacoes"] = 0;
+
+            ViewData["DistribuicaoNotas"] = new int[5];
+
+
+
 
             return View(estabelecimento);
         }
