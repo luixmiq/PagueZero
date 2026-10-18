@@ -14,5 +14,15 @@ namespace PagueZero.Models
         public DbSet<Anuncio> Anuncios { get; set; }
         public DbSet<Carrinho> Carrinhos { get; set; }
         public DbSet<CarrinhoItem> CarrinhoItens { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<CarrinhoItem>()
+                .HasIndex(i => new { i.CarrinhoId, i.AnuncioId })
+                .IsUnique()
+                .HasFilter("[Status] = 0");
+        }
     }
 }

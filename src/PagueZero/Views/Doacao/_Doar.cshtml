@@ -1,0 +1,97 @@
+﻿@using PagueZero.Models
+@{
+    var sucesso = TempData["Sucesso"] as string;
+    var erro = (TempData["Erro"] as string) ?? (ViewBag.Erro as string);
+    var itens = ViewBag.Itens as List<CarrinhoItem>;
+    var codigo = ViewBag.Codigo as string;
+    var beneficiario = ViewBag.Beneficiario as string;
+    var iconeParado = Url.Content("~/img/ico/icones-estaticos/icones-dashboard/doacao.svg");
+    var iconeAnimado = Url.Content("~/img/ico/icones-animados/icones-dashboard/doacao.svg");
+    var comprovante = ViewBag.Comprovante as List<CarrinhoItem>;
+}
+
+<div class="card border-0 shadow-sm h-100">
+    <div class="card-body">
+        <h5 class="fw-bold mb-3">Doar</h5>
+
+        @if (comprovante != null && comprovante.Any())
+        {
+            <div class="alert alert-success py-2 small">Doação confirmada!</div>
+        }
+
+        @if (!string.IsNullOrEmpty(sucesso))
+        {
+            <div class="alert alert-success py-2 small">@sucesso</div>
+        }
+
+        @if (!string.IsNullOrEmpty(erro))
+        {
+            <div class="alert alert-danger py-2 small">@erro</div>
+        }
+
+        @if (itens != null && itens.Any())
+        {
+            <div class="bg-light rounded-4 d-flex flex-column align-items-center justify-content-center text-center p-4 mb-4" style="min-height:240px;">
+                <img src="@iconeAnimado" alt="" width="64" height="64" class="mb-3"
+                     onerror="this.onerror=null;this.src='@iconeParado'" />
+                <div class="small text-muted">Retirada por</div>
+                <div class="fw-bold">@beneficiario</div>
+                <div class="small text-muted mb-3">Código @codigo</div>
+                <div><span id="contadorSel">0</span> de @itens.Count produto(s) selecionado(s)</div>
+            </div>
+
+            <form id="formDoar" asp-action="Confirmar" method="post">
+                <input type="hidden" name="codigo" value="@codigo" />
+                <div id="idsSelecionados"></div>
+
+                <div class="d-flex gap-3">
+                    <a asp-action="Index" class="btn btn-danger rounded-pill px-5 flex-fill">Cancelar</a>
+                    <button id="btnDoar" type="button" class="btn btn-success rounded-pill px-5 flex-fill"
+                            data-bs-toggle="modal" data-bs-target="#modalConfirmar" disabled>Doar</button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <form asp-action="Index" method="get" autocomplete="off">
+                <div class="bg-light rounded-4 d-flex flex-column align-items-center justify-content-center text-center text-muted p-4 mb-4" style="min-height:240px;">
+                    <img src="@iconeAnimado" alt="" width="64" height="64" class="mb-3"
+                         onerror="this.onerror=null;this.src='@iconeParado'" />
+                    <span>Informe o código do carrinho do beneficiário</span>
+                </div>
+
+                <div class="mb-4">
+                    <label for="codigo" class="form-label small fw-bold text-uppercase d-block text-center">Código do carrinho</label>
+                    <input id="codigo" name="codigo" type="text" maxlength="8" placeholder="AAAA0000"
+                           class="form-control Camp_Login text-center text-uppercase" />
+                </div>
+
+                <div class="d-flex gap-3">
+                    <a asp-action="Index" class="btn btn-danger rounded-pill px-5 flex-fill">Cancelar</a>
+                    <button type="submit" class="btn btn-success rounded-pill px-5 flex-fill">Verificar</button>
+                </div>
+            </form>
+        }
+    </div>
+</div>
+
+@if (itens != null && itens.Any())
+{
+    <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-body p-4 text-center">
+                    <h5 class="fw-bold mb-3">Confirmar doação</h5>
+                    <p class="mb-4">
+                        Confirmar a doação de <strong id="modalQtd">0</strong> produto(s) para
+                        <strong>@beneficiario</strong>?
+                    </p>
+                    <div class="d-flex gap-3">
+                        <button type="button" class="btn btn-danger rounded-pill px-5 flex-fill" data-bs-dismiss="modal">Voltar</button>
+                        <button type="submit" form="formDoar" class="btn btn-success rounded-pill px-5 flex-fill">Confirmar doação</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

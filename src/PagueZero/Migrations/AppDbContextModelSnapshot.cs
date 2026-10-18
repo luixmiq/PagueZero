@@ -114,12 +114,19 @@ namespace PagueZero.Migrations
                     b.Property<int>("CarrinhoId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("DataResgatado")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AnuncioId");
 
                     b.HasIndex("CarrinhoId", "AnuncioId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[Status] = 0");
 
                     b.ToTable("CarrinhoItens");
                 });
