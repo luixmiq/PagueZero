@@ -234,6 +234,16 @@ body {
     width: 50%;
 }
 
+.destaque-anuncio {
+    width: 40%;
+    min-width: 280px;
+}
+
+.area-detalhes.dividida .destaque-anuncio {
+    width: calc(50% - .375rem);
+    min-width: 0;
+}
+
 .card-anuncio.selecionado {
     border-color: #03A057 !important;
     box-shadow: 0 0 0 .2rem rgba(3, 160, 87, .25);

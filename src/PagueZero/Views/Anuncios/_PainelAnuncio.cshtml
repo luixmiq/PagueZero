@@ -53,7 +53,7 @@
 
 @if (!string.IsNullOrEmpty(estabelecimento?.Email))
 {
-    <p class="mb-1"><strong>Contato:</strong> <a href="mailto:@estabelecimento.Email" class="text-decoration-none">@estabelecimento.Email</a></p>
+    <p class="mb-1"><strong>Contato:</strong>@estabelecimento.Email</p>
 }
 
 <p data-campo="obsLinha" class="mb-0 @(string.IsNullOrWhiteSpace(Model.Observacoes) ? "d-none" : "")"><strong>Observações:</strong> <span data-campo="obs">@Model.Observacoes</span></p>

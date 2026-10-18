@@ -14,7 +14,7 @@
                 <div class="d-flex flex-nowrap overflow-auto" style="gap: 0.75rem; scrollbar-width: 0.1rem 0;">
                     @foreach (var anuncio in Model.Destaques)
                     {
-                        <div class="flex-shrink-0" style="width: 40%; min-width: 280px;">
+                        <div class="flex-shrink-0 destaque-anuncio">
                             <partial name="_CardAnuncio" model="anuncio" />
                         </div>
                     }
