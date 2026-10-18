@@ -11,14 +11,21 @@
     }
     <div class="p-3">
         <h5>@Model.Nome</h5>
-        <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@Model.EstabelecimentoId" class="d-block text-muted mb-2 text-decoration-none">@Model.Estabelecimento.NomeEstabelecimento</a>
+        <p>@Model.Estabelecimento.NomeEstabelecimento</p>
         <div class="d-flex justify-content-between align-items-center">
             <span>@Model.Quantidade un.</span>
-            <span class="badge text-bg-@(dias <= 5 ? "danger" : "warning")">@(dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias")</span>
-            @if (User.IsInRole("Beneficiario"))
-            {
-                <button type="button" class="btn btn-success btn-sm rounded-circle btn-adicionar-carrinho" data-id="@Model.Id">+</button>
-            }
+            <span class="badge text-bg-@(dias <= 5 ? "danger" : dias <= 10 ? "warning" : "success")">@(dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias")</span>
+            <div class="d-flex gap-1">
+
+                <button type="button" class="btn btn-success btn-sm rounded-circle d-flex align-items-center justify-content-center p-0 btn-detalhes-anuncio" data-id="@Model.Id" style="width:31px;height:31px;" title="Ver detalhes" aria-label="Ver detalhes">
+                    <img src="~/img/ico/icones-estaticos/icones-abas/olho.svg" alt="" width="18" height="18" style="filter:brightness(0) invert(1);" />
+                </button>
+
+                @if (User.IsInRole("Beneficiario"))
+                {
+                    <button type="button" class="btn btn-success btn-sm rounded-circle p-0 btn-adicionar-carrinho" data-id="@Model.Id" style="width:31px;height:31px;">+</button>
+                }
+            </div>
         </div>
     </div>
 </div>

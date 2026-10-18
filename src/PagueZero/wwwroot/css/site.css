@@ -206,3 +206,60 @@ body {
 #buscaCarrinho.busca-oculta {
     display: none !important;
 }
+
+/*Divisão da tela principal com os detalhes de anúncio*/
+
+.area-detalhes {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.area-detalhes-conteudo {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.area-detalhes-painel {
+    flex: 0 0 50%;
+    max-width: 50%;
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+}
+
+.area-detalhes.dividida .grade-anuncios > * {
+    flex: 0 0 auto;
+    width: 50%;
+}
+
+.destaque-anuncio {
+    width: 40%;
+    min-width: 280px;
+}
+
+.area-detalhes.dividida .destaque-anuncio {
+    width: calc(50% - .375rem);
+    min-width: 0;
+}
+
+.card-anuncio.selecionado {
+    border-color: #03A057 !important;
+    box-shadow: 0 0 0 .2rem rgba(3, 160, 87, .25);
+}
+
+.btn-estabelecimento {
+    flex: 1 1 auto;
+    height: 38px;
+}
+
+.btn-adicionar-carrinho:not(.d-none) + .btn-estabelecimento {
+    flex: 0 0 38px;
+    width: 38px;
+    padding: 0;
+}
+
+    .btn-adicionar-carrinho:not(.d-none) + .btn-estabelecimento .texto-estabelecimento {
+        display: none;
+    }

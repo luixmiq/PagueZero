@@ -1,0 +1,75 @@
+﻿﻿@using PagueZero.Web.Models
+@model Anuncio
+
+@*
+    Painel com os dados de um anúncio, usado em dois modos:
+    - Detalhes (padrão): aberto pelo botão "Ver detalhes" do card (Home e Perfil do estabelecimento),
+      carregado por AnunciosController.Painel.
+    - Prévia (ViewData["Previa"] = true): na tela de cadastro, preenchido enquanto o formulário é digitado.
+    Os elementos com data-campo são atualizados pelo wwwroot/js/painel-anuncio.js.
+*@
+
+@{
+    var previa = ViewData["Previa"] as bool? == true;
+    var estabelecimento = Model.Estabelecimento;
+    var temImagem = !string.IsNullOrEmpty(Model.ImagemCaminho);
+    var dias = (Model.DataVencimento.Date - DateTime.Today).Days;
+    var temData = Model.DataVencimento != default;
+
+    var nomeEstabelecimento = estabelecimento?.NomeEstabelecimento ?? User.Identity?.Name;
+    var localRetirada = estabelecimento == null
+        ? ViewBag.LocalRetirada as string ?? ""
+        : $"{estabelecimento.Logradouro}, {estabelecimento.Numero} - {estabelecimento.Bairro}, {estabelecimento.Cidade}/{estabelecimento.Estado} - CEP {estabelecimento.Cep}";
+
+    string TextoRegra(RegraRetiradaAnuncio r)
+    {
+        if (r == RegraRetiradaAnuncio.CPF) return "Apresentar CPF";
+        if (r == RegraRetiradaAnuncio.CadUnico) return "Apresentar CAD Único";
+        return "Sem exigência";
+    }
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">@(previa ? "Prévia do anúncio" : "Detalhes do anúncio")</h5>
+    @if (!previa)
+    {
+        <button type="button" class="btn-close btn-fechar-detalhes" aria-label="Fechar"></button>
+    }
+</div>
+
+<img data-campo="imagem" src="@Model.ImagemCaminho" alt="@Model.Nome" class="w-100 rounded mb-3 object-fit-cover @(temImagem ? "" : "d-none")" style="height:200px;" />
+<div data-campo="semFoto" class="w-100 rounded mb-3 bg-light d-flex align-items-center justify-content-center text-muted small @(temImagem ? "d-none" : "")" style="height:200px;">Sem foto</div>
+
+<h5 data-campo="nome" class="fw-bold">@(string.IsNullOrEmpty(Model.Nome) ? "Nome do produto" : Model.Nome)</h5>
+<div class="text-muted mb-2">@nomeEstabelecimento</div>
+<span data-campo="badge" class="badge rounded-pill text-bg-@(dias <= 5 ? "danger" : "warning") mb-3 @(temData ? "" : "d-none")">@(dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias")</span>
+
+<p class="mb-1"><strong>Categoria:</strong> <span data-campo="categoria">@(string.IsNullOrEmpty(Model.Categoria) ? "—" : Model.Categoria)</span></p>
+<p class="mb-1"><strong>Disponível:</strong> <span data-campo="quantidade">@Model.Quantidade</span> unidades</p>
+<p class="mb-1"><strong>Máx. por cliente:</strong> <span data-campo="porBeneficiario">@Model.QuantidadePorBeneficiario</span> unidade(s)</p>
+<p class="mb-1"><strong>Validade:</strong> <span data-campo="validade">@(temData ? Model.DataVencimento.ToString("dd/MM/yyyy") : "—")</span></p>
+<p class="mb-1"><strong>Regra:</strong> <span data-campo="regra">@TextoRegra(Model.RegraRetirada)</span></p>
+<p class="mb-1"><strong>Retirada:</strong> @localRetirada</p>
+
+@if (!string.IsNullOrEmpty(estabelecimento?.Email))
+{
+    <p class="mb-1"><strong>Contato:</strong>@estabelecimento.Email</p>
+}
+
+<p data-campo="obsLinha" class="mb-0 @(string.IsNullOrWhiteSpace(Model.Observacoes) ? "d-none" : "")"><strong>Observações:</strong> <span data-campo="obs">@Model.Observacoes</span></p>
+
+@if (!previa)
+{
+    <div class="d-flex align-items-center gap-2 mt-3">
+        @if (User.IsInRole("Beneficiario"))
+        {
+            <button type="button" class="btn btn-success rounded-pill flex-grow-1 btn-adicionar-carrinho" data-id="@Model.Id">Adicionar ao carrinho</button>
+        }
+        <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@Model.EstabelecimentoId"
+           class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center gap-2 btn-estabelecimento"
+           title="Ver perfil de @nomeEstabelecimento" aria-label="Ver perfil de @nomeEstabelecimento">
+            <img src="~/img/ico/icones-estaticos/icones-dashboard/meus-anuncios.svg" alt="" width="18" height="18" />
+            <span class="texto-estabelecimento">Ver estabelecimento</span>
+        </a>
+    </div>
+}

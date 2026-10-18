@@ -16,12 +16,14 @@
     var estrelasCheias = notaMedia.HasValue ? (int)Math.Round(notaMedia.Value) : 0;
 }
 
-<div class="perfil-estabelecimento">
+<div id="areaDetalhes" class="area-detalhes">
+    <div class="area-detalhes-conteudo">
+        <div class="perfil-estabelecimento">
     <section class="bg-white border rounded-4 shadow-sm overflow-hidden mb-3">
         <div class="perfil-banner">
             @if (!string.IsNullOrEmpty(bannerUrl))
             {
-                <img src="@bannerUrl" alt="Foto de @Model.NomeEstabelecimento" class="w-100 h-100 object-fit-cover" />
+                <img src="@bannerUrl" alt="Foto de @Model.NomeEstabelecimento" class="w-100 h-60 object-fit-cover" style="width:72px;height:180px"/>
             }
             else
             {
@@ -77,14 +79,25 @@
     }
     else
     {
-        <div id="gradeAnuncios" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+        <div id="gradeAnuncios" class="grade-anuncios row row-cols-2 row-cols-md-3 row-cols-lg-3 row-cols-xl-3 gy-3" style="--bs-gutter-x: 0.75rem;">
             @foreach (var anuncio in anuncios)
             {
                 <div class="col" data-busca="@($"{anuncio.Nome} {anuncio.Categoria}".ToLowerInvariant())">
                     <partial name="_CardAnuncio" model="anuncio" />
                 </div>
             }
-        </div>
+         </div>
     }
+        </div>
+    </div>
+
+        <aside id="painelDetalhesAnuncio" class="area-detalhes-painel d-none">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body"></div>
+        </div>
+    </aside>
 </div>
 
+@section Scripts {
+    <script src="~/js/painel-anuncio.js" asp-append-version="true"></script>
+}

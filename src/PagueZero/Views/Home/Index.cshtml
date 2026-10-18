@@ -5,27 +5,41 @@
     Layout = User.IsInRole("Estabelecimento") ? "_LayoutPainel" : "_Layout";
 }
 
-<div style="overflow-x: hidden;">
-    <section class="mb-4">
-        <h2>Destaques</h2>
-        <div class="d-flex flex-nowrap overflow-auto" style="gap: 0.75rem; scrollbar-width: none;">
-            @foreach (var anuncio in Model.Destaques)
-            {
-                <div class="flex-shrink-0" style="width: 40%; min-width: 280px;">
-                    <partial name="_CardAnuncio" model="anuncio" />
-                </div>
-            }
-        </div>
-    </section>
+<div id="areaDetalhes" class="area-detalhes">
+    <div class="area-detalhes-conteudo">
 
-    <section>
-        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 gy-3" style="--bs-gutter-x: 0.75rem;">
-            @foreach (var anuncio in Model.Anuncios)
-            {
-                <div class="col">
-                    <partial name="_CardAnuncio" model="anuncio" />
+        <div style="overflow-x: hidden;">
+            <section class="mb-4">
+                <h2>Destaques</h2>
+                <div class="d-flex flex-nowrap overflow-auto" style="gap: 0.75rem; scrollbar-width: 0.1rem 0;">
+                    @foreach (var anuncio in Model.Destaques)
+                    {
+                        <div class="flex-shrink-0 destaque-anuncio">
+                            <partial name="_CardAnuncio" model="anuncio" />
+                        </div>
+                    }
                 </div>
-            }
+            </section>
+
+            <section>
+                <div class="grade-anuncios row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 gy-3" style="--bs-gutter-x: 0.75rem;">
+
+                    @foreach (var anuncio in Model.Anuncios)
+                    {
+                        <div class="col">
+                            <partial name="_CardAnuncio" model="anuncio" />
+                        </div>
+                    }
+                </div>
+            </section>
+
+    <aside id="painelDetalhesAnuncio" class="area-detalhes-painel d-none">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body"></div>
         </div>
-    </section>
+    </aside>
 </div>
+
+@section Scripts {
+    <script src="~/js/painel-anuncio.js" asp-append-version="true"></script>
+}

@@ -127,21 +127,8 @@
                     </div>
 
                     <div id="painelPrevia" class="d-none">
-                        <h5 class="fw-bold mb-3">Prévia do anúncio</h5>
-
-                        <img id="prevImg" src="" alt="" class="w-100 rounded mb-3 object-fit-cover d-none" style="height:200px;" />
-                        <div id="prevSemFoto" class="w-100 rounded mb-3 bg-light d-flex align-items-center justify-content-center text-muted small" style="height:200px;">Sem foto</div>
-
-                        <h5 id="prevNome" class="fw-bold">Nome do produto</h5>
-                        <div class="text-muted mb-2">@User.Identity?.Name</div>
-                        <span id="prevBadge" class="badge rounded-pill text-bg-secondary mb-3 d-none"></span>
-
-                        <p class="mb-1"><strong>Categoria:</strong> <span id="prevCategoria">—</span></p>
-                        <p class="mb-1"><strong>Disponível:</strong> <span id="prevQuantidade">0</span> unidades</p>
-                        <p class="mb-1"><strong>Máx. por cliente:</strong> <span id="prevPorBeneficiario">0</span> unidade(s)</p>
-                        <p class="mb-1"><strong>Regra:</strong> <span id="prevRegra">Sem exigência</span></p>
-                        <p class="mb-1"><strong>Retirada:</strong> @ViewBag.LocalRetirada</p>
-                        <p id="prevObsLinha" class="mb-0 d-none"><strong>Observações:</strong> <span id="prevObs"></span></p>
+                        @{ ViewData["Previa"] = true; }
+                        <partial name="_PainelAnuncio" model="Model" />
                     </div>
 
                 </div>
@@ -172,58 +159,6 @@
             });
         }
 
-        var painelHistorico = document.getElementById('painelHistorico');
-        var painelPrevia = document.getElementById('painelPrevia');
-        var formAnuncio = document.querySelector('form[enctype="multipart/form-data"]');
-        var textosRegra = { '0': 'Sem exigência', '1': 'Apresentar CPF', '2': 'Apresentar CAD Único' };
-        var urlFoto = null;
-
-        function pegar(id) { return document.getElementById(id); }
-
-        function atualizarPrevia() {
-            painelHistorico.classList.add('d-none');
-            painelPrevia.classList.remove('d-none');
-
-            pegar('prevNome').textContent = pegar('Nome').value || 'Nome do produto';
-            pegar('prevCategoria').textContent = pegar('Categoria').value || '—';
-            pegar('prevQuantidade').textContent = pegar('Quantidade').value || '0';
-            pegar('prevPorBeneficiario').textContent = pegar('QuantidadePorBeneficiario').value || '0';
-
-            var regra = document.querySelector('input[name="RegraRetirada"]:checked');
-            pegar('prevRegra').textContent = textosRegra[regra ? regra.value : '0'];
-
-            var obs = pegar('Observacoes').value.trim();
-            pegar('prevObs').textContent = obs;
-            pegar('prevObsLinha').classList.toggle('d-none', obs === '');
-
-            var arquivo = fotoInput && fotoInput.files[0];
-            if (arquivo) {
-                if (urlFoto) URL.revokeObjectURL(urlFoto);
-                urlFoto = URL.createObjectURL(arquivo);
-                pegar('prevImg').src = urlFoto;
-            }
-            pegar('prevImg').classList.toggle('d-none', !arquivo);
-            pegar('prevSemFoto').classList.toggle('d-none', !!arquivo);
-
-            var badge = pegar('prevBadge');
-            var data = pegar('DataVencimento').value;
-            if (data) {
-                var p = data.split('-');
-                var venc = new Date(+p[0], +p[1] - 1, +p[2]);
-                var hoje = new Date();
-                hoje.setHours(0, 0, 0, 0);
-                var dias = Math.round((venc - hoje) / 86400000);
-
-                badge.textContent = dias <= 1 ? 'Vence amanhã' : 'Vence em ' + dias + ' dias';
-                badge.className = 'badge rounded-pill mb-3 ' + (dias <= 3 ? 'text-bg-danger' : dias <= 7 ? 'text-bg-warning' : 'text-bg-success');
-            } else {
-                badge.classList.add('d-none');
-            }
-        }
-
-        if (formAnuncio && painelPrevia) {
-            formAnuncio.addEventListener('input', atualizarPrevia);
-            formAnuncio.addEventListener('change', atualizarPrevia);
-        }
     </script>
+    <script src="~/js/painel-anuncio.js" asp-append-version="true"></script>
 }
