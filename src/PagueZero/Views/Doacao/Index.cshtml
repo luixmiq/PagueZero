@@ -1,0 +1,109 @@
+﻿@using PagueZero.Models
+@{
+    ViewData["Title"] = "Doação";
+    Layout = "~/Views/Shared/_LayoutPainel.cshtml";
+
+    var itens = ViewBag.Itens as List<CarrinhoItem>;
+}
+
+<div class="mx-auto" style="max-width:1100px;">
+    <h4 class="fw-semibold mb-3">Doação</h4>
+
+    <div class="row g-4">
+
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+
+                    @if (itens != null && itens.Any())
+                    {
+                        <h5 class="fw-bold mb-3">Produtos no carrinho</h5>
+
+                        <div class="list-group list-group-flush" style="max-height:520px; overflow-y:auto;">
+                            @foreach (var i in itens)
+                            {
+                                <div class="list-group-item d-flex align-items-center gap-3 px-0">
+                                    @if (!string.IsNullOrEmpty(i.Anuncio!.ImagemCaminho))
+                                    {
+                                        <img src="@i.Anuncio.ImagemCaminho" alt="@i.Anuncio.Nome" width="56" height="56" class="rounded object-fit-cover" />
+                                    }
+                                    else
+                                    {
+                                        <div class="rounded bg-light border" style="width:56px;height:56px;"></div>
+                                    }
+
+                                    <div class="flex-fill">
+                                        <div class="fw-bold">@i.Anuncio.Nome</div>
+                                        <div class="small text-muted">@i.Anuncio.Categoria &middot; vence em @i.Anuncio.DataVencimento.ToString("dd/MM/yyyy")</div>
+                                    </div>
+
+                                    <button type="button" data-selecionar data-id="@i.Id"
+                                            class="btn btn-sm btn-primary rounded-pill px-3">Selecionar</button>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <h5 class="fw-bold mb-3">Histórico</h5>
+                        <p class="text-muted small mb-0">O histórico de doações será exibido aqui.</p>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-6">
+            <partial name="_Doar" />
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var selecionados = new Set();
+        var botoes = document.querySelectorAll('[data-selecionar]');
+        var contador = document.getElementById('contadorSel');
+        var modalQtd = document.getElementById('modalQtd');
+        var btnDoar = document.getElementById('btnDoar');
+        var idsBox = document.getElementById('idsSelecionados');
+
+        function atualizar() {
+            if (contador) contador.textContent = selecionados.size;
+            if (modalQtd) modalQtd.textContent = selecionados.size;
+            if (btnDoar) btnDoar.disabled = selecionados.size === 0;
+
+            if (idsBox) {
+                idsBox.innerHTML = '';
+                selecionados.forEach(function (id) {
+                    var campo = document.createElement('input');
+                    campo.type = 'hidden';
+                    campo.name = 'ids';
+                    campo.value = id;
+                    idsBox.appendChild(campo);
+                });
+            }
+        }
+
+        botoes.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var id = b.dataset.id;
+
+                if (selecionados.has(id)) {
+                    selecionados.delete(id);
+                    b.className = 'btn btn-sm btn-primary rounded-pill px-3';
+                    b.textContent = 'Selecionar';
+                } else {
+                    selecionados.add(id);
+                    b.className = 'btn btn-sm btn-success rounded-pill px-3';
+                    b.textContent = 'Selecionado';
+                }
+
+                atualizar();
+            });
+        });
+    </script>
+}

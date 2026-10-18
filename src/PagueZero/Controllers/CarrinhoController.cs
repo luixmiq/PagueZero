@@ -73,7 +73,7 @@ namespace PagueZero.Controllers
             var beneficiarioId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
             var carrinho = await _context.Carrinhos
-                .Include(c => c.Itens)
+                .Include(c => c.Itens.Where(i => i.Status == StatusProduto.Selecionado))
                 .ThenInclude(i => i.Anuncio)
                 .ThenInclude(a => a!.Estabelecimento)
                 .FirstOrDefaultAsync(c => c.BeneficiarioId == beneficiarioId);
@@ -111,4 +111,6 @@ namespace PagueZero.Controllers
             return codigo;
         }
     }
+
 }
+

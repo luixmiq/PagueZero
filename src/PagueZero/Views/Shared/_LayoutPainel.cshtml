@@ -14,6 +14,7 @@
     bool ehMeus = ctrl == "Anuncios" && acao == "Index";
     bool ehPerfil = ctrl == "Estabelecimentos" && acao == "Perfil";
     bool ehHome = ctrl == "Home" && acao == "Index";
+    bool ehDoacao = ctrl == "Doacao";
     string? fotoCaminho = null;
     var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier);
     if (User.IsInRole("Estabelecimento") && int.TryParse(idTexto, out var idEstab))
@@ -115,8 +116,8 @@
                 <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">
                     @Icone("icones-dashboard/cadastro.svg", ehCadastro) Cadastro
                 </a>
-                <a class="@Link(false)" href="#">
-                    @Icone("icones-dashboard/doacao.svg") Doação
+                <a class="@Link(ehDoacao)" asp-controller="Doacao" asp-action="Index">
+                    @Icone("icones-dashboard/doacao.svg", ehDoacao) Doação
                 </a>
                 <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">
                     @Icone("icones-dashboard/meus-anuncios.svg", ehMeus) Meus anúncios
