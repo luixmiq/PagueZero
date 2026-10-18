@@ -4,7 +4,7 @@
     var autenticado = User.Identity?.IsAuthenticated ?? false;
     var beneficiario = User.IsInRole("Beneficiario");
     var mostrarPainel = !autenticado && acao != "Login";
-    var mostrarCarrinho = beneficiario && (controlador == "Home" && acao == "Index") || (controlador == "Estabelecimentos" && acao == "Perfil");
+    var mostrarCarrinho = beneficiario && (controlador == "Home" && acao == "Index") || beneficiario && (controlador == "Estabelecimentos" && acao == "Perfil");
     var temPainel = mostrarPainel || mostrarCarrinho;
 }
 <!DOCTYPE html>
