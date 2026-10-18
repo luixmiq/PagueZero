@@ -124,6 +124,19 @@ namespace PagueZero.Controllers
             return View(anuncio);
         }
 
+        [AllowAnonymous]
+        public async Task<IActionResult> Painel(int id)
+        {
+            var anuncio = await _context.Anuncios
+                .Include(a => a.Estabelecimento)
+                .FirstOrDefaultAsync(a => a.Id == id);
+
+            if (anuncio == null) return NotFound();
+
+            return PartialView("_PainelAnuncio", anuncio);
+        }
+
+
         public async Task<IActionResult> Create(int? ver)
         {
             await CarregarLocalRetirada();
