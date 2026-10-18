@@ -28,16 +28,24 @@ namespace PagueZero.Controllers
             var carrinho = await ObterCarrinhoAsync();
             var hoje = DateTime.Today;
 
-            var disponivel = await _context.Anuncios.AnyAsync(a =>
+            var anuncio = await _context.Anuncios.FirstOrDefaultAsync(a =>
                 a.Id == anuncioId &&
                 a.Status == StatusAnuncio.Ativo &&
                 a.Quantidade > 0 &&
                 a.DataVencimento >= hoje);
 
-            if (disponivel && !carrinho.Itens.Any(i => i.AnuncioId == anuncioId))
+            if (anuncio != null)
             {
-                _context.CarrinhoItens.Add(new CarrinhoItem { CarrinhoId = carrinho.Id, AnuncioId = anuncioId });
-                await _context.SaveChangesAsync();
+                var jaNoCarrinho = carrinho.Itens.Count(i => i.AnuncioId == anuncioId && i.Status == StatusProduto.Selecionado);
+
+                // piso 1: evita limite 0 quando o banco tem QuantidadePorBeneficiario = 0
+                var limite = Math.Max(1, Math.Min(anuncio.QuantidadePorBeneficiario, anuncio.Quantidade));
+
+                if (jaNoCarrinho < limite)
+                {
+                    _context.CarrinhoItens.Add(new CarrinhoItem { CarrinhoId = carrinho.Id, AnuncioId = anuncioId });
+                    await _context.SaveChangesAsync();
+                }
             }
 
             return await Painel();
@@ -47,7 +55,7 @@ namespace PagueZero.Controllers
         public async Task<IActionResult> Remover(int anuncioId)
         {
             var carrinho = await ObterCarrinhoAsync();
-            var item = carrinho.Itens.FirstOrDefault(i => i.AnuncioId == anuncioId);
+            var item = carrinho.Itens.FirstOrDefault(i => i.AnuncioId == anuncioId && i.Status == StatusProduto.Selecionado);
 
             if (item != null)
             {
@@ -73,7 +81,7 @@ namespace PagueZero.Controllers
             var beneficiarioId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
             var carrinho = await _context.Carrinhos
-                .Include(c => c.Itens.Where(i => i.Status == StatusProduto.Selecionado))
+                .Include(c => c.Itens)
                 .ThenInclude(i => i.Anuncio)
                 .ThenInclude(a => a!.Estabelecimento)
                 .FirstOrDefaultAsync(c => c.BeneficiarioId == beneficiarioId);
@@ -111,6 +119,4 @@ namespace PagueZero.Controllers
             return codigo;
         }
     }
-
 }
-

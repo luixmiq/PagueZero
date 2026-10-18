@@ -20,9 +20,7 @@ namespace PagueZero.Models
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<CarrinhoItem>()
-                .HasIndex(i => new { i.CarrinhoId, i.AnuncioId })
-                .IsUnique()
-                .HasFilter("[Status] = 0");
+                .HasIndex(i => new { i.CarrinhoId, i.AnuncioId });
         }
     }
 }
