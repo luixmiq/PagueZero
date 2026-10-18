@@ -1,6 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Http;
+using PagueZero.Models;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.AspNetCore.Http;
 
 namespace PagueZero.Web.Models
 {
@@ -40,19 +41,23 @@ namespace PagueZero.Web.Models
 
         public string? ImagemCaminho { get; set; }
 
+        public StatusAnuncio Status { get; set; } = StatusAnuncio.Ativo;
+
+        public DateTime? DataDoacao { get; set; }
+
+        public DateTime DataCadastro { get; set; } = DateTime.Now;
 
         [NotMapped]
         [Display(Name = "Imagem")]
         public IFormFile? Imagem { get; set; }
-
-        public StatusAnuncio Status { get; set; } = StatusAnuncio.Ativo;
-
-        public DateTime DataCadastro { get; set; } = DateTime.Now;
-
         public int EstabelecimentoId { get; set; }
         public Estabelecimento? Estabelecimento { get; set; }
+
+
     }
 
     public enum RegraRetiradaAnuncio { Nenhuma, CPF, CadUnico }
     public enum StatusAnuncio { Ativo, Doado, Vencido, Cancelado }
+
+
 }

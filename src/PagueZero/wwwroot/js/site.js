@@ -68,18 +68,102 @@
         $("#telaCarrinho").toggleClass("d-none", tela !== "carrinho");
         $("#telaHistorico").toggleClass("d-none", tela !== "historico");
         $("#btnBuscarCarrinho").toggleClass("invisible", tela !== "carrinho");
+        $("#btnFiltroCarrinho").toggleClass("invisible", tela !== "carrinho");
 
         if (tela !== "carrinho") {
-            $("#buscaCarrinho").addClass("d-none").val("");
+            $("#buscaCarrinho").addClass("busca-oculta").val("");
             filtrarCarrinho();
         }
+    }
+
+    function chaveHistorico() {
+        return "historicoDoacoes:" + ($("#carrinhoRaiz").attr("data-usuario") || "anonimo");
+    }
+
+    function lerHistorico() {
+        try {
+            return JSON.parse(localStorage.getItem(chaveHistorico())) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function salvarHistorico(lista) {
+        try {
+            localStorage.setItem(chaveHistorico(), JSON.stringify(lista));
+        } catch (e) { }
+    }
+
+    function renderizarHistorico(lista) {
+        const container = $("#historicoLista").empty();
+
+        // agrupa por produto + data da doação
+        const grupos = {};
+        lista.forEach(function (d) {
+            const chave = (d.anuncio || d.nome) + "|" + d.data;
+
+            if (!grupos[chave]) {
+                grupos[chave] = { dados: d, qtd: 0 };
+            }
+            grupos[chave].qtd++;
+        });
+
+        const itens = Object.values(grupos).sort(function (a, b) {
+            return new Date(b.dados.data) - new Date(a.dados.data);
+        });
+
+        $("#historicoVazio").toggleClass("d-none", itens.length > 0);
+
+        itens.forEach(function (g) {
+            const d = g.dados;
+            const item = $("<div>").addClass("historico-item d-flex align-items-center gap-2 border rounded-4 p-2");
+
+            if (d.img) {
+                item.append($("<img>").attr({ src: d.img, alt: d.nome })
+                    .addClass("rounded-3 object-fit-cover flex-shrink-0")
+                    .css({ width: "56px", height: "56px" }));
+            }
+
+            const texto = $("<div>").addClass("flex-grow-1 overflow-hidden");
+            texto.append($("<div>").addClass("fw-semibold text-truncate").text(d.nome));
+            texto.append($("<div>").addClass("text-muted small text-truncate").text(d.estab));
+            texto.append($("<span>").addClass("badge text-bg-success me-1")
+                .text("Doado em " + new Date(d.data).toLocaleDateString("pt-BR")));
+            texto.append($("<span>").addClass("badge text-bg-secondary")
+                .text(g.qtd + (g.qtd === 1 ? " unidade" : " unidades")));
+
+            container.append(item.append(texto));
+        });
+    }
+
+    function sincronizarHistorico() {
+        const lista = lerHistorico();
+
+        $("#historicoOrigem span").each(function () {
+            const id = String($(this).attr("data-id"));
+
+            if (!lista.some(function (d) { return d.id === id; })) {
+                lista.push({
+                    id: id,
+                    anuncio: $(this).attr("data-anuncio"),
+                    nome: $(this).attr("data-nome"),
+                    estab: $(this).attr("data-estab"),
+                    img: $(this).attr("data-img"),
+                    data: $(this).attr("data-data")
+                });
+            }
+        });
+
+        salvarHistorico(lista);
+        renderizarHistorico(lista);
     }
 
     function atualizarCarrinho(html) {
         $("#carrinhoConteudo").html(html);
         sincronizarBotoes();
         filtrarCarrinho();
-        aplicarTela(telaAtual); 
+        sincronizarHistorico();
+        aplicarTela(telaAtual);
     }
 
     if ($("#carrinhoConteudo").length) {
@@ -125,7 +209,6 @@
 
     $(document).on("input", "#buscaCarrinho", filtrarCarrinho);
     $(document).on("change", "input[name='filtroCarrinho']", filtrarCarrinho);
-
 
     $(document).on("click", "#menuCarrinho .menu-opcao", function () {
         aplicarTela($(this).data("tela"));

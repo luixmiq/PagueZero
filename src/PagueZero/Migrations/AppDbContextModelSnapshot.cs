@@ -124,9 +124,7 @@ namespace PagueZero.Migrations
 
                     b.HasIndex("AnuncioId");
 
-                    b.HasIndex("CarrinhoId", "AnuncioId")
-                        .IsUnique()
-                        .HasFilter("[Status] = 0");
+                    b.HasIndex("CarrinhoId", "AnuncioId");
 
                     b.ToTable("CarrinhoItens");
                 });
@@ -145,6 +143,9 @@ namespace PagueZero.Migrations
                         .HasColumnType("nvarchar(60)");
 
                     b.Property<DateTime>("DataCadastro")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataDoacao")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("DataVencimento")
