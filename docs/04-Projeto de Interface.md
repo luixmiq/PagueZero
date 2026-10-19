@@ -138,10 +138,11 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 ![Figura 1: Tela Inicial](img/Tela%20inicial.png)
 
 **Figura 1:** Interface principal contendo o feed de anúncios e o sistema de busca.
+* **[RF-04]**: Exibição da Home em duas páginas, uma exibindo apenas anúncios de mercados e outra exibindo apenas anúncios de drogarias.
 * **[RF-06]**: Implementação do feed principal, estruturado em formato de cards para exibição e interação fluida com os produtos ofertados.
-* **[RF-13]**: Aplicação da lógica de filtro automático na interface, que oculta dinamicamente os produtos do feed assim que atingem a data de vencimento.
 * **[RF-16]**: Inserção de uma barra de ferramentas com filtros avançados, permitindo ao usuário refinar os resultados por categoria de estabelecimento, endereço, categorias específicas de produtos e exigência de documentos.
 * **[RF-22]**: Adição de indicadores visuais de urgência (alertas de cor/ícones) nos cards dos anúncios para destacar itens com validade igual ou inferior a três dias, incluindo a contagem do prazo restante.
+*  **[RF-29]**: Filtro de exibição por localização
 * **[RNF-02]**: Adequação da grade de anúncios para redimensionamento automático de colunas dependendo da resolução do dispositivo utilizado.
 
 ### 2. Detalhes do Anúncio
@@ -157,7 +158,6 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 
 **Figura 3:** Página pública da loja do estabelecimento parceiro.
 * **[RF-07]**: Integração do fluxo de navegação, permitindo que o clique na autoria de um anúncio direcione o usuário para esta tela de perfil.
-* **[RF-15]**: Exibição estruturada do cabeçalho institucional (imagem de identificação, contatos, endereço e status de funcionamento), seguida da listagem em catálogo de produtos ativos no local.
 * **[RNF-02]**: Adaptação dos blocos de informações de contato e catálogo para alinhar verticalmente em telas menores e horizontalmente em telas maiores.
 
 ### 4. Cadastro de Beneficiário (Pessoa Física)
@@ -196,10 +196,9 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 ### 8. Gerenciamento de Carrinho
 ![Figura 8: Carrinho](img/carrinho.png)
 
-**Figura 8:** Visualização da sacola de itens selecionados e fluxo de confirmação de reserva.
-* **[RF-08]**: Painel exclusivo listando o consolidado de produtos selecionados pelo usuário para reserva.
-* **[RF-09]**: Botões e fluxo de confirmação para assegurar a reserva dos itens no carrinho.
-* **[RF-10]**: Apresentação visual do voucher individual gerado logo após a confirmação, com destaque para a validade de 24 horas.
+**Figura 8:** Visualização da sacola de itens selecionados e código.
+* **[RF-09]**: Exibição dos itens adicionados ao carrinho e botão para removê-los..
+* **[RF-10]**: Apresentação visual do código do carrinho e botão para copiá-lo ou trocá-lo, com destaque para a validade de 24 horas.
 * **[RF-12]**: Atualização em tempo real do estoque do anúncio refletida na interface após a confirmação da reserva.
 * **[RNF-02]**: Lista de itens expansível e adaptável para evitar sobreposições de texto.
 
@@ -208,6 +207,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 
 **Figura 9:** Painel de avisos, alertas e avaliações.
 * **[RF-14]**: Listagem cronológica de notificações informando os usuários sobre vencimento de vouchers, novos produtos cadastrados e alertas de segurança.
+* **[RNF-15]**: Notificações de ações exibidas no popup.
 * **[RF-18]**: Renderização de um componente interativo de avaliação (1 a 5 estrelas), permitindo o cômputo da nota sobre a experiência de retirada no estabelecimento comercial.
 * **[RF-23]**: Incorporação de avisos visuais claros e informativos sobre o status das operações processadas pelo sistema.
 * **[RNF-02]**: Painel fluido que exibe as notificações adaptando-se às dimensões da tela.
@@ -216,9 +216,8 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 <img width="7680" height="3532" alt="oi (3)" src="https://github.com/user-attachments/assets/b6ae649c-4414-4445-8cb1-cc9d8b5a535e" />
 
 **Figura 10:** Dashboard principal sob a visão do lojista autenticado.
-* **[RF-04]**: Mecanismo que reconhece o estabelecimento comercial autenticado e exibe diretamente sua página de gerenciamento de forma direta após o login.
 * **[RNF-02]**: Painel estruturado para exibir dados e métricas de forma legível em smartphones ou computadores.
-
+* **[RNF-08]**: Página home da loja do estabelecimento em exibição como lista vertical.
 ### 11. Painel de Atualizar dados do Estabelecimento Comercial
 <img width="7680" height="3532" alt="ajustes (1)" src="https://github.com/user-attachments/assets/73eba7dd-1075-426f-a60f-824f41188004" />
 
@@ -237,7 +236,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 <img width="7680" height="3532" alt="CORES" src="https://github.com/user-attachments/assets/439c0987-c175-497a-a137-59fa79a7e77c" />
 
 **Figura 13:** Alternância entre os modos de exibição claro e escuro.
-* **[RF-24]**: A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro.
+* **[RF-26]**: A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro.
 * **[RNF-06]**: A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro.
 
 ### 14. Menu de Ajustes
@@ -256,7 +255,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 <img width="7680" height="3532" alt="relatorio" src="https://github.com/user-attachments/assets/be11e00b-67f4-4e45-9bd5-134a8365d4c6" />
 
 **Figura 16:** Relatorios das ações na conta e das doações
-* **[RF-19]**: Gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos.
+* **[RF-15]**: Gere relatórios, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos.
 * **[RF-20]**: Exibição de uma lista interativa contendo o histórico de anúncios da loja, com filtros por situação (ativos, doados e vencidos).
 
 
