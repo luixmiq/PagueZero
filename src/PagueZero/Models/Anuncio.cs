@@ -2,6 +2,7 @@
 using PagueZero.Models;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Net.NetworkInformation;
 
 namespace PagueZero.Web.Models
 {
@@ -41,7 +42,23 @@ namespace PagueZero.Web.Models
 
         public string? ImagemCaminho { get; set; }
 
-        public StatusAnuncio Status { get; set; } = StatusAnuncio.Ativo;
+        private StatusAnuncio _status = StatusAnuncio.Ativo;
+
+        [Display(Name = "Status")]
+        public StatusAnuncio Status
+        {
+            get
+            {
+                // Se no banco estiver 'Ativo', mas a data de vencimento for menor que a data de hoje,
+                // ele retorna 'Vencido' dinamicamente em tempo de execução.
+                if (_status == StatusAnuncio.Ativo && DataVencimento.Date < DateTime.Today)
+                {
+                    return StatusAnuncio.Vencido;
+                }
+                return _status;
+            }
+            set => _status = value;
+        }
 
         public DateTime? DataDoacao { get; set; }
 
