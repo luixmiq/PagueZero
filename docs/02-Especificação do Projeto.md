@@ -109,7 +109,7 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 | **RF-27** | A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas | Baixa |
 | **RF-28** | A aplicação deve exibir para o beneficiario o historico de produtos recebidos  | Baixa |
 | **RF-29** | A aplicação deve ter integração com uma api para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la | Baixa |
-| *RF-30* | A aplicação deve exibir uma tela de ajustes para mudar a disposição e proporção do menu do dashboard do estabelecimento   | Baixa |
+| **RF-30** | A aplicação deve exibir uma tela de ajustes para mudar a disposição e proporção do menu do dashboard do estabelecimento   | Baixa |
 ---
 
 ### Requisitos Não Funcionais
