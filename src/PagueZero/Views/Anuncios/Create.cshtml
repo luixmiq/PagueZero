@@ -1,5 +1,6 @@
 @using PagueZero.Web.Models
 @model Anuncio
+
 @{
     ViewData["Title"] = "Cadastro";
     Layout = "~/Views/Shared/_LayoutPainel.cshtml";
@@ -25,6 +26,7 @@
     }
 }
 
+
 <div class="mx-auto" style="max-width:1100px;">
     <div class="row g-4">
 
@@ -42,53 +44,6 @@
                                 <div class="card-body">
 
                     <div id="painelHistorico">
-
-                  
-
-                    @if (selecionado != null)
-                    {
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <a asp-action="Create" class="btn btn-sm btn-outline-secondary">&larr; Voltar</a>
-                            <span class="@("badge text-bg-" + CorStatus(selecionado.Status))">@selecionado.Status</span>
-                        </div>
-
-                        @if (!string.IsNullOrEmpty(selecionado.ImagemCaminho))
-                        {
-                            <img src="@selecionado.ImagemCaminho" alt="@selecionado.Nome"
-                                 class="w-100 rounded mb-3 object-fit-cover" style="height:200px;" />
-                        }
-
-                        <h5 class="fw-bold">@selecionado.Nome</h5>
-
-                        <dl class="row small mb-3">
-                            <dt class="col-6">Categoria</dt>
-                            <dd class="col-6">@selecionado.Categoria</dd>
-
-                            <dt class="col-6">Quantidade</dt>
-                            <dd class="col-6">@selecionado.Quantidade un.</dd>
-
-                            <dt class="col-6">Por beneficiário</dt>
-                            <dd class="col-6">@selecionado.QuantidadePorBeneficiario un.</dd>
-
-                            <dt class="col-6">Vencimento</dt>
-                            <dd class="col-6">@selecionado.DataVencimento.ToString("dd/MM/yyyy")</dd>
-
-                            <dt class="col-6">Regra de retirada</dt>
-                            <dd class="col-6">@TextoRegra(selecionado.RegraRetirada)</dd>
-                        </dl>
-
-                        <div class="border rounded p-2 bg-light small">
-                            <strong>Retirada em:</strong> @ViewBag.LocalRetirada
-                        </div>
-
-                        @if (!string.IsNullOrWhiteSpace(selecionado.Observacoes))
-                        {
-                            <p class="small mt-3 mb-0"><strong>Observações:</strong> @selecionado.Observacoes</p>
-                        }
-                    }
-                    else
-                    {
-                        <h5 class="fw-bold mb-3">Histórico</h5>
 
                         @if (!historico.Any())
                         {
@@ -122,7 +77,7 @@
                                 }
                             </div>
                         }
-                                        }
+                                        
 
                     </div>
 

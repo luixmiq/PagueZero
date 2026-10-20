@@ -142,9 +142,10 @@ namespace PagueZero.Controllers
             await CarregarLocalRetirada();
             await CarregarHistorico();
 
-            ViewBag.Selecionado = await BuscarMeuAnuncio(ver);
+            var anuncio = await BuscarMeuAnuncio(ver) ?? new Anuncio { DataVencimento = DateTime.Today.AddDays(1) };
+            if (ver != null) anuncio.DataVencimento = DateTime.Today.AddDays(1); // Atualiza a validade para o novo anúncio
 
-            return View(new Anuncio { DataVencimento = DateTime.Today.AddDays(1) });
+            return View(anuncio);
         }
 
         [HttpPost]
