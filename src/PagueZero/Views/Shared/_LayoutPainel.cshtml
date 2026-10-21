@@ -74,6 +74,51 @@
     </style>
 </head>
 <body>
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btnLight = document.getElementById("btn-theme-light");
+        const btnDark = document.getElementById("btn-theme-dark");
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem("theme") || "light";
+        applyTheme(savedTheme);
+
+        if (btnLight && btnDark) {
+            btnLight.addEventListener("click", function () {
+                applyTheme("light");
+            });
+
+            btnDark.addEventListener("click", function () {
+                applyTheme("dark");
+            });
+        }
+
+        function applyTheme(theme) {
+            if (theme === "dark") {
+                body.classList.add("dark-mode");
+                localStorage.setItem("theme", "dark");
+
+                if (btnDark && btnLight) {
+                    // Botão "Escuro" selecionado (verde com texto branco)
+                    btnDark.className = "btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-white bg-success border-0 shadow-sm";
+                    // Botão "Claro" inativo
+                    btnLight.className = "btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-light-50 bg-white border-0";
+                }
+            } else {
+                body.classList.remove("dark-mode");
+                localStorage.setItem("theme", "light");
+
+                if (btnLight && btnDark) {
+                    // Botão "Claro" selecionado (fundo branco com texto escuro)
+                    btnLight.className = "btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-white bg-success border-0 shadow-sm";
+                    // Botão "Escuro" inativo
+                    btnDark.className = "btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-dark bg-transparent border-0";
+                }
+            }
+        }
+    });
+</script>
     <div class="d-flex gap-3 p-3 min-vh-100">
         <aside class="flex-shrink-0 bg-white border rounded-4 shadow-sm p-3 d-flex flex-column gap-3 position-sticky align-self-start" style="width:230px;min-width:230px;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto;">
             

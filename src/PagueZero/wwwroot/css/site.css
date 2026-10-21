@@ -263,3 +263,219 @@ body {
     .btn-adicionar-carrinho:not(.d-none) + .btn-estabelecimento .texto-estabelecimento {
         display: none;
     }
+
+
+/* modo escuro */
+
+/* Fundo geral da página, do container principal <main> e de fundos claros */
+body.dark-mode,
+body.dark-mode main,
+body.dark-mode .bg-light {
+    background-color: #121212 !important;
+    color: #f1f1f1 !important;
+}
+
+    /* Sidebar / Barra de navegação lateral */
+    body.dark-mode aside,
+    body.dark-mode .sidebar,
+    body.dark-mode [class*="sidebar"] {
+        background-color: #1c1c1c !important;
+        border-color: #2c2c2c !important;
+    }
+
+    /* Links do menu lateral no modo escuro */
+    body.dark-mode a,
+    body.dark-mode .nav-link {
+        color: #d1d1d1 !important;
+    }
+
+    /* Hover nos links do menu (impede fundo verde-claro no modo escuro) */
+    body.dark-mode .nav-pills .nav-link:not(.active):hover {
+        background-color: #2a2a2a !important;
+        color: #ffffff !important;
+    }
+
+    /* Cards, contêineres e formulários em CINZA ESCURO (destaque do fundo #121212) */
+    body.dark-mode .card,
+    body.dark-mode .bg-white,
+    body.dark-mode [class*="box-"],
+    body.dark-mode [class*="card-"] {
+        background-color: #242424 !important;
+        color: #ffffff !important;
+        border: 1px solid #333333 !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Campos de entrada (inputs e textareas) */
+    body.dark-mode input.form-control,
+    body.dark-mode select.form-select,
+    body.dark-mode textarea.form-control,
+    body.dark-mode .form-control {
+        background-color: #2a2a2a !important;
+        color: #ffffff !important;
+        border-color: #444444 !important;
+    }
+
+    body.dark-mode input::placeholder {
+        color: #aaa !important;
+    }
+
+    /* Labels, Cabeçalhos e Textos dos Cards */
+    body.dark-mode label,
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode h3,
+    body.dark-mode h4,
+    body.dark-mode h5,
+    body.dark-mode h6,
+    body.dark-mode p,
+    body.dark-mode span,
+    body.dark-mode small,
+    body.dark-mode .text-dark,
+    body.dark-mode .text-muted {
+        color: #e0e0e0 !important;
+    }
+
+/*troca tema*/
+
+/* Remove contorno azul de foco ao clicar no botão */
+.btn-theme-toggle:focus {
+    box-shadow: none !important;
+}
+
+/* Ajuste de opacidade do texto inativo no modo escuro */
+body.dark-mode .text-light-50 {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+    body.dark-mode .text-light-50:hover {
+        color: #ffffff !important;
+    }
+
+/* Preserva o botão do menu ativo/selecionado em verde no Modo Escuro */
+body.dark-mode .nav-link.active,
+body.dark-mode .btn-success,
+body.dark-mode .bg-success {
+    background-color: #198754 !important; /* Verde padrão Bootstrap/sua aplicação */
+    color: #ffffff !important;
+}
+
+/* Preserva a cor vermelha do botão/link 'Sair' no Modo Escuro */
+body.dark-mode .text-danger,
+body.dark-mode a.text-danger,
+body.dark-mode [href*="Logout"],
+body.dark-mode [href*="Sair"] {
+    color: #dc3545 !important; /* Vermelho padrão Bootstrap/danger */
+}
+
+    /* Garante que o ícone e o texto do 'Sair' permaneçam vermelhos no hover */
+    body.dark-mode .text-danger:hover,
+    body.dark-mode a.text-danger:hover {
+        color: #bb2d3b !important;
+    }
+
+/* Força qualquer elemento com a classe .ignore-dark-mode a ignorar o modo escuro */
+body.dark-mode .ignore-dark-mode,
+body.dark-mode .ignore-dark-mode * {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    border-color: #dee2e6 !important;
+}
+
+    /* Garante que os inputs dentro dessa área continuem com fundo claro e texto escuro */
+    body.dark-mode .ignore-dark-mode input,
+    body.dark-mode .ignore-dark-mode select,
+    body.dark-mode .ignore-dark-mode textarea {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border-color: #ced4da !important;
+    }
+
+/* Estilo do card de anotações no Modo Escuro */
+body.dark-mode .card-notas {
+    background-color: #242424 !important;
+    border: 1px solid #333333 !important;
+    color: #ffffff !important;
+}
+
+    /* Cor do texto dentro do card de anotações */
+    body.dark-mode .card-notas .texto-notas {
+        color: #d0d0d0 !important;
+    }
+
+    /* Inverte/Ajusta a cor do ícone no modo escuro */
+    body.dark-mode .card-notas img {
+        filter: brightness(0) invert(1) !important;
+    }
+
+/* Ajustes da Tela de Create/Cadastro no Modo Escuro */
+
+
+
+/* 1. Caixa de Upload da Foto (+ Foto do produto) */
+body.dark-mode #fotoBox {
+    background-color: #2a2a2a !important;
+    border-color: #3c3c3c !important;
+    color: #e0e0e0 !important;
+}
+
+/* 2. Container da Regra de Retirada */
+body.dark-mode .toggle-perfil-container {
+    background-color: #2a2a2a !important;
+    border: 1px solid #3c3c3c !important;
+}
+
+/* 3. Rótulos/Labels da Regra de Retirada (Inativos) */
+body.dark-mode .perfil-label {
+    color: #e0e0e0 !important;
+}
+
+    body.dark-mode .perfil-label:hover {
+        color: #ffffff !important;
+    }
+
+/* 4. Rótulo SELECIONADO/CHECKED na Regra de Retirada */
+body.dark-mode .perfil-radio:checked + .perfil-label {
+    background-color: #03A057 !important; /* Mantém o verde da aplicação */
+    color: #ffffff !important;
+}
+/* 1. Container/Pílula do grupo de botões "Regra de Retirada" */
+body.dark-mode .bg-light.p-1.rounded-pill,
+body.dark-mode [role="group"].bg-light,
+body.dark-mode .d-inline-flex.bg-light {
+    background-color: #2a2a2a !important;
+    border: 1px solid #3c3c3c !important;
+}
+
+/* 2. Texto dos botões NÃO selecionados dentro do grupo */
+body.dark-mode [role="group"] .bg-transparent,
+body.dark-mode [role="group"] .btn:not(.bg-success):not(.bg-white) {
+    color: #e0e0e0 !important;
+}
+
+    body.dark-mode [role="group"] .btn:not(.bg-success):not(.bg-white):hover {
+        color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+/* 3. Botão SELECIONADO dentro do grupo de Regra de Retirada */
+body.dark-mode [role="group"] .bg-success {
+    background-color: #03A057 !important;
+    color: #ffffff !important;
+}
+
+/* 4. Ajuste dos itens do Histórico na coluna da direita */
+body.dark-mode .list-group-item {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+    body.dark-mode .list-group-item:hover {
+        background-color: #2a2a2a !important;
+    }
+
+    /* 5. Placeholder da imagem sem foto no Histórico */
+    body.dark-mode .list-group-item .bg-light {
+        background-color: #333333 !important;
+    }
