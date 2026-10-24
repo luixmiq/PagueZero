@@ -14,6 +14,7 @@ namespace PagueZero.Models
         public DbSet<Anuncio> Anuncios { get; set; }
         public DbSet<Carrinho> Carrinhos { get; set; }
         public DbSet<CarrinhoItem> CarrinhoItens { get; set; }
+        public DbSet<Notificacao> Notificacoes { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -87,11 +87,39 @@ namespace PagueZero.Controllers
             }
 
             var agora = DateTime.Now;
+            var estabelecimentoId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var beneficiarioId = escolhidos[0].Carrinho!.BeneficiarioId;
+            var nomeBeneficiario = escolhidos[0].Carrinho!.Beneficiario?.NomeCompleto ?? "o beneficiário";
 
             foreach (var item in escolhidos)
             {
                 item.Status = StatusProduto.Resgatado;
                 item.DataResgatado = agora;
+
+                _context.Notificacoes.Add(new Notificacao
+                {
+                    BeneficiarioId = beneficiarioId,
+                    Titulo = $"Sua doação de \"{item.Anuncio!.Nome}\" foi confirmada!",
+                    Categoria = "Doação",
+                    DataNotificacao = agora
+                });
+
+                _context.Notificacoes.Add(new Notificacao
+                {
+                    BeneficiarioId = beneficiarioId,
+                    Titulo = $"Que tal avaliar o estabelecimento pela doação de \"{item.Anuncio.Nome}\"?",
+                    Texto = "Avalie em Carrinho › Histórico de doações.",
+                    Categoria = "Doação",
+                    DataNotificacao = agora
+                });
+
+                _context.Notificacoes.Add(new Notificacao
+                {
+                    EstabelecimentoId = estabelecimentoId,
+                    Titulo = $"Você doou \"{item.Anuncio.Nome}\" para {nomeBeneficiario}",
+                    Categoria = "Doação",
+                    DataNotificacao = agora
+                });
             }
 
             await _context.SaveChangesAsync();
