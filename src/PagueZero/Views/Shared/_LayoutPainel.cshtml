@@ -12,7 +12,6 @@
     bool ehNotificacoes = ctrl == "Notificacoes";
     bool ehInsights = ctrl == "Insights";
     bool ehCadastro = ctrl == "Anuncios" && acao == "Create";
-    bool ehMeus = ctrl == "Anuncios" && acao == "Index";
     bool ehPerfil = ctrl == "Estabelecimentos" && acao == "Perfil";
     bool ehHome = ctrl == "Home" && acao == "Index";
     bool ehDoacao = ctrl == "Doacao";
@@ -161,23 +160,20 @@
                     <a class="@Link(ehNotificacoes)" asp-controller="Notificacoes" asp-action="Index">
                         @Icone("icones-dashboard/notificacoes.svg", ehNotificacoes) <span class="pz-texto">Notificações</span>
                     </a>
-                    <hr class="my-2" />
                     <a class="@Link(ehInsights)" asp-controller="Insights" asp-action="Index">
                         @Icone("icones-dashboard/insights.svg", ehInsights) <span class="pz-texto">Insights</span>
                     </a>
+                    <hr class="my-2" />
                     <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">
-                        @Icone("icones-dashboard/cadastro.svg", ehCadastro) <span class="pz-texto">Cadastro</span>
+                        @Icone("icones-dashboard/cadastro.svg", ehCadastro) <span class="pz-texto">Novo Anúncio</span>
                     </a>
                     <a class="@Link(ehDoacao)" asp-controller="Doacao" asp-action="Index">
                         @Icone("icones-dashboard/doacao.svg", ehDoacao) <span class="pz-texto">Doação</span>
                     </a>
-                    <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">
-                        @Icone("icones-dashboard/meus-anuncios.svg", ehMeus) <span class="pz-texto">Meus anúncios</span>
-                    </a>
-                    <hr class="my-2" />
                     <a class="@Link(ehPerfil)" asp-controller="Estabelecimentos" asp-action="Perfil">
                         @Icone("icones-dashboard/perfil.svg", ehPerfil) <span class="pz-texto">Perfil</span>
                     </a>
+                    <hr class="my-2" />
                     <a class="@Link(ehHome)" asp-controller="Home" asp-action="Index">
                         @Icone("icones-abas/olho.svg", ehHome) <span class="pz-texto">Home</span>
                     </a>
