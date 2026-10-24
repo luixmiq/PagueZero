@@ -52,12 +52,6 @@ namespace PagueZero.Controllers
 
             atual.NomeCompleto = modelo.NomeCompleto;
             atual.EmailUsuario = modelo.EmailUsuario;
-            atual.Cep = modelo.Cep;
-            atual.Numero = modelo.Numero;
-            atual.Logradouro = modelo.Logradouro;
-            atual.Bairro = modelo.Bairro;
-            atual.Cidade = modelo.Cidade;
-            atual.Estado = modelo.Estado;
 
             if (!string.IsNullOrEmpty(novaSenha))
             {
