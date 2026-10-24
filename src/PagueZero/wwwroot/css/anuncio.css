@@ -408,6 +408,16 @@ input[type="number"].pz-an-pilula {
     background-color: #ff3b3b;
 }
 
+.pz-an-cinza {
+    background-color: #ececec;
+    color: #222222;
+}
+
+.pz-an-cinza:hover {
+    color: #222222;
+}
+
+
 .pz-an-historico {
     display: flex;
     flex-direction: column;
@@ -517,6 +527,54 @@ input[type="number"].pz-an-pilula {
     }
 }
 
+.pz-confirmar {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.pz-confirmar-caixa {
+    width: 100%;
+    max-width: 360px;
+    padding: 24px 20px 20px;
+    border-radius: 24px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: pz-confirmar-entrada 0.15s ease-out;
+}
+
+.pz-confirmar-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background-color: #ff3b3b;
+}
+
+.pz-confirmar-titulo {
+    margin: 0 0 6px;
+    font-weight: 800;
+}
+
+.pz-confirmar-texto {
+    margin: 0 0 18px;
+    color: #555555;
+    font-size: 0.9rem;
+}
+
+.pz-confirmar .pz-an-botoes {
+    margin: 0;
+}
+
 @media (orientation: portrait) {
     .pz-popup {
         align-items: flex-end;
@@ -592,4 +650,18 @@ body.dark-mode .pz-popup-caixa {
 
 body.dark-mode .pz-popup .btn-close {
     filter: invert(1);
+}
+
+body.dark-mode .pz-confirmar-caixa {
+    background-color: #2b2b2b;
+    color: #eeeeee;
+}
+
+body.dark-mode .pz-confirmar-texto {
+    color: #bbbbbb;
+}
+
+body.dark-mode .pz-an-cinza {
+    background-color: #4d4d4d;
+    color: #eeeeee;
 }

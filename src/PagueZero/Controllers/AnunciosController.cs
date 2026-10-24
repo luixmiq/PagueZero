@@ -225,7 +225,7 @@ namespace PagueZero.Controllers
             Notificar(anuncio.EstabelecimentoId, $"Você editou o anúncio \"{anuncio.Nome}\"");
             await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Perfil", "Estabelecimentos");
         }
 
         public async Task<IActionResult> Delete(int? id)
@@ -249,7 +249,7 @@ namespace PagueZero.Controllers
                 await _context.SaveChangesAsync();
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Perfil", "Estabelecimentos");
         }
     }
 }

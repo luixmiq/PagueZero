@@ -1,7 +1,8 @@
 ﻿(function () {
     var atual = null;
 
-    function fechar() {
+    function fechar() 
+    {
         var popup = document.getElementById('popupAnuncio');
 
         if (popup) {
@@ -9,6 +10,26 @@
         }
 
         atual = null;
+    }
+
+    function confirmacao() 
+    {
+        return document.getElementById('confirmarExclusao');
+    }
+
+    function mostrarConfirmacao(mostrar) 
+    {
+        var aviso = confirmacao();
+
+        if (aviso) 
+            aviso.classList.toggle('d-none', !mostrar);
+    }
+
+    function confirmacaoAberta() 
+    {
+        var aviso = confirmacao();
+
+        return !!aviso && !aviso.classList.contains('d-none');
     }
 
     function esconderSeNoCarrinho(popup) {
@@ -58,14 +79,33 @@
             return;
         }
 
-        if (e.target.closest('.btn-fechar-detalhes') || e.target.id === 'popupAnuncio') {
+        if (e.target.closest('.btn-excluir-anuncio')) 
+        {
+            mostrarConfirmacao(true);
+            return;
+        }
+
+        if (e.target.closest('.btn-voltar-exclusao') || e.target.id === 'confirmarExclusao') 
+        {
+            mostrarConfirmacao(false);
+            return;
+        }
+
+        if (e.target.closest('.btn-fechar-detalhes') || e.target.id === 'popupAnuncio') 
+        {
             fechar();
         }
     });
 
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && atual) {
-            fechar();
+    document.addEventListener('keydown', function (e) 
+    {
+        if (e.key === 'Escape' && confirmacaoAberta()) 
+        {
+            mostrarConfirmacao(false);
+        } 
+        else if (e.key === 'Escape' && atual) 
+        { 
+            fechar(); 
         }
     });
 })();
