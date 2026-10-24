@@ -59,15 +59,29 @@ namespace PagueZero.Controllers
             atual.Cidade = modelo.Cidade;
             atual.Estado = modelo.Estado;
 
+            Notificar(atual.Id, "Os dados do seu perfil foram atualizados", "Perfil");
+
             if (!string.IsNullOrEmpty(novaSenha))
             {
                 atual.SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(novaSenha);
+                Notificar(atual.Id, "Sua senha foi alterada", "Segurança");
             }
 
             await _context.SaveChangesAsync();
 
             TempData["Sucesso"] = "Perfil atualizado com sucesso.";
             return RedirectToAction(nameof(Index));
+        }
+
+        private void Notificar(int? beneficiarioId, string titulo, string categoria)
+        {
+            _context.Notificacoes.Add(new Notificacao
+            {
+                BeneficiarioId = beneficiarioId,
+                Titulo = titulo,
+                Categoria = categoria,
+                DataNotificacao = DateTime.Now
+            });
         }
 
         private async Task<Beneficiario?> ObterLogadoAsync()

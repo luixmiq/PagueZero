@@ -34,6 +34,17 @@ namespace PagueZero.Controllers
                 .FirstOrDefaultAsync(a => a.Id == id && a.EstabelecimentoId == meuId);
         }
 
+        private void Notificar(int? estabelecimentoId, string titulo)
+        {
+            _context.Notificacoes.Add(new Notificacao
+            {
+                EstabelecimentoId = estabelecimentoId,
+                Titulo = titulo,
+                Categoria = "Anúncio",
+                DataNotificacao = DateTime.Now
+            });
+        }
+
         private async Task CarregarLocalRetirada()
         {
             var meuId = EstabelecimentoLogadoId();
@@ -136,16 +147,12 @@ namespace PagueZero.Controllers
             return PartialView("_PainelAnuncio", anuncio);
         }
 
-
-        public async Task<IActionResult> Create(int? ver)
+        public async Task<IActionResult> Create()
         {
             await CarregarLocalRetirada();
             await CarregarHistorico();
 
-            var anuncio = await BuscarMeuAnuncio(ver) ?? new Anuncio { DataVencimento = DateTime.Today.AddDays(1) };
-            if (ver != null) anuncio.DataVencimento = DateTime.Today.AddDays(1); // Atualiza a validade para o novo anúncio
-
-            return View(anuncio);
+            return View(new Anuncio());
         }
 
         [HttpPost]
@@ -165,10 +172,11 @@ namespace PagueZero.Controllers
                 anuncio.ImagemCaminho = await SalvarImagem(anuncio.Imagem!);
 
                 _context.Add(anuncio);
+                Notificar(meuId, $"Você publicou o anúncio \"{anuncio.Nome}\"");
                 await _context.SaveChangesAsync();
 
                 TempData["Sucesso"] = "Anúncio publicado com sucesso!";
-                return RedirectToAction(nameof(Create), new { ver = anuncio.Id });
+                return RedirectToAction(nameof(Create));
             }
 
             await CarregarLocalRetirada();
@@ -183,7 +191,7 @@ namespace PagueZero.Controllers
 
             await CarregarLocalRetirada();
             await CarregarHistorico();
-            return View(anuncio);
+            return View("Create", anuncio);
         }
 
         [HttpPost]
@@ -200,7 +208,7 @@ namespace PagueZero.Controllers
                 form.ImagemCaminho = anuncio.ImagemCaminho;
                 await CarregarLocalRetirada();
                 await CarregarHistorico();
-                return View(form);
+                return View("Create", form);
             }
 
             anuncio.Nome = form.Nome;
@@ -214,9 +222,10 @@ namespace PagueZero.Controllers
             if (form.Imagem != null)
                 anuncio.ImagemCaminho = await SalvarImagem(form.Imagem);
 
+            Notificar(anuncio.EstabelecimentoId, $"Você editou o anúncio \"{anuncio.Nome}\"");
             await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Details), new { id = anuncio.Id });
+            return RedirectToAction(nameof(Index));
         }
 
         public async Task<IActionResult> Delete(int? id)
@@ -236,6 +245,7 @@ namespace PagueZero.Controllers
             if (anuncio != null)
             {
                 anuncio.Status = StatusAnuncio.Cancelado;
+                Notificar(anuncio.EstabelecimentoId, $"Você excluiu o anúncio \"{anuncio.Nome}\"");
                 await _context.SaveChangesAsync();
             }
 

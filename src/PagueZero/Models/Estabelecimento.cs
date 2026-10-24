@@ -29,6 +29,10 @@ namespace PagueZero.Web.Models
         public string? Email { get; set; }
 
 
+        [StringLength(20)]
+        public string? Telefone { get; set; }
+
+
         [Required(ErrorMessage = "O CEP é obrigatório")]
         public string? Cep { get; set; }
 
@@ -65,6 +69,10 @@ namespace PagueZero.Web.Models
         public string? SenhaConfirmacao { get; set; }
 
         public string? ImagemCaminho { get; set; }
+
+        public int? PrazoNotificacoes { get; set; }
+
+        public DateTime? PrazoNotificacoesAlteradoEm { get; set; }
 
 
         [NotMapped]

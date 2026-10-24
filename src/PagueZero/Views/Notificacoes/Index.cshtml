@@ -1,0 +1,107 @@
+﻿@using PagueZero.Models
+@model IEnumerable<Notificacao>
+@{
+    ViewData["Title"] = "Notificações";
+    Layout = "~/Views/Shared/_LayoutPainel.cshtml";
+    var categorias = new List<string> { "Ajustes", "Anúncio", "Doação", "Perfil", "Segurança" };
+
+    foreach (var n in Model)
+    {
+        var nome = n.Categoria ?? "Geral";
+
+        if (!categorias.Contains(nome))
+        {
+            categorias.Add(nome);
+        }
+    }
+
+    int prazo = ViewBag.Prazo;
+}
+
+<link rel="stylesheet" href="~/css/notificacoes.css" asp-append-version="true" />
+
+<div class="pz-n-pagina">
+    <div class="pz-n-topo">
+        <h4>Notificações</h4>
+    </div>
+
+    <div class="pz-n-grade">
+        <div class="pz-n-lateral">
+            <div class="pz-n-card">
+                <input type="search" id="filtroBusca" class="form-control pz-n-busca" placeholder="Buscar notificações" />
+            </div>
+
+            <div class="pz-n-card pz-n-categorias">
+                <h6 class="pz-n-titulo pz-n-primeiro">Filtros:</h6>
+                <label class="pz-n-opcao pz-n-todas">
+                    <input type="checkbox" id="filtroTodas" checked />
+                    Todas
+                </label>
+
+                <h6 class="pz-n-titulo">Categorias:</h6>
+                @foreach (var categoria in categorias)
+                {
+                    <label class="pz-n-opcao">
+                        <input type="checkbox" class="filtro-categoria" value="@categoria" />
+                        @categoria
+                    </label>
+                }
+            </div>
+
+            <div class="pz-n-card">
+                <h6 class="pz-n-titulo pz-n-primeiro">Filtrar por data</h6>
+                <input type="date" id="filtroData" class="form-control pz-n-data" />
+            </div>
+        </div>
+
+        <div class="pz-n-card pz-n-conteudo">
+            <p class="pz-n-contagem"><span id="totalNotificacoes">@Model.Count()</span> notificações</p>
+
+            <div class="pz-n-rolagem">
+                <table class="pz-n-tabela">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Categoria</th>
+                            <th>Notificação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var n in Model)
+                        {
+                            var categoria = n.Categoria ?? "Geral";
+
+                            <tr class="pz-n-linha" data-categoria="@categoria" data-data="@n.DataNotificacao.ToString("yyyy-MM-dd")">
+                                <td>@n.DataNotificacao.ToString("dd/MM/yyyy")</td>
+                                <td>@n.DataNotificacao.ToString("HH:mm:ss")</td>
+                                <td>@categoria</td>
+                                <td>
+                                    <strong>@n.Titulo</strong>
+                                    @if (!string.IsNullOrEmpty(n.Texto))
+                                    {
+                                        <div class="pz-n-detalhe">@n.Texto</div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <p id="semNotificacoes" class="pz-n-vazio" hidden="@Model.Any()">Nenhuma notificação por aqui.</p>
+
+                @if (prazo > 0)
+                {
+                    <p class="pz-n-aviso">
+                        As notificações são excluídas automaticamente após @prazo dias.
+                        Você pode mudar isso em <a asp-controller="Estabelecimentos" asp-action="Ajustes" asp-fragment="notificacoes">Ajustes</a>.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/notificacoes-estabelecimento.js" asp-append-version="true"></script>
+}

@@ -80,7 +80,7 @@ namespace PagueZero.Controllers
         [HttpPost]
         [Authorize(Roles = "Estabelecimento")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Ajustes(Estabelecimento modelo, string? novaSenha)
+        public async Task<IActionResult> Ajustes(Estabelecimento modelo, string? senhaAtual)
         {
             var atual = await ObterLogadoAsync();
             if (atual == null) return RedirectToAction(nameof(Login));
@@ -92,22 +92,28 @@ namespace PagueZero.Controllers
 
             modelo.CNPJ = atual.CNPJ;
 
+            if (!SenhaConfere(senhaAtual, atual.Senha))
+            {
+                ModelState.AddModelError(string.Empty, "A senha atual está incorreta.");
+            }
+
             if (await _context.Estabelecimentos.AnyAsync(e => e.Email == modelo.Email && e.Id != atual.Id))
             {
                 ModelState.AddModelError(nameof(Estabelecimento.Email), "Este e-mail já está em uso.");
             }
 
-            if (!string.IsNullOrEmpty(novaSenha) && novaSenha.Length < 6)
-            {
-                ModelState.AddModelError(string.Empty, "A nova senha deve ter ao menos 6 caracteres.");
-            }
-
             ValidarImagem(modelo.Imagem);
 
-            if (!ModelState.IsValid) return View(modelo);
+            if (!ModelState.IsValid)
+            {
+                modelo.ImagemCaminho = atual.ImagemCaminho;
+                modelo.PrazoNotificacoes = atual.PrazoNotificacoes;
+                return View(modelo);
+            }
 
             atual.NomeEstabelecimento = modelo.NomeEstabelecimento;
             atual.Email = modelo.Email;
+            atual.Telefone = modelo.Telefone;
             atual.Cep = modelo.Cep;
             atual.Numero = modelo.Numero;
             atual.Logradouro = modelo.Logradouro;
@@ -116,16 +122,41 @@ namespace PagueZero.Controllers
             atual.Estado = modelo.Estado;
             if (modelo.Imagem != null) atual.ImagemCaminho = await SalvarImagem(modelo.Imagem);
 
-            if (!string.IsNullOrEmpty(novaSenha))
-            {
-                atual.Senha = BCrypt.Net.BCrypt.HashPassword(novaSenha);
-            }
+            Notificar(atual.Id, "Os dados do seu perfil foram atualizados", "Perfil");
 
             await _context.SaveChangesAsync();
             await EntrarAsync(atual);
 
             TempData["Sucesso"] = "Perfil atualizado com sucesso.";
             return RedirectToAction(nameof(Ajustes));
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "Estabelecimento")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SalvarSenha(string? senhaAtual, string? novaSenha)
+        {
+            var atual = await ObterLogadoAsync();
+            if (atual == null) return RedirectToAction(nameof(Login));
+
+            if (!SenhaConfere(senhaAtual, atual.Senha))
+            {
+                TempData["Erro"] = "A senha atual está incorreta.";
+                return RedirectToAction(nameof(Ajustes), null, "seguranca");
+            }
+
+            if (string.IsNullOrEmpty(novaSenha) || novaSenha.Length < 6)
+            {
+                TempData["Erro"] = "A nova senha deve ter ao menos 6 caracteres.";
+                return RedirectToAction(nameof(Ajustes), null, "seguranca");
+            }
+
+            atual.Senha = BCrypt.Net.BCrypt.HashPassword(novaSenha);
+            Notificar(atual.Id, "Sua senha foi alterada", "Segurança");
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Senha alterada com sucesso.";
+            return RedirectToAction(nameof(Ajustes), null, "seguranca");
         }
 
         public async Task<IActionResult> Details(int? id)
@@ -150,7 +181,7 @@ namespace PagueZero.Controllers
         {
             Estabelecimento? estabelecimento;
 
-            if(id == null)
+            if (id == null)
             {
                 if (!User.IsInRole("Estabelecimento"))
                     return NotFound();
@@ -180,9 +211,6 @@ namespace PagueZero.Controllers
 
             ViewData["DistribuicaoNotas"] = new int[5];
 
-
-
-
             return View(estabelecimento);
         }
 
@@ -195,7 +223,7 @@ namespace PagueZero.Controllers
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
+        public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
         {
             bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
@@ -249,7 +277,7 @@ namespace PagueZero.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, [Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
+        public async Task<IActionResult> Edit(int? id, [Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
         {
             if (id != estabelecimento.Id)
             {
@@ -270,7 +298,7 @@ namespace PagueZero.Controllers
                 try
                 {
                     estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
-                    if(estabelecimento.Imagem != null)
+                    if (estabelecimento.Imagem != null)
                     {
                         estabelecimento.ImagemCaminho = await SalvarImagem(estabelecimento.Imagem);
                     }
@@ -324,6 +352,17 @@ namespace PagueZero.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        private void Notificar(int? estabelecimentoId, string titulo, string categoria)
+        {
+            _context.Notificacoes.Add(new Notificacao
+            {
+                EstabelecimentoId = estabelecimentoId,
+                Titulo = titulo,
+                Categoria = categoria,
+                DataNotificacao = DateTime.Now
+            });
         }
 
         private void ValidarImagem(IFormFile? imagem)
