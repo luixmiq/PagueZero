@@ -74,7 +74,7 @@
     document.addEventListener('click', function (e) {
         var botao = e.target.closest('.btn-detalhes-anuncio');
 
-        if (botao) {
+        if (botao && !e.target.closest('.btn-adicionar-carrinho')) {
             abrir(botao.getAttribute('data-id'));
             return;
         }
