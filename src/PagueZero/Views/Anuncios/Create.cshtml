@@ -131,7 +131,7 @@
                         </button>
                     }
 
-                    <a asp-action="@(editando ? "Index" : "Create")" class="pz-an-botao pz-an-roxo">
+                    <a asp-action="@(editando ? "Perfil" : "Create")" asp-controller="@(editando ? "Estabelecimentos" : "Anuncios")" class="pz-an-botao pz-an-roxo">
                         <img src="~/img/ico/icones-estaticos/icones-abas/cancelar-anuncio.svg" alt="" width="22" height="22" />
                         <span>@(somenteLeitura ? "Voltar" : "Cancelar")</span>
                     </a>
