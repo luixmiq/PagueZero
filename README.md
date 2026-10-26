@@ -26,9 +26,9 @@ Luciana de Nardin
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: https://seu-dominio.com/caminho
-* Status: online / instável / em manutenção (atualize conforme o caso)
-* Ambiente: produção / homologação
+* URL da aplicação: [paguezero.azurewebsites.net](http://paguezero.azurewebsites.net)
+* Status: online
+* Ambiente: produção
 
 **Usuário(s) de teste (se houver):**
 * Login: usuario_teste
