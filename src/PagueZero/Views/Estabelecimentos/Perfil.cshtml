@@ -58,7 +58,12 @@
             </div>
 
             <p class="mb-1 mx-auto" style="max-width:320px;">@endereco</p>
-           
+
+            @if (!string.IsNullOrEmpty(Model.Telefone))
+            {
+                <p class="mb-1">@Model.Telefone</p>
+            }
+
             <p class="text-dark text-decoration-none text-break">@email</p>
 
         </div>

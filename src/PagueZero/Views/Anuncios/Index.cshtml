@@ -57,11 +57,14 @@ else
                             <td>@a.DataVencimento.ToString("dd/MM/yyyy")</td>
                             <td><span class="@("badge text-bg-" + CorStatus(a.Status))">@a.Status</span></td>
                             <td class="text-end">
-                                <a asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-secondary">Ver</a>
                                 @if (a.Status == StatusAnuncio.Ativo)
                                 {
                                     <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-success">Editar</a>
                                     <a asp-action="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-danger">Cancelar</a>
+                                }
+                                else
+                                {
+                                    <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-secondary">Ver</a>
                                 }
                             </td>
                         </tr>

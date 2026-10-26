@@ -1,91 +1,198 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
-@model PagueZero.Web.Models.Estabelecimento
+﻿@model PagueZero.Web.Models.Estabelecimento
 
 @{
     Layout = "_LayoutPainel";
     ViewData["Title"] = "Ajustes";
+    var prazo = Model.PrazoNotificacoes ?? 0;
 }
 
-<h3 class="mb-4">Ajustes</h3>
+<link rel="stylesheet" href="~/css/ajustes.css" asp-append-version="true" />
 
-@if (TempData["Sucesso"] != null)
-{
-    <div class="alert alert-success">@TempData["Sucesso"]</div>
-}
-
-<div class="row g-4">
-    <div class="col-xl-4">
-        <div class="bg-white border rounded-4 p-4 h-100">
-            <h5 class="mb-3">Acesso</h5>
-            <div class="small text-muted">E-mail de login</div>
-            <div class="mb-3">@Model.Email</div>
-            <div class="small text-muted">CNPJ</div>
-            <div class="mb-4">@Model.CNPJ</div>
-            
-            <div class="d-inline-flex bg-light p-1 rounded-pill mb-3 " role="group" aria-label="Seleção de Tema">
-        <button type="button" id="btn-theme-light" class="btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-white ignore-dark-mode border-0 bg-success ">
-            Claro
-        </button>
-        <button type="button" id="btn-theme-dark" class="btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-dark bg-success border-0 btn ">
-            Escuro
-        </button>
+<div class="pz-a-pagina">
+    <div class="pz-a-topo">
+        <h3 class="mb-0">Ajustes</h3>
     </div>
-        </div>
-    </div>
-    
 
-    <div class="col-xl-8">
-        <form asp-action="Ajustes" method="post" enctype="multipart/form-data" class="bg-white border rounded-4 p-4">
-            <h5 class="mb-3">Perfil do estabelecimento</h5>
-            <div asp-validation-summary="All" class="text-danger"></div>
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success">@TempData["Sucesso"]</div>
+    }
 
-            <partial name="~/Views/Estabelecimentos/_FotoEstabelecimento.cshtml" model="Model" />
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Erro"]</div>
+    }
 
-            <div class="row g-3">
-                <div class="col-md-8">
-                    <label asp-for="NomeEstabelecimento" class="form-label"></label>
-                    <input asp-for="NomeEstabelecimento" class="form-control" />
-                </div>
-                <div class="col-md-4">
-                    <label asp-for="Cep" class="form-label"></label>
-                    <input asp-for="Cep" class="form-control" oninput="formatarCEP(this)" />
-                </div>
-                <div class="col-12">
-                    <label asp-for="Email" class="form-label"></label>
-                    <input asp-for="Email" class="form-control" />
-                    <span asp-validation-for="Email" class="text-danger"></span>
-                </div>
-                <div class="col-md-8">
-                    <label asp-for="Logradouro" class="form-label"></label>
-                    <input asp-for="Logradouro" class="form-control" />
-                </div>
-                <div class="col-md-4">
-                    <label asp-for="Numero" class="form-label"></label>
-                    <input asp-for="Numero" class="form-control" />
-                </div>
-                <div class="col-md-4">
-                    <label asp-for="Bairro" class="form-label"></label>
-                    <input asp-for="Bairro" class="form-control" />
-                </div>
-                <div class="col-md-5">
-                    <label asp-for="Cidade" class="form-label"></label>
-                    <input asp-for="Cidade" class="form-control" />
-                </div>
-                <div class="col-md-3">
-                    <label asp-for="Estado" class="form-label"></label>
-                    <input asp-for="Estado" class="form-control" />
-                </div>
-                <div class="col-12">
-                    <label for="novaSenha" class="form-label">Nova senha (deixe em branco para manter)</label>
-                    <input id="novaSenha" name="novaSenha" type="password" class="form-control" autocomplete="new-password" />
-                </div>
+    <div class="pz-a-grade">
+        <div class="pz-a-lateral">
+            <div class="pz-a-card">
+                <h6 class="pz-a-grupo">Conta</h6>
+                <button type="button" class="pz-a-opcao ativa" data-aba="perfil">Perfil</button>
+                <button type="button" class="pz-a-opcao" data-aba="seguranca">Segurança</button>
             </div>
 
-            <button type="submit" class="btn btn-success BotaoVerde mt-4">Salvar alterações</button>
-        </form>
+            <div class="pz-a-card">
+                <h6 class="pz-a-grupo">Exibição</h6>
+                <button type="button" class="pz-a-opcao" data-aba="aparencia">Aparência</button>
+                <button type="button" class="pz-a-opcao" data-aba="notificacoes">Notificações</button>
+            </div>
+
+            <div class="pz-a-card">
+                <h6 class="pz-a-grupo">Ajuda</h6>
+                <button type="button" class="pz-a-opcao">Guia</button>
+            </div>
+
+            <div class="pz-a-card pz-a-destaque">
+                <img src="~/img/ico/icones-animados/icones-dashboard/ajustes.svg" alt="" width="48" height="48" />
+                <p>Gerencie sua conta, a exibição e o menu do painel</p>
+            </div>
+        </div>
+
+        <div class="pz-a-card pz-a-conteudo">
+            <section class="pz-a-secao" data-aba="perfil">
+                <form asp-action="Ajustes" method="post" enctype="multipart/form-data" data-editavel>
+                    <h5 class="mb-3">Perfil</h5>
+                    <div asp-validation-summary="All" class="text-danger mb-2"></div>
+
+                    <fieldset class="pz-a-conjunto" disabled>
+                        <div class="pz-a-perfil">
+                            <div class="pz-a-subcard pz-a-foto">
+                                <partial name="~/Views/Estabelecimentos/_FotoEstabelecimento.cshtml" model="Model" />
+                            </div>
+
+                            <div class="pz-a-subcard">
+                                <h6 class="pz-a-subtitulo">Dados e contato</h6>
+                                <div class="pz-a-linha">
+                                    <label asp-for="NomeEstabelecimento">Nome:</label>
+                                    <input asp-for="NomeEstabelecimento" class="pz-a-campo" />
+                                </div>
+                                <div class="pz-a-linha">
+                                    <label asp-for="Email">E-mail:</label>
+                                    <input asp-for="Email" class="pz-a-campo" />
+                                </div>
+                                <div class="pz-a-linha">
+                                    <label asp-for="Telefone">Telefone:</label>
+                                    <input asp-for="Telefone" class="pz-a-campo" maxlength="15" data-telefone />
+                                </div>
+                                <div class="pz-a-linha">
+                                    <label>CNPJ:</label>
+                                    <span>@Model.CNPJ</span>
+                                </div>
+                            </div>
+
+                            <div class="pz-a-subcard pz-a-endereco">
+                                <h6 class="pz-a-subtitulo">Endereço</h6>
+                                <div class="pz-a-duas">
+                                    <div class="pz-a-linha">
+                                        <label asp-for="Cep">CEP:</label>
+                                        <input asp-for="Cep" class="pz-a-campo" oninput="formatarCEP(this)" />
+                                    </div>
+                                    <div class="pz-a-linha">
+                                        <label asp-for="Numero">Número:</label>
+                                        <input asp-for="Numero" class="pz-a-campo" />
+                                    </div>
+                                    <div class="pz-a-linha">
+                                        <label asp-for="Logradouro">Rua:</label>
+                                        <input asp-for="Logradouro" class="pz-a-campo" />
+                                    </div>
+                                    <div class="pz-a-linha">
+                                        <label asp-for="Bairro">Bairro:</label>
+                                        <input asp-for="Bairro" class="pz-a-campo" />
+                                    </div>
+                                    <div class="pz-a-linha">
+                                        <label asp-for="Cidade">Cidade:</label>
+                                        <input asp-for="Cidade" class="pz-a-campo" />
+                                    </div>
+                                    <div class="pz-a-linha">
+                                        <label asp-for="Estado">Estado:</label>
+                                        <input asp-for="Estado" class="pz-a-campo" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="pz-a-confirma" data-confirmacao hidden>
+                        <div class="pz-a-linha">
+                            <label for="senhaAtualPerfil">Senha atual:</label>
+                            <input id="senhaAtualPerfil" name="senhaAtual" type="password" class="pz-a-campo" autocomplete="current-password" required />
+                        </div>
+                    </div>
+
+                    <div class="pz-a-botoes">
+                        <button type="button" class="btn btn-success BotaoVerde" data-editar>Editar</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-cancelar hidden>Cancelar</button>
+                        <button type="submit" class="btn btn-success BotaoVerde" data-salvar hidden disabled>Salvar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="pz-a-secao pz-a-centro" data-aba="seguranca" hidden>
+                <form asp-action="SalvarSenha" method="post" class="pz-a-estreito" data-editavel>
+                    <h5 class="mb-3">Segurança</h5>
+
+                    <fieldset class="pz-a-conjunto" disabled>
+                        <div class="pz-a-subcard">
+                            <h6 class="pz-a-subtitulo">Alterar senha</h6>
+                            <div class="pz-a-linha">
+                                <label for="senhaAtualSeguranca">Senha atual:</label>
+                                <input id="senhaAtualSeguranca" name="senhaAtual" type="password" class="pz-a-campo" autocomplete="current-password" required data-ignorar />
+                            </div>
+                            <div class="pz-a-linha">
+                                <label for="novaSenha">Nova senha:</label>
+                                <input id="novaSenha" name="novaSenha" type="password" class="pz-a-campo" autocomplete="new-password" />
+                            </div>
+                            <p class="pz-a-texto mb-0">Use ao menos 6 caracteres.</p>
+                        </div>
+                    </fieldset>
+
+                    <div class="pz-a-botoes">
+                        <button type="button" class="btn btn-success BotaoVerde" data-editar>Editar</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-cancelar hidden>Cancelar</button>
+                        <button type="submit" class="btn btn-success BotaoVerde" data-salvar hidden disabled>Salvar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="pz-a-secao pz-a-centro" data-aba="aparencia" hidden>
+                <h5 class="mb-3">Aparência</h5>
+                <div class="d-inline-flex bg-light p-1 rounded-pill" role="group" aria-label="Seleção de Tema">
+                    <button type="button" id="btn-theme-light" class="btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-white ignore-dark-mode border-0 bg-success ">
+                        Claro
+                    </button>
+                    <button type="button" id="btn-theme-dark" class="btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-dark bg-success border-0 btn ">
+                        Escuro
+                    </button>
+                </div>
+            </section>
+
+            <section class="pz-a-secao pz-a-centro" data-aba="notificacoes" hidden>
+                <form asp-controller="Notificacoes" asp-action="SalvarPrazo" method="post" class="pz-a-centro">
+                    <h5 class="mb-3">Notificações</h5>
+                    <p class="pz-a-texto">Escolha depois de quanto tempo suas notificações são excluídas automaticamente.</p>
+
+                    <label class="pz-a-radio">
+                        <input type="radio" name="prazo" value="30" checked="@(prazo == 30)" />
+                        Excluir após 30 dias
+                    </label>
+                    <label class="pz-a-radio">
+                        <input type="radio" name="prazo" value="90" checked="@(prazo == 90)" />
+                        Excluir após 90 dias
+                    </label>
+                    <label class="pz-a-radio">
+                        <input type="radio" name="prazo" value="0" checked="@(prazo == 0)" />
+                        Nunca excluir
+                    </label>
+
+                    <p class="pz-a-texto mt-3">Ao mudar a opção, a contagem do prazo recomeça do zero a partir de hoje.</p>
+
+                    <button type="submit" class="btn btn-success BotaoVerde mt-2">Salvar</button>
+                </form>
+            </section>
+        </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/ajustes.js" asp-append-version="true"></script>
+}
