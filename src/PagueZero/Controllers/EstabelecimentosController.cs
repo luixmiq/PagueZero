@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using PagueZero.Models;
 using PagueZero.Web.Models;
 
@@ -12,13 +13,14 @@ namespace PagueZero.Controllers
     public class EstabelecimentosController : Controller
     {
         private readonly AppDbContext _context;
-
         private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _config;
 
-        public EstabelecimentosController(AppDbContext context, IWebHostEnvironment env)
+        public EstabelecimentosController(AppDbContext context, IWebHostEnvironment env, IConfiguration config)
         {
             _context = context;
             _env = env;
+            _config = config;
         }
 
         public async Task<IActionResult> Index()
@@ -379,7 +381,8 @@ namespace PagueZero.Controllers
 
         private async Task<string> SalvarImagem(IFormFile arquivo)
         {
-            var pasta = Path.Combine(_env.WebRootPath, "uploads", "estabelecimentos");
+            var raiz = _config["PastaUploads"] ?? Path.Combine(_env.WebRootPath, "uploads");
+            var pasta = Path.Combine(raiz, "estabelecimentos");
             Directory.CreateDirectory(pasta);
 
             var nome = Guid.NewGuid() + Path.GetExtension(arquivo.FileName).ToLowerInvariant();

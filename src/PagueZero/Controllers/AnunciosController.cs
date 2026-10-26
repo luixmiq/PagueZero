@@ -12,11 +12,13 @@ namespace PagueZero.Controllers
     {
         private readonly AppDbContext _context;
         private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _config;
 
-        public AnunciosController(AppDbContext context, IWebHostEnvironment env)
+        public AnunciosController(AppDbContext context, IWebHostEnvironment env, IConfiguration config)
         {
             _context = context;
             _env = env;
+            _config = config;
         }
 
         private int? EstabelecimentoLogadoId()
@@ -93,7 +95,8 @@ namespace PagueZero.Controllers
 
         private async Task<string> SalvarImagem(IFormFile arquivo)
         {
-            var pasta = Path.Combine(_env.WebRootPath, "uploads", "anuncios");
+            var raiz = _config["PastaUploads"] ?? Path.Combine(_env.WebRootPath, "uploads");
+            var pasta = Path.Combine(raiz, "anuncios");
             Directory.CreateDirectory(pasta);
 
             var nome = Guid.NewGuid() + Path.GetExtension(arquivo.FileName).ToLowerInvariant();

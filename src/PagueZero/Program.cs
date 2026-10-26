@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using PagueZero.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,7 +36,20 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
 app.UseStaticFiles();
+
+var pastaUploads = builder.Configuration["PastaUploads"];
+if (!string.IsNullOrEmpty(pastaUploads))
+{
+    Directory.CreateDirectory(pastaUploads);
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(pastaUploads),
+        RequestPath = "/uploads"
+    });
+}
+
 app.UseRouting();
 
 app.UseAuthentication();
