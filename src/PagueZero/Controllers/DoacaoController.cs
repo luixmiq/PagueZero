@@ -96,6 +96,16 @@ namespace PagueZero.Controllers
                 item.Status = StatusProduto.Resgatado;
                 item.DataResgatado = agora;
 
+                // --- 1. GRAVA O HISTÓRICO DA DOAÇÃO ---
+                _context.HistoricosDoacoes.Add(new HistoricoDoacao
+                {
+                    BeneficiarioId = beneficiarioId,
+                    EstabelecimentoId = estabelecimentoId,
+                    DescricaoProduto = item.Anuncio!.Nome,
+                    QuantidadeProduto = 1,
+                    DataDoacao = agora
+                });
+
                 _context.Notificacoes.Add(new Notificacao
                 {
                     BeneficiarioId = beneficiarioId,
