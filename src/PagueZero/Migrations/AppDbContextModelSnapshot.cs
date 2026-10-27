@@ -133,6 +133,10 @@ namespace PagueZero.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BeneficiarioId");
+
+                    b.HasIndex("EstabelecimentoId");
+
                     b.ToTable("HistoricoDoacao");
                 });
 
@@ -331,6 +335,25 @@ namespace PagueZero.Migrations
                     b.Navigation("Anuncio");
 
                     b.Navigation("Carrinho");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.HistoricoDoacao", b =>
+                {
+                    b.HasOne("PagueZero.Models.Beneficiario", "Beneficiario")
+                        .WithMany()
+                        .HasForeignKey("BeneficiarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PagueZero.Web.Models.Estabelecimento", "Estabelecimento")
+                        .WithMany()
+                        .HasForeignKey("EstabelecimentoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Beneficiario");
+
+                    b.Navigation("Estabelecimento");
                 });
 
             modelBuilder.Entity("PagueZero.Models.Notificacao", b =>
