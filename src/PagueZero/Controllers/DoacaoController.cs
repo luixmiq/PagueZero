@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
+using PagueZero.Web.Models;
 using System.Security.Claims;
 
 namespace PagueZero.Controllers
@@ -95,6 +96,18 @@ namespace PagueZero.Controllers
             {
                 item.Status = StatusProduto.Resgatado;
                 item.DataResgatado = agora;
+                item.Anuncio.Quantidade -= 1;
+
+                if (item.Anuncio.Quantidade < item.Anuncio.QuantidadePorBeneficiario)
+                    item.Anuncio.QuantidadePorBeneficiario = item.Anuncio.Quantidade;
+
+
+                if (item.Anuncio.Quantidade <= 0)
+                {
+                    item.Anuncio.Quantidade = 0;
+                    item.Anuncio.Status = StatusAnuncio.Doado;
+                    item.Anuncio.DataDoacao = agora;
+                }
 
                 _context.Notificacoes.Add(new Notificacao
                 {
