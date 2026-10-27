@@ -1,4 +1,44 @@
 ﻿$(document).ready(function () {
+
+    // modo escuro
+    const TEMA_KEY = "tema_paguezero";
+
+    function aplicarTemaVisual(ehEscuro) {
+        if (ehEscuro) {
+            $("body").addClass("dark-mode");
+            $("#btn-theme-light")
+                .removeClass("bg-success text-white ignore-dark-mode")
+                .addClass("bg-transparent");
+            $("#btn-theme-dark")
+                .removeClass("bg-transparent")
+                .addClass("bg-success text-white");
+        } else {
+            $("body").removeClass("dark-mode");
+            $("#btn-theme-light")
+                .removeClass("bg-transparent")
+                .addClass("bg-success text-white ignore-dark-mode");
+            $("#btn-theme-dark")
+                .removeClass("bg-success text-white")
+                .addClass("bg-transparent");
+        }
+    }
+
+    // Carrega o estado salvo ao abrir a página
+    const temaSalvo = localStorage.getItem(TEMA_KEY);
+    aplicarTemaVisual(temaSalvo === "dark");
+
+    // Eventos de clique nos botões Claro e Escuro
+    $(document).on("click", "#btn-theme-light", function () {
+        localStorage.setItem(TEMA_KEY, "light");
+        aplicarTemaVisual(false);
+    });
+
+    $(document).on("click", "#btn-theme-dark", function () {
+        localStorage.setItem(TEMA_KEY, "dark");
+        aplicarTemaVisual(true);
+    });
+
+
     $(document).on('input', '.mascara-cnpj', function () {
         var v = $(this).val();
         v = v.replace(/\D/g, "");

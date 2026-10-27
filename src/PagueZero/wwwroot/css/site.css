@@ -506,3 +506,41 @@ body.dark-mode .list-group-item {
     body.dark-mode .list-group-item .bg-light {
         background-color: #333333 !important;
     }
+
+/* Modo Escuro: Correção para a área e botões do Carrinho */
+body.dark-mode .carrinho-filtros {
+    background-color: transparent !important;
+}
+
+/* Mantém os ícones do topo (filtro e busca) claros no modo escuro */
+body.dark-mode #btnFiltroCarrinho,
+body.dark-mode #btnBuscarCarrinho {
+    color: #f1f1f1 !important;
+}
+
+/* Fundo do seletor superior (Carrinho / Doações) no modo escuro */
+body.dark-mode .menu-carrinho {
+    background: #2a2a2a !important;
+}
+
+/* Texto das opções inativas do menu superior */
+body.dark-mode .menu-opcao {
+    color: #b0b0b0 !important;
+}
+
+    body.dark-mode .menu-opcao.ativo {
+        color: #ffffff !important;
+    }
+
+/* Estilo dos filtros de pílula (Todos / Mercados / Drogarias) inativos no modo escuro */
+body.dark-mode .carrinho-filtros .btn-outline-success {
+    color: #e0e0e0 !important;
+    border-color: #03A057 !important;
+}
+
+/* Quando a pílula do filtro é selecionada (checked) */
+body.dark-mode .carrinho-filtros .btn-check:checked + .btn-outline-success {
+    background-color: #03A057 !important;
+    border-color: #03A057 !important;
+    color: #ffffff !important;
+}
