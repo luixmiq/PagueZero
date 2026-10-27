@@ -28,10 +28,12 @@
     <h4 class="fw-bold mb-0">Insights</h4>
 
     <div class="d-flex gap-2">
-        @foreach (var o in opcoes)
-        {
-            <a asp-action="Index" asp-route-periodo="@o.Item1" class="@Botao(o.Item1)">@o.Item2</a>
-        }
+        <form asp-action="GerarRelatorio" method="post" target="_blank">
+            <input type="hidden" name="periodo" value="@periodo" />
+            <button type="submit" class="btn btn-sm btn-outline-success">
+                Exportar Relatório
+            </button>
+        </form>
     </div>
 </div>
 
@@ -72,7 +74,18 @@
 
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body">
-        <h6 class="fw-bold mb-3">Anúncios cadastrados</h6>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h6 class="fw-bold mb-3">Anúncios cadastrados</h6>
+
+
+            <div class="fw-bold mb-3 gap-2">
+                @foreach (var o in opcoes)
+                {
+                    <a asp-action="Index" asp-route-periodo="@o.Item1" class="@Botao(o.Item1)">@o.Item2</a>
+                }
+            </div>
+        </div>
 
         <div class="d-flex align-items-end gap-1 border-bottom" style="height:220px;">
             @for (int i = 0; i < valores.Count; i++)
