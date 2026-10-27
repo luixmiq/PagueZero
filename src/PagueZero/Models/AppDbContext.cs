@@ -15,7 +15,6 @@ namespace PagueZero.Models
         public DbSet<Carrinho> Carrinhos { get; set; }
         public DbSet<CarrinhoItem> CarrinhoItens { get; set; }
         public DbSet<Notificacao> Notificacoes { get; set; }
-        public DbSet<HistoricoDoacao> HistoricosDoacoes { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
