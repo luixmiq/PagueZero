@@ -68,12 +68,16 @@
                             <img src="~/img/ico/icones-estaticos/icones-abas/carrinho-anuncio.svg" alt="" width="24" height="24" />
                             <span>Adicionar</span>
                         </button>
+                    }
 
+                    @if(!ehDono)
+                    {
                         <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@Model.EstabelecimentoId" class="pz-an-botao pz-an-verde">
                             <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="24" height="24" />
                             <span>Ver mercado</span>
-                       </a>
+                        </a>
                     }
+
                     @if(ehDono)
                     {
                         <a asp-controller="Anuncios" asp-action="Edit" asp-route-id="@Model.Id" class="pz-an-botao pz-an-verde">
