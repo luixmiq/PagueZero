@@ -107,35 +107,6 @@ namespace PagueZero.Migrations
                     b.ToTable("CarrinhoItens");
                 });
 
-            modelBuilder.Entity("PagueZero.Models.HistoricoDoacao", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("BeneficiarioId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("DataDoacao")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("DescricaoProduto")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("EstabelecimentoId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("QuantidadeProduto")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("HistoricoDoacao");
-                });
-
             modelBuilder.Entity("PagueZero.Models.Notificacao", b =>
                 {
                     b.Property<int>("Id")
