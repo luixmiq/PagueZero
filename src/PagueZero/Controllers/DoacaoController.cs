@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using AspNetCoreHero.ToastNotification.Abstractions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
@@ -11,10 +12,12 @@ namespace PagueZero.Controllers
     public class DoacaoController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly INotyfService _notyf;
 
-        public DoacaoController(AppDbContext context)
+        public DoacaoController(AppDbContext context, INotyfService notyf)
         {
             _context = context;
+            _notyf = notyf;
         }
 
         public async Task<IActionResult> Index(string? codigo, string? comprovante)

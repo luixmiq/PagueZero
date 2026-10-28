@@ -1,8 +1,9 @@
-﻿using System.Security.Claims;
+﻿using AspNetCoreHero.ToastNotification.Abstractions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
+using System.Security.Claims;
 
 namespace PagueZero.Controllers
 {
@@ -10,10 +11,12 @@ namespace PagueZero.Controllers
     public class PerfilController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly INotyfService _notyf;
 
-        public PerfilController(AppDbContext context)
+        public PerfilController(AppDbContext context, INotyfService notyf)
         {
             _context = context;
+            _notyf = notyf;
         }
 
         public async Task<IActionResult> Index()
@@ -64,6 +67,7 @@ namespace PagueZero.Controllers
             await _context.SaveChangesAsync();
 
             TempData["Sucesso"] = "Perfil atualizado com sucesso.";
+            _notyf.Success("Perfil atualizado com sucesso.");
             return RedirectToAction(nameof(Index));
         }
 
