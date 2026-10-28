@@ -342,17 +342,19 @@ namespace PagueZero.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
+        [Authorize(Roles = "Estabelecimento")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int? id)
         {
-            var estabelecimento = await _context.Estabelecimentos.FindAsync(id);
+            var atual = await ObterLogadoAsync();
 
-            if (estabelecimento != null)
+            if (atual != null)
             {
-                _context.Estabelecimentos.Remove(estabelecimento);
+                _context.Estabelecimentos.Remove(atual);
+                await _context.SaveChangesAsync();
             }
 
-            await _context.SaveChangesAsync();
+            await HttpContext.SignOutAsync();
             return RedirectToAction(nameof(Index));
         }
 

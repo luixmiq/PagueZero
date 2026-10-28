@@ -3,9 +3,19 @@
 
 
 .BotaoVerde {
-    padding: 10px 80px;
+    width: 200px; 
+    padding: 10px 0; 
     border-radius: 30px;
     margin-top: 20px;
+    text-align: center;
+}
+
+.BotaoVermelho {
+    width: 200px; 
+    padding: 10px 0; 
+    border-radius: 30px;
+    margin-top: 20px;
+    text-align: center;
 }
 
 .icone-aba {
