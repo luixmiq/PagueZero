@@ -254,4 +254,178 @@
         aplicarTela($(this).data("tela"));
     });
 
+    let notaEditando = null;
+
+    function usuarioNotas() {
+        return $("#cardAnotacao").attr("data-usuario") || "anonimo";
+    }
+
+    function chaveNotas() {
+        return "anotacoes:" + usuarioNotas();
+    }
+
+    function chaveRascunho() {
+        return "anotacaoRascunho:" + usuarioNotas();
+    }
+
+    function lerNotas() {
+        try {
+            return JSON.parse(localStorage.getItem(chaveNotas())) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function salvarNotas(lista) {
+        try {
+            localStorage.setItem(chaveNotas(), JSON.stringify(lista));
+        } catch (e) { }
+    }
+
+    function migrarNotaAntiga() {
+        try {
+            const chaveAntiga = "anotacao:" + usuarioNotas();
+            const texto = localStorage.getItem(chaveAntiga);
+
+            if (texto && texto.trim()) {
+                const lista = lerNotas();
+                lista.push({ id: Date.now().toString(), texto: texto.trim(), data: new Date().toISOString() });
+                salvarNotas(lista);
+            }
+
+            localStorage.removeItem(chaveAntiga);
+        } catch (e) { }
+    }
+
+    function renderizarNotas() {
+        const container = $("#listaNotas").empty();
+        const lista = lerNotas().sort(function (a, b) { return new Date(b.data) - new Date(a.data); });
+
+        if (!lista.length) {
+            container.append($("<p>").addClass("anotacao-vazia").text("Nenhuma anotação salva ainda."));
+            return;
+        }
+
+        lista.forEach(function (n) {
+            const item = $("<div>").addClass("anotacao-item").attr("data-id", n.id);
+            const rodape = $("<div>").addClass("anotacao-item-rodape");
+
+            item.append($("<div>").addClass("anotacao-item-texto").text(n.texto));
+            rodape.append($("<span>").text(new Date(n.data).toLocaleDateString("pt-BR")));
+            rodape.append($("<button>").attr({ type: "button", "aria-label": "Excluir anotação" })
+                .addClass("anotacao-item-excluir").text("Excluir"));
+
+            container.append(item.append(rodape));
+        });
+    }
+
+    function iniciarNotas() {
+        if (!$("#cardAnotacao").length) return;
+
+        migrarNotaAntiga();
+
+        try {
+            $("#anotacaoTexto").val(localStorage.getItem(chaveRascunho()) || "");
+        } catch (e) { }
+
+        renderizarNotas();
+    }
+
+    $(document).on("click", "#cardAnotacao", function (e) {
+        const card = $(this);
+
+        if (!card.hasClass("aberto")) {
+            card.addClass("aberto");
+            setTimeout(function () {
+                card.find(".anotacao-campo")[0].focus({ preventScroll: true });
+            }, 550);
+            return;
+        }
+
+        if ($(e.target).closest(".anotacao-icone, .anotacao-titulo").length) {
+            if (card.hasClass("expandido")) {
+                card.removeClass("expandido");
+            } else {
+                card.removeClass("aberto");
+            }
+        }
+    });
+
+    $(document).on("click", "#btnExpandirNotas", function (e) {
+        e.stopPropagation();
+        renderizarNotas();
+        $("#cardAnotacao").toggleClass("expandido");
+    });
+
+    $(document).on("input", "#anotacaoTexto", function () {
+        try {
+            localStorage.setItem(chaveRascunho(), $(this).val());
+        } catch (e) { }
+    });
+
+    $(document).on("click", "#btnSalvarNota", function (e) {
+        e.stopPropagation();
+
+        const campo = $("#anotacaoTexto");
+        const texto = String(campo.val() || "").trim();
+        if (!texto) return;
+
+        const lista = lerNotas();
+
+        if (notaEditando) {
+            const nota = lista.find(function (n) { return n.id === notaEditando; });
+            if (nota) {
+                nota.texto = texto;
+                nota.data = new Date().toISOString();
+            }
+        } else {
+            lista.push({ id: Date.now().toString(), texto: texto, data: new Date().toISOString() });
+        }
+
+        notaEditando = null;
+        salvarNotas(lista);
+        campo.val("");
+
+        try {
+            localStorage.removeItem(chaveRascunho());
+        } catch (err) { }
+
+        renderizarNotas();
+
+        const botao = $(this).text("Salvo");
+        setTimeout(function () { botao.text("Salvar"); }, 1200);
+    });
+
+    $(document).on("click", ".anotacao-item-texto", function (e) {
+        e.stopPropagation();
+
+        const id = String($(this).closest(".anotacao-item").attr("data-id"));
+        const nota = lerNotas().find(function (n) { return n.id === id; });
+        if (!nota) return;
+
+        notaEditando = id;
+        $("#anotacaoTexto").val(nota.texto);
+        $("#cardAnotacao").removeClass("expandido");
+
+        setTimeout(function () {
+            $("#anotacaoTexto")[0].focus({ preventScroll: true });
+        }, 550);
+    });
+
+    $(document).on("click", ".anotacao-item-excluir", function (e) {
+        e.stopPropagation();
+
+        if (!confirm("Excluir esta anotação?")) return;
+
+        const id = String($(this).closest(".anotacao-item").attr("data-id"));
+        salvarNotas(lerNotas().filter(function (n) { return n.id !== id; }));
+
+        if (notaEditando === id) notaEditando = null;
+
+        renderizarNotas();
+    });
+
+    iniciarNotas();
+
+
 });

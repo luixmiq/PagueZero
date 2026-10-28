@@ -291,6 +291,395 @@ body {
         display: none;
     }
 
+/* ===== Card de anotações ===== */
+.card-anotacao {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    cursor: pointer;
+    container-type: inline-size;
+    background-color: #ffffff;
+    border: 1px solid #d9dfdc;
+    border-radius: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: height 0.5s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+    .card-anotacao:not(.aberto):hover {
+        border-color: #b9c4be;
+    }
+
+.anotacao-icone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 56px;
+    height: 56px;
+    transform: translate(calc(50cqw - 28px), 44px) scale(1);
+    transform-origin: top left;
+    will-change: transform;
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+    .anotacao-icone img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 2px;
+        box-sizing: border-box;
+        transition: opacity 0.35s ease;
+    }
+
+    .anotacao-icone .parado {
+        opacity: 1;
+    }
+
+    .anotacao-icone .animado {
+        opacity: 0;
+    }
+
+.anotacao-texto {
+    position: absolute;
+    top: 112px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0 20px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #6b7280;
+    opacity: 1;
+    transition: opacity 0.3s ease 0.2s;
+}
+
+.anotacao-titulo {
+    position: absolute;
+    top: 14px;
+    left: 42px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #6b7280;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.anotacao-expandir {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #24553d;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s, background-color 0.2s ease;
+}
+
+    .anotacao-expandir:hover {
+        background-color: #e1ece5;
+    }
+
+.anotacao-campo,
+.anotacao-campo:hover,
+.anotacao-campo:focus,
+.anotacao-campo:focus-visible,
+.anotacao-campo:active {
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+.anotacao-campo {
+    position: absolute;
+    top: 48px;
+    left: 18px;
+    right: 18px;
+    bottom: 58px;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    resize: none;
+    color: #1f2a24;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    caret-color: #03A057;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    scrollbar-width: thin;
+    scrollbar-color: #c5d2cb transparent;
+}
+
+    .anotacao-campo::placeholder {
+        color: #9aa5a0;
+    }
+
+.anotacao-rodape {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 14px;
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.anotacao-salvar {
+    padding: 7px 18px;
+    border: 0;
+    border-radius: 50rem;
+    background-color: #03A057;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+    .anotacao-salvar:hover {
+        background-color: #028a4b;
+    }
+
+.anotacao-lista {
+    position: absolute;
+    top: 48px;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    scrollbar-width: thin;
+    scrollbar-color: #c5d2cb transparent;
+}
+
+.anotacao-vazia {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #9aa5a0;
+}
+
+.anotacao-item {
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border: 1px solid #e1e7e3;
+    border-radius: 14px;
+}
+
+.anotacao-item-texto {
+    max-height: 4.5em;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1f2a24;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.anotacao-item-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #9aa5a0;
+}
+
+.anotacao-item-excluir {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    color: #dc3545;
+}
+
+.card-anotacao.aberto {
+    height: 260px;
+    cursor: default;
+    background-color: #f3f6f4;
+    border-color: #03A057;
+    box-shadow: 0 4px 14px rgba(3, 160, 87, 0.10);
+}
+
+    .card-anotacao.aberto .anotacao-icone {
+        transform: translate(18px, 14px) scale(0.36);
+        cursor: pointer;
+    }
+
+        .card-anotacao.aberto .anotacao-icone .parado {
+            opacity: 0;
+        }
+
+        .card-anotacao.aberto .anotacao-icone .animado {
+            opacity: 1;
+        }
+
+    .card-anotacao.aberto .anotacao-texto {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.15s ease;
+    }
+
+    .card-anotacao.aberto .anotacao-titulo,
+    .card-anotacao.aberto .anotacao-expandir,
+    .card-anotacao.aberto .anotacao-campo,
+    .card-anotacao.aberto .anotacao-rodape {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.3s ease 0.25s, visibility 0s linear 0.25s;
+    }
+
+    .card-anotacao.aberto .anotacao-titulo {
+        cursor: pointer;
+    }
+
+    .card-anotacao.aberto.expandido {
+        height: 460px;
+    }
+
+        .card-anotacao.aberto.expandido .anotacao-campo,
+        .card-anotacao.aberto.expandido .anotacao-rodape {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+        }
+
+        .card-anotacao.aberto.expandido .anotacao-lista {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s ease 0.3s, visibility 0s linear 0.3s;
+        }
+
+@media (max-width: 767.98px) {
+    .card-anotacao.aberto.expandido {
+        height: min(460px, 75vh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-anotacao,
+    .anotacao-icone,
+    .anotacao-icone img,
+    .anotacao-texto,
+    .anotacao-titulo,
+    .anotacao-expandir,
+    .anotacao-campo,
+    .anotacao-rodape,
+    .anotacao-lista {
+        transition: none !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .menu-carrinho {
+        margin-right: 0.5rem;
+        padding: 3px;
+    }
+
+    .menu-opcao {
+        padding: 9px 6px;
+        font-size: 0.9rem;
+    }
+
+    .menu-indicador {
+        top: 3px;
+        bottom: 3px;
+        left: 3px;
+        width: calc(50% - 3px);
+    }
+
+    .carrinho-codigo-texto {
+        font-size: 1.15rem;
+        letter-spacing: 0.1em;
+    }
+
+    .carrinho-filtros {
+        flex-wrap: wrap;
+    }
+
+    .card-notas {
+        min-height: 170px;
+        padding: 20px 14px;
+        border-radius: 20px;
+    }
+
+        .card-notas .texto-notas {
+            max-width: 100%;
+            font-size: 14px;
+        }
+
+    .card-anotacao {
+        height: 180px;
+        border-radius: 20px;
+    }
+
+    .anotacao-icone {
+        top: 34px;
+    }
+
+    .anotacao-texto {
+        font-size: 14px;
+        padding: 0 16px;
+    }
+
+    .anotacao-campo {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .menu-opcao {
+        font-size: 0.82rem;
+    }
+
+    .carrinho-codigo-texto {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .card-anotacao {
+        max-width: 480px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-anotacao,
+    .anotacao-icone,
+    .anotacao-icone img,
+    .anotacao-texto,
+    .anotacao-titulo,
+    .anotacao-campo,
+    .menu-indicador,
+    .menu-opcao,
+    .card-notas {
+        transition: none;
+    }
+}
 
 /* modo escuro */
 
@@ -507,40 +896,29 @@ body.dark-mode .list-group-item {
         background-color: #333333 !important;
     }
 
-/* Modo Escuro: Correção para a área e botões do Carrinho */
-body.dark-mode .carrinho-filtros {
-    background-color: transparent !important;
-}
 
-/* Mantém os ícones do topo (filtro e busca) claros no modo escuro */
-body.dark-mode #btnFiltroCarrinho,
-body.dark-mode #btnBuscarCarrinho {
-    color: #f1f1f1 !important;
-}
-
-/* Fundo do seletor superior (Carrinho / Doações) no modo escuro */
-body.dark-mode .menu-carrinho {
-    background: #2a2a2a !important;
-}
-
-/* Texto das opções inativas do menu superior */
-body.dark-mode .menu-opcao {
-    color: #b0b0b0 !important;
-}
-
-    body.dark-mode .menu-opcao.ativo {
-        color: #ffffff !important;
-    }
-
-/* Estilo dos filtros de pílula (Todos / Mercados / Drogarias) inativos no modo escuro */
-body.dark-mode .carrinho-filtros .btn-outline-success {
-    color: #e0e0e0 !important;
-    border-color: #03A057 !important;
-}
-
-/* Quando a pílula do filtro é selecionada (checked) */
-body.dark-mode .carrinho-filtros .btn-check:checked + .btn-outline-success {
-    background-color: #03A057 !important;
-    border-color: #03A057 !important;
+body.dark-mode .anotacao-campo,
+body.dark-mode .anotacao-item-texto,
+body.dark-mode .anotacao-expandir {
     color: #ffffff !important;
+}
+
+body.dark-mode .anotacao-titulo,
+body.dark-mode .anotacao-texto,
+body.dark-mode .anotacao-item-rodape {
+    color: #d0d0d0 !important;
+}
+
+body.dark-mode .anotacao-campo::placeholder {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .anotacao-item {
+    background-color: #2a2a2a !important;
+    border-color: #3c3c3c !important;
+}
+
+body.dark-mode .card-anotacao.aberto {
+    background-color: #242424 !important;
+    border-color: #03A057 !important;
 }
