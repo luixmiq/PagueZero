@@ -1,15 +1,20 @@
-﻿@{
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Html
+@{
     ViewData["Title"] = "Insights";
     Layout = "~/Views/Shared/_LayoutPainel.cshtml";
 
     string periodo = ViewBag.Periodo;
     var rotulos = (List<string>)ViewBag.Rotulos;
     var valores = (List<int>)ViewBag.Valores;
+    var cartoes = (List<(string Periodo, string Titulo, int Atual, string Tendencia)>)ViewBag.Cartoes;
 
-    int total = (int)ViewBag.TotalAnuncios;
-    int ativos = (int)ViewBag.Ativos;
-    int criados = (int)ViewBag.CriadosNoPeriodo;
-    int doados = (int)ViewBag.DoadosNoPeriodo;
+//a parte das avaliações esta aqui, nao sei quem esta mexendo com isso
+    double notaMedia = ViewBag.NotaMedia is double nm ? nm : 0;
+    int totalAv = ViewBag.TotalAvaliacoes is int ta ? ta : 0;
+    int[] distribuicao = ViewBag.Distribuicao as int[] ?? new int[5];
+    int cheias = (int)Math.Round(notaMedia);
+    string estrelas = new string('★', cheias) + new string('☆', 5 - cheias);
 
     int maximo = valores.Max() == 0 ? 1 : valores.Max();
 
@@ -21,102 +26,168 @@
         ("1a", "1 ano")
     };
 
-    string Botao(string p) => p == periodo ? "btn btn-sm btn-success" : "btn btn-sm btn-outline-success";
+    string Botao(string p) => p == periodo
+        ? "btn rounded-pill btn-success fw-semibold px-5"
+        : "btn rounded-pill btn-light border fw-semibold px-5";
+
+    string ClasseCartao(string p) => p == periodo
+        ? "d-block h-100 text-decoration-none bg-body-tertiary border border-success rounded-4 px-3 py-2"
+        : "d-block h-100 text-decoration-none bg-body-tertiary border rounded-4 px-3 py-2";
+
+    string TextoTendencia(string t) => t == "up"
+        ? "Maior que o período anterior"
+        : t == "down" ? "Menor que o período anterior" : "Igual ao período anterior";
+
+    HtmlString Seta(string t)
+    {
+        string cor, desenho;
+
+        
+        string animLinha = "<animate attributeName=\"stroke-dashoffset\" values=\"1;0;0\" keyTimes=\"0;0.25;1\" dur=\"2.5s\" repeatCount=\"indefinite\"></animate>";
+       
+        string animPonta = "<animate attributeName=\"stroke-dashoffset\" values=\"1;1;0;0\" keyTimes=\"0;0.25;0.33;1\" dur=\"2.5s\" repeatCount=\"indefinite\"></animate>";
+        string tracos = "pathLength=\"1\" stroke-dasharray=\"1\"";
+
+        string setaCima = "<polyline " + tracos + " points=\"3,16.5 8.5,10.5 12.5,14 21,4.5\">" + animLinha + "</polyline>"
+                        + "<polyline " + tracos + " points=\"15,4.5 21,4.5 21,10.5\">" + animPonta + "</polyline>";
+
+        if (t == "up")
+        {
+            cor = "text-success";
+            desenho = setaCima;
+        }
+        else if (t == "down")
+        {
+            cor = "text-danger";
+            desenho = "<g transform=\"scale(1,-1) translate(0,-24)\">" + setaCima + "</g>";
+        }
+        else
+        {
+            cor = "text-warning";
+            desenho = "<path " + tracos + " d=\"M5 9h14M5 15h14\">" + animLinha + "</path>";
+        }
+
+        return new HtmlString("<span class=\"" + cor + "\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">" + desenho + "</svg></span>");
+    }
+
+    string N(double d) => d.ToString("0.##", CultureInfo.InvariantCulture);
+    int n = valores.Count;
+    var pontos = new List<string>();
+    for (int i = 0; i < n; i++)
+    {
+        double x = n == 1 ? 500 : i * 1000.0 / (n - 1);
+        double y = 280 - (valores[i] * 250.0 / maximo);
+        pontos.Add(N(x) + "," + N(y));
+    }
+    string linha = string.Join(" ", pontos);
+    string area = "0,300 " + linha + " 1000,300";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold mb-0">Insights</h4>
+<div class="mx-auto" style="max-width:1500px;">
 
-    <div class="d-flex gap-2">
-        <form asp-action="GerarRelatorio" method="post" target="_blank">
-            <input type="hidden" name="periodo" value="@periodo" />
-            <button type="submit" class="btn btn-sm btn-outline-success">
-                Exportar Relatório
-            </button>
-        </form>
-    </div>
-</div>
+    <h4 class="fw-bold mb-3">Insights</h4>
 
-<div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="small text-muted text-uppercase">Total de anúncios</div>
-                <div class="display-6 fw-bold">@total</div>
+    <div class="card bg-white border rounded-4 mb-3">
+        <div class="card-body p-2">
+            <div class="row g-2">
+
+                <div class="col-12 col-lg-7">
+                    <div class="row g-2">
+                        @foreach (var c in cartoes)
+                        {
+                            <div class="col-6">
+                                <a asp-action="Index" asp-route-periodo="@c.Periodo"
+                                   class="@ClasseCartao(c.Periodo)" title="@TextoTendencia(c.Tendencia)">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="fs-3 fw-bold text-success lh-1">@c.Atual</div>
+                                        @Seta(c.Tendencia)
+                                    </div>
+                                    <div class="small text-muted mt-1">@c.Titulo</div>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="bg-body-tertiary border rounded-4 px-3 py-2 h-100">
+                        <div class="d-flex align-items-baseline gap-2 mb-1">
+                            <span class="fs-3 fw-bold lh-1">@notaMedia.ToString("0.0")</span>
+                            <span class="text-warning">@estrelas</span>
+                            <span class="small text-muted">(@totalAv avaliações)</span>
+                        </div>
+
+                        @for (int e = 5; e >= 1; e--)
+                        {
+                            int q = distribuicao[e - 1];
+                            int pct = totalAv == 0 ? 0 : q * 100 / totalAv;
+
+                            <div class="d-flex align-items-center gap-2" style="font-size:11px;">
+                                <span class="text-nowrap" style="width:28px;">@e ★</span>
+                                <div class="progress flex-grow-1" style="height:5px;">
+                                    <div class="progress-bar bg-warning" style="width:@(pct)%;"></div>
+                                </div>
+                                <span class="text-end" style="width:22px;">@q</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
-    <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="small text-muted text-uppercase">Ativos agora</div>
-                <div class="display-6 fw-bold text-success">@ativos</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="small text-muted text-uppercase">Cadastrados no período</div>
-                <div class="display-6 fw-bold">@criados</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="small text-muted text-uppercase">Doados no período</div>
-                <div class="display-6 fw-bold text-primary">@doados</div>
-            </div>
-        </div>
-    </div>
-</div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
+    <div class="card bg-white border rounded-4">
+        <div class="card-body p-2">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h6 class="fw-bold mb-3">Anúncios cadastrados</h6>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 px-1">
+                <h5 class="fw-semibold mb-0">Doações ao longo do tempo</h5>
 
-
-            <div class="fw-bold mb-3 gap-2">
-                @foreach (var o in opcoes)
-                {
-                    <a asp-action="Index" asp-route-periodo="@o.Item1" class="@Botao(o.Item1)">@o.Item2</a>
-                }
-            </div>
-        </div>
-
-        <div class="d-flex align-items-end gap-1 border-bottom" style="height:220px;">
-            @for (int i = 0; i < valores.Count; i++)
-            {
-                int altura = valores[i] * 85 / maximo;
-
-                <div class="flex-fill h-100 d-flex flex-column justify-content-end align-items-center"
-                     title="@rotulos[i]: @valores[i]">
-                    @if (valores[i] > 0)
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var o in opcoes)
                     {
-                        <small class="text-muted">@valores[i]</small>
+                        <a asp-action="Index" asp-route-periodo="@o.Item1" class="@Botao(o.Item1)">@o.Item2</a>
                     }
-                    <div class="bg-success w-100 rounded-top" style="height:@(altura)%;"></div>
                 </div>
-            }
-        </div>
 
-        <div class="d-flex gap-1 mt-1">
-            @for (int i = 0; i < rotulos.Count; i++)
-            {
-                <div class="flex-fill text-center text-muted" style="font-size:10px;">
-                    @(rotulos.Count <= 12 || i % 4 == 0 ? rotulos[i] : "")
+                <form asp-action="GerarRelatorio" method="post" target="_blank">
+                    <input type="hidden" name="periodo" value="@periodo" />
+                    <button type="submit" class="btn rounded-pill btn-light border text-success fw-semibold d-flex align-items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3" /></svg>
+                        Exportar
+                    </button>
+                </form>
+            </div>
+
+            <div class="d-flex flex-column bg-body-tertiary border rounded-4 p-2" style="height:480px;">
+
+                <div class="position-relative flex-grow-1">
+                    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" class="position-absolute top-0 start-0 w-100 h-100 text-success">
+                        <polygon points="@area" fill="currentColor" fill-opacity="0.2" />
+                        <polyline points="@linha" fill="none" stroke="currentColor" stroke-width="2.5"
+                                  vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+                    </svg>
+
+                    <div class="position-absolute top-0 bottom-0 start-0 end-0 d-flex">
+                        @for (int i = 0; i < n; i++)
+                        {
+                            <div class="flex-fill h-100" title="@rotulos[i]: @valores[i]"></div>
+                        }
+                    </div>
                 </div>
-            }
+
+                <div class="d-flex mt-1">
+                    @for (int i = 0; i < rotulos.Count; i++)
+                    {
+                        <div class="flex-fill text-center text-muted" style="font-size:10px;">
+                            @(rotulos.Count <= 12 || i % 4 == 0 ? rotulos[i] : "")
+                        </div>
+                    }
+                </div>
+
+            </div>
+
         </div>
     </div>
-</div>
 
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <h6 class="fw-bold mb-1">Avaliações</h6>
-        <p class="text-muted small mb-0">Ainda não disponíveis.</p>
-    </div>
 </div>
