@@ -15,6 +15,7 @@
     bool ehPerfil = ctrl == "Estabelecimentos" && acao == "Perfil";
     bool ehHome = ctrl == "Home" && acao == "Index";
     bool ehDoacao = ctrl == "Doacao";
+    bool ehMeus = ctrl == "Anuncios" && acao == "Index";
     string? fotoCaminho = null;
     var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier);
     if (User.IsInRole("Estabelecimento") && int.TryParse(idTexto, out var idEstab))
