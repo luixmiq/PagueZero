@@ -34,10 +34,31 @@ namespace PagueZero.Controllers
                 .AsNoTracking()
                 .ToListAsync();
 
-            var notificacoes = await _context.Notificacoes
-                .Where(a => a.EstabelecimentoId == meuId && a.Categoria == "Doação")
-                .AsNoTracking()
+
+            var doacoes = await _context.CarrinhoItens
+                .Where(i => i.Status == StatusProduto.Resgatado
+                         && i.DataResgatado != null
+                         && i.Anuncio!.EstabelecimentoId == meuId)
+                .Select(i => i.DataResgatado!.Value)
                 .ToListAsync();
+
+            int Conta(DateTime de, DateTime ate) => doacoes.Count(d => d >= de && d < ate);
+            string Tendencia(int atual, int anterior) =>
+                atual > anterior ? "up" : atual < anterior ? "down" : "igual";
+
+
+            var cartoes = new List<(string Periodo, string Titulo, int Atual, string Tendencia)>();
+            void AddCartao(string p, string titulo, DateTime inicioAtual, DateTime inicioAnterior)
+            {
+                int atual = Conta(inicioAtual, agora.AddMinutes(1));
+                int anterior = Conta(inicioAnterior, inicioAtual);
+                cartoes.Add((p, titulo, atual, Tendencia(atual, anterior)));
+            }
+            AddCartao("24h", "Doações nas últimas 24 horas", agora.AddHours(-24), agora.AddHours(-48));
+            AddCartao("7d", "Doações nos últimos 7 dias", agora.AddDays(-7), agora.AddDays(-14));
+            AddCartao("1m", "Doações no último mês", agora.AddMonths(-1), agora.AddMonths(-2));
+            AddCartao("1a", "Doações no último ano", agora.AddYears(-1), agora.AddYears(-2));
+
 
             var rotulos = new List<string>();
             var valores = new List<int>();
@@ -51,7 +72,7 @@ namespace PagueZero.Controllers
                 {
                     var h = horaAtual.AddHours(-i);
                     rotulos.Add(h.ToString("HH:00"));
-                    valores.Add(anuncios.Count(a => a.DataCadastro >= h && a.DataCadastro < h.AddHours(1)));
+                    valores.Add(Conta(h, h.AddHours(1)));
                 }
             }
             else if (periodo == "1a")
@@ -62,7 +83,7 @@ namespace PagueZero.Controllers
                 {
                     var m = mesAtual.AddMonths(-i);
                     rotulos.Add(m.ToString("MM/yyyy"));
-                    valores.Add(anuncios.Count(a => a.DataCadastro >= m && a.DataCadastro < m.AddMonths(1)));
+                    valores.Add(Conta(m, m.AddMonths(1)));
                 }
             }
             else
@@ -73,26 +94,20 @@ namespace PagueZero.Controllers
                 {
                     var d = agora.Date.AddDays(-i);
                     rotulos.Add(d.ToString("dd/MM"));
-                    valores.Add(anuncios.Count(a => a.DataCadastro >= d && a.DataCadastro < d.AddDays(1)));
+                    valores.Add(Conta(d, d.AddDays(1)));
                 }
             }
-
-            var noPeriodo = anuncios.Where(a => a.DataCadastro >= inicio).ToList();
-
-            // Filtra as notificações de doação enviadas a partir da data de início do período
-            var notificacoesNoPeriodo = notificacoes
-                .Where(n => n.DataNotificacao >= inicio)
-                .ToList();
 
             ViewBag.Periodo = periodo;
             ViewBag.Rotulos = rotulos;
             ViewBag.Valores = valores;
+            ViewBag.Cartoes = cartoes;
+
+            
             ViewBag.TotalAnuncios = anuncios.Count;
             ViewBag.Ativos = anuncios.Count(a => a.Status == StatusAnuncio.Ativo && a.DataVencimento >= agora);
-            ViewBag.CriadosNoPeriodo = noPeriodo.Count;
-
-            // Contagem exata de notificações de doação no período
-            ViewBag.DoadosNoPeriodo = notificacoesNoPeriodo.Count;
+            ViewBag.CriadosNoPeriodo = anuncios.Count(a => a.DataCadastro >= inicio);
+            ViewBag.DoadosNoPeriodo = doacoes.Count(d => d >= inicio);
 
             return View();
         }
