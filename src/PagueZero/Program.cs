@@ -1,3 +1,4 @@
+using AspNetCoreHero.ToastNotification;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
@@ -22,6 +23,17 @@ builder.Services
         options.Cookie.HttpOnly = true;
         options.Cookie.Name = "PagueZero.Auth";
     });
+
+
+
+builder.Services.AddNotyf(config =>
+{
+    config.DurationInSeconds = 10;
+    config.IsDismissable = true;
+    config.Position = NotyfPosition.TopRight;
+});
+
+
 
 builder.Services.AddAuthorization();
 
@@ -51,6 +63,7 @@ if (!string.IsNullOrEmpty(pastaUploads))
 }
 
 app.UseRouting();
+app.UseNotyf(); // shows toasts raised during fetch / AJAX / htmx calls
 
 app.UseAuthentication();
 app.UseAuthorization();

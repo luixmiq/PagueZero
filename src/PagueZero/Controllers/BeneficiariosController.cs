@@ -1,3 +1,4 @@
+using AspNetCoreHero.ToastNotification.Abstractions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,14 +9,17 @@ namespace PagueZero.Controllers
     public class BeneficiariosController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly INotyfService _notyf;
 
-        public BeneficiariosController(AppDbContext context)
+        public BeneficiariosController(AppDbContext context, INotyfService notyf)
         {
             _context = context;
+            _notyf = notyf;
         }
 
         public async Task<IActionResult> Index()
         {
+            _notyf.Success("Order archived.");
             return View(await _context.Beneficiarios.ToListAsync());
         }
 

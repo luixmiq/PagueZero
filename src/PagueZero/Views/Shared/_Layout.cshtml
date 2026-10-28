@@ -13,6 +13,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - PagueZero</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/notyf/3.10.0/notyf.min.css" />
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/PagueZero.styles.css" asp-append-version="true" />
@@ -21,6 +25,7 @@
     <link rel="stylesheet" href="~/css/Botao.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/menu.css" asp-append-version="true" />
     <script src="~/js/mascaras.js" asp-append-version="true"></script>
+    
 </head>
 <body>
     <div class="container-fluid p-0">
@@ -161,6 +166,9 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/auth.js" asp-append-version="true"></script>
     <script src="~/js/notificacoes.js" asp-append-version="true"></script>
+
+    @await Component.InvokeAsync("Notyf")
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
