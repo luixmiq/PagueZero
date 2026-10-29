@@ -27,7 +27,7 @@ Luciana de Nardin
 
 **Acesso rápido (produção)**
 * URL da aplicação: [paguezero.azurewebsites.net](http://paguezero.azurewebsites.net)
-* Status: online
+* Status: temporariamente fora do ar
 * Ambiente: produção
 
 **Usuário(s) de teste (se houver):**
