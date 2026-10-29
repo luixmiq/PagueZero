@@ -7,46 +7,5 @@
 <div class="mx-auto py-3" style="max-width:640px;">
     <h3 class="mb-4">Meu perfil</h3>
 
-    @if (TempData["Sucesso"] != null)
-    {
-        <div class="alert alert-success">@TempData["Sucesso"]</div>
-    }
-
-    <form asp-controller="Perfil" asp-action="Index" method="post" class="bg-white border rounded-4 p-4">
-        <div asp-validation-summary="All" class="text-danger"></div>
-
-        <div class="row g-3">
-            <div class="col-12">
-                <label asp-for="NomeCompleto" class="form-label"></label>
-                <input asp-for="NomeCompleto" class="form-control" />
-            </div>
-            <div class="col-md-6">
-                <label class="form-label">Nome de usuário</label>
-                <input class="form-control" value="@Model.NomeUsuario" disabled />
-            </div>
-            <div class="col-md-6">
-                <label asp-for="EmailUsuario" class="form-label"></label>
-                <input asp-for="EmailUsuario" class="form-control" />
-            </div>
-            <div class="col-12">
-                <label for="novaSenha" class="form-label">Nova senha (deixe em branco para manter)</label>
-                <input id="novaSenha" name="novaSenha" type="password" class="form-control" autocomplete="new-password" />
-            </div>
-        </div>
-
-        <!-- SEÇÃO DE APARÊNCIA / MODO ESCURO (ESTILO BOTÕES PILL) -->
-        <div class="col-12 mt-4 pt-3 border-top">
-            <label class="form-label d-block fw-semibold mb-2">Aparência</label>
-            <div class="d-inline-flex bg-light p-1 rounded-pill" role="group" aria-label="Seleção de Tema">
-                <button type="button" id="btn-theme-light" class="btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium border-0">
-                    Claro
-                </button>
-                <button type="button" id="btn-theme-dark" class="btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium border-0">
-                    Escuro
-                </button>
-            </div>
-        </div>
-
-        <button type="submit" class="btn btn-success BotaoVerde mt-4">Salvar alterações</button>
-    </form>
+    <partial name="_FormPerfil" model="Model" />
 </div>

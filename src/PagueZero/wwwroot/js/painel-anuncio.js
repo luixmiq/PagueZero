@@ -1,8 +1,8 @@
 ﻿(function () {
     var atual = null;
+    var lojaAtual = null;
 
-    function fechar() 
-    {
+    function fechar() {
         var popup = document.getElementById('popupAnuncio');
 
         if (popup) {
@@ -12,21 +12,45 @@
         atual = null;
     }
 
-    function confirmacao() 
-    {
+    function popupLoja() {
+        return document.getElementById('popupEstabelecimento');
+    }
+
+    function fecharLoja() {
+        var popup = popupLoja();
+
+        if (!popup) {
+            return;
+        }
+
+        var pagina = popup.getAttribute('data-pagina') === '1';
+
+        popup.remove();
+        document.body.style.overflow = '';
+        lojaAtual = null;
+
+        if (pagina) {
+            if (history.length > 1) {
+                history.back();
+            } else {
+                window.location.href = '/';
+            }
+        }
+    }
+
+    function confirmacao() {
         return document.getElementById('confirmarExclusao');
     }
 
-    function mostrarConfirmacao(mostrar) 
-    {
+    function mostrarConfirmacao(mostrar) {
         var aviso = confirmacao();
 
-        if (aviso) 
+        if (aviso) {
             aviso.classList.toggle('d-none', !mostrar);
+        }
     }
 
-    function confirmacaoAberta() 
-    {
+    function confirmacaoAberta() {
         var aviso = confirmacao();
 
         return !!aviso && !aviso.classList.contains('d-none');
@@ -35,7 +59,7 @@
     function esconderSeNoCarrinho(popup) {
         var raiz = document.getElementById('carrinhoRaiz');
 
-        if (!raiz) {
+        if (!raiz || !popup) {
             return;
         }
 
@@ -71,7 +95,50 @@
             });
     }
 
+    function abrirLoja(endereco) {
+        fechar();
+
+        if (popupLoja() && lojaAtual === endereco) {
+            return;
+        }
+
+        if (popupLoja()) {
+            popupLoja().remove();
+        }
+
+        lojaAtual = endereco;
+
+        fetch(endereco, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw new Error(resposta.status);
+                }
+
+                return resposta.text();
+            })
+            .then(function (html) {
+                if (lojaAtual !== endereco) {
+                    return;
+                }
+
+                document.body.insertAdjacentHTML('beforeend', html);
+                document.body.style.overflow = 'hidden';
+                esconderSeNoCarrinho(popupLoja());
+            })
+            .catch(function () {
+                lojaAtual = null;
+            });
+    }
+
     document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+
+        if (link && /^\/Estabelecimentos\/Perfil(\/\d+)?\/?$/i.test(link.pathname)) {
+            e.preventDefault();
+            abrirLoja(link.pathname + link.search);
+            return;
+        }
+
         var botao = e.target.closest('.btn-detalhes-anuncio');
 
         if (botao && !e.target.closest('.btn-adicionar-carrinho')) {
@@ -79,33 +146,72 @@
             return;
         }
 
-        if (e.target.closest('.btn-excluir-anuncio')) 
-        {
+        if (e.target.closest('.btn-fechar-loja') || e.target.id === 'popupEstabelecimento') {
+            fecharLoja();
+            return;
+        }
+
+        if (e.target.closest('.btn-buscar-loja')) {
+            var campo = document.getElementById('buscaLoja');
+
+            if (campo) {
+                campo.focus();
+            }
+
+            return;
+        }
+
+        if (e.target.closest('.btn-excluir-anuncio')) {
             mostrarConfirmacao(true);
             return;
         }
 
-        if (e.target.closest('.btn-voltar-exclusao') || e.target.id === 'confirmarExclusao') 
-        {
+        if (e.target.closest('.btn-voltar-exclusao') || e.target.id === 'confirmarExclusao') {
             mostrarConfirmacao(false);
             return;
         }
 
-        if (e.target.closest('.btn-fechar-detalhes') || e.target.id === 'popupAnuncio') 
-        {
+        if (e.target.closest('.btn-fechar-detalhes') || e.target.id === 'popupAnuncio') {
             fechar();
         }
     });
 
-    document.addEventListener('keydown', function (e) 
-    {
-        if (e.key === 'Escape' && confirmacaoAberta()) 
-        {
+    document.addEventListener('input', function (e) {
+        if (e.target.id !== 'buscaLoja') {
+            return;
+        }
+
+        var termo = e.target.value.trim().toLowerCase();
+        var total = 0;
+
+        document.querySelectorAll('#popupEstabelecimento [data-busca]').forEach(function (item) {
+            var visivel = item.getAttribute('data-busca').indexOf(termo) !== -1;
+
+            item.classList.toggle('d-none', !visivel);
+
+            if (visivel) {
+                total++;
+            }
+        });
+
+        var vazio = document.getElementById('lojaSemResultado');
+
+        if (vazio) {
+            vazio.classList.toggle('d-none', total !== 0);
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && popupLoja() && !document.getElementById('popupAnuncio')) {
+            fecharLoja();
+        }
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && confirmacaoAberta()) {
             mostrarConfirmacao(false);
-        } 
-        else if (e.key === 'Escape' && atual) 
-        { 
-            fechar(); 
+        } else if (e.key === 'Escape' && atual) {
+            fechar();
         }
     });
 })();

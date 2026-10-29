@@ -11,21 +11,10 @@
     }
 
     $(document).on("click", ".pz-sino", function () {
-        var pilula = $(this).closest(".pz-pilula");
-
-        $(".pz-pilula").not(pilula).removeClass("aberta");
-        pilula.toggleClass("aberta");
-
-        if (pilula.hasClass("aberta") && !$(".pz-selo").first().hasClass("d-none")) {
+        if ($(".pz-usuario").hasClass("ver-notificacoes") && !$(".pz-selo").first().hasClass("d-none")) {
             $.post("/Notificacao/Visualizar", function () {
                 atualizarSelo(0);
             });
-        }
-    });
-
-    $(document).on("click", function (e) {
-        if (!$(e.target).closest(".pz-pilula").length) {
-            $(".pz-pilula").removeClass("aberta");
         }
     });
 

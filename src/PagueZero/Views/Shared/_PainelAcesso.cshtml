@@ -1,0 +1,27 @@
+﻿<div class="pz-painel pz-painel-acesso">
+    <div class="pz-painel-interno">
+        <div class="pz-acesso-corpo">
+            <div id="vistaLogin" class="w-100">
+                <partial name="_Acesso" model="new PagueZero.Models.LoginViewModel()" />
+            </div>
+            <div id="vistaCadastro" class="w-100 d-none">
+                <div class="grupo-conta" data-grupo="beneficiario">
+                    <div class="pane-conta">
+                        <partial name="~/Views/Beneficiarios/Create.cshtml" model="new PagueZero.Models.Beneficiario()" />
+                    </div>
+                    <div class="text-center mt-2 mb-4">
+                        <a href="#" class="Link_Cinza" data-trocar-conta="estabelecimento">Sou estabelecimento</a>
+                    </div>
+                </div>
+                <div class="grupo-conta d-none" data-grupo="estabelecimento">
+                    <div class="pane-conta">
+                        <partial name="~/Views/Estabelecimentos/Create.cshtml" model="new PagueZero.Web.Models.Estabelecimento()" />
+                    </div>
+                    <div class="text-center mt-2 mb-4">
+                        <a href="#" class="Link_Cinza" data-trocar-conta="beneficiario">Sou beneficiário</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,8 +1,8 @@
 ﻿@{
     var autenticado = User.Identity?.IsAuthenticated ?? false;
     var beneficiario = User.IsInRole("Beneficiario");
-    var controladorPerfil = beneficiario ? "Perfil" : "Conta";
-    var acaoPerfil = beneficiario ? "Index" : "Login";
+    var consultaPerfil = Context.Request.Query["categoriaEstabelecimento"].ToString();
+    var perfilAtual = consultaPerfil == "1" || consultaPerfil == "Drogaria" ? "1" : "0";
 }
 
 <header class="pz-topo">
@@ -11,87 +11,131 @@
         <span>Pague Zero</span>
     </a>
 
-    <div class="pz-pilula pz-pilula-mobile d-md-none">
-        <div class="pz-barra">
-            <a asp-controller="Home" asp-action="Index" class="pz-logo-interno">
-                <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" />
-                <span>Pague Zero</span>
-            </a>
-            <div class="pz-acoes">
-                @if (beneficiario)
-                {
-                    <button type="button" class="pz-circulo pz-sino" aria-label="Notificações">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6" />
-                        </svg>
-                        <span class="pz-selo d-none"></span>
-                    </button>
-                }
-                <a asp-controller="@controladorPerfil" asp-action="@acaoPerfil" class="pz-circulo" aria-label="Perfil">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
-                    </svg>
-                </a>
-                @if (autenticado)
-                {
-                    <a asp-controller="Conta" asp-action="Sair" class="pz-circulo" aria-label="Sair">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z" />
-                            <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
-                        </svg>
-                    </a>
-                }
-            </div>
-        </div>
-        @if (beneficiario)
-        {
-            <partial name="_PainelNotificacoes" />
-        }
-    </div>
-
-    <div class="pz-pilula pz-pilula-central d-none d-md-block">
-        <div class="pz-barra">
+    <div class="pz-pilula pz-pilula-central">
+        <div class="pz-barra pz-barra-normal">
             @if (beneficiario)
             {
-                <button type="button" class="pz-circulo pz-sino" aria-label="Notificações">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6" />
+                <button type="button" class="pz-circulo" id="btnCarrinho" aria-label="Carrinho">
+                    <svg class="pz-icone-carrinho" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
                     </svg>
-                    <span class="pz-selo d-none"></span>
+                    <svg class="pz-icone-x" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                    </svg>
                 </button>
             }
+
             <div class="pz-toggle">
-                <input type="radio" name="filtroPerfil" value="0" id="filtro_mercado" class="pz-radio pz-radio-mercado" checked />
+                <input type="radio" name="filtroPerfil" value="0" id="filtro_mercado" class="pz-radio pz-radio-mercado" checked="@(perfilAtual == "0")" />
                 <label for="filtro_mercado" class="pz-label">Mercados</label>
-                <input type="radio" name="filtroPerfil" value="1" id="filtro_drogaria" class="pz-radio pz-radio-drogaria" />
+                <input type="radio" name="filtroPerfil" value="1" id="filtro_drogaria" class="pz-radio pz-radio-drogaria" checked="@(perfilAtual == "1")" />
                 <label for="filtro_drogaria" class="pz-label">Drogarias</label>
             </div>
-            <button type="button" class="pz-circulo" aria-label="Pesquisar">
+
+            @if (beneficiario)
+            {
+                <div class="menu-carrinho" id="menuCarrinho">
+                    <span class="menu-indicador"></span>
+                    <button type="button" class="menu-opcao ativo" data-tela="carrinho">Carrinho</button>
+                    <button type="button" class="menu-opcao" data-tela="historico">Doações</button>
+                </div>
+            }
+
+            <button type="button" class="pz-circulo pz-lupa" aria-label="Pesquisar">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
                     <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
                 </svg>
             </button>
         </div>
+
+        <partial name="_BarraBusca" />
+
         @if (beneficiario)
         {
-            <partial name="_PainelNotificacoes" />
+            <div class="pz-painel pz-painel-carrinho">
+                <div class="pz-painel-interno">
+                    <div id="carrinhoConteudo" class="pz-carrinho-corpo"></div>
+                </div>
+            </div>
         }
     </div>
 
-    <div class="pz-usuario d-none d-md-flex">
-        <a asp-controller="@controladorPerfil" asp-action="@acaoPerfil" class="pz-circulo" aria-label="Perfil">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
-            </svg>
-        </a>
-        @if (autenticado)
-        {
-            <a asp-controller="Conta" asp-action="Sair" class="pz-circulo" aria-label="Sair">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z" />
-                    <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
-                </svg>
+    <div class="pz-usuario @(beneficiario ? "" : "pz-usuario-simples") @(autenticado ? "" : "pz-usuario-login")">
+        <div class="pz-barra pz-barra-usuario">
+            <a asp-controller="Home" asp-action="Index" class="pz-logo-interno d-md-none">
+                <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" />
+                <span>Pague Zero</span>
             </a>
+
+            @if (beneficiario)
+            {
+                <span class="pz-titulo pz-titulo-perfil">Meu perfil</span>
+                <span class="pz-titulo pz-titulo-notificacoes">Notificações</span>
+                <button type="button" class="pz-limpar">Limpar</button>
+
+                <div class="pz-grupo-icones">
+                    <button type="button" class="pz-icone pz-sino" aria-label="Notificações">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6" />
+                        </svg>
+                        <span class="pz-selo d-none"></span>
+                    </button>
+                    <a asp-controller="Perfil" asp-action="Index" class="pz-icone pz-abrir-perfil" aria-label="Perfil">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
+                        </svg>
+                    </a>
+                </div>
+                <a asp-controller="Conta" asp-action="Sair" class="pz-icone pz-sair" aria-label="Sair">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z" />
+                        <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
+                    </svg>
+                </a>
+            }
+            else if (autenticado)
+            {
+                <a asp-controller="Conta" asp-action="Sair" class="pz-icone pz-sair" aria-label="Sair">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z" />
+                        <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
+                    </svg>
+                </a>
+            }
+            else
+            {
+                <button type="button" class="pz-icone pz-abrir-acesso" aria-label="Entrar">
+                    <span class="pz-texto-login">Login</span>
+                </button>
+            }
+        </div>
+
+        @if (beneficiario)
+        {
+            <partial name="_PainelNotificacoes" />
+            <partial name="_PainelPerfil" />
+        }
+        else if (!autenticado)
+        {
+            <partial name="_PainelAcesso" />
         }
     </div>
 </header>
+
+@if (autenticado)
+{
+    <div class="modal fade" id="modalSair" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-body text-center p-4">
+                    <h5 class="mb-2">Sair da conta</h5>
+                    <p class="text-muted mb-4">Deseja realmente sair?</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                        <a id="confirmarSair" href="#" class="btn btn-danger rounded-pill px-4">Sair</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

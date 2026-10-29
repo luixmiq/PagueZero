@@ -6,134 +6,144 @@
     Layout = User.IsInRole("Estabelecimento") ? "_LayoutPainel" : "_Layout";
 
     var categoriasProdutos = ViewBag.CategoriasProdutos as List<string> ?? new List<string>();
-    var categoriasEstabelecimentos = ViewBag.CategoriasEstabelecimentos as List<string> ?? new List<string>();
+    var estabelecimentos = ViewBag.Estabelecimentos as List<Estabelecimento> ?? new List<Estabelecimento>();
+    var perfilAtual = ViewBag.CategoriaEstabelecimento?.ToString() ?? "";
+    var regraAtual = ViewBag.RegraRetirada?.ToString() ?? "";
+    var categoriaAtual = ViewBag.CategoriaProduto as string ?? "";
+    var localAtual = ViewBag.Localizacao as string ?? "";
+    var estabelecimentoAtual = ViewBag.BuscaEstabelecimento as string ?? "";
+    var produtoAtual = ViewBag.BuscaNomeProduto as string ?? "";
+    var vencimentoAtivo = (bool)ViewBag.VencimentoProximo;
+    var semFiltros = localAtual == "" && estabelecimentoAtual == "" && categoriaAtual == "" && regraAtual == "" && produtoAtual == "" && !vencimentoAtivo;
 }
+
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 
 <div id="areaDetalhes" class="area-detalhes">
     <div class="area-detalhes-conteudo">
 
-        <!-- Painel de Filtros -->
-        <div class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-3">
-                <form method="get" asp-action="Index">
-                    <div class="row g-2">
-                        <!-- Busca por Nome do Produto -->
-                        <div class="col-12 col-md-4">
-                            <label class="form-label small fw-bold mb-1">Nome do Produto</label>
-                            <input type="text" name="buscaNomeProduto" class="form-control form-control-sm"
-                                   placeholder="Ex: Leite, Açúcar..." value="@ViewBag.BuscaNomeProduto" />
-                        </div>
+        @if (estabelecimentos.Any())
+        {
+            <section class="mb-4">
+                <h3 class="mb-3 fs-4 fw-bold">Estabelecimentos</h3>
+                <div class="pz-lojas">
+                    @foreach (var loja in estabelecimentos)
+                    {
+                        <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@loja.Id" class="pz-loja">
+                            @if (!string.IsNullOrEmpty(loja.ImagemCaminho))
+                            {
+                                <img src="@loja.ImagemCaminho" alt="@loja.NomeEstabelecimento" class="pz-loja-foto" />
+                            }
+                            else
+                            {
+                                <span class="pz-loja-foto pz-loja-inicial">@((loja.NomeEstabelecimento ?? "?").Substring(0, 1).ToUpper())</span>
+                            }
+                            <span class="pz-loja-nome">@loja.NomeEstabelecimento</span>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
 
-                        <!-- Categoria do Produto -->
-                        <div class="col-6 col-md-4">
-                            <label class="form-label small fw-bold mb-1">Categoria do Produto</label>
-                            <select name="categoriaProduto" class="form-select form-select-sm">
-                                <option value="">Todas</option>
-                                @foreach (var cat in categoriasProdutos)
-                                {
-                                    <option value="@cat" selected="@(ViewBag.CategoriaProduto == cat)">@cat</option>
-                                }
-                            </select>
-                        </div>
+        @if (Model.Destaques.Any())
+        {
+            <section class="pz-destaques-area">
+                <div class="pz-destaques" id="listaDestaques">
+                    @foreach (var anuncio in Model.Destaques)
+                    {
+                        <partial name="_CardDestaque" model="anuncio" />
+                    }
+                </div>
+                <button type="button" class="pz-seta" id="setaDestaques" aria-label="Próximos destaques">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" />
+                    </svg>
+                </button>
+            </section>
+        }
 
-                        <!-- Requisito de Retirada -->
-                        <div class="col-6 col-md-4">
-                            <label class="form-label small fw-bold mb-1">Requisito de Retirada</label>
-                            <select name="regraRetirada" class="form-select form-select-sm">
-                                <option value="">Qualquer requisito</option>
-                                <option value="@RegraRetiradaAnuncio.Nenhuma" selected="@(ViewBag.RegraRetirada?.ToString() == "Nenhuma")">Sem exigência</option>
-                                <option value="@RegraRetiradaAnuncio.CPF" selected="@(ViewBag.RegraRetirada?.ToString() == "CPF")">Exige CPF</option>
-                                <option value="@RegraRetiradaAnuncio.CadUnico" selected="@(ViewBag.RegraRetirada?.ToString() == "CadUnico")">Exige CadÚnico</option>
-                            </select>
-                        </div>
+        <form id="formFiltros" method="get" asp-action="Index">
+            <input type="hidden" id="categoriaEstabelecimento" name="categoriaEstabelecimento" value="@perfilAtual" />
+            <input type="hidden" id="categoriaProduto" name="categoriaProduto" value="@categoriaAtual" />
+            <input type="hidden" id="regraRetirada" name="regraRetirada" value="@regraAtual" />
+            <input type="hidden" id="vencimentoProximo" name="vencimentoProximo" value="@(vencimentoAtivo ? "true" : "")" />
+            <input type="hidden" name="buscaNomeProduto" value="@produtoAtual" />
 
-                        <!-- Filtros por Estabelecimento e Localização -->
-                        <div class="col-12 col-md-4">
-                            <label class="form-label small fw-bold mb-1">Nome do Estabelecimento</label>
-                            <input type="text" name="buscaEstabelecimento" class="form-control form-control-sm"
-                                   placeholder="Nome do mercado/padaria" value="@ViewBag.BuscaEstabelecimento" />
-                        </div>
+            <div class="pz-chips">
+                <a asp-action="Index" asp-route-categoriaEstabelecimento="@perfilAtual" class="pz-chip @(semFiltros ? "ativo" : "")">Todos</a>
 
-                        <div class="col-6 col-md-4">
-                            <label class="form-label small fw-bold mb-1">Categoria Estabelecimento</label>
-                            <select name="categoriaEstabelecimento" class="form-select form-select-sm">
-                                <option value="">Todas</option>
-                                @foreach (var catE in categoriasEstabelecimentos)
-                                {
-                                    <option value="@catE" selected="@(ViewBag.CategoriaEstabelecimento == catE)">@catE</option>
-                                }
-                            </select>
-                        </div>
-
-                        <div class="col-6 col-md-4">
-                            <label class="form-label small fw-bold mb-1">Localização</label>
-                            <input type="text" name="localizacao" class="form-control form-control-sm"
-                                   placeholder="Bairro ou Cidade" value="@ViewBag.Localizacao" />
-                        </div>
-
-                        <!-- Opções Adicionais e Botões de Ação -->
-                        <div class="col-12 d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="vencimentoProximo" value="true" id="chkVencimento"
-                                @(ViewBag.VencimentoProximo ? "checked" : "") />
-                                <label class="form-check-label small fw-bold text-danger" for="chkVencimento">
-                                    <i class="bi bi-clock-history me-1"></i>Vencimento Próximo (Até 3 dias)
-                                </label>
-                            </div>
-
-                            <div class="d-flex gap-2">
-                                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Limpar</a>
-                                <button type="submit" class="btn btn-sm btn-success px-4">
-                                    <i class="bi bi-search me-1"></i> Filtrar
-                                </button>
-                            </div>
+                @if (User.IsInRole("Estabelecimento"))
+                {
+                    <div class="dropdown">
+                        <button type="button" class="pz-chip dropdown-toggle @(perfilAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown">Tipo</button>
+                        <div class="dropdown-menu pz-chip-menu">
+                            <button type="button" class="dropdown-item @(perfilAtual == "" ? "ativa" : "")" data-campo="categoriaEstabelecimento" data-valor="">Todos</button>
+                            <button type="button" class="dropdown-item @(perfilAtual == "Mercado" ? "ativa" : "")" data-campo="categoriaEstabelecimento" data-valor="0">Mercados</button>
+                            <button type="button" class="dropdown-item @(perfilAtual == "Drogaria" ? "ativa" : "")" data-campo="categoriaEstabelecimento" data-valor="1">Drogarias</button>
                         </div>
                     </div>
-                </form>
-            </div>
-        </div>
+                }
 
-        <div style="overflow-x: hidden;">
-            @if (Model.Destaques != null && Model.Destaques.Any())
-            {
-                <section class="mb-4">
-                    <h2>Destaques</h2>
-                    <div class="d-flex flex-nowrap overflow-auto" style="gap: 0.75rem; scrollbar-width: none;">
-                        @foreach (var anuncio in Model.Destaques)
-                        {
-                            <div class="flex-shrink-0 destaque-anuncio">
-                                <partial name="_CardAnuncio" model="anuncio" />
-                            </div>
-                        }
+                <div class="dropdown">
+                    <button type="button" class="pz-chip dropdown-toggle @(localAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown" data-bs-auto-close="outside">Local</button>
+                    <div class="dropdown-menu pz-chip-menu">
+                        <input type="text" name="localizacao" class="pz-chip-campo" placeholder="Bairro ou Cidade" value="@localAtual" />
+                        <button type="submit" class="pz-chip-aplicar">Aplicar</button>
                     </div>
-                </section>
-            }
-
-            <section>
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="mb-0 fs-4 fw-bold">Todos os Anúncios</h3>
-                    <span class="badge bg-secondary">@(Model.Destaques.Count + Model.Anuncios.Count) encontrado(s)</span>
                 </div>
 
-                @if (!Model.Destaques.Any() && !Model.Anuncios.Any())
-                {
-                    <div class="alert alert-light border text-center py-4 text-muted">
-                        Nenhum anúncio foi encontrado com os filtros selecionados.
+                <div class="dropdown">
+                    <button type="button" class="pz-chip dropdown-toggle @(estabelecimentoAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown" data-bs-auto-close="outside">Estabelecimento</button>
+                    <div class="dropdown-menu pz-chip-menu">
+                        <input type="text" name="buscaEstabelecimento" class="pz-chip-campo" placeholder="Nome do mercado/padaria" value="@estabelecimentoAtual" />
+                        <button type="submit" class="pz-chip-aplicar">Aplicar</button>
                     </div>
-                }
-                else
-                {
-                    <div class="grade-anuncios row row-cols-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-3 gy-3" style="--bs-gutter-x: 0.75rem;">
-                        @foreach (var anuncio in Model.Anuncios)
+                </div>
+
+                <div class="dropdown">
+                    <button type="button" class="pz-chip dropdown-toggle @(categoriaAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown">Categoria</button>
+                    <div class="dropdown-menu pz-chip-menu">
+                        <button type="button" class="dropdown-item @(categoriaAtual == "" ? "ativa" : "")" data-campo="categoriaProduto" data-valor="">Todas</button>
+                        @foreach (var categoria in categoriasProdutos)
                         {
-                            <div class="col">
-                                <partial name="_CardAnuncio" model="anuncio" />
-                            </div>
+                            <button type="button" class="dropdown-item @(categoriaAtual == categoria ? "ativa" : "")" data-campo="categoriaProduto" data-valor="@categoria">@categoria</button>
                         }
                     </div>
-                }
-            </section>
-        </div>
+                </div>
+
+                <div class="dropdown">
+                    <button type="button" class="pz-chip dropdown-toggle @(regraAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown">Retirada</button>
+                    <div class="dropdown-menu pz-chip-menu">
+                        <button type="button" class="dropdown-item @(regraAtual == "" ? "ativa" : "")" data-campo="regraRetirada" data-valor="">Qualquer requisito</button>
+                        <button type="button" class="dropdown-item @(regraAtual == "Nenhuma" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.Nenhuma">Sem exigência</button>
+                        <button type="button" class="dropdown-item @(regraAtual == "CPF" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.CPF">CPF</button>
+                        <button type="button" class="dropdown-item @(regraAtual == "CadUnico" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.CadUnico">CAD Único</button>
+                    </div>
+                </div>
+
+                <button type="button" class="pz-chip @(vencimentoAtivo ? "ativo" : "")" data-campo="vencimentoProximo" data-valor="@(vencimentoAtivo ? "" : "true")">Vencimento próximo</button>
+            </div>
+        </form>
+
+        <section>
+            @if (!Model.Destaques.Any() && !Model.Anuncios.Any() && !estabelecimentos.Any())
+            {
+                <div class="alert alert-light border text-center py-4 text-muted">
+                    Nenhum anúncio foi encontrado com os filtros selecionados.
+                </div>
+            }
+            else
+            {
+                <div class="grade-anuncios">
+                    @foreach (var anuncio in Model.Anuncios)
+                    {
+                        <div class="col">
+                            <partial name="_CardAnuncio" model="anuncio" />
+                        </div>
+                    }
+                </div>
+            }
+        </section>
 
         <aside id="painelDetalhesAnuncio" class="area-detalhes-painel d-none">
             <div class="card border-0 shadow-sm">
@@ -145,4 +155,5 @@
 
 @section Scripts {
     <script src="~/js/painel-anuncio.js" asp-append-version="true"></script>
+    <script src="~/js/home.js" asp-append-version="true"></script>
 }

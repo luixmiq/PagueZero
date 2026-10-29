@@ -1,0 +1,16 @@
+﻿@model IEnumerable<PagueZero.Models.Notificacao>
+
+<div class="pz-lista" data-nao-lidas="@Model.Count(n => !n.Visualizada)">
+    @foreach (var notificacao in Model)
+    {
+        <div class="pz-notificacao @(notificacao.Visualizada ? "" : "nao-lida")">
+            <div>@notificacao.Titulo</div>
+            <div class="pz-notificacao-detalhe">@notificacao.DataNotificacao.ToString("dd/MM/yyyy HH:mm")</div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <p class="pz-vazio">Nenhuma notificação</p>
+}

@@ -1,6 +1,5 @@
 ﻿$(document).ready(function () {
 
-    // modo escuro
     const TEMA_KEY = "tema_paguezero";
 
     function aplicarTemaVisual(ehEscuro) {
@@ -23,11 +22,9 @@
         }
     }
 
-    // Carrega o estado salvo ao abrir a página
     const temaSalvo = localStorage.getItem(TEMA_KEY);
     aplicarTemaVisual(temaSalvo === "dark");
 
-    // Eventos de clique nos botões Claro e Escuro
     $(document).on("click", "#btn-theme-light", function () {
         localStorage.setItem(TEMA_KEY, "light");
         aplicarTemaVisual(false);
@@ -37,7 +34,6 @@
         localStorage.setItem(TEMA_KEY, "dark");
         aplicarTemaVisual(true);
     });
-
 
     $(document).on('input', '.mascara-cnpj', function () {
         var v = $(this).val();
@@ -69,6 +65,9 @@
         });
     });
 
+    let termoCarrinho = "";
+    let telaAtual = "carrinho";
+
     function sincronizarBotoes() {
         const ids = String($("#carrinhoRaiz").attr("data-ids") || "").split(",");
         $(".btn-adicionar-carrinho").each(function () {
@@ -77,13 +76,13 @@
     }
 
     function filtrarCarrinho() {
-        const termo = String($("#buscaCarrinho").val() || "").toLowerCase().trim();
         const perfil = $("input[name='filtroCarrinho']:checked").val();
         let visiveis = 0;
+        let historicoVisiveis = 0;
 
         $(".carrinho-item").each(function () {
             const item = $(this);
-            const mostrar = item.attr("data-busca").indexOf(termo) !== -1
+            const mostrar = item.attr("data-busca").indexOf(termoCarrinho) !== -1
                 && (perfil === "" || item.attr("data-perfil") === perfil);
 
             item.toggleClass("d-none", !mostrar);
@@ -91,10 +90,23 @@
             if (mostrar) visiveis++;
         });
 
+        $(".historico-item").each(function () {
+            const item = $(this);
+            const mostrar = String(item.attr("data-busca") || "").indexOf(termoCarrinho) !== -1;
+
+            item.toggleClass("d-none", !mostrar);
+
+            if (mostrar) historicoVisiveis++;
+        });
+
         $("#carrinhoVazio").toggleClass("d-none", visiveis > 0);
+        $("#historicoVazio").toggleClass("d-none", historicoVisiveis > 0);
     }
 
-    let telaAtual = "carrinho";
+    window.definirBuscaCarrinho = function (termo) {
+        termoCarrinho = String(termo).toLowerCase().trim();
+        filtrarCarrinho();
+    };
 
     function aplicarTela(tela) {
         telaAtual = tela;
@@ -107,13 +119,6 @@
         $("#menuCarrinho").toggleClass("historico", tela === "historico");
         $("#telaCarrinho").toggleClass("d-none", tela !== "carrinho");
         $("#telaHistorico").toggleClass("d-none", tela !== "historico");
-        $("#btnBuscarCarrinho").toggleClass("invisible", tela !== "carrinho");
-        $("#btnFiltroCarrinho").toggleClass("invisible", tela !== "carrinho");
-
-        if (tela !== "carrinho") {
-            $("#buscaCarrinho").addClass("busca-oculta").val("");
-            filtrarCarrinho();
-        }
     }
 
     function chaveHistorico() {
@@ -137,7 +142,6 @@
     function renderizarHistorico(lista) {
         const container = $("#historicoLista").empty();
 
-        // agrupa por produto + data da doação
         const grupos = {};
         lista.forEach(function (d) {
             const chave = (d.anuncio || d.nome) + "|" + d.data;
@@ -156,7 +160,9 @@
 
         itens.forEach(function (g) {
             const d = g.dados;
-            const item = $("<div>").addClass("historico-item d-flex align-items-center gap-2 border rounded-4 p-2");
+            const item = $("<div>")
+                .addClass("historico-item d-flex align-items-center gap-2 border rounded-4 p-2")
+                .attr("data-busca", (d.nome + " " + d.estab).toLowerCase());
 
             if (d.img) {
                 item.append($("<img>").attr({ src: d.img, alt: d.nome })
@@ -201,8 +207,8 @@
     function atualizarCarrinho(html) {
         $("#carrinhoConteudo").html(html);
         sincronizarBotoes();
-        filtrarCarrinho();
         sincronizarHistorico();
+        filtrarCarrinho();
         aplicarTela(telaAtual);
     }
 
@@ -232,22 +238,6 @@
         });
     });
 
-    $(document).off("click.busca").on("click.busca", "#btnBuscarCarrinho", function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-
-        const campo = $("#buscaCarrinho");
-
-        if (campo.hasClass("busca-oculta")) {
-            campo.removeClass("busca-oculta");
-            campo.trigger("focus");
-        } else {
-            campo.addClass("busca-oculta").val("");
-            filtrarCarrinho();
-        }
-    });
-
-    $(document).on("input", "#buscaCarrinho", filtrarCarrinho);
     $(document).on("change", "input[name='filtroCarrinho']", filtrarCarrinho);
 
     $(document).on("click", "#menuCarrinho .menu-opcao", function () {
@@ -426,6 +416,5 @@
     });
 
     iniciarNotas();
-
 
 });
