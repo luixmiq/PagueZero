@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using PagueZero.Models;
 using PagueZero.Web.Models;
+using AspNetCoreHero.ToastNotification.Abstractions;
 
 namespace PagueZero.Controllers
 {
@@ -15,12 +16,14 @@ namespace PagueZero.Controllers
         private readonly AppDbContext _context;
         private readonly IWebHostEnvironment _env;
         private readonly IConfiguration _config;
+        private readonly INotyfService _notyf;  
 
-        public EstabelecimentosController(AppDbContext context, IWebHostEnvironment env, IConfiguration config)
+        public EstabelecimentosController(AppDbContext context, IWebHostEnvironment env, IConfiguration config, INotyfService notyf)
         {
             _context = context;
             _env = env;
             _config = config;
+            _notyf = notyf;
         }
 
         public async Task<IActionResult> Index()
@@ -219,6 +222,7 @@ namespace PagueZero.Controllers
         [AllowAnonymous]
         public IActionResult Create()
         {
+            
             return View();
         }
 
@@ -227,6 +231,8 @@ namespace PagueZero.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
         {
+            
+
             bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
             ValidarImagem(estabelecimento.Imagem);
@@ -243,12 +249,23 @@ namespace PagueZero.Controllers
                 _context.Add(estabelecimento);
                 await _context.SaveChangesAsync();
 
+
+
+                _notyf.Success("Cadastro efetuado com sucesso!");
+
                 if (ajax)
                 {
-                    return Json(new { success = true, redirectUrl = Url.Action("Index", "Home") });
+                    return Json(new
+                    {
+                        success = true,
+                        message = "Cadastro efetuado com sucesso!",
+                        redirectUrl = Url.Action("Index", "Home")
+                    });
                 }
 
                 return RedirectToAction("Index", "Home");
+
+                
             }
 
             if (ajax)
@@ -355,7 +372,10 @@ namespace PagueZero.Controllers
             }
 
             await HttpContext.SignOutAsync();
-            return RedirectToAction(nameof(Index));
+
+            _notyf.Error("Sua conta foi excluída com sucesso.");
+
+            return RedirectToAction("Index", "Home");
         }
 
         private void Notificar(int? estabelecimentoId, string titulo, string categoria)

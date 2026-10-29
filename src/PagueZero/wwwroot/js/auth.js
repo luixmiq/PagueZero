@@ -12,13 +12,25 @@
             contentType: false,
             success: function (resposta) {
                 if (resposta.success) {
-                    window.location.href = resposta.redirectUrl;
+                    // O app.UseNotyf() do C# já cuida da notificação de sucesso!
+                    // Apenas mantemos o delay de 1s para o utilizador conseguir ler a notificação
+                    setTimeout(function () {
+                        window.location.href = resposta.redirectUrl;
+                    }, 1000);
                 } else {
+                    // Dispara a notificação de erro caso a validação do formulário falhe
+                    if (typeof notyf !== 'undefined') {
+                        notyf.error('Por favor, verifique os campos do formulário.');
+                    }
                     aoFalhar(resposta);
                 }
             },
             error: function () {
-                alert(mensagem);
+                if (typeof notyf !== 'undefined') {
+                    notyf.error(mensagemPadrao);
+                } else {
+                    alert(mensagemPadrao);
+                }
             }
         });
     }
