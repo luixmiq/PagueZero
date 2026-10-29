@@ -12,8 +12,8 @@ using PagueZero.Models;
 namespace PagueZero.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261024013643_k4")]
-    partial class k4
+    [Migration("20261028220851_correcao")]
+    partial class correcao
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -108,6 +108,48 @@ namespace PagueZero.Migrations
                     b.HasIndex("CarrinhoId", "AnuncioId");
 
                     b.ToTable("CarrinhoItens");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.Notificacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BeneficiarioId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Categoria")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("DataNotificacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("EstabelecimentoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Texto")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("Visualizada")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiarioId");
+
+                    b.HasIndex("EstabelecimentoId");
+
+                    b.ToTable("Notificacoes");
                 });
 
             modelBuilder.Entity("PagueZero.Web.Models.Anuncio", b =>
@@ -212,6 +254,12 @@ namespace PagueZero.Migrations
                     b.Property<int?>("Perfil")
                         .HasColumnType("int");
 
+                    b.Property<int?>("PrazoNotificacoes")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PrazoNotificacoesAlteradoEm")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Senha")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -219,6 +267,10 @@ namespace PagueZero.Migrations
                     b.Property<string>("SenhaConfirmacao")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Telefone")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
 
@@ -253,6 +305,21 @@ namespace PagueZero.Migrations
                     b.Navigation("Anuncio");
 
                     b.Navigation("Carrinho");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.Notificacao", b =>
+                {
+                    b.HasOne("PagueZero.Models.Beneficiario", "Beneficiario")
+                        .WithMany()
+                        .HasForeignKey("BeneficiarioId");
+
+                    b.HasOne("PagueZero.Web.Models.Estabelecimento", "Estabelecimento")
+                        .WithMany()
+                        .HasForeignKey("EstabelecimentoId");
+
+                    b.Navigation("Beneficiario");
+
+                    b.Navigation("Estabelecimento");
                 });
 
             modelBuilder.Entity("PagueZero.Web.Models.Anuncio", b =>
