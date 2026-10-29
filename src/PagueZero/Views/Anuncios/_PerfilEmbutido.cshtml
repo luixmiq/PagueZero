@@ -1,0 +1,224 @@
+﻿@using PagueZero.Web.Models
+@model Estabelecimento
+
+@{
+    var anuncios = ViewData["Anuncios"] as IEnumerable<Anuncio> ?? Enumerable.Empty<Anuncio>();
+    var endereco = $"{Model.Logradouro}, {Model.Numero} — {Model.Bairro}, {Model.Cidade}/{Model.Estado}";
+    var selecionadoId = ViewData["SelecionadoId"] as int?;
+}
+
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+
+<style>
+    .pz-meus-perfil {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        border: 1px solid #ececec;
+        border-radius: 24px;
+        background-color: #f6f7f6;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .pz-pe-rolagem {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-bottom: 84px;
+    }
+
+    .pz-pe-capa {
+        height: 240px;
+        background-color: #dfe5e1;
+    }
+
+        .pz-pe-capa img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .pz-pe-info {
+        position: relative;
+        margin-top: -32px;
+        padding: 24px 20px 20px;
+        border-radius: 32px 32px 0 0;
+        background-color: #ffffff;
+        box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.06);
+        text-align: center;
+    }
+
+    .pz-pe-titulo {
+        margin: 0 0 8px;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #12261b;
+    }
+
+    .pz-pe-texto {
+        margin: 0 0 6px;
+        font-size: 1.05rem;
+        color: #555555;
+    }
+
+    .pz-pe-anuncios {
+        padding-top: 16px;
+    }
+
+    .pz-meus-perfil .grade-anuncios {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        padding: 0 16px;
+    }
+
+    .pz-meus-perfil .grade-anuncios > .col {
+        cursor: pointer;
+        border-radius: 22px;
+    }
+
+    .pz-meus-perfil .grade-anuncios > .pz-anuncio-selecionado {
+        outline: 3px solid #03a057;
+        outline-offset: 2px;
+    }
+
+    .pz-pe-vazio {
+        margin: 24px 16px;
+        text-align: center;
+        color: #777777;
+    }
+
+    .pz-pe-busca {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 3;
+    }
+
+    .pz-pe-busca input {
+        width: 100%;
+        height: 48px;
+        padding: 0 20px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 30px;
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        color: #333333;
+    }
+
+    body.dark-mode .pz-meus-perfil {
+        background-color: #1a1a1a;
+        border-color: #3c3c3c;
+    }
+
+    body.dark-mode .pz-pe-capa {
+        background-color: #2a2a2a;
+    }
+
+    body.dark-mode .pz-pe-info {
+        background-color: #242424;
+    }
+
+    body.dark-mode .pz-pe-titulo {
+        color: #f1f1f1;
+    }
+
+    body.dark-mode .pz-pe-texto,
+    body.dark-mode .pz-pe-vazio {
+        color: #bbbbbb;
+    }
+
+    body.dark-mode .pz-pe-busca input {
+        background-color: rgba(36, 36, 36, 0.85);
+        color: #eeeeee;
+    }
+</style>
+
+<div class="pz-meus-perfil">
+    <div class="pz-pe-rolagem">
+        <div class="pz-pe-capa">
+            @if (!string.IsNullOrEmpty(Model.ImagemCaminho))
+            {
+                <img src="@Model.ImagemCaminho" alt="Foto de @Model.NomeEstabelecimento" />
+            }
+        </div>
+
+        <div class="pz-pe-info">
+            <h2 class="pz-pe-titulo">@Model.NomeEstabelecimento</h2>
+            <p class="pz-pe-texto">Ainda sem avaliações</p>
+            <p class="pz-pe-texto">@endereco</p>
+
+            @if (!string.IsNullOrEmpty(Model.Telefone))
+            {
+                <p class="pz-pe-texto">@Model.Telefone</p>
+            }
+        </div>
+
+        <div class="pz-pe-anuncios">
+            @if (!anuncios.Any())
+            {
+                <p class="pz-pe-vazio">Você não tem anúncios ativos no momento.</p>
+            }
+            else
+            {
+                <div class="grade-anuncios">
+                    @foreach (var anuncio in anuncios)
+                    {
+                        <div class="col @(anuncio.Id == selecionadoId ? "pz-anuncio-selecionado" : "")"
+                             data-anuncio="@anuncio.Id"
+                             data-busca="@($"{anuncio.Nome} {anuncio.Categoria}".ToLowerInvariant())">
+                            <partial name="_CardAnuncio" model="anuncio" />
+                        </div>
+                    }
+                </div>
+                <p id="perfilSemResultado" class="pz-pe-vazio d-none">Nenhum anúncio encontrado.</p>
+            }
+        </div>
+    </div>
+
+    <div class="pz-pe-busca">
+        <input type="search" id="buscaPerfil" placeholder="Pesquisar neste estabelecimento" autocomplete="off" />
+    </div>
+</div>
+
+<script>
+    var perfil = document.querySelector('.pz-meus-perfil');
+    var campoBusca = document.getElementById('buscaPerfil');
+
+    perfil.addEventListener('click', function (e) {
+        var item = e.target.closest('[data-anuncio]');
+
+        if (!item) {
+            return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = '@Url.Action("Index", "Anuncios")?id=' + item.getAttribute('data-anuncio');
+    }, true);
+
+    campoBusca.addEventListener('input', function () {
+        var termo = campoBusca.value.trim().toLowerCase();
+        var total = 0;
+        var itens = document.querySelectorAll('.pz-meus-perfil [data-busca]');
+
+        for (var i = 0; i < itens.length; i++) {
+            var aparece = itens[i].getAttribute('data-busca').indexOf(termo) !== -1;
+            itens[i].classList.toggle('d-none', !aparece);
+
+            if (aparece) {
+                total++;
+            }
+        }
+
+        var vazio = document.getElementById('perfilSemResultado');
+
+        if (vazio) {
+            vazio.classList.toggle('d-none', total !== 0);
+        }
+    });
+</script>

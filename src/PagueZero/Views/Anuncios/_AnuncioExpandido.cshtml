@@ -1,0 +1,74 @@
+﻿@using PagueZero.Web.Models
+@model Anuncio
+
+@{
+    var dias = (Model.DataVencimento.Date - DateTime.Today).Days;
+    var cor = dias <= 5 ? "danger" : dias <= 10 ? "warning" : "success";
+    var textoSelo = dias < 0 ? "Vencido" : dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias";
+    var ativo = Model.Status == StatusAnuncio.Ativo;
+
+    var regra = (int)Model.RegraRetirada;
+    var nomes = new List<string>();
+
+    if ((regra & 1) == 1) nomes.Add("CPF");
+    if ((regra & 2) == 2) nomes.Add("CadÚnico");
+    if ((regra & 4) == 4) nomes.Add("Receita");
+
+    var textoRegra = nomes.Count > 0 ? string.Join(", ", nomes) : "Nenhum";
+}
+
+<div class="pz-an-form">
+    <form id="formCancelarAnuncio" asp-controller="Anuncios" asp-action="Delete" asp-route-id="@Model.Id" method="post"></form>
+
+    <div class="pz-an-card">
+        <div class="pz-an-conjunto">
+            <div class="pz-an-foto" style="cursor:default;">
+                @if (!string.IsNullOrEmpty(Model.ImagemCaminho))
+                {
+                    <img src="@Model.ImagemCaminho" alt="@Model.Nome" />
+                }
+                else
+                {
+                    <span>Sem foto</span>
+                }
+            </div>
+
+            <h4 class="pz-an-nome-fixo">@Model.Nome</h4>
+            <p class="pz-an-estab">@User.Identity?.Name</p>
+
+            <div class="pz-an-dados">
+                <div class="pz-an-dado"><strong>Categoria:</strong><span>@Model.Categoria</span></div>
+                <div class="pz-an-dado"><strong>Requer:</strong><span>@textoRegra</span></div>
+                <div class="pz-an-dado"><strong>Disponível:</strong><span>@Model.Quantidade</span></div>
+                <div class="pz-an-dado"><strong>Quant. por cliente:</strong><span>@Model.QuantidadePorBeneficiario</span></div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Observacoes))
+            {
+                <p class="pz-an-rotulo">Observações:</p>
+                <p class="pz-an-texto-obs">@Model.Observacoes</p>
+            }
+
+            <p class="pz-an-rotulo">Validade:</p>
+            <div class="pz-an-validade">
+                <div class="pz-an-data"><span>@Model.DataVencimento.ToString("dd/MM/yyyy")</span></div>
+                <span class="badge rounded-pill text-bg-@cor">@textoSelo</span>
+            </div>
+        </div>
+
+        @if (ativo)
+        {
+            <div class="pz-an-botoes">
+                <button type="submit" form="formCancelarAnuncio" class="pz-an-botao pz-an-vermelho" onclick="return confirm('Cancelar este anúncio?')">
+                    <img src="~/img/ico/icones-estaticos/icones-abas/cancelar-anuncio.svg" alt="" width="22" height="22" />
+                    <span>Cancelar</span>
+                </button>
+
+                <a asp-controller="Anuncios" asp-action="Index" asp-route-id="@Model.Id" asp-route-editar="true" class="pz-an-botao pz-an-verde">
+                    <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="22" height="22" />
+                    <span>Editar</span>
+                </a>
+            </div>
+        }
+    </div>
+</div>

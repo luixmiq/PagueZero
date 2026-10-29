@@ -15,6 +15,7 @@ namespace PagueZero.Models
         public DbSet<Carrinho> Carrinhos { get; set; }
         public DbSet<CarrinhoItem> CarrinhoItens { get; set; }
         public DbSet<Notificacao> Notificacoes { get; set; }
+        public DbSet<Nota> Notas { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -22,6 +23,9 @@ namespace PagueZero.Models
 
             modelBuilder.Entity<CarrinhoItem>()
                 .HasIndex(i => new { i.CarrinhoId, i.AnuncioId });
+
+            modelBuilder.Entity<Nota>()
+                .HasIndex(n => n.EstabelecimentoId);
         }
     }
 }

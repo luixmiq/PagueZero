@@ -2,18 +2,12 @@
 @model Anuncio
 
 @{
-    var editando = Model.Id > 0;
-    ViewData["Title"] = editando ? "Anúncio" : "Cadastro";
+    ViewData["Title"] = "Cadastro";
     Layout = "~/Views/Shared/_LayoutPainel.cshtml";
 
-    var acao = editando ? "Edit" : "Create";
-    var somenteLeitura = editando && Model.Status != StatusAnuncio.Ativo;
     var historico = ViewBag.Historico as IEnumerable<Anuncio> ?? new List<Anuncio>();
     var sucesso = TempData["Sucesso"] as string;
-    var textoData = Model.DataVencimento == default ? "" : Model.DataVencimento.ToString("dd/MM/yyyy");
-    var regra = (int)Model.RegraRetirada;
-    var drogaria = ViewBag.Drogaria as bool? ?? false;
-    var categorias = new[] { "Comida", "Bebida", "Higiene", "Limpeza", "Outros" };
+    var copiadoDe = ViewBag.CopiadoDe as string;
 
     string CorStatus(StatusAnuncio s)
     {
@@ -28,7 +22,7 @@
 
 <div class="pz-an-pagina">
     <div class="pz-an-topo">
-        <h4>@(editando ? "Anúncio" : "Novo anúncio")</h4>
+        <h4>Novo anúncio</h4>
     </div>
 
     @if (!string.IsNullOrEmpty(sucesso))
@@ -36,120 +30,19 @@
         <div class="alert alert-success">@sucesso</div>
     }
 
+    @if (!string.IsNullOrEmpty(copiadoDe))
+    {
+        <div class="alert alert-info py-2">
+            Dados de <strong>@copiadoDe</strong> copiados. Ajuste o que precisar e informe a nova validade.
+        </div>
+    }
+
     <div class="pz-an-grade">
-        <form asp-action="@acao" enctype="multipart/form-data" class="pz-an-form" autocomplete="off">
-            <input type="hidden" asp-for="Id" />
-            <input type="hidden" asp-for="DataVencimento" />
-
-            <div class="pz-an-card">
-                <fieldset class="pz-an-conjunto" disabled="@somenteLeitura">
-                    <label id="fotoBox" class="pz-an-foto">
-                        @if (!string.IsNullOrEmpty(Model.ImagemCaminho))
-                        {
-                            <img src="@Model.ImagemCaminho" alt="" />
-                        }
-                        else
-                        {
-                            <span>+ Foto do produto (PNG ou JPG)</span>
-                        }
-                        <input asp-for="Imagem" type="file" accept=".png,.jpg,.jpeg" id="fotoInput" class="d-none" />
-                    </label>
-
-                    <input asp-for="Nome" class="pz-an-campo pz-an-nome" placeholder="Digite o nome do produto" autocomplete="off" />
-                    <p class="pz-an-estab">@User.Identity?.Name</p>
-
-                    <div class="pz-an-dados">
-                        <div class="pz-an-dado">
-                            <strong>Categoria:</strong>
-                            <div class="pz-an-seletor">
-                                <button type="button" id="botaoCategoria" class="pz-an-pilula">Selecione</button>
-                                <div id="listaCategoria" class="pz-an-opcoes" hidden>
-                                    @foreach (var c in categorias)
-                                    {
-                                        <button type="button" class="pz-an-opcao" value="@c">@c</button>
-                                    }
-                                </div>
-                                <input type="hidden" asp-for="Categoria" />
-                            </div>
-                        </div>
-
-                        <div class="pz-an-dado">
-                            <strong>Requer:</strong>
-                            <div class="pz-an-seletor">
-                                <button type="button" id="botaoRequer" class="pz-an-pilula">Nenhum</button>
-                                <div id="listaRequer" class="pz-an-opcoes" hidden>
-                                    <label class="pz-an-opcao"><input type="checkbox" value="1" checked="@((regra & 1) == 1)" /> CPF</label>
-                                    <label class="pz-an-opcao"><input type="checkbox" value="2" checked="@((regra & 2) == 2)" /> CadÚnico</label>
-                                    @if (drogaria)
-                                    {
-                                        <label class="pz-an-opcao"><input type="checkbox" value="4" checked="@((regra & 4) == 4)" /> Receita</label>
-                                    }
-                                </div>
-                                <input type="hidden" id="RegraRetirada" name="RegraRetirada" value="@regra" />
-                            </div>
-                        </div>
-
-                        <div class="pz-an-dado">
-                            <strong>Disponível:</strong>
-                            <input type="number" min="1" id="Quantidade" name="Quantidade" class="pz-an-pilula" autocomplete="off"
-                                   value="@(Model.Quantidade > 0 ? Model.Quantidade.ToString() : "")" placeholder="?" />
-                        </div>
-
-                        <div class="pz-an-dado">
-                            <strong>Quant. por cliente:</strong>
-                            <input type="number" min="1" id="QuantidadePorBeneficiario" name="QuantidadePorBeneficiario" class="pz-an-pilula" autocomplete="off"
-                                   value="@(Model.QuantidadePorBeneficiario > 0 ? Model.QuantidadePorBeneficiario.ToString() : "")" placeholder="?" />
-                        </div>
-                    </div>
-
-                    <p class="pz-an-rotulo">Observações:</p>
-                    <input asp-for="Observacoes" type="text" maxlength="50" class="pz-an-campo pz-an-obs" placeholder="Opcional" autocomplete="off" />
-
-                    <p class="pz-an-rotulo">Validade:</p>
-                    <div class="pz-an-validade">
-                        <div class="pz-an-data">
-                            <input type="text" id="validadeTexto" class="pz-an-pilula" placeholder="dd/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="off" value="@textoData" />
-                            <button type="button" id="botaoCalendario" class="pz-an-calendario" aria-label="Abrir calendário">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z" />
-                                </svg>
-                            </button>
-                            <input type="date" id="validadeCalendario" class="pz-an-oculto" tabindex="-1" />
-                        </div>
-                        <span id="seloVencimento" class="badge pz-an-tarja-vermelha">VENCE EM ...</span>
-                    </div>
-                </fieldset>
-
-                <div asp-validation-summary="All" class="text-danger small mt-2"></div>
-
-                <div class="pz-an-botoes">
-                    @if (!somenteLeitura)
-                    {
-                        <button type="submit" class="pz-an-botao pz-an-verde">
-                            <img src="~/img/ico/icones-estaticos/icones-abas/confirmar-anuncio.svg" alt="" width="22" height="22" />
-                            <span>@(editando ? "Concluir" : "Adicionar")</span>
-                        </button>
-                    }
-
-                    <a asp-action="@(editando ? "Perfil" : "Create")" asp-controller="@(editando ? "Estabelecimentos" : "Anuncios")" class="pz-an-botao pz-an-roxo">
-                        <img src="~/img/ico/icones-estaticos/icones-abas/cancelar-anuncio.svg" alt="" width="22" height="22" />
-                        <span>@(somenteLeitura ? "Voltar" : "Cancelar")</span>
-                    </a>
-
-                    @if (editando && !somenteLeitura)
-                    {
-                        <button type="submit" class="pz-an-botao pz-an-vermelho" formaction="@Url.Action("Delete", "Anuncios", new { id = Model.Id })"
-                                formmethod="post" formnovalidate onclick="return confirm('Excluir este anúncio?')">
-                            <img src="~/img/ico/icones-estaticos/icones-abas/excluir-anuncio.svg" alt="" width="22" height="22" />
-                            <span>Excluir</span>
-                        </button>
-                    }
-                </div>
-            </div>
-        </form>
+        <partial name="_FormAnuncio" model="Model" />
 
         <div class="pz-an-card pz-an-historico">
             <h5 class="pz-an-titulo">Histórico</h5>
+            <p class="pz-an-sub">Clique em um anúncio para copiar os dados e a foto para o novo cadastro.</p>
 
             <div class="pz-an-lista">
                 @if (!historico.Any())
@@ -159,7 +52,7 @@
 
                 @foreach (var h in historico)
                 {
-                    <a asp-action="Edit" asp-route-id="@h.Id" class="pz-an-item">
+                    <a asp-action="Create" asp-route-copiarDe="@h.Id" class="pz-an-item">
                         @if (!string.IsNullOrEmpty(h.ImagemCaminho))
                         {
                             <img src="@h.ImagemCaminho" alt="@h.Nome" />
@@ -184,132 +77,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/anuncio-form.js" asp-append-version="true"></script>
-    <script>
-        var botaoCategoria = document.getElementById("botaoCategoria");
-        var listaCategoria = document.getElementById("listaCategoria");
-        var campoCategoria = document.getElementById("Categoria");
-        var opcoesCategoria = listaCategoria.querySelectorAll("button");
-        var botaoRequer = document.getElementById("botaoRequer");
-        var listaRequer = document.getElementById("listaRequer");
-        var campoRegra = document.getElementById("RegraRetirada");
-        var caixas = listaRequer.querySelectorAll("input[type=checkbox]");
-        var campoData = document.getElementById("validadeTexto");
-        var calendario = document.getElementById("validadeCalendario");
-        var selo = document.getElementById("seloVencimento");
-
-        function atualizarCategoria() {
-            var valor = campoCategoria.value;
-
-            botaoCategoria.textContent = valor === "" ? "Selecione" : valor;
-            botaoCategoria.classList.toggle("pz-an-vazio", valor === "");
-
-            for (var i = 0; i < opcoesCategoria.length; i++) {
-                opcoesCategoria[i].classList.toggle("ativa", opcoesCategoria[i].value === valor);
-            }
-        }
-
-        function atualizarRequer() {
-            var soma = 0;
-            var nomes = [];
-
-            for (var i = 0; i < caixas.length; i++) {
-                if (caixas[i].checked) {
-                    soma += Number(caixas[i].value);
-                    nomes.push(caixas[i].parentElement.textContent.trim());
-                }
-            }
-
-            campoRegra.value = soma;
-            botaoRequer.textContent = nomes.length > 0 ? nomes.join(", ") : "Nenhum";
-            botaoRequer.classList.toggle("pz-an-vazio", nomes.length === 0);
-        }
-
-        function calcularDias(texto) {
-            var partes = texto.split("/");
-
-            if (partes.length !== 3 || texto.length !== 10) {
-                return null;
-            }
-
-            var vencimento = new Date(partes[2], partes[1] - 1, partes[0]);
-
-            if (isNaN(vencimento) || vencimento.getDate() !== Number(partes[0])) {
-                return null;
-            }
-
-            var hoje = new Date();
-            hoje.setHours(0, 0, 0, 0);
-
-            return Math.round((vencimento - hoje) / 86400000);
-        }
-
-        function atualizarSelo() {
-            var dias = calcularDias(campoData.value);
-
-            if (dias === null) {
-                selo.className = "badge pz-an-tarja-vermelha";
-                selo.textContent = "VENCE EM ...";
-                return;
-            }
-
-            var cor = "pz-an-tarja-amarela";
-
-            if (dias <= 3) {
-                cor = "pz-an-tarja-vermelha";
-            } else if (dias <= 7) {
-                cor = "pz-an-tarja-laranja";
-            }
-
-            var texto = "VENCE EM " + dias + " DIAS";
-
-            if (dias < 0) {
-                texto = "VENCIDO";
-            } else if (dias === 0) {
-                texto = "VENCE HOJE";
-            } else if (dias === 1) {
-                texto = "VENCE EM 1 DIA";
-            }
-
-            selo.className = "badge " + cor;
-            selo.textContent = texto;
-        }
-
-        botaoCategoria.addEventListener("click", function () {
-            listaRequer.hidden = true;
-            listaCategoria.hidden = !listaCategoria.hidden;
-        });
-
-        botaoRequer.addEventListener("click", function () {
-            listaCategoria.hidden = true;
-            listaRequer.hidden = !listaRequer.hidden;
-        });
-
-        document.addEventListener("click", function (e) {
-            if (!e.target.closest(".pz-an-seletor")) {
-                listaCategoria.hidden = true;
-                listaRequer.hidden = true;
-            }
-        });
-
-        for (var i = 0; i < opcoesCategoria.length; i++) {
-            opcoesCategoria[i].addEventListener("click", function () {
-                campoCategoria.value = this.value;
-                listaCategoria.hidden = true;
-                atualizarCategoria();
-            });
-        }
-
-        for (var j = 0; j < caixas.length; j++) {
-            caixas[j].addEventListener("change", atualizarRequer);
-        }
-
-        campoData.addEventListener("input", atualizarSelo);
-        calendario.addEventListener("input", atualizarSelo);
-        calendario.addEventListener("change", atualizarSelo);
-
-        atualizarCategoria();
-        atualizarRequer();
-        atualizarSelo();
-    </script>
+    <partial name="_FormAnuncioScripts" />
 }

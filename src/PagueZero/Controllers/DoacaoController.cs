@@ -22,6 +22,8 @@ namespace PagueZero.Controllers
 
         public async Task<IActionResult> Index(string? codigo, string? comprovante)
         {
+            var idLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
             if (!string.IsNullOrWhiteSpace(comprovante))
             {
                 var lista = comprovante
@@ -30,14 +32,12 @@ namespace PagueZero.Controllers
                     .Where(n => n > 0)
                     .ToList();
 
-                var estabelecimentoId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-
                 var resgatados = await _context.CarrinhoItens
                     .Include(i => i.Anuncio).ThenInclude(a => a!.Estabelecimento)
                     .Include(i => i.Carrinho).ThenInclude(c => c!.Beneficiario)
                     .Where(i => lista.Contains(i.Id)
                              && i.Status == StatusProduto.Resgatado
-                             && i.Anuncio!.EstabelecimentoId == estabelecimentoId)
+                             && i.Anuncio!.EstabelecimentoId == idLogado)
                     .ToListAsync();
 
                 if (resgatados.Count > 0)
@@ -59,6 +59,15 @@ namespace PagueZero.Controllers
                     ViewBag.Beneficiario = itens[0].Carrinho!.Beneficiario?.NomeCompleto;
                 }
             }
+
+            ViewBag.Historico = await _context.CarrinhoItens
+                .Include(i => i.Anuncio)
+                .Include(i => i.Carrinho).ThenInclude(c => c!.Beneficiario)
+                .Where(i => i.Status == StatusProduto.Resgatado
+                         && i.Anuncio!.EstabelecimentoId == idLogado)
+                .OrderByDescending(i => i.DataResgatado)
+                .Take(100)
+                .ToListAsync();
 
             return View();
         }
@@ -103,7 +112,6 @@ namespace PagueZero.Controllers
 
                 if (item.Anuncio.Quantidade < item.Anuncio.QuantidadePorBeneficiario)
                     item.Anuncio.QuantidadePorBeneficiario = item.Anuncio.Quantidade;
-
 
                 if (item.Anuncio.Quantidade <= 0)
                 {

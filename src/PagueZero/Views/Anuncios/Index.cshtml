@@ -1,8 +1,15 @@
 @using PagueZero.Web.Models
-@model IEnumerable<Anuncio>
 @{
     ViewData["Title"] = "Meus anúncios";
     Layout = "~/Views/Shared/_LayoutPainel.cshtml";
+
+    var selecionado = ViewBag.Selecionado as Anuncio;
+    var editando = ViewBag.Editando as bool? ?? false;
+    var estabelecimento = ViewBag.Estabelecimento as Estabelecimento;
+    var lista = ViewBag.Lista as List<Anuncio> ?? new List<Anuncio>();
+    var sucesso = TempData["Sucesso"] as string;
+
+    ViewData["SelecionadoId"] = selecionado?.Id;
 
     string CorStatus(StatusAnuncio s)
     {
@@ -13,64 +20,139 @@
     }
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Meus anúncios</h4>
-    <a asp-action="Create" class="btn btn-success">Novo anúncio</a>
-</div>
+<link rel="stylesheet" href="~/css/anuncio.css" asp-append-version="true" />
 
-@if (!Model.Any())
-{
-    <div class="card border-0 shadow-sm">
-        <div class="card-body text-center text-muted">Você ainda não tem anúncios.</div>
-    </div>
-}
-else
-{
-    <div class="card border-0 shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th></th>
-                        <th>Produto</th>
-                        <th>Categoria</th>
-                        <th>Qtd.</th>
-                        <th>Vencimento</th>
-                        <th>Status</th>
-                        <th class="text-end">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var a in Model)
-                    {
-                        <tr>
-                            <td style="width:64px;">
-                                @if (!string.IsNullOrEmpty(a.ImagemCaminho))
-                                {
-                                    <img src="@a.ImagemCaminho" alt="@a.Nome" width="48" height="48"
-                                         class="rounded object-fit-cover" />
-                                }
-                            </td>
-                            <td class="fw-bold">@a.Nome</td>
-                            <td>@a.Categoria</td>
-                            <td>@a.Quantidade</td>
-                            <td>@a.DataVencimento.ToString("dd/MM/yyyy")</td>
-                            <td><span class="@("badge text-bg-" + CorStatus(a.Status))">@a.Status</span></td>
-                            <td class="text-end">
-                                @if (a.Status == StatusAnuncio.Ativo)
-                                {
-                                    <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-success">Editar</a>
-                                    <a asp-action="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-danger">Cancelar</a>
-                                }
-                                else
-                                {
-                                    <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-secondary">Ver</a>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+<style>
+    .pz-an-direita {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+    }
+
+        .pz-an-direita > * {
+            flex: 1;
+            min-height: 0;
+        }
+
+    .pz-an-item-ativo {
+        outline: 3px solid #03a057;
+        outline-offset: -3px;
+    }
+
+    @@media (min-width: 992px) {
+        .pz-an-grade {
+            grid-template-rows: minmax(0, 1fr);
+        }
+    }
+</style>
+
+<div class="pz-an-pagina">
+    <div class="pz-an-topo d-flex justify-content-between align-items-center">
+        <h4>Meus anúncios</h4>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-success" data-modo="perfil">Perfil</button>
+            <button type="button" class="btn btn-outline-success" data-modo="lista">Lista</button>
         </div>
     </div>
+
+    @if (!string.IsNullOrEmpty(sucesso))
+    {
+        <div class="alert alert-success">@sucesso</div>
+    }
+
+    <div class="pz-an-grade">
+        @if (selecionado == null)
+        {
+            <div class="pz-an-form">
+                <div class="pz-an-card d-flex align-items-center justify-content-center text-center">
+                    <p class="pz-an-sub m-0">Nenhum anúncio cadastrado.</p>
+                </div>
+            </div>
+        }
+        else if (editando)
+        {
+            <partial name="_FormAnuncio" model="selecionado" />
+        }
+        else
+        {
+            <partial name="_AnuncioExpandido" model="selecionado" />
+        }
+
+        <div class="pz-an-direita">
+            @if (estabelecimento != null)
+            {
+                <partial name="_PerfilEmbutido" model="estabelecimento" />
+            }
+
+            <div id="painelLista" class="pz-an-card pz-an-historico d-none">
+                <h5 class="pz-an-titulo">Anúncios</h5>
+
+                <div class="pz-an-lista">
+                    @if (!lista.Any())
+                    {
+                        <p class="pz-an-sub">Nenhum anúncio cadastrado.</p>
+                    }
+
+                    @foreach (var h in lista)
+                    {
+                        <a asp-action="Index" asp-route-id="@h.Id" class="pz-an-item @(h.Id == selecionado?.Id ? "pz-an-item-ativo" : "")">
+                            @if (!string.IsNullOrEmpty(h.ImagemCaminho))
+                            {
+                                <img src="@h.ImagemCaminho" alt="@h.Nome" />
+                            }
+                            else
+                            {
+                                <div class="pz-an-miniatura"></div>
+                            }
+
+                            <div class="pz-an-item-texto">
+                                <strong>@h.Nome</strong>
+                                <small>@h.Categoria &middot; @h.Quantidade un.</small>
+                            </div>
+
+                            <span class="@("badge text-bg-" + CorStatus(h.Status))">@h.Status</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (selecionado != null && editando)
+    {
+        <partial name="_ValidationScriptsPartial" />
+        <partial name="_FormAnuncioScripts" />
+    }
+
+    <script>
+        var painelPerfil = document.querySelector('.pz-meus-perfil');
+        var painelLista = document.getElementById('painelLista');
+        var botoesModo = document.querySelectorAll('[data-modo]');
+
+        function mostrarModo(modo) {
+            if (painelPerfil) {
+                painelPerfil.classList.toggle('d-none', modo === 'lista');
+            }
+
+            painelLista.classList.toggle('d-none', modo !== 'lista');
+
+            for (var i = 0; i < botoesModo.length; i++) {
+                var ativo = botoesModo[i].getAttribute('data-modo') === modo;
+                botoesModo[i].classList.toggle('btn-success', ativo);
+                botoesModo[i].classList.toggle('btn-outline-success', !ativo);
+
+                botoesModo[i].onclick = function () {
+                    mostrarModo(this.getAttribute('data-modo'));
+                };
+            }
+
+            localStorage.setItem('modoMeusAnuncios', modo);
+        }
+
+        mostrarModo(localStorage.getItem('modoMeusAnuncios') || 'perfil');
+    </script>
 }

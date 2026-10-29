@@ -274,6 +274,35 @@ namespace PagueZero.Migrations
                     b.ToTable("Estabelecimentos");
                 });
 
+            modelBuilder.Entity("PagueZero.Web.Models.Nota", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataAtualizacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EstabelecimentoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstabelecimentoId");
+
+                    b.ToTable("Notas");
+                });
+
             modelBuilder.Entity("PagueZero.Models.Carrinho", b =>
                 {
                     b.HasOne("PagueZero.Models.Beneficiario", "Beneficiario")

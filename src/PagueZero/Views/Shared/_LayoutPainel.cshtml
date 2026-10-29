@@ -4,7 +4,6 @@
 @using PagueZero.Web.Models
 @inject PagueZero.Models.AppDbContext Db
 @{
-    
     var acao = ViewContext.RouteData.Values["action"]?.ToString();
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
 
@@ -12,10 +11,9 @@
     bool ehNotificacoes = ctrl == "Notificacoes";
     bool ehInsights = ctrl == "Insights";
     bool ehCadastro = ctrl == "Anuncios" && acao == "Create";
-    bool ehPerfil = ctrl == "Estabelecimentos" && acao == "Perfil";
-    bool ehHome = ctrl == "Home" && acao == "Index";
     bool ehDoacao = ctrl == "Doacao";
     bool ehMeus = ctrl == "Anuncios" && acao == "Index";
+    bool ehNotas = ctrl == "Notas";
     string? fotoCaminho = null;
     var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier);
     if (User.IsInRole("Estabelecimento") && int.TryParse(idTexto, out var idEstab))
@@ -56,27 +54,28 @@
     <link rel="stylesheet" href="~/css/painel.css" asp-append-version="true" />
     <script src="~/js/carrinho.js" asp-append-version="true"></script>
     <script src="~/js/mascaras.js" asp-append-version="true"></script>
-       <style>
-            .nav-pills .nav-link {
-                transition: transform .15s ease, background-color .15s ease;
+    <style>
+        .nav-pills .nav-link {
+            transition: transform .15s ease, background-color .15s ease;
+        }
+
+            .nav-pills .nav-link:hover {
+                transform: scale(1.04);
             }
 
-                .nav-pills .nav-link:hover {
-                    transform: scale(1.04);
-                }
+            .nav-pills .nav-link:not(.active):hover {
+                background-color: #E6F6EE !important;
+            }
 
-                .nav-pills .nav-link:not(.active):hover {
-                    background-color: #E6F6EE;
-                }
-
-                aside .form-control:focus {
-                    border-color: #03A057;
-                    box-shadow: 0 0 0 .25rem rgba(3, 160, 87, .25);
-                }
+        aside .form-control:focus {
+            border-color: #03A057;
+            box-shadow: 0 0 0 .25rem rgba(3, 160, 87, .25);
+        }
     </style>
 </head>
 <body>
-    
+    @Html.AntiForgeryToken()
+
     <script>
     document.addEventListener("DOMContentLoaded", function () {
         const btnLight = document.getElementById("btn-theme-light");
@@ -116,23 +115,23 @@
             }
         }
     });
-</script>
-    <div id="painel" class="pz-painel d-flex gap-3 p-3 min-vh-100">
+    </script>
+
+    <div id="painel" class="pz-painel" data-lado="esquerda">
         <div class="pz-coluna-menu">
-            <aside class="pz-menu flex-shrink-0 bg-white border rounded-4 shadow-sm">
+            <aside class="pz-menu bg-white border rounded-4 shadow-sm">
 
                 <div class="pz-perfil d-flex align-items-center justify-content-between gap-2">
-                    <div class="d-flex align-items-center gap-2" style="min-width:0;">
+                    <div class="pz-perfil-info d-flex align-items-center gap-2" style="min-width:0;">
                         @if (!string.IsNullOrEmpty(fotoCaminho))
                         {
                             <img src="@Url.Content(fotoCaminho)" alt="" class="rounded-circle flex-shrink-0" style="width:40px;height:40px;object-fit:cover;" />
                         }
-                        <div class="pz-nome" style="min-width:0;">
-                            <div class="fw-bold text-truncate">@User.Identity?.Name</div>
-                            <div class="small text-muted">Estabelecimento</div>
+                        <div class="pz-nome">
+                            <div class="pz-nome-texto">@User.Identity?.Name</div>
                         </div>
                     </div>
-                    <a asp-controller="Estabelecimentos" asp-action="Logout" class="d-flex align-items-center gap-1 text-danger text-decoration-none small fw-semibold">
+                    <a asp-controller="Estabelecimentos" asp-action="Logout" class="pz-sair d-flex align-items-center gap-1 text-danger text-decoration-none small fw-semibold">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                             <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z" />
                             <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
@@ -141,82 +140,104 @@
                     </a>
                 </div>
 
-                <hr class="my-0" />
+                <input type="search" id="buscaMenu" class="form-control form-control-sm" placeholder="Buscar em todas as abas" />
 
-                <input type="search" class="form-control form-control-sm" placeholder="Pesquisar" />
+                <button type="button" id="botaoBuscaMenu" class="pz-busca-icone" aria-label="Pesquisar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                    </svg>
+                </button>
 
-            <nav class="nav nav-pills flex-column" style="--bs-nav-pills-link-active-bg:#03A057;">
-                <a class="@Link(ehAjustes)" asp-controller="Estabelecimentos" asp-action="Ajustes">
-                    @Icone("icones-dashboard/ajustes.svg", ehAjustes) Ajustes
+                <nav class="nav nav-pills flex-column" style="--bs-nav-pills-link-active-bg:#03A057;">
+                    <a class="@Link(ehAjustes)" asp-controller="Estabelecimentos" asp-action="Ajustes">
+                        @Icone("icones-dashboard/ajustes.svg", ehAjustes) <span class="pz-texto">Ajustes</span>
+                    </a>
+                    <a class="@Link(ehNotificacoes)" asp-controller="Notificacoes" asp-action="Index">
+                        @Icone("icones-dashboard/relatorios.svg", ehNotificacoes) <span class="pz-texto">Notificações</span>
+                    </a>
+                    <hr class="my-2" />
+                    <a class="@Link(ehInsights)" asp-controller="Insights" asp-action="Index">
+                        @Icone("icones-dashboard/insights.svg", ehInsights) <span class="pz-texto">Insights</span>
+                    </a>
+                    <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">
+                        @Icone("icones-dashboard/cadastro.svg", ehCadastro) <span class="pz-texto">Cadastro</span>
+                    </a>
+                    <a class="@Link(ehDoacao)" asp-controller="Doacao" asp-action="Index">
+                        @Icone("icones-dashboard/doacao.svg", ehDoacao) <span class="pz-texto">Doação</span>
+                    </a>
+                    <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">
+                        @Icone("icones-dashboard/meus-anuncios.svg", ehMeus) <span class="pz-texto">Meus anúncios</span>
+                    </a>
+                </nav>
+
+                <div class="card-anotacao @(ehNotas ? "pz-notas-aberta" : "")">
+                    <div class="pz-notas-cabecalho">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                        </svg>
+                        <span class="anotacao-titulo">Notas</span>
+                    </div>
+
+                    @if (!ehNotas)
+                    {
+                        <a asp-controller="Notas" asp-action="Index" class="anotacao-expandir" aria-label="Abrir a aba de notas">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707" />
+                            </svg>
+                        </a>
+                    }
+
+                    <textarea class="anotacao-campo" id="notaMenuCampo"></textarea>
+
+                    <div class="pz-notas-aviso">
+                        <img src="~/img/ico/icones-animados/icones-abas/notas.svg" alt="" width="56" height="56" />
+                        <p>Faça anotações privadas e individuais</p>
+                    </div>
+                </div>
+
+                <hr class="pz-so-icones" />
+
+                <a asp-controller="Notas" asp-action="Index" class="pz-botao-notas @(ehNotas ? "ativo" : "")" aria-label="Notas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                    </svg>
                 </a>
-                <a class="@Link(false)" href="#">
-                    @Icone("icones-dashboard/relatorios.svg") Relatórios
-                </a>
-                <hr class="my-2" />
-                <a class="@Link(ehInsights)" asp-controller="Insights" asp-action="Index">
-                    @Icone("icones-dashboard/insights.svg", ehInsights) Insights
-                </a>
-                <a class="@Link(ehCadastro)" asp-controller="Anuncios" asp-action="Create">
-                    @Icone("icones-dashboard/cadastro.svg", ehCadastro) Cadastro
-                </a>
-                <a class="@Link(ehDoacao)" asp-controller="Doacao" asp-action="Index">
-                    @Icone("icones-dashboard/doacao.svg", ehDoacao) Doação
-                </a>
-                <a class="@Link(ehMeus)" asp-controller="Anuncios" asp-action="Index">
-                    @Icone("icones-dashboard/meus-anuncios.svg", ehMeus) Meus anúncios
-                </a>
-                <hr class="my-2" />
-                <a class="@Link(ehPerfil)" asp-controller="Estabelecimentos" asp-action="Perfil">
-                    @Icone("icones-dashboard/perfil.svg", ehPerfil) Perfil
-                </a>
-                <a class="@Link(ehHome)" asp-controller="Home" asp-action="Index">
-                    @Icone("icones-abas/olho.svg", ehHome) Home
-                </a>
-            </nav>
 
-<div class="card-anotacao" id="cardAnotacao" data-usuario="@User.FindFirstValue(ClaimTypes.NameIdentifier)">
-    <span class="anotacao-icone">
-                    <img class="animado" src="~/img/ico/icones-animados/icones-abas/notas.svg" alt="" />
-                    <img class="parado" src="~/img/ico/icones-estaticos/icones-abas/notas.svg" alt="" />
-    </span>
-
-    <span class="anotacao-titulo">Notas</span>
-
-    <button type="button" class="anotacao-expandir" id="btnExpandirNotas" aria-label="Ver todas as anotações">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707" />
-        </svg>
-    </button>
-
-    <p class="anotacao-texto">Faça anotações privadas e individuais</p>
-
-    <textarea class="anotacao-campo" id="anotacaoTexto" placeholder="Escreva sua nota..."></textarea>
-
-    <div class="anotacao-rodape">
-        <button type="button" class="anotacao-salvar" id="btnSalvarNota">Salvar</button>
-    </div>
-
-    <div class="anotacao-lista" id="listaNotas"></div>
-</div>
-
-        </aside>
-
-            <button type="button" id="botaoMenu" class="pz-botao-menu" aria-label="Mostrar ou ocultar o menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
-                </svg>
-            </button>
+            </aside>
         </div>
 
         <main class="pz-conteudo-painel flex-grow-1 bg-light rounded-4 shadow-sm p-4" style="min-width:0;">
             @RenderBody()
         </main>
+
+        <div class="pz-barra-inferior" id="barraInferior">
+            <input type="search" id="campoBuscaInferior" class="pz-campo-busca" placeholder="Buscar em todas as abas" />
+
+            <button type="button" id="botaoFecharBusca" class="pz-botao-barra pz-fechar-busca" aria-label="Fechar pesquisa">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+                </svg>
+            </button>
+
+            <button type="button" id="botaoBusca" class="pz-botao-barra pz-botao-busca-barra" aria-label="Pesquisar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                </svg>
+            </button>
+
+            <button type="button" id="botaoMenu" class="pz-botao-barra pz-botao-menu" aria-label="Mostrar ou ocultar o menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
+                </svg>
+            </button>
+        </div>
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/painel.js" asp-append-version="true"></script>
+    <script src="~/js/notas.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

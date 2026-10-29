@@ -8,6 +8,47 @@
 
 <link rel="stylesheet" href="~/css/ajustes.css" asp-append-version="true" />
 
+<style>
+    .pz-a-subtitulo {
+        margin-bottom: 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #777777;
+    }
+
+    .pz-a-duas {
+        position: relative;
+    }
+
+        .pz-a-duas::after {
+            content: "";
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            left: 50%;
+            width: 1px;
+            background-color: #dddddd;
+            transform: translateX(-0.5px);
+            pointer-events: none;
+        }
+
+    body.dark-mode .pz-a-subtitulo {
+        color: #aaaaaa;
+    }
+
+    body.dark-mode .pz-a-duas::after {
+        background-color: #4a4a4a;
+    }
+
+    @@media (max-width: 700px) {
+        .pz-a-duas::after {
+            display: none;
+        }
+    }
+</style>
+
 <div class="pz-a-pagina">
     <div class="pz-a-topo">
         <h3 class="mb-0">Ajustes</h3>
@@ -34,6 +75,7 @@
             <div class="pz-a-card">
                 <h6 class="pz-a-grupo">Exibição</h6>
                 <button type="button" class="pz-a-opcao" data-aba="aparencia">Aparência</button>
+                <button type="button" class="pz-a-opcao" data-aba="menu">Menu</button>
                 <button type="button" class="pz-a-opcao" data-aba="notificacoes">Notificações</button>
             </div>
 
@@ -120,16 +162,9 @@
                     </div>
 
                     <div class="pz-a-botoes">
-                         <!-- Botao de delete -->
-                       <button type="button" class="btn btn-danger BotaoVermelho" data-bs-toggle="modal" data-bs-target="#modalDeletarConta">
-                        Excluir Conta
-                        </button>
                         <button type="button" class="btn btn-success BotaoVerde" data-editar>Editar</button>
                         <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-cancelar hidden>Cancelar</button>
                         <button type="submit" class="btn btn-success BotaoVerde" data-salvar hidden disabled>Salvar</button>
-
-
-                       
                     </div>
                 </form>
             </section>
@@ -159,6 +194,16 @@
                         <button type="submit" class="btn btn-success BotaoVerde" data-salvar hidden disabled>Salvar</button>
                     </div>
                 </form>
+
+                <div class="pz-a-estreito mt-4">
+                    <div class="pz-a-subcard">
+                        <h6 class="pz-a-subtitulo">Excluir conta</h6>
+                        <p class="pz-a-texto">Ao excluir a conta, todos os seus dados são apagados e essa ação não pode ser desfeita.</p>
+                        <button type="button" class="btn btn-danger BotaoVermelho" data-bs-toggle="modal" data-bs-target="#modalDeletarConta">
+                            Excluir Conta
+                        </button>
+                    </div>
+                </div>
             </section>
 
             <section class="pz-a-secao pz-a-centro" data-aba="aparencia" hidden>
@@ -170,6 +215,32 @@
                     <button type="button" id="btn-theme-dark" class="btn btn-theme-toggle rounded-pill px-4 py-2 fw-medium text-dark bg-success border-0 btn ">
                         Escuro
                     </button>
+                </div>
+            </section>
+
+            <section class="pz-a-secao pz-a-centro" data-aba="menu" hidden>
+                <h5 class="mb-4">Menu</h5>
+
+                <div class="mb-4">
+                    <p class="fw-semibold mb-2">Lado do menu em retrato (janela mais alta que larga)</p>
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="ladoRetrato" id="retratoEsquerda" value="esquerda" data-chave="ladoMenuRetrato" />
+                        <label class="btn btn-outline-success" for="retratoEsquerda">Esquerda</label>
+
+                        <input type="radio" class="btn-check" name="ladoRetrato" id="retratoDireita" value="direita" data-chave="ladoMenuRetrato" />
+                        <label class="btn btn-outline-success" for="retratoDireita">Direita</label>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="fw-semibold mb-2">Lado do menu em paisagem (janela mais larga que alta)</p>
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="ladoPaisagem" id="paisagemEsquerda" value="esquerda" data-chave="ladoMenuPaisagem" />
+                        <label class="btn btn-outline-success" for="paisagemEsquerda">Esquerda</label>
+
+                        <input type="radio" class="btn-check" name="ladoPaisagem" id="paisagemDireita" value="direita" data-chave="ladoMenuPaisagem" />
+                        <label class="btn btn-outline-success" for="paisagemDireita">Direita</label>
+                    </div>
                 </div>
             </section>
 
@@ -200,30 +271,33 @@
     </div>
 </div>
 
-<!-- Modal de Confirmação de Exclusão (Fora dos formulários) -->
 <div class="modal fade" id="modalDeletarConta" tabindex="-1" aria-labelledby="modalDeletarContaLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-danger" id="modalDeletarContaLabel">Excluir Conta</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-            </div>
-            <div class="modal-body">
-                <p>Tem certeza que deseja excluir permanentemente sua conta?</p>
-                <p class="text-muted small">Esta ação não poderá ser desfeita.</p>
-            </div>
-            <div class="modal-footer">
-                
-                <form asp-controller="Estabelecimentos" asp-action="Delete" method="post" class="d-inline">
+            <form asp-controller="Estabelecimentos" asp-action="Delete" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger" id="modalDeletarContaLabel">Excluir Conta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Tem certeza que deseja excluir permanentemente sua conta?</p>
+                    <p class="text-muted small">Esta ação não poderá ser desfeita. Digite sua senha para confirmar.</p>
+
                     <input type="hidden" name="id" value="@Model.Id" />
+
+                    <label for="senhaExcluirConta" class="form-label fw-semibold">Senha atual</label>
+                    <input id="senhaExcluirConta" name="senhaAtual" type="password" class="form-control rounded-pill" autocomplete="current-password" required />
+                </div>
+                <div class="modal-footer">
                     <button type="submit" class="btn btn-danger rounded-pill px-4">Confirmar Exclusão</button>
-                </form>
-                <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
-            </div>
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <script src="~/js/ajustes.js" asp-append-version="true"></script>
+    <script src="~/js/menu-ajustes.js" asp-append-version="true"></script>
 }
