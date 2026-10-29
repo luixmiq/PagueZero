@@ -373,9 +373,9 @@ namespace PagueZero.Controllers
 
             await HttpContext.SignOutAsync();
 
-            _notyf.Information("Sua conta foi excluída com sucesso.");
+            _notyf.Error("Sua conta foi excluída com sucesso.");
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index", "Home");
         }
 
         private void Notificar(int? estabelecimentoId, string titulo, string categoria)
