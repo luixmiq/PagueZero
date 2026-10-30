@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using PagueZero.Models;
+using PagueZero.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,8 +25,6 @@ builder.Services
         options.Cookie.Name = "PagueZero.Auth";
     });
 
-
-
 builder.Services.AddNotyf(config =>
 {
     config.DurationInSeconds = 10;
@@ -33,9 +32,9 @@ builder.Services.AddNotyf(config =>
     config.Position = NotyfPosition.TopRight;
 });
 
-
-
 builder.Services.AddAuthorization();
+
+builder.Services.AddHostedService<ResumoInsightsService>();
 
 builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
 
@@ -63,7 +62,7 @@ if (!string.IsNullOrEmpty(pastaUploads))
 }
 
 app.UseRouting();
-app.UseNotyf(); // shows toasts raised during fetch / AJAX / htmx calls
+app.UseNotyf();
 
 app.UseAuthentication();
 app.UseAuthorization();

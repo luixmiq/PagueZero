@@ -40,6 +40,31 @@
         outline-offset: -3px;
     }
 
+    .pz-an-pagina .pz-an-topo {
+        margin-top: -0.5rem;
+        margin-bottom: 6px;
+    }
+
+    .pz-an-topo h4 {
+        line-height: 1;
+    }
+
+    .pz-an-topo .menu-carrinho {
+        flex: none;
+        width: 200px;
+        max-width: 60%;
+        height: 36px;
+        min-height: 0;
+        margin: 0;
+    }
+
+        .pz-an-topo .menu-carrinho .menu-opcao {
+            padding-top: 0;
+            padding-bottom: 0;
+            font-size: 0.9rem;
+            line-height: 34px;
+        }
+
     @@media (min-width: 992px) {
         .pz-an-grade {
             grid-template-rows: minmax(0, 1fr);
@@ -51,9 +76,10 @@
     <div class="pz-an-topo d-flex justify-content-between align-items-center">
         <h4>Meus anúncios</h4>
 
-        <div class="btn-group" role="group">
-            <button type="button" class="btn btn-success" data-modo="perfil">Perfil</button>
-            <button type="button" class="btn btn-outline-success" data-modo="lista">Lista</button>
+        <div class="menu-carrinho" id="menuModoAnuncios">
+            <span class="menu-indicador"></span>
+            <button type="button" class="menu-opcao ativo" data-modo="perfil">Perfil</button>
+            <button type="button" class="menu-opcao" data-modo="lista">Lista</button>
         </div>
     </div>
 
@@ -131,7 +157,8 @@
     <script>
         var painelPerfil = document.querySelector('.pz-meus-perfil');
         var painelLista = document.getElementById('painelLista');
-        var botoesModo = document.querySelectorAll('[data-modo]');
+        var menuModo = document.getElementById('menuModoAnuncios');
+        var botoesModo = menuModo.querySelectorAll('[data-modo]');
 
         function mostrarModo(modo) {
             if (painelPerfil) {
@@ -139,18 +166,19 @@
             }
 
             painelLista.classList.toggle('d-none', modo !== 'lista');
+            menuModo.classList.toggle('historico', modo === 'lista');
 
             for (var i = 0; i < botoesModo.length; i++) {
-                var ativo = botoesModo[i].getAttribute('data-modo') === modo;
-                botoesModo[i].classList.toggle('btn-success', ativo);
-                botoesModo[i].classList.toggle('btn-outline-success', !ativo);
-
-                botoesModo[i].onclick = function () {
-                    mostrarModo(this.getAttribute('data-modo'));
-                };
+                botoesModo[i].classList.toggle('ativo', botoesModo[i].getAttribute('data-modo') === modo);
             }
 
             localStorage.setItem('modoMeusAnuncios', modo);
+        }
+
+        for (var i = 0; i < botoesModo.length; i++) {
+            botoesModo[i].onclick = function () {
+                mostrarModo(this.getAttribute('data-modo'));
+            };
         }
 
         mostrarModo(localStorage.getItem('modoMeusAnuncios') || 'perfil');

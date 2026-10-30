@@ -6,6 +6,8 @@
     var linhas = document.querySelectorAll('.pz-n-linha');
     var total = document.getElementById('totalNotificacoes');
     var vazio = document.getElementById('semNotificacoes');
+    var botaoFiltros = document.getElementById('botaoFiltros');
+    var painelFiltros = document.getElementById('painelFiltros');
 
     function marcados(lista) {
         var valores = [];
@@ -41,6 +43,12 @@
         vazio.hidden = visiveis > 0;
         todas.checked = categoria.length === 0 && !data.value && termo === '';
     }
+
+    botaoFiltros.addEventListener('click', function () {
+        var aberto = painelFiltros.classList.toggle('aberto');
+        botaoFiltros.classList.toggle('ativo', aberto);
+        botaoFiltros.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
 
     todas.addEventListener('change', function () {
         categorias.forEach(function (item) {

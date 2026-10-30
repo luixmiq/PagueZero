@@ -3,7 +3,7 @@
 
 @{
     ViewData["Title"] = "Home";
-    Layout = User.IsInRole("Estabelecimento") ? "_LayoutPainel" : "_Layout";
+    Layout = "_Layout";
 
     var categoriasProdutos = ViewBag.CategoriasProdutos as List<string> ?? new List<string>();
     var estabelecimentos = ViewBag.Estabelecimentos as List<Estabelecimento> ?? new List<Estabelecimento>();
@@ -13,11 +13,16 @@
     var localAtual = ViewBag.Localizacao as string ?? "";
     var estabelecimentoAtual = ViewBag.BuscaEstabelecimento as string ?? "";
     var produtoAtual = ViewBag.BuscaNomeProduto as string ?? "";
-    var vencimentoAtivo = (bool)ViewBag.VencimentoProximo;
+    var vencimentoAtivo = (bool)ViewBag.VencimentoDistante;
+    var temPosicao = ViewBag.TemPosicao as bool? ?? false;
+    var latitudeAtual = ViewBag.Latitude as string ?? "";
+    var longitudeAtual = ViewBag.Longitude as string ?? "";
+    var semNaRegiao = ViewBag.SemNaRegiao as bool? ?? false;
     var semFiltros = localAtual == "" && estabelecimentoAtual == "" && categoriaAtual == "" && regraAtual == "" && produtoAtual == "" && !vencimentoAtivo;
 }
 
 <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/setas.css" asp-append-version="true" />
 
 <div id="areaDetalhes" class="area-detalhes">
     <div class="area-detalhes-conteudo">
@@ -38,7 +43,10 @@
                             {
                                 <span class="pz-loja-foto pz-loja-inicial">@((loja.NomeEstabelecimento ?? "?").Substring(0, 1).ToUpper())</span>
                             }
-                            <span class="pz-loja-nome">@loja.NomeEstabelecimento</span>
+                            <div class="pz-loja-base">
+                                <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" class="pz-loja-icone" style="filter: brightness(0) invert(1);" />
+                                <span class="pz-loja-nome">@loja.NomeEstabelecimento</span>
+                            </div>
                         </a>
                     }
                 </div>
@@ -48,12 +56,19 @@
         @if (Model.Destaques.Any())
         {
             <section class="pz-destaques-area">
+                <button type="button" class="pz-seta pz-seta-esquerda oculta" id="setaDestaquesEsquerda" aria-label="Destaques anteriores">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                    </svg>
+                </button>
+
                 <div class="pz-destaques" id="listaDestaques">
                     @foreach (var anuncio in Model.Destaques)
                     {
                         <partial name="_CardDestaque" model="anuncio" />
                     }
                 </div>
+
                 <button type="button" class="pz-seta" id="setaDestaques" aria-label="Próximos destaques">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                         <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" />
@@ -66,66 +81,55 @@
             <input type="hidden" id="categoriaEstabelecimento" name="categoriaEstabelecimento" value="@perfilAtual" />
             <input type="hidden" id="categoriaProduto" name="categoriaProduto" value="@categoriaAtual" />
             <input type="hidden" id="regraRetirada" name="regraRetirada" value="@regraAtual" />
-            <input type="hidden" id="vencimentoProximo" name="vencimentoProximo" value="@(vencimentoAtivo ? "true" : "")" />
+            <input type="hidden" id="vencimentoDistante" name="vencimentoDistante" value="@(vencimentoAtivo ? "true" : "")" />
             <input type="hidden" name="buscaNomeProduto" value="@produtoAtual" />
+            <input type="hidden" id="latitude" name="latitude" value="@latitudeAtual" />
+            <input type="hidden" id="longitude" name="longitude" value="@longitudeAtual" />
 
             <div class="pz-chips">
                 <a asp-action="Index" asp-route-categoriaEstabelecimento="@perfilAtual" class="pz-chip @(semFiltros ? "ativo" : "")">Todos</a>
+                <button type="button" id="chipPerto" class="pz-chip @(temPosicao ? "ativo" : "")">Perto de mim</button>
+                <button type="button" class="pz-chip pz-chip-seta @(localAtual != "" ? "ativo" : "")" data-menu="menuLocal">Local</button>
+                <button type="button" class="pz-chip pz-chip-seta @(estabelecimentoAtual != "" ? "ativo" : "")" data-menu="menuEstabelecimento">Estabelecimento</button>
+                <button type="button" class="pz-chip pz-chip-seta @(categoriaAtual != "" ? "ativo" : "")" data-menu="menuCategoria">Categoria</button>
+                <button type="button" class="pz-chip pz-chip-seta @(regraAtual != "" ? "ativo" : "")" data-menu="menuRetirada">Retirada</button>
+                <button type="button" class="pz-chip @(vencimentoAtivo ? "ativo" : "")" data-campo="vencimentoDistante" data-valor="@(vencimentoAtivo ? "" : "true")">Vencimento distante</button>
+            </div>
 
-                @if (User.IsInRole("Estabelecimento"))
+            <div class="pz-chip-menu" id="menuLocal">
+                <input type="text" name="localizacao" form="formFiltros" class="pz-chip-campo" placeholder="Bairro ou Cidade" value="@localAtual" />
+                <button type="submit" form="formFiltros" class="pz-chip-aplicar">Aplicar</button>
+            </div>
+
+            <div class="pz-chip-menu" id="menuEstabelecimento">
+                <input type="text" name="buscaEstabelecimento" form="formFiltros" class="pz-chip-campo" placeholder="Nome do mercado/padaria" value="@estabelecimentoAtual" />
+                <button type="submit" form="formFiltros" class="pz-chip-aplicar">Aplicar</button>
+            </div>
+
+            <div class="pz-chip-menu" id="menuCategoria">
+                <button type="button" class="pz-chip-item @(categoriaAtual == "" ? "ativa" : "")" data-campo="categoriaProduto" data-valor="">Todas</button>
+                @foreach (var categoria in categoriasProdutos)
                 {
-                    <div class="dropdown">
-                        <button type="button" class="pz-chip dropdown-toggle @(perfilAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown">Tipo</button>
-                        <div class="dropdown-menu pz-chip-menu">
-                            <button type="button" class="dropdown-item @(perfilAtual == "" ? "ativa" : "")" data-campo="categoriaEstabelecimento" data-valor="">Todos</button>
-                            <button type="button" class="dropdown-item @(perfilAtual == "Mercado" ? "ativa" : "")" data-campo="categoriaEstabelecimento" data-valor="0">Mercados</button>
-                            <button type="button" class="dropdown-item @(perfilAtual == "Drogaria" ? "ativa" : "")" data-campo="categoriaEstabelecimento" data-valor="1">Drogarias</button>
-                        </div>
-                    </div>
+                    <button type="button" class="pz-chip-item @(categoriaAtual == categoria ? "ativa" : "")" data-campo="categoriaProduto" data-valor="@categoria">@categoria</button>
                 }
+            </div>
 
-                <div class="dropdown">
-                    <button type="button" class="pz-chip dropdown-toggle @(localAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown" data-bs-auto-close="outside">Local</button>
-                    <div class="dropdown-menu pz-chip-menu">
-                        <input type="text" name="localizacao" class="pz-chip-campo" placeholder="Bairro ou Cidade" value="@localAtual" />
-                        <button type="submit" class="pz-chip-aplicar">Aplicar</button>
-                    </div>
-                </div>
-
-                <div class="dropdown">
-                    <button type="button" class="pz-chip dropdown-toggle @(estabelecimentoAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown" data-bs-auto-close="outside">Estabelecimento</button>
-                    <div class="dropdown-menu pz-chip-menu">
-                        <input type="text" name="buscaEstabelecimento" class="pz-chip-campo" placeholder="Nome do mercado/padaria" value="@estabelecimentoAtual" />
-                        <button type="submit" class="pz-chip-aplicar">Aplicar</button>
-                    </div>
-                </div>
-
-                <div class="dropdown">
-                    <button type="button" class="pz-chip dropdown-toggle @(categoriaAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown">Categoria</button>
-                    <div class="dropdown-menu pz-chip-menu">
-                        <button type="button" class="dropdown-item @(categoriaAtual == "" ? "ativa" : "")" data-campo="categoriaProduto" data-valor="">Todas</button>
-                        @foreach (var categoria in categoriasProdutos)
-                        {
-                            <button type="button" class="dropdown-item @(categoriaAtual == categoria ? "ativa" : "")" data-campo="categoriaProduto" data-valor="@categoria">@categoria</button>
-                        }
-                    </div>
-                </div>
-
-                <div class="dropdown">
-                    <button type="button" class="pz-chip dropdown-toggle @(regraAtual != "" ? "ativo" : "")" data-bs-toggle="dropdown">Retirada</button>
-                    <div class="dropdown-menu pz-chip-menu">
-                        <button type="button" class="dropdown-item @(regraAtual == "" ? "ativa" : "")" data-campo="regraRetirada" data-valor="">Qualquer requisito</button>
-                        <button type="button" class="dropdown-item @(regraAtual == "Nenhuma" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.Nenhuma">Sem exigência</button>
-                        <button type="button" class="dropdown-item @(regraAtual == "CPF" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.CPF">CPF</button>
-                        <button type="button" class="dropdown-item @(regraAtual == "CadUnico" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.CadUnico">CAD Único</button>
-                    </div>
-                </div>
-
-                <button type="button" class="pz-chip @(vencimentoAtivo ? "ativo" : "")" data-campo="vencimentoProximo" data-valor="@(vencimentoAtivo ? "" : "true")">Vencimento próximo</button>
+            <div class="pz-chip-menu" id="menuRetirada">
+                <button type="button" class="pz-chip-item @(regraAtual == "" ? "ativa" : "")" data-campo="regraRetirada" data-valor="">Qualquer requisito</button>
+                <button type="button" class="pz-chip-item @(regraAtual == "Nenhuma" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.Nenhuma">Sem exigência</button>
+                <button type="button" class="pz-chip-item @(regraAtual == "CPF" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.CPF">CPF</button>
+                <button type="button" class="pz-chip-item @(regraAtual == "CadUnico" ? "ativa" : "")" data-campo="regraRetirada" data-valor="@RegraRetiradaAnuncio.CadUnico">CAD Único</button>
             </div>
         </form>
 
         <section>
+            @if (semNaRegiao)
+            {
+                <div class="alert alert-info py-2 text-center">
+                    Nenhum anúncio encontrado em <strong>@localAtual</strong>. Mostrando os mais próximos de você.
+                </div>
+            }
+
             @if (!Model.Destaques.Any() && !Model.Anuncios.Any() && !estabelecimentos.Any())
             {
                 <div class="alert alert-light border text-center py-4 text-muted">

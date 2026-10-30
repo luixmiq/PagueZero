@@ -1,112 +1,259 @@
 ﻿(function () {
-    var botoes = document.querySelectorAll('.pz-a-opcao[data-aba]');
+    var pagina = document.querySelector('.pz-a-pagina');
+    var opcoes = document.querySelectorAll('.pz-a-opcao[data-aba]');
     var secoes = document.querySelectorAll('.pz-a-secao');
-    var telefone = document.querySelector('[data-telefone]');
-    var formularios = document.querySelectorAll('form[data-editavel]');
+    var voltar = document.getElementById('ajustesVoltar');
+    var paisagem = window.matchMedia('(orientation: landscape) and (min-width: 992px)');
 
-    function abrir(nome) {
+    function abrirAba(nome, marcar) {
         var existe = false;
 
         secoes.forEach(function (secao) {
-            if (secao.dataset.aba === nome) {
+            var alvo = secao.getAttribute('data-aba') === nome;
+            secao.hidden = !alvo;
+
+            if (alvo) {
                 existe = true;
             }
         });
 
         if (!existe) {
-            nome = 'perfil';
+            return false;
         }
 
-        botoes.forEach(function (botao) {
-            botao.classList.toggle('ativa', botao.dataset.aba === nome);
+        opcoes.forEach(function (opcao) {
+            opcao.classList.toggle('ativa', opcao.getAttribute('data-aba') === nome);
         });
 
-        secoes.forEach(function (secao) {
-            secao.hidden = secao.dataset.aba !== nome;
-        });
-    }
+        pagina.classList.add('em-aba');
 
-    function formatarTelefone(campo) {
-        var numeros = campo.value.replace(/\D/g, '').slice(0, 11);
-        var texto = numeros;
-
-        if (numeros.length > 10) {
-            texto = '(' + numeros.slice(0, 2) + ') ' + numeros.slice(2, 7) + '-' + numeros.slice(7);
-        } else if (numeros.length > 6) {
-            texto = '(' + numeros.slice(0, 2) + ') ' + numeros.slice(2, 6) + '-' + numeros.slice(6);
-        } else if (numeros.length > 2) {
-            texto = '(' + numeros.slice(0, 2) + ') ' + numeros.slice(2);
+        if (marcar) {
+            history.replaceState(null, '', window.location.pathname + window.location.search + '#' + nome);
         }
 
-        campo.value = texto;
+        return true;
     }
 
-    function prepararFormulario(form) {
+    function abrirPadrao() {
+        if (paisagem.matches && !document.querySelector('.pz-a-secao:not([hidden])')) {
+            abrirAba('perfil', false);
+        }
+    }
+
+    opcoes.forEach(function (opcao) {
+        opcao.addEventListener('click', function () {
+            abrirAba(opcao.getAttribute('data-aba'), true);
+        });
+    });
+
+    voltar.addEventListener('click', function () {
+        pagina.classList.remove('em-aba');
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    });
+
+    window.addEventListener('hashchange', function () {
+        if (!abrirAba(window.location.hash.slice(1), false)) {
+            abrirPadrao();
+        }
+    });
+
+    paisagem.addEventListener('change', abrirPadrao);
+
+    if (!abrirAba(window.location.hash.slice(1), false)) {
+        abrirPadrao();
+    }
+
+    document.querySelectorAll('form[data-editavel]').forEach(function (form) {
         var conjunto = form.querySelector('fieldset');
         var editar = form.querySelector('[data-editar]');
         var cancelar = form.querySelector('[data-cancelar]');
         var salvar = form.querySelector('[data-salvar]');
-        var confirmacao = form.querySelector('[data-confirmacao]');
+        var lapis = form.querySelector('[data-lapis]');
+        var imagem = form.querySelector('#perfilImagem');
+        var erro = form.querySelector('#perfilErro');
+        var campoSenha = form.querySelector('input[name="senhaAtual"]');
+        var comErro = !!form.querySelector('.validation-summary-errors');
+        var editando = false;
 
-        function lerValores() {
-            var texto = '';
+        function alterado() {
+            var campos = form.elements;
 
-            form.querySelectorAll('fieldset input, fieldset select, fieldset textarea').forEach(function (campo) {
-                if (campo.hasAttribute('data-ignorar')) {
-                    return;
+            for (var i = 0; i < campos.length; i++) {
+                var campo = campos[i];
+
+                if (!campo.name || campo.name === 'senhaAtual' || campo.type === 'hidden' || campo.type === 'submit' || campo.type === 'button' || campo.hasAttribute('data-ignorar')) {
+                    continue;
                 }
 
                 if (campo.type === 'file') {
-                    texto += '|' + campo.files.length;
-                    return;
+                    if (campo.files && campo.files.length > 0) {
+                        return true;
+                    }
+                } else if (campo.type === 'checkbox' || campo.type === 'radio') {
+                    if (campo.checked !== campo.defaultChecked) {
+                        return true;
+                    }
+                } else if (campo.value !== campo.defaultValue) {
+                    return true;
                 }
+            }
 
-                texto += '|' + campo.value;
-            });
-
-            return texto;
+            return false;
         }
 
-        var inicial = lerValores();
+        function atualizarSalvar() {
+            salvar.disabled = !editando || !(comErro || alterado());
+        }
 
-        function verificar() {
-            salvar.disabled = lerValores() === inicial;
+        function ligar(valor) {
+            editando = valor;
+            conjunto.disabled = !valor;
+            editar.hidden = valor;
+            cancelar.hidden = !valor;
+            salvar.hidden = !valor;
+
+            if (lapis) {
+                lapis.disabled = !valor;
+            }
+
+            atualizarSalvar();
         }
 
         editar.addEventListener('click', function () {
-            conjunto.disabled = false;
-            editar.hidden = true;
-            cancelar.hidden = false;
-            salvar.hidden = false;
-
-            if (confirmacao) {
-                confirmacao.hidden = false;
-            }
-
-            verificar();
+            ligar(true);
         });
 
         cancelar.addEventListener('click', function () {
-            window.location.href = window.location.pathname + window.location.hash;
+            form.reset();
+            comErro = false;
+
+            if (imagem) {
+                imagem.src = imagem.getAttribute('data-original');
+                erro.hidden = true;
+            }
+
+            ligar(false);
         });
 
-        form.addEventListener('input', verificar);
-        form.addEventListener('change', verificar);
+        form.addEventListener('input', atualizarSalvar);
+        form.addEventListener('change', atualizarSalvar);
+
+        form.addEventListener('submit', function (e) {
+            if (!campoSenha || campoSenha.value !== '') {
+                return;
+            }
+
+            e.preventDefault();
+
+            window.pzPedirSenha(
+                form.getAttribute('data-senha-titulo') || 'Confirmar alterações?',
+                form.getAttribute('data-senha-texto') || 'Digite sua senha atual para continuar.',
+                'Confirmar',
+                function (senha) {
+                    campoSenha.value = senha;
+                    form.submit();
+                }
+            );
+        });
+
+        ligar(comErro);
+    });
+
+    var foto = document.getElementById('perfilFoto');
+    var arquivo = document.getElementById('perfilArquivo');
+    var lapisPerfil = document.querySelector('[data-lapis]');
+    var imagemPerfil = document.getElementById('perfilImagem');
+    var erroPerfil = document.getElementById('perfilErro');
+
+    function abrirVisor(origem) {
+        var fundo = document.createElement('div');
+        fundo.className = 'pz-visor';
+        fundo.innerHTML = '<img alt="Foto do estabelecimento">';
+        fundo.querySelector('img').src = origem;
+
+        function fechar() {
+            document.removeEventListener('keydown', aoTeclar);
+            fundo.remove();
+        }
+
+        function aoTeclar(e) {
+            if (e.key === 'Escape') {
+                fechar();
+            }
+        }
+
+        fundo.addEventListener('click', fechar);
+        document.addEventListener('keydown', aoTeclar);
+        document.body.appendChild(fundo);
     }
 
-    botoes.forEach(function (botao) {
-        botao.addEventListener('click', function () {
-            abrir(botao.dataset.aba);
+    if (foto) {
+        foto.addEventListener('click', function () {
+            if (foto.getAttribute('data-tem') === '1') {
+                abrirVisor(imagemPerfil.src);
+            }
+        });
+
+        lapisPerfil.addEventListener('click', function () {
+            arquivo.click();
+        });
+
+        arquivo.addEventListener('change', function () {
+            var escolhido = arquivo.files[0];
+
+            if (!escolhido) {
+                return;
+            }
+
+            var nome = escolhido.name.toLowerCase();
+            var formatoOk = /\.(png|jpg|jpeg)$/.test(nome);
+
+            if (!formatoOk || escolhido.size > 2 * 1024 * 1024) {
+                arquivo.value = '';
+                erroPerfil.textContent = formatoOk ? 'A imagem deve ter no máximo 2 MB.' : 'A imagem deve ser PNG ou JPG.';
+                erroPerfil.hidden = false;
+                return;
+            }
+
+            erroPerfil.hidden = true;
+            imagemPerfil.src = URL.createObjectURL(escolhido);
+            foto.setAttribute('data-tem', '1');
+        });
+    }
+
+    document.querySelectorAll('[data-telefone]').forEach(function (campo) {
+        campo.addEventListener('input', function () {
+            var d = campo.value.replace(/\D/g, '').slice(0, 11);
+            var t = d;
+
+            if (d.length > 10) {
+                t = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+            } else if (d.length > 6) {
+                t = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+            } else if (d.length > 2) {
+                t = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+            } else if (d.length > 0) {
+                t = '(' + d;
+            }
+
+            campo.value = t;
         });
     });
 
-    if (telefone) {
-        telefone.addEventListener('input', function () {
-            formatarTelefone(telefone);
+    var botaoExcluir = document.querySelector('[data-excluir-conta]');
+    var formExcluir = document.getElementById('formExcluirConta');
+
+    if (botaoExcluir) {
+        botaoExcluir.addEventListener('click', function () {
+            window.pzPedirSenha(
+                'Excluir conta?',
+                'Esta ação não pode ser desfeita. Digite sua senha para confirmar.',
+                'Excluir',
+                function (senha) {
+                    formExcluir.querySelector('input[name="senhaAtual"]').value = senha;
+                    formExcluir.submit();
+                }
+            );
         });
     }
-
-    formularios.forEach(prepararFormulario);
-
-    abrir(window.location.hash.replace('#', ''));
 })();

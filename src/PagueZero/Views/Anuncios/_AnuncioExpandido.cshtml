@@ -59,7 +59,7 @@
         @if (ativo)
         {
             <div class="pz-an-botoes">
-                <button type="submit" form="formCancelarAnuncio" class="pz-an-botao pz-an-vermelho" onclick="return confirm('Cancelar este anúncio?')">
+                <button type="submit" form="formCancelarAnuncio" class="pz-an-botao pz-an-vermelho" data-confirmar data-confirmar-titulo="Cancelar anúncio?" data-confirmar-texto="@($"Deseja realmente cancelar o anúncio {Model.Nome}?")" data-confirmar-botao="Sim, cancelar">
                     <img src="~/img/ico/icones-estaticos/icones-abas/cancelar-anuncio.svg" alt="" width="22" height="22" />
                     <span>Cancelar</span>
                 </button>

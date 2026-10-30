@@ -74,6 +74,12 @@ namespace PagueZero.Web.Models
 
         public DateTime? PrazoNotificacoesAlteradoEm { get; set; }
 
+        public double? Latitude { get; set; }
+
+        public double? Longitude { get; set; }
+
+        public bool ResumosAutomaticos { get; set; } = true;
+
 
         [NotMapped]
         [Display(Name = "Foto do estabelecimento")]

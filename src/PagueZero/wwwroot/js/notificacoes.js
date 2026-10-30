@@ -22,6 +22,23 @@
         $.post("/Notificacao/Limpar", carregarNotificacoes);
     });
 
+    $(document).on("click", ".pz-notificacao[data-destino]", function () {
+        const destino = $(this).attr("data-destino");
+        const referencia = $(this).attr("data-referencia");
+
+        if (destino === "Doacao" && window.abrirDoacao) {
+            window.abrirDoacao(referencia);
+        }
+
+        if (destino === "Perfil") {
+            const botaoPerfil = document.querySelector(".pz-abrir-perfil");
+
+            if (botaoPerfil) {
+                botaoPerfil.click();
+            }
+        }
+    });
+
     if ($(".pz-notif-corpo").length) {
         carregarNotificacoes();
     }

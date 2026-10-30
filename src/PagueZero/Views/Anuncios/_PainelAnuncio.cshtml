@@ -11,13 +11,19 @@
 
     string TextoRegra(RegraRetiradaAnuncio r)
     {
-        if (r == RegraRetiradaAnuncio.CPF) return "CPF";
-        if (r == RegraRetiradaAnuncio.CadUnico) return "CadÚnico";
-        return "Nada";
+        var valor = (int)r;
+        var nomes = new List<string>();
+
+        if ((valor & 1) == 1) nomes.Add("CPF");
+        if ((valor & 2) == 2) nomes.Add("CadÚnico");
+        if ((valor & 4) == 4) nomes.Add("Receita");
+
+        return nomes.Count > 0 ? string.Join(", ", nomes) : "Nada";
     }
 }
 
 <link rel="stylesheet" href="~/css/anuncio.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/popups.css" asp-append-version="true" />
 
 <div id="popupAnuncio" class="pz-popup">
     <div class="pz-popup-caixa">
@@ -70,50 +76,30 @@
                         </button>
                     }
 
-                    @if(!ehDono)
+                    @if (!ehDono)
                     {
-                        <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@Model.EstabelecimentoId" class="pz-an-botao pz-an-verde">
+                        <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@Model.EstabelecimentoId" class="pz-an-botao pz-an-azul">
                             <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="24" height="24" />
                             <span>Ver mercado</span>
                         </a>
                     }
 
-                    @if(ehDono)
+                    @if (ehDono)
                     {
                         <a asp-controller="Anuncios" asp-action="Edit" asp-route-id="@Model.Id" class="pz-an-botao pz-an-verde">
                             <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="24" height="24" />
                             <span>Editar Anúncio</span>
-                       </a>
+                        </a>
 
-                            <button type="submit" class="pz-an-botao pz-an-vermelho btn-excluir-anuncio">
-                                <img src="~/img/ico/icones-estaticos/icones-abas/excluir-anuncio.svg" alt="" width="24" height="24" /> 
+                        <form asp-controller="Anuncios" asp-action="Delete" asp-route-id="@Model.Id" method="post" style="display:contents">
+                            <button type="submit" class="pz-an-botao pz-an-vermelho" data-confirmar data-confirmar-titulo="Excluir anúncio?" data-confirmar-texto="@($"Tem certeza que quer excluir {Model.Nome}?")" data-confirmar-botao="Excluir">
+                                <img src="~/img/ico/icones-estaticos/icones-abas/excluir-anuncio.svg" alt="" width="24" height="24" />
                                 <span>Excluir Anúncio</span>
                             </button>
+                        </form>
                     }
-
                 </div>
             </div>
         </div>
     </div>
-
-        @if (ehDono)
-        {
-        <div id="confirmarExclusao" class="pz-confirmar d-none" role="dialog" aria-modal="true" aria-labelledby="confirmarExclusaoTitulo">
-            <div class="pz-confirmar-caixa">
-                <div class="pz-confirmar-icone">
-                    <img src="~/img/ico/icones-estaticos/icones-abas/excluir-anuncio.svg" alt="" width="28" height="28" />
-                </div>
-
-                <h5 id="confirmarExclusaoTitulo" class="pz-confirmar-titulo">Excluir anúncio?</h5>
-                <p class="pz-confirmar-texto">
-                    Tem certeza que quer excluir @Model.Nome?
-                </p>
-
-                <form asp-controller="Anuncios" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="pz-an-botoes">
-                    <button type="button" class="pz-an-botao pz-an-cinza btn-voltar-exclusao">Voltar</button>
-                    <button type="submit" class="pz-an-botao pz-an-vermelho">Excluir</button>
-                </form>
-            </div>
-        </div>
-        }
 </div>

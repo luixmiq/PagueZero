@@ -87,12 +87,12 @@ namespace PagueZero.Controllers
             atual.NomeCompleto = modelo.NomeCompleto;
             atual.EmailUsuario = modelo.EmailUsuario;
 
-            Notificar(atual.Id, "Os dados do seu perfil foram atualizados", "Perfil");
+            Notificar(atual.Id, "Os dados do seu perfil foram atualizados", "Perfil", "Perfil");
 
             if (!string.IsNullOrEmpty(novaSenha))
             {
                 atual.SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(novaSenha);
-                Notificar(atual.Id, "Sua senha foi alterada", "Segurança");
+                Notificar(atual.Id, "Sua senha foi alterada", "Segurança", null);
             }
 
             await _context.SaveChangesAsync();
@@ -107,13 +107,14 @@ namespace PagueZero.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private void Notificar(int? beneficiarioId, string titulo, string categoria)
+        private void Notificar(int? beneficiarioId, string titulo, string categoria, string? destino)
         {
             _context.Notificacoes.Add(new Notificacao
             {
                 BeneficiarioId = beneficiarioId,
                 Titulo = titulo,
                 Categoria = categoria,
+                TipoDestino = destino,
                 DataNotificacao = DateTime.Now
             });
         }

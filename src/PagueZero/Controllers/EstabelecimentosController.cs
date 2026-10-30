@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using System.Globalization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -82,7 +83,7 @@ namespace PagueZero.Controllers
         [HttpPost]
         [Authorize(Roles = "Estabelecimento")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Ajustes(Estabelecimento modelo, string? senhaAtual)
+        public async Task<IActionResult> Ajustes(Estabelecimento modelo, string? senhaAtual, string? latitudeTexto, string? longitudeTexto)
         {
             var atual = await ObterLogadoAsync();
             if (atual == null) return RedirectToAction(nameof(Login));
@@ -105,11 +106,17 @@ namespace PagueZero.Controllers
             }
 
             ValidarImagem(modelo.Imagem);
+            ValidarLocalizacao(modelo, latitudeTexto, longitudeTexto, false);
 
             if (!ModelState.IsValid)
             {
                 modelo.ImagemCaminho = atual.ImagemCaminho;
                 modelo.PrazoNotificacoes = atual.PrazoNotificacoes;
+                modelo.ResumosAutomaticos = atual.ResumosAutomaticos;
+                modelo.Latitude ??= atual.Latitude;
+                modelo.Longitude ??= atual.Longitude;
+                ViewData["LatitudeTexto"] = string.IsNullOrWhiteSpace(latitudeTexto) ? null : latitudeTexto;
+                ViewData["LongitudeTexto"] = string.IsNullOrWhiteSpace(longitudeTexto) ? null : longitudeTexto;
                 return View(modelo);
             }
 
@@ -122,6 +129,11 @@ namespace PagueZero.Controllers
             atual.Bairro = modelo.Bairro;
             atual.Cidade = modelo.Cidade;
             atual.Estado = modelo.Estado;
+            if (modelo.Latitude.HasValue && modelo.Longitude.HasValue)
+            {
+                atual.Latitude = modelo.Latitude;
+                atual.Longitude = modelo.Longitude;
+            }
             if (modelo.Imagem != null) atual.ImagemCaminho = await SalvarImagem(modelo.Imagem);
 
             Notificar(atual.Id, "Os dados do seu perfil foram atualizados", "Perfil");
@@ -225,11 +237,12 @@ namespace PagueZero.Controllers
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento)
+        public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento, string? latitudeTexto, string? longitudeTexto)
         {
             bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
             ValidarImagem(estabelecimento.Imagem);
+            ValidarLocalizacao(estabelecimento, latitudeTexto, longitudeTexto, true);
 
             if (ModelState.IsValid)
             {
@@ -250,6 +263,9 @@ namespace PagueZero.Controllers
 
                 return RedirectToAction("Index", "Home");
             }
+
+            ViewData["LatitudeTexto"] = string.IsNullOrWhiteSpace(latitudeTexto) ? null : latitudeTexto;
+            ViewData["LongitudeTexto"] = string.IsNullOrWhiteSpace(longitudeTexto) ? null : longitudeTexto;
 
             if (ajax)
             {
@@ -379,6 +395,41 @@ namespace PagueZero.Controllers
                 ModelState.AddModelError(nameof(Estabelecimento.Imagem), "A imagem deve ser PNG ou JPG.");
             else if (imagem.Length > 2 * 1024 * 1024)
                 ModelState.AddModelError(nameof(Estabelecimento.Imagem), "A imagem deve ter no máximo 2 MB.");
+        }
+
+        private void ValidarLocalizacao(Estabelecimento modelo, string? latitudeTexto, string? longitudeTexto, bool obrigatoria)
+        {
+            var latitudeVazia = string.IsNullOrWhiteSpace(latitudeTexto);
+            var longitudeVazia = string.IsNullOrWhiteSpace(longitudeTexto);
+
+            if (latitudeVazia && longitudeVazia)
+            {
+                if (obrigatoria)
+                    ModelState.AddModelError(string.Empty, "Use sua localização ou digite as coordenadas do estabelecimento.");
+
+                return;
+            }
+
+            if (LerCoordenada(latitudeTexto, 90, out var latitude) && LerCoordenada(longitudeTexto, 180, out var longitude))
+            {
+                modelo.Latitude = latitude;
+                modelo.Longitude = longitude;
+                return;
+            }
+
+            ModelState.AddModelError(string.Empty, "Coordenadas inválidas. Use números como -19.916700.");
+        }
+
+        private static bool LerCoordenada(string? texto, double limite, out double valor)
+        {
+            valor = 0;
+
+            if (string.IsNullOrWhiteSpace(texto)) return false;
+
+            var normal = texto.Trim().Replace(',', '.');
+
+            return double.TryParse(normal, NumberStyles.Float, CultureInfo.InvariantCulture, out valor)
+                && Math.Abs(valor) <= limite;
         }
 
         private async Task<string> SalvarImagem(IFormFile arquivo)

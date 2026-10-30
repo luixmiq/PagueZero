@@ -22,6 +22,74 @@ namespace PagueZero.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("PagueZero.Models.Avaliacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BeneficiarioId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("DataAvaliacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataResposta")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EstabelecimentoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Nota")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Resposta")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiarioId");
+
+                    b.HasIndex("EstabelecimentoId");
+
+                    b.ToTable("Avaliacoes");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.AvaliacaoProduto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AnuncioId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BeneficiarioId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Nota")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnuncioId", "BeneficiarioId")
+                        .IsUnique();
+
+                    b.ToTable("AvaliacoesProduto");
+                });
+
             modelBuilder.Entity("PagueZero.Models.Beneficiario", b =>
                 {
                     b.Property<int>("Id")
@@ -128,9 +196,16 @@ namespace PagueZero.Migrations
                     b.Property<int?>("EstabelecimentoId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("IdReferencia")
+                        .HasColumnType("int");
+
                     b.Property<string>("Texto")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("TipoDestino")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("Titulo")
                         .IsRequired()
@@ -147,6 +222,65 @@ namespace PagueZero.Migrations
                     b.HasIndex("EstabelecimentoId");
 
                     b.ToTable("Notificacoes");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.ReacaoAvaliacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AvaliacaoId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Papel")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<bool>("Positiva")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AvaliacaoId", "Papel", "UsuarioId")
+                        .IsUnique();
+
+                    b.ToTable("ReacoesAvaliacao");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.VisitaPerfil", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EstabelecimentoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Visitante")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstabelecimentoId", "Data");
+
+                    b.ToTable("VisitasPerfil");
                 });
 
             modelBuilder.Entity("PagueZero.Web.Models.Anuncio", b =>
@@ -237,9 +371,15 @@ namespace PagueZero.Migrations
                     b.Property<string>("ImagemCaminho")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("float");
+
                     b.Property<string>("Logradouro")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("float");
 
                     b.Property<string>("NomeEstabelecimento")
                         .IsRequired()
@@ -256,6 +396,11 @@ namespace PagueZero.Migrations
 
                     b.Property<DateTime?>("PrazoNotificacoesAlteradoEm")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("ResumosAutomaticos")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<string>("Senha")
                         .IsRequired()
@@ -303,6 +448,17 @@ namespace PagueZero.Migrations
                     b.ToTable("Notas");
                 });
 
+            modelBuilder.Entity("PagueZero.Models.Avaliacao", b =>
+                {
+                    b.HasOne("PagueZero.Models.Beneficiario", "Beneficiario")
+                        .WithMany()
+                        .HasForeignKey("BeneficiarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Beneficiario");
+                });
+
             modelBuilder.Entity("PagueZero.Models.Carrinho", b =>
                 {
                     b.HasOne("PagueZero.Models.Beneficiario", "Beneficiario")
@@ -348,6 +504,17 @@ namespace PagueZero.Migrations
                     b.Navigation("Estabelecimento");
                 });
 
+            modelBuilder.Entity("PagueZero.Models.ReacaoAvaliacao", b =>
+                {
+                    b.HasOne("PagueZero.Models.Avaliacao", "Avaliacao")
+                        .WithMany("Reacoes")
+                        .HasForeignKey("AvaliacaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Avaliacao");
+                });
+
             modelBuilder.Entity("PagueZero.Web.Models.Anuncio", b =>
                 {
                     b.HasOne("PagueZero.Web.Models.Estabelecimento", "Estabelecimento")
@@ -357,6 +524,11 @@ namespace PagueZero.Migrations
                         .IsRequired();
 
                     b.Navigation("Estabelecimento");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.Avaliacao", b =>
+                {
+                    b.Navigation("Reacoes");
                 });
 
             modelBuilder.Entity("PagueZero.Models.Carrinho", b =>

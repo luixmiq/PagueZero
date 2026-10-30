@@ -4,8 +4,7 @@
 @{
     var codigo = Model.Codigo.Insert(4, " ");
     var noCarrinho = Model.Itens.Where(i => i.Status == StatusProduto.Selecionado).ToList();
-    var doados = Model.Itens.Where(i => i.Status == StatusProduto.Resgatado)
-                            .OrderByDescending(i => i.DataResgatado).ToList();
+    var doados = Model.Itens.Where(i => i.Status == StatusProduto.Resgatado).ToList();
     var grupos = noCarrinho
         .GroupBy(i => i.AnuncioId)
         .Select(g => new { Item = g.First(), Qtd = g.Count() })
@@ -15,6 +14,18 @@
     var lotados = grupos
         .Where(g => g.Qtd >= Math.Min(g.Item.Anuncio!.QuantidadePorBeneficiario, g.Item.Anuncio.Quantidade))
         .Select(g => g.Item.AnuncioId);
+
+    var doacoes = doados
+        .GroupBy(i => new { i.Anuncio!.EstabelecimentoId, i.DataResgatado })
+        .Select(g => g.OrderBy(i => i.Id).ToList())
+        .OrderByDescending(l => l[0].DataResgatado)
+        .ToList();
+
+    var meses = new[] { "Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez" };
+
+    var iconeMercado = Html.Raw("<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9l1.5-5h13L20 9'/><path d='M4 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 6 0 2.5 2.5 0 0 0 5 0'/><path d='M5 12v8h14v-8'/></svg>");
+    var iconeDrogaria = Html.Raw("<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 8v8M8 12h8'/></svg>");
+    var iconeRecibo = Html.Raw("<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z'/><path d='M9 8h6M9 12h6'/></svg>");
 }
 
 <div id="carrinhoRaiz" class="p-3 w-100" data-usuario="@User.Identity?.Name" data-ids="@string.Join(",", lotados)">
@@ -76,20 +87,69 @@
     </div>
 
     <div id="telaHistorico" class="d-none">
-        <div id="historicoOrigem" class="d-none">
-            @foreach (var item in doados)
+        <p id="historicoVazio" class="text-muted text-center mt-3 @(doacoes.Count > 0 ? "d-none" : "")">Nenhuma doação realizada ainda.</p>
+
+        <div id="historicoLista" class="d-flex flex-column gap-2">
+            @foreach (var lista in doacoes)
             {
-                var anuncio = item.Anuncio!;
-                <span data-id="@item.Id"
-                      data-anuncio="@anuncio.Id"
-                      data-nome="@anuncio.Nome"
-                      data-estab="@anuncio.Estabelecimento?.NomeEstabelecimento"
-                      data-img="@anuncio.ImagemCaminho"
-                      data-data="@(item.DataResgatado?.ToString("o"))"></span>
+                var primeiro = lista[0];
+                var loja = primeiro.Anuncio!.Estabelecimento;
+                var drogaria = (int?)loja?.Perfil == 1;
+                var data = primeiro.DataResgatado ?? DateTime.Now;
+                var dataTexto = $"{data.Day:00} {meses[data.Month - 1]} {data.Year}";
+                var numero = primeiro.Id.ToString("0000");
+                var produtos = lista
+                    .GroupBy(i => i.AnuncioId)
+                    .Select(g => new { Item = g.First(), Qtd = g.Count() })
+                    .ToList();
+                var busca = ((loja?.NomeEstabelecimento ?? "") + " " + string.Join(" ", produtos.Select(p => p.Item.Anuncio!.Nome))).ToLower();
+
+                <div class="historico-item pz-doa-pasta" data-busca="@busca">
+                    <div class="pz-doa-pasta-topo">
+                        <div class="pz-doa-icone @(drogaria ? "drogaria" : "mercado")">
+                            @(drogaria ? iconeDrogaria : iconeMercado)
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="pz-doa-loja text-truncate">@loja?.NomeEstabelecimento</div>
+                            <div class="pz-doa-data">@dataTexto • Doação #@numero</div>
+                        </div>
+                    </div>
+
+                    <div class="pz-doa-itens">
+                        <div class="pz-doa-miniaturas">
+                            @foreach (var p in produtos.Take(2))
+                            {
+                                var nome = p.Item.Anuncio!.Nome ?? "";
+                                var caminho = p.Item.Anuncio.ImagemCaminho;
+
+                                if (!string.IsNullOrEmpty(caminho))
+                                {
+                                    <img src="@caminho" alt="@nome" class="pz-doa-mini" />
+                                }
+                                else
+                                {
+                                    <div class="pz-doa-mini">@(nome.Length > 0 ? nome[0].ToString().ToUpper() : "?")</div>
+                                }
+                            }
+                            @if (produtos.Count > 2)
+                            {
+                                <div class="pz-doa-mini">+@(produtos.Count - 2)</div>
+                            }
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="pz-doa-prod-nome text-truncate">@produtos[0].Item.Anuncio!.Nome</div>
+                            <div class="pz-doa-selo">RECEBIDO</div>
+                            <div class="pz-doa-detalhe">
+                                @(produtos.Count == 1 ? "Qtd: " + produtos[0].Qtd + " un" : "e mais " + (produtos.Count - 1) + " produtos")
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="pz-doa-ver" data-id="@primeiro.Id">
+                        Ver Comprovante e Avaliar @iconeRecibo
+                    </button>
+                </div>
             }
         </div>
-
-        <p id="historicoVazio" class="text-muted text-center mt-3 d-none">Nenhuma doação realizada ainda.</p>
-        <div id="historicoLista" class="d-flex flex-column gap-2"></div>
     </div>
 </div>

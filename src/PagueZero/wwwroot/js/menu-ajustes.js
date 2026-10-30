@@ -1,17 +1,38 @@
 ﻿(function () {
-    var padroes = { ladoMenuRetrato: 'direita', ladoMenuPaisagem: 'esquerda' };
-    var radios = document.querySelectorAll('input[data-chave]');
+    var grupos = {};
 
-    for (var i = 0; i < radios.length; i++) {
-        var chave = radios[i].getAttribute('data-chave');
-        var atual = localStorage.getItem(chave) || padroes[chave];
+    document.querySelectorAll('input[type="radio"][data-chave]').forEach(function (radio) {
+        var chave = radio.getAttribute('data-chave');
 
-        radios[i].checked = radios[i].value === atual;
+        if (!grupos[chave]) {
+            grupos[chave] = [];
+        }
 
-        radios[i].addEventListener('change', function () {
-            localStorage.setItem(this.getAttribute('data-chave'), this.value);
+        grupos[chave].push(radio);
+    });
 
-            if (window.aplicarLadoMenu) window.aplicarLadoMenu();
+    Object.keys(grupos).forEach(function (chave) {
+        var radios = grupos[chave];
+        var salvo = localStorage.getItem(chave);
+
+        var alvo = radios.filter(function (radio) { return radio.value === salvo; })[0]
+            || radios.filter(function (radio) { return radio.hasAttribute('data-padrao'); })[0]
+            || radios[0];
+
+        alvo.checked = true;
+
+        radios.forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                if (!radio.checked) {
+                    return;
+                }
+
+                localStorage.setItem(chave, radio.value);
+
+                if (window.aplicarLadoMenu) {
+                    window.aplicarLadoMenu();
+                }
+            });
         });
-    }
+    });
 })();

@@ -36,4 +36,9 @@
     <None Include="wwwroot\css\Fontes.css" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\img\pwa\" />
+    <Folder Include="wwwroot\downloads\" />
+  </ItemGroup>
+
 </Project>

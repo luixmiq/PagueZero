@@ -276,7 +276,7 @@ input[type="number"].pz-an-pilula {
     gap: 10px;
     min-height: 72px;
     padding: 10px 12px;
-    border-radius: 14px;
+    border-radius: 18px;
     background-color: #ffcc00;
 }
 
@@ -333,6 +333,7 @@ input[type="number"].pz-an-pilula {
 .pz-an-data .pz-an-pilula {
     max-width: 8rem;
     padding: 9px 8px;
+    border-radius: 14px;
     background-color: #ffffff;
     font-size: 0.9rem;
     font-weight: 400;
@@ -347,7 +348,7 @@ input[type="number"].pz-an-pilula {
     height: 44px;
     padding: 0;
     border: 0;
-    border-radius: 10px;
+    border-radius: 14px;
     background-color: #ffffff;
     color: #333333;
     cursor: pointer;
@@ -376,7 +377,7 @@ input[type="number"].pz-an-pilula {
     min-height: 46px;
     padding: 6px;
     border: 0;
-    border-radius: 14px;
+    border-radius: 18px;
     color: #ffffff;
     font-size: 0.85rem;
     font-weight: 800;
@@ -393,7 +394,7 @@ input[type="number"].pz-an-pilula {
 
 .pz-popup-corpo .btn,
 .pz-popup-corpo .rounded-pill {
-    border-radius: 14px !important;
+    border-radius: 18px !important;
 }
 
 .pz-an-verde {
@@ -402,6 +403,14 @@ input[type="number"].pz-an-pilula {
 
 .pz-an-roxo {
     background-color: #5b1fe0;
+}
+
+.pz-an-laranja {
+    background-color: #ff8a00;
+}
+
+.pz-an-azul {
+    background-color: #1f6feb;
 }
 
 .pz-an-vermelho {
@@ -413,9 +422,9 @@ input[type="number"].pz-an-pilula {
     color: #222222;
 }
 
-.pz-an-cinza:hover {
-    color: #222222;
-}
+    .pz-an-cinza:hover {
+        color: #222222;
+    }
 
 
 .pz-an-historico {
@@ -611,8 +620,8 @@ body.dark-mode .pz-an-campo {
     }
 
 body.dark-mode .pz-an-data .pz-an-pilula {
-    background-color: #ffffff;
-    color: #222222;
+    background-color: #4d4d4d;
+    color: #eeeeee;
 }
 
 body.dark-mode .pz-an-opcoes {
@@ -634,8 +643,12 @@ body.dark-mode .pz-an-opcao {
     }
 
 body.dark-mode .pz-an-calendario {
-    background-color: #ffffff;
-    color: #222222;
+    background-color: #4d4d4d;
+    color: #eeeeee;
+}
+
+body.dark-mode .pz-an-oculto {
+    color-scheme: dark;
 }
 
 body.dark-mode .pz-an-sub,

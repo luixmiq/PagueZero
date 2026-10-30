@@ -16,6 +16,10 @@ namespace PagueZero.Models
         public DbSet<CarrinhoItem> CarrinhoItens { get; set; }
         public DbSet<Notificacao> Notificacoes { get; set; }
         public DbSet<Nota> Notas { get; set; }
+        public DbSet<Avaliacao> Avaliacoes { get; set; }
+        public DbSet<ReacaoAvaliacao> ReacoesAvaliacao { get; set; }
+        public DbSet<AvaliacaoProduto> AvaliacoesProduto { get; set; }
+        public DbSet<VisitaPerfil> VisitasPerfil { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,6 +30,21 @@ namespace PagueZero.Models
 
             modelBuilder.Entity<Nota>()
                 .HasIndex(n => n.EstabelecimentoId);
+
+            modelBuilder.Entity<ReacaoAvaliacao>()
+                .HasIndex(r => new { r.AvaliacaoId, r.Papel, r.UsuarioId })
+                .IsUnique();
+
+            modelBuilder.Entity<AvaliacaoProduto>()
+                .HasIndex(p => new { p.AnuncioId, p.BeneficiarioId })
+                .IsUnique();
+
+            modelBuilder.Entity<VisitaPerfil>()
+                .HasIndex(v => new { v.EstabelecimentoId, v.Data });
+
+            modelBuilder.Entity<Estabelecimento>()
+                .Property(e => e.ResumosAutomaticos)
+                .HasDefaultValue(true);
         }
     }
 }

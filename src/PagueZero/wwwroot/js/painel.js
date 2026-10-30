@@ -8,12 +8,44 @@
     var botaoFecharBusca = document.getElementById('botaoFecharBusca');
     var campoBusca = document.getElementById('campoBuscaInferior');
     var buscaMenu = document.getElementById('buscaMenu');
-    var retrato = window.matchMedia('(orientation: portrait)');
+    var abaBusca = document.getElementById('abaBusca');
+    var conteudo = document.getElementById('conteudoPagina');
+    var semResultado = document.getElementById('semResultado');
+    var resultados = abaBusca.querySelectorAll('.pz-resultado');
+    var retrato = window.matchMedia('(orientation: portrait), (max-width: 991.98px)');
+
+    function normalizar(texto) {
+        return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
     function aplicarLado() {
         var chave = retrato.matches ? 'ladoMenuRetrato' : 'ladoMenuPaisagem';
         var padrao = retrato.matches ? 'direita' : 'esquerda';
         painel.setAttribute('data-lado', localStorage.getItem(chave) || padrao);
+    }
+
+    function filtrar() {
+        var termo = normalizar(buscaMenu.value.trim());
+        var achou = 0;
+
+        if (termo === '') {
+            abaBusca.hidden = true;
+            conteudo.hidden = false;
+            return;
+        }
+
+        resultados.forEach(function (item) {
+            var combina = normalizar(item.getAttribute('data-busca')).indexOf(termo) !== -1;
+            item.hidden = !combina;
+
+            if (combina) {
+                achou++;
+            }
+        });
+
+        semResultado.hidden = achou > 0;
+        abaBusca.hidden = false;
+        conteudo.hidden = true;
     }
 
     function abrirBusca() {
@@ -25,7 +57,21 @@
         painel.classList.remove('busca-aberta');
         campoBusca.value = '';
         buscaMenu.value = '';
-        buscaMenu.dispatchEvent(new Event('input', { bubbles: true }));
+        filtrar();
+    }
+
+    function irParaPrimeiro(e) {
+        if (e.key !== 'Enter') {
+            return;
+        }
+
+        var primeiro = abaBusca.querySelector('.pz-resultado:not([hidden])');
+
+        if (primeiro && !abaBusca.hidden) {
+            var destino = primeiro.href;
+            fecharBusca();
+            window.location.href = destino;
+        }
     }
 
     window.aplicarLadoMenu = aplicarLado;
@@ -51,7 +97,17 @@
 
     campoBusca.addEventListener('input', function () {
         buscaMenu.value = campoBusca.value;
-        buscaMenu.dispatchEvent(new Event('input', { bubbles: true }));
+        filtrar();
+    });
+
+    buscaMenu.addEventListener('input', filtrar);
+    buscaMenu.addEventListener('keydown', irParaPrimeiro);
+    campoBusca.addEventListener('keydown', irParaPrimeiro);
+
+    abaBusca.addEventListener('click', function (e) {
+        if (e.target.closest('.pz-resultado')) {
+            setTimeout(fecharBusca, 0);
+        }
     });
 
     document.addEventListener('click', function (e) {

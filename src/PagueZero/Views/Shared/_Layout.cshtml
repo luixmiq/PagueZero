@@ -3,187 +3,25 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03A057" />
     <title>@ViewData["Title"] - PagueZero</title>
+
+    <link rel="manifest" href="~/manifest.json" />
+    <link rel="apple-touch-icon" href="~/img/pwa/icon-192.png" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/notyf/3.10.0/notyf.min.css" />
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/carrinho.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/PagueZero.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Fontes.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Campos.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Botao.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/menu.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/confirmacao.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/avaliacoes.css" asp-append-version="true" />
     <script src="~/js/mascaras.js" asp-append-version="true"></script>
-
-    <style>
-            @@keyframes pz-zoom-reverso {
-                from {
-                    opacity: 0;
-                    transform: scale(1.12);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: scale(1);
-                }
-            }
-
-            .pz-usuario.ver-perfil .pz-painel-perfil .pz-painel-interno :is(input, select, textarea, button, label, h1, h2, h3, h4, h5, h6, p, img, [class*="card"], [class*="item"]),
-            .pz-usuario.ver-acesso .pz-painel-acesso .pz-painel-interno :is(input, select, textarea, button, label, h1, h2, h3, h4, h5, h6, p, img, [class*="card"], [class*="item"]),
-            .pz-pilula.carrinho-aberto .pz-painel-carrinho .pz-painel-interno :is(input, select, textarea, button, label, h1, h2, h3, h4, h5, h6, p, img, [class*="card"], [class*="item"]) {
-                animation: pz-zoom-reverso 0.35s ease backwards;
-            }
-
-            .pz-logo img,
-            .pz-logo-interno img {
-                width: 44px;
-                height: 44px;
-            }
-
-            .pz-logo-interno {
-                padding-left: 0;
-                margin-left: -2px;
-            }
-
-            .pz-grupo-icones {
-                display: flex;
-                align-items: center;
-                flex-shrink: 0;
-                border-radius: 30px;
-                background-color: #f1f1f1;
-            }
-
-            body.dark-mode .pz-grupo-icones {
-                background-color: #383838;
-            }
-
-            .pz-usuario.ver-perfil .pz-sair {
-                display: none;
-            }
-
-            .pz-painel-perfil a[href*="Sair"],
-            .pz-painel-perfil .pz-sair,
-            .pz-painel-perfil .pz-botao-sair {
-                display: none !important;
-            }
-
-            .pz-icone.pz-abrir-acesso {
-                width: auto;
-                min-width: 96px;
-                padding: 0 20px;
-                border-radius: 30px;
-                background-color: #03a057;
-                color: #ffffff;
-                font-weight: 600;
-                transition: background-color 0.2s ease;
-            }
-
-            .pz-icone.pz-abrir-acesso:hover {
-                background-color: #028a4b;
-                color: #ffffff;
-            }
-
-            .pz-usuario.ver-acesso .pz-abrir-acesso {
-                flex: none;
-                width: 44px;
-                min-width: 44px;
-                margin-left: auto;
-                padding: 0;
-                border-radius: 50%;
-                background: none;
-                color: #555555;
-            }
-
-            .pz-usuario.ver-acesso .pz-abrir-acesso .pz-texto-login {
-                display: none;
-            }
-
-            .pz-usuario.ver-acesso .pz-abrir-acesso::before {
-                content: "\2715";
-                font-size: 1.3rem;
-                line-height: 1;
-            }
-
-            body.dark-mode .pz-usuario.ver-acesso .pz-abrir-acesso {
-                color: #eeeeee;
-            }
-
-            @@media (max-width: 767.98px) {
-                .pz-usuario:not(.pz-usuario-simples):not(.aberto) {
-                    width: 320px;
-                    max-width: calc(100% - 12px);
-                }
-            }
-
-            @@media (min-width: 768px) {
-                .pz-usuario {
-                    width: 180px;
-                }
-
-                .pz-usuario.pz-usuario-login {
-                    width: 110px;
-                }
-
-                .pz-usuario.pz-usuario-login.aberto {
-                    width: 340px;
-                }
-
-                .pz-usuario:not(.aberto):not(.pz-usuario-login) .pz-barra-usuario {
-                    padding: 0 5px;
-                    justify-content: space-between;
-                }
-
-                .pz-usuario.pz-usuario-simples:not(.aberto):not(.pz-usuario-login) .pz-barra-usuario {
-                    justify-content: center;
-                }
-
-                .pz-usuario:not(.aberto) .pz-grupo-icones {
-                    width: 120px;
-                    justify-content: space-evenly;
-                }
-            }
-
-            @@media (min-width: 768px) and (max-width: 899.98px) {
-                .pz-logo {
-                    gap: 0;
-                    padding: 0;
-                    justify-content: center;
-                }
-            }
-
-            @@media (min-width: 900px) {
-                .pz-logo {
-                    width: 180px;
-                    padding: 0 18px 0 5px;
-                    justify-content: flex-start;
-                }
-
-                .pz-usuario,
-                .pz-usuario.pz-usuario-simples,
-                .pz-usuario.pz-usuario-login {
-                    width: 180px;
-                }
-
-                .pz-usuario.aberto,
-                .pz-usuario.pz-usuario-simples.aberto,
-                .pz-usuario.pz-usuario-login.aberto {
-                    width: 340px;
-                }
-
-                .pz-icone.pz-abrir-acesso {
-                    flex: 1;
-                }
-            }
-
-            @@media (min-width: 1280px) {
-                .pz-usuario.aberto,
-                .pz-usuario.pz-usuario-simples.aberto {
-                    margin-right: -160px;
-                }
-            }
-    </style>
 </head>
 <body>
     <div class="container-fluid p-0" id="paginaPrincipal">
@@ -200,10 +38,13 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/carrinho.js" asp-append-version="true"></script>
     <script src="~/js/auth.js" asp-append-version="true"></script>
     <script src="~/js/notificacoes.js" asp-append-version="true"></script>
     <script src="~/js/menu.js" asp-append-version="true"></script>
     <script src="~/js/confirmar-limpar.js" asp-append-version="true"></script>
+    <script src="~/js/instalar.js" asp-append-version="true"></script>
+    <script src="~/js/avaliacoes.js" asp-append-version="true"></script>
 
     @await Component.InvokeAsync("Notyf")
 

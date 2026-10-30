@@ -49,57 +49,28 @@ body {
     text-align: start;
 }
 
-.carrinho-codigo {
-    background-color: #3d5afe;
-    color: #ffffff;
-}
-
-.carrinho-codigo-texto {
-    font-size: 1.4rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-}
-
-.carrinho-btn {
-    background-color: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    border-radius: 50rem;
-}
-
-    .carrinho-btn:hover {
-        background-color: rgba(255, 255, 255, 0.4);
-        color: #ffffff;
-    }
-
-.carrinho-filtros {
-    position: sticky;
-    bottom: 0;
-    background-color: #ffffff;
-    padding: 0.75rem 0 0.25rem;
-}
-
 .card {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    z-index: 1;
-}
+    .card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        z-index: 1;
+    }
 
 .card {
     overflow: hidden;
     cursor: pointer;
 }
 
-.card .anuncio-imagem img {
+    .card .anuncio-imagem img {
         transition: transform 0.3s ease;
     }
 
-.card:hover .btn-detalhes-anuncio img {
-    transform: scale(1.05);
-}
+    .card:hover .btn-detalhes-anuncio img {
+        transform: scale(1.05);
+    }
 
 .destaque-anuncio {
     padding: 4px;
@@ -175,67 +146,6 @@ body {
         box-shadow: 0 3px 10px rgba(3, 160, 87, 0.10);
     }
 
-
-/* ALTERADO: menu Carrinho / Doações (grid de 2 colunas + indicador deslizante) */
-.menu-carrinho {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    flex: 1;
-    min-width: 0;
-    margin-right: 0.75rem;
-    position: relative;
-    padding: 4px;
-    border-radius: 50px;
-    background: #e8f0eb;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.menu-opcao {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
-    padding: 10px 8px;
-    border: none;
-    border-radius: 50px;
-    background: transparent;
-    color: #24553d;
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    transition: color 0.3s ease;
-}
-
-    .menu-opcao.ativo {
-        color: white;
-    }
-
-.menu-indicador {
-    position: absolute;
-    z-index: 0;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc(50% - 4px);
-    border-radius: 50px;
-    background: #03A057;
-    transform: translateX(0);
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    pointer-events: none;
-}
-
-.menu-carrinho.historico .menu-indicador {
-    transform: translateX(100%);
-}
-
-#buscaCarrinho.busca-oculta {
-    display: none !important;
-}
-
-/*Divisão da tela principal com os detalhes de anúncio*/
-
 .area-detalhes {
     display: flex;
     gap: 1rem;
@@ -291,7 +201,6 @@ body {
         display: none;
     }
 
-/* ===== Card de anotações ===== */
 .card-anotacao {
     position: relative;
     box-sizing: border-box;
@@ -595,32 +504,6 @@ body {
 }
 
 @media (max-width: 575.98px) {
-    .menu-carrinho {
-        margin-right: 0.5rem;
-        padding: 3px;
-    }
-
-    .menu-opcao {
-        padding: 9px 6px;
-        font-size: 0.9rem;
-    }
-
-    .menu-indicador {
-        top: 3px;
-        bottom: 3px;
-        left: 3px;
-        width: calc(50% - 3px);
-    }
-
-    .carrinho-codigo-texto {
-        font-size: 1.15rem;
-        letter-spacing: 0.1em;
-    }
-
-    .carrinho-filtros {
-        flex-wrap: wrap;
-    }
-
     .card-notas {
         min-height: 170px;
         padding: 20px 14px;
@@ -651,16 +534,6 @@ body {
     }
 }
 
-@media (max-width: 359.98px) {
-    .menu-opcao {
-        font-size: 0.82rem;
-    }
-
-    .carrinho-codigo-texto {
-        font-size: 1rem;
-    }
-}
-
 @media (min-width: 768px) {
     .card-anotacao {
         max-width: 480px;
@@ -674,16 +547,11 @@ body {
     .anotacao-texto,
     .anotacao-titulo,
     .anotacao-campo,
-    .menu-indicador,
-    .menu-opcao,
     .card-notas {
         transition: none;
     }
 }
 
-/* modo escuro */
-
-/* Fundo geral da página, do container principal <main> e de fundos claros */
 body.dark-mode,
 body.dark-mode main,
 body.dark-mode .bg-light {
@@ -691,7 +559,6 @@ body.dark-mode .bg-light {
     color: #f1f1f1 !important;
 }
 
-    /* Sidebar / Barra de navegação lateral */
     body.dark-mode aside,
     body.dark-mode .sidebar,
     body.dark-mode [class*="sidebar"] {
@@ -699,19 +566,16 @@ body.dark-mode .bg-light {
         border-color: #2c2c2c !important;
     }
 
-    /* Links do menu lateral no modo escuro */
     body.dark-mode a,
     body.dark-mode .nav-link {
         color: #d1d1d1 !important;
     }
 
-    /* Hover nos links do menu (impede fundo verde-claro no modo escuro) */
     body.dark-mode .nav-pills .nav-link:not(.active):hover {
         background-color: #2a2a2a !important;
         color: #ffffff !important;
     }
 
-    /* Cards, contêineres e formulários em CINZA ESCURO (destaque do fundo #121212) */
     body.dark-mode .card,
     body.dark-mode .bg-white,
     body.dark-mode [class*="box-"],
@@ -722,7 +586,6 @@ body.dark-mode .bg-light {
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
     }
 
-    /* Campos de entrada (inputs e textareas) */
     body.dark-mode input.form-control,
     body.dark-mode select.form-select,
     body.dark-mode textarea.form-control,
@@ -736,7 +599,6 @@ body.dark-mode .bg-light {
         color: #aaa !important;
     }
 
-    /* Labels, Cabeçalhos e Textos dos Cards */
     body.dark-mode label,
     body.dark-mode h1,
     body.dark-mode h2,
@@ -752,14 +614,10 @@ body.dark-mode .bg-light {
         color: #e0e0e0 !important;
     }
 
-/*troca tema*/
-
-/* Remove contorno azul de foco ao clicar no botão */
 .btn-theme-toggle:focus {
     box-shadow: none !important;
 }
 
-/* Ajuste de opacidade do texto inativo no modo escuro */
 body.dark-mode .text-light-50 {
     color: rgba(255, 255, 255, 0.6) !important;
 }
@@ -768,29 +626,25 @@ body.dark-mode .text-light-50 {
         color: #ffffff !important;
     }
 
-/* Preserva o botão do menu ativo/selecionado em verde no Modo Escuro */
 body.dark-mode .nav-link.active,
 body.dark-mode .btn-success,
 body.dark-mode .bg-success {
-    background-color: #198754 !important; /* Verde padrão Bootstrap/sua aplicação */
+    background-color: #198754 !important;
     color: #ffffff !important;
 }
 
-/* Preserva a cor vermelha do botão/link 'Sair' no Modo Escuro */
 body.dark-mode .text-danger,
 body.dark-mode a.text-danger,
 body.dark-mode [href*="Logout"],
 body.dark-mode [href*="Sair"] {
-    color: #dc3545 !important; /* Vermelho padrão Bootstrap/danger */
+    color: #dc3545 !important;
 }
 
-    /* Garante que o ícone e o texto do 'Sair' permaneçam vermelhos no hover */
     body.dark-mode .text-danger:hover,
     body.dark-mode a.text-danger:hover {
         color: #bb2d3b !important;
     }
 
-/* Força qualquer elemento com a classe .ignore-dark-mode a ignorar o modo escuro */
 body.dark-mode .ignore-dark-mode,
 body.dark-mode .ignore-dark-mode * {
     background-color: #ffffff !important;
@@ -798,7 +652,6 @@ body.dark-mode .ignore-dark-mode * {
     border-color: #dee2e6 !important;
 }
 
-    /* Garante que os inputs dentro dessa área continuem com fundo claro e texto escuro */
     body.dark-mode .ignore-dark-mode input,
     body.dark-mode .ignore-dark-mode select,
     body.dark-mode .ignore-dark-mode textarea {
@@ -807,41 +660,31 @@ body.dark-mode .ignore-dark-mode * {
         border-color: #ced4da !important;
     }
 
-/* Estilo do card de anotações no Modo Escuro */
 body.dark-mode .card-notas {
     background-color: #242424 !important;
     border: 1px solid #333333 !important;
     color: #ffffff !important;
 }
 
-    /* Cor do texto dentro do card de anotações */
     body.dark-mode .card-notas .texto-notas {
         color: #d0d0d0 !important;
     }
 
-    /* Inverte/Ajusta a cor do ícone no modo escuro */
     body.dark-mode .card-notas img {
         filter: brightness(0) invert(1) !important;
     }
 
-/* Ajustes da Tela de Create/Cadastro no Modo Escuro */
-
-
-
-/* 1. Caixa de Upload da Foto (+ Foto do produto) */
 body.dark-mode #fotoBox {
     background-color: #2a2a2a !important;
     border-color: #3c3c3c !important;
     color: #e0e0e0 !important;
 }
 
-/* 2. Container da Regra de Retirada */
 body.dark-mode .toggle-perfil-container {
     background-color: #2a2a2a !important;
     border: 1px solid #3c3c3c !important;
 }
 
-/* 3. Rótulos/Labels da Regra de Retirada (Inativos) */
 body.dark-mode .perfil-label {
     color: #e0e0e0 !important;
 }
@@ -850,12 +693,11 @@ body.dark-mode .perfil-label {
         color: #ffffff !important;
     }
 
-/* 4. Rótulo SELECIONADO/CHECKED na Regra de Retirada */
 body.dark-mode .perfil-radio:checked + .perfil-label {
-    background-color: #03A057 !important; /* Mantém o verde da aplicação */
+    background-color: #03A057 !important;
     color: #ffffff !important;
 }
-/* 1. Container/Pílula do grupo de botões "Regra de Retirada" */
+
 body.dark-mode .bg-light.p-1.rounded-pill,
 body.dark-mode [role="group"].bg-light,
 body.dark-mode .d-inline-flex.bg-light {
@@ -863,7 +705,6 @@ body.dark-mode .d-inline-flex.bg-light {
     border: 1px solid #3c3c3c !important;
 }
 
-/* 2. Texto dos botões NÃO selecionados dentro do grupo */
 body.dark-mode [role="group"] .bg-transparent,
 body.dark-mode [role="group"] .btn:not(.bg-success):not(.bg-white) {
     color: #e0e0e0 !important;
@@ -874,13 +715,11 @@ body.dark-mode [role="group"] .btn:not(.bg-success):not(.bg-white) {
         background-color: rgba(255, 255, 255, 0.08) !important;
     }
 
-/* 3. Botão SELECIONADO dentro do grupo de Regra de Retirada */
 body.dark-mode [role="group"] .bg-success {
     background-color: #03A057 !important;
     color: #ffffff !important;
 }
 
-/* 4. Ajuste dos itens do Histórico na coluna da direita */
 body.dark-mode .list-group-item {
     background-color: transparent !important;
     color: #ffffff !important;
@@ -891,11 +730,9 @@ body.dark-mode .list-group-item {
         background-color: #2a2a2a !important;
     }
 
-    /* 5. Placeholder da imagem sem foto no Histórico */
     body.dark-mode .list-group-item .bg-light {
         background-color: #333333 !important;
     }
-
 
 body.dark-mode .anotacao-campo,
 body.dark-mode .anotacao-item-texto,
@@ -921,43 +758,4 @@ body.dark-mode .anotacao-item {
 body.dark-mode .card-anotacao.aberto {
     background-color: #242424 !important;
     border-color: #03A057 !important;
-}
-}
-
-/* Modo Escuro: Correção para a área e botões do Carrinho */
-body.dark-mode .carrinho-filtros {
-    background-color: transparent !important;
-}
-
-/* Mantém os ícones do topo (filtro e busca) claros no modo escuro */
-body.dark-mode #btnFiltroCarrinho,
-body.dark-mode #btnBuscarCarrinho {
-    color: #f1f1f1 !important;
-}
-
-/* Fundo do seletor superior (Carrinho / Doações) no modo escuro */
-body.dark-mode .menu-carrinho {
-    background: #2a2a2a !important;
-}
-
-/* Texto das opções inativas do menu superior */
-body.dark-mode .menu-opcao {
-    color: #b0b0b0 !important;
-}
-
-    body.dark-mode .menu-opcao.ativo {
-        color: #ffffff !important;
-    }
-
-/* Estilo dos filtros de pílula (Todos / Mercados / Drogarias) inativos no modo escuro */
-body.dark-mode .carrinho-filtros .btn-outline-success {
-    color: #e0e0e0 !important;
-    border-color: #03A057 !important;
-}
-
-/* Quando a pílula do filtro é selecionada (checked) */
-body.dark-mode .carrinho-filtros .btn-check:checked + .btn-outline-success {
-    background-color: #03A057 !important;
-    border-color: #03A057 !important;
-    color: #ffffff !important;
 }

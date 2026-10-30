@@ -125,6 +125,8 @@ namespace PagueZero.Controllers
                     BeneficiarioId = beneficiarioId,
                     Titulo = $"Sua doação de \"{item.Anuncio!.Nome}\" foi confirmada!",
                     Categoria = "Doação",
+                    TipoDestino = "Doacao",
+                    IdReferencia = item.Id,
                     DataNotificacao = agora
                 });
 
@@ -132,8 +134,10 @@ namespace PagueZero.Controllers
                 {
                     BeneficiarioId = beneficiarioId,
                     Titulo = $"Que tal avaliar o estabelecimento pela doação de \"{item.Anuncio.Nome}\"?",
-                    Texto = "Avalie em Carrinho › Histórico de doações.",
+                    Texto = "Toque aqui para avaliar.",
                     Categoria = "Doação",
+                    TipoDestino = "Doacao",
+                    IdReferencia = item.Id,
                     DataNotificacao = agora
                 });
 
