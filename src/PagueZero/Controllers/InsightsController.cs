@@ -1,9 +1,9 @@
-﻿using iText.Signatures;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
 using PagueZero.Web.Models;
+using System.Net;
 using System.Security.Claims;
 using System.Text;
 
@@ -19,33 +19,73 @@ namespace PagueZero.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index(string periodo = "7d")
+        public async Task<IActionResult> Index(string aba = "doacoes", string periodo = "7d")
         {
             var valor = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (!int.TryParse(valor, out var meuId)) return Challenge();
+
+            if (aba != "anuncios" && aba != "acessos" && aba != "avaliacoes")
+                aba = "doacoes";
 
             if (periodo != "24h" && periodo != "1m" && periodo != "1a")
                 periodo = "7d";
 
             var agora = DateTime.Now;
+            List<DateTime> datas;
 
-            var anuncios = await _context.Anuncios
-                .Where(a => a.EstabelecimentoId == meuId)
-                .AsNoTracking()
-                .ToListAsync();
+            if (aba == "anuncios")
+            {
+                datas = await _context.Anuncios
+                    .Where(a => a.EstabelecimentoId == meuId)
+                    .Select(a => (DateTime)a.DataCadastro)
+                    .ToListAsync();
+            }
+            else if (aba == "acessos")
+            {
+                datas = await _context.VisitasPerfil
+                    .Where(v => v.EstabelecimentoId == meuId)
+                    .Select(v => v.Data)
+                    .ToListAsync();
+            }
+            else if (aba == "avaliacoes")
+            {
+                var avaliacoes = await _context.Avaliacoes
+                    .Where(a => a.EstabelecimentoId == meuId)
+                    .Include(a => a.Beneficiario)
+                    .Include(a => a.Reacoes)
+                    .AsNoTracking()
+                    .OrderByDescending(a => a.DataAvaliacao)
+                    .ToListAsync();
 
+                var distribuicao = new int[5];
+                foreach (var a in avaliacoes)
+                    distribuicao[a.Nota - 1]++;
 
-            var doacoes = await _context.CarrinhoItens
-                .Where(i => i.Status == StatusProduto.Resgatado
-                         && i.DataResgatado != null
-                         && i.Anuncio!.EstabelecimentoId == meuId)
-                .Select(i => i.DataResgatado!.Value)
-                .ToListAsync();
+                ViewBag.NotaMedia = avaliacoes.Count == 0 ? 0d : avaliacoes.Average(a => a.Nota);
+                ViewBag.TotalAvaliacoes = avaliacoes.Count;
+                ViewBag.Distribuicao = distribuicao;
+                ViewBag.Comentarios = avaliacoes.Where(a => !string.IsNullOrWhiteSpace(a.Comentario)).ToList();
 
-            int Conta(DateTime de, DateTime ate) => doacoes.Count(d => d >= de && d < ate);
+                datas = avaliacoes.Select(a => a.DataAvaliacao).ToList();
+            }
+            else
+            {
+                datas = await _context.CarrinhoItens
+                    .Where(i => i.Status == StatusProduto.Resgatado
+                             && i.DataResgatado != null
+                             && i.Anuncio!.EstabelecimentoId == meuId)
+                    .Select(i => i.DataResgatado!.Value)
+                    .ToListAsync();
+            }
+
+            var nome = aba == "anuncios" ? "Anúncios"
+                     : aba == "acessos" ? "Acessos ao perfil"
+                     : aba == "avaliacoes" ? "Avaliações"
+                     : "Doações";
+
+            int Conta(DateTime de, DateTime ate) => datas.Count(d => d >= de && d < ate);
             string Tendencia(int atual, int anterior) =>
                 atual > anterior ? "up" : atual < anterior ? "down" : "igual";
-
 
             var cartoes = new List<(string Periodo, string Titulo, int Atual, string Tendencia)>();
             void AddCartao(string p, string titulo, DateTime inicioAtual, DateTime inicioAnterior)
@@ -54,20 +94,18 @@ namespace PagueZero.Controllers
                 int anterior = Conta(inicioAnterior, inicioAtual);
                 cartoes.Add((p, titulo, atual, Tendencia(atual, anterior)));
             }
-            AddCartao("24h", "Doações nas últimas 24 horas", agora.AddHours(-24), agora.AddHours(-48));
-            AddCartao("7d", "Doações nos últimos 7 dias", agora.AddDays(-7), agora.AddDays(-14));
-            AddCartao("1m", "Doações no último mês", agora.AddMonths(-1), agora.AddMonths(-2));
-            AddCartao("1a", "Doações no último ano", agora.AddYears(-1), agora.AddYears(-2));
 
+            AddCartao("24h", nome + " nas últimas 24 horas", agora.AddHours(-24), agora.AddHours(-48));
+            AddCartao("7d", nome + " nos últimos 7 dias", agora.AddDays(-7), agora.AddDays(-14));
+            AddCartao("1m", nome + " no último mês", agora.AddMonths(-1), agora.AddMonths(-2));
+            AddCartao("1a", nome + " no último ano", agora.AddYears(-1), agora.AddYears(-2));
 
             var rotulos = new List<string>();
             var valores = new List<int>();
-            DateTime inicio;
 
             if (periodo == "24h")
             {
                 var horaAtual = new DateTime(agora.Year, agora.Month, agora.Day, agora.Hour, 0, 0);
-                inicio = horaAtual.AddHours(-23);
                 for (int i = 23; i >= 0; i--)
                 {
                     var h = horaAtual.AddHours(-i);
@@ -78,7 +116,6 @@ namespace PagueZero.Controllers
             else if (periodo == "1a")
             {
                 var mesAtual = new DateTime(agora.Year, agora.Month, 1);
-                inicio = mesAtual.AddMonths(-11);
                 for (int i = 11; i >= 0; i--)
                 {
                     var m = mesAtual.AddMonths(-i);
@@ -89,7 +126,6 @@ namespace PagueZero.Controllers
             else
             {
                 int dias = periodo == "1m" ? 30 : 7;
-                inicio = agora.Date.AddDays(-dias);
                 for (int i = dias; i >= 0; i--)
                 {
                     var d = agora.Date.AddDays(-i);
@@ -98,21 +134,16 @@ namespace PagueZero.Controllers
                 }
             }
 
+            ViewBag.Aba = aba;
+            ViewBag.NomeAba = nome;
             ViewBag.Periodo = periodo;
             ViewBag.Rotulos = rotulos;
             ViewBag.Valores = valores;
             ViewBag.Cartoes = cartoes;
 
-            
-            ViewBag.TotalAnuncios = anuncios.Count;
-            ViewBag.Ativos = anuncios.Count(a => a.Status == StatusAnuncio.Ativo && a.DataVencimento >= agora);
-            ViewBag.CriadosNoPeriodo = anuncios.Count(a => a.DataCadastro >= inicio);
-            ViewBag.DoadosNoPeriodo = doacoes.Count(d => d >= inicio);
-
             return View();
         }
 
-        [HttpPost]
         [HttpPost]
         public async Task<IActionResult> GerarRelatorio(string periodo = "7d")
         {
@@ -124,7 +155,6 @@ namespace PagueZero.Controllers
 
             var agora = DateTime.Now;
 
-            // 1. Busca anúncios e notificações do estabelecimento
             var anuncios = await _context.Anuncios
                 .Where(a => a.EstabelecimentoId == meuId)
                 .AsNoTracking()
@@ -151,15 +181,10 @@ namespace PagueZero.Controllers
                 inicio = agora.Date.AddDays(-dias);
             }
 
-            // 2. Réplica idêntica dos cálculos da tela de Insights
             int totalAnuncios = anuncios.Count;
             int ativosAgora = anuncios.Count(a => a.Status == StatusAnuncio.Ativo && a.DataVencimento >= agora);
+            int totalCriados = anuncios.Count(a => a.DataCadastro >= inicio);
 
-            // Cadastrados no período
-            var criadosNoPeriodo = anuncios.Where(a => a.DataCadastro >= inicio).ToList();
-            int totalCriados = criadosNoPeriodo.Count;
-
-            // Notificações de doação disparadas no período
             var notificacoesNoPeriodo = notificacoes
                 .Where(n => n.DataNotificacao >= inicio)
                 .OrderByDescending(n => n.DataNotificacao)
@@ -171,9 +196,8 @@ namespace PagueZero.Controllers
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.Id == meuId);
 
-            string nomeEmpresa = estabelecimento?.NomeEstabelecimento ?? "Estabelecimento";
+            string nomeEmpresa = WebUtility.HtmlEncode(estabelecimento?.NomeEstabelecimento ?? "Estabelecimento");
 
-            // 3. Montagem do HTML para Impressão / PDF
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("<!DOCTYPE html>");
             sb.AppendLine("<html lang=\"pt-BR\">");
@@ -188,12 +212,10 @@ namespace PagueZero.Controllers
             sb.AppendLine("</head>");
             sb.AppendLine("<body onload=\"window.print()\">");
 
-            // Botões de Ação
             sb.AppendLine("    <div class=\"no-print mb-4 d-flex justify-content-between align-items-center\">");
             sb.AppendLine("        <button onclick=\"window.print()\" class=\"btn btn-sm btn-success\">Imprimir / Salvar PDF</button>");
             sb.AppendLine("    </div>");
 
-            // Cabeçalho
             sb.AppendLine("    <div class=\"border-bottom pb-3 mb-4 d-flex justify-content-between align-items-center\">");
             sb.AppendLine("        <div>");
             sb.AppendLine("            <h2 class=\"fw-bold text-success mb-1\">PagueZero</h2>");
@@ -206,7 +228,6 @@ namespace PagueZero.Controllers
             sb.AppendLine("        </div>");
             sb.AppendLine("    </div>");
 
-            // Cards resumo (idênticos à tela)
             sb.AppendLine("    <div class=\"row g-3 mb-4\">");
             sb.AppendLine("        <div class=\"col-3\">");
             sb.AppendLine("            <div class=\"p-3 border rounded text-center bg-light\">");
@@ -234,7 +255,6 @@ namespace PagueZero.Controllers
             sb.AppendLine("        </div>");
             sb.AppendLine("    </div>");
 
-            // Tabela detalhada baseada no histórico de notificações de doação do período
             sb.AppendLine("    <h6 class=\"fw-bold mb-3\">Histórico de Confirmadas no Período</h6>");
             sb.AppendLine("    <table class=\"table table-bordered align-middle\">");
             sb.AppendLine("        <thead class=\"table-light\">");
@@ -251,7 +271,7 @@ namespace PagueZero.Controllers
                 {
                     sb.AppendLine("            <tr>");
                     sb.AppendLine($"                <td>{item.DataNotificacao:dd/MM/yyyy HH:mm}</td>");
-                    sb.AppendLine($"                <td class=\"fw-bold\">{item.Titulo}</td>");
+                    sb.AppendLine($"                <td class=\"fw-bold\">{WebUtility.HtmlEncode(item.Titulo)}</td>");
                     sb.AppendLine("            </tr>");
                 }
             }

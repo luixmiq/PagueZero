@@ -24,6 +24,11 @@ namespace PagueZero.Models
 
         public bool Visualizada { get; set; }
 
+        [StringLength(20)]
+        public string? TipoDestino { get; set; }
+
+        public int? IdReferencia { get; set; }
+
         public int? BeneficiarioId { get; set; }
         public Beneficiario? Beneficiario { get; set; }
 

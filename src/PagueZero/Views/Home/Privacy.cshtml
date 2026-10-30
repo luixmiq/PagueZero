@@ -1,6 +1,9 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Privacidade";
+    Layout = User.IsInRole("Estabelecimento") ? "_LayoutPainel" : "_Layout";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="mx-auto py-3" style="max-width:720px;">
+    <h2 class="mb-3">Política de Privacidade</h2>
+    <partial name="_Privacidade" />
+</div>

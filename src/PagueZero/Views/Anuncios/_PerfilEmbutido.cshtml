@@ -4,6 +4,8 @@
 @{
     var anuncios = ViewData["Anuncios"] as IEnumerable<Anuncio> ?? Enumerable.Empty<Anuncio>();
     var endereco = $"{Model.Logradouro}, {Model.Numero} — {Model.Bairro}, {Model.Cidade}/{Model.Estado}";
+    var linkMapa = "https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString($"{Model.Logradouro}, {Model.Numero}, {Model.Bairro}, {Model.Cidade} - {Model.Estado}");
+    var linkTelefone = string.IsNullOrEmpty(Model.Telefone) ? "" : "tel:" + new string(Model.Telefone.Where(c => char.IsDigit(c) || c == '+').ToArray());
     var selecionadoId = ViewData["SelecionadoId"] as int?;
 }
 
@@ -45,10 +47,9 @@
     .pz-pe-info {
         position: relative;
         margin-top: -32px;
-        padding: 24px 20px 20px;
+        padding: 24px 20px 12px;
         border-radius: 32px 32px 0 0;
-        background-color: #ffffff;
-        box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.06);
+        background-color: #f6f7f6;
         text-align: center;
     }
 
@@ -65,23 +66,69 @@
         color: #555555;
     }
 
+        .pz-pe-texto a {
+            color: inherit;
+            text-decoration: none;
+        }
+
     .pz-pe-anuncios {
-        padding-top: 16px;
+        padding-top: 8px;
     }
 
     .pz-meus-perfil .grade-anuncios {
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+        max-width: none;
+        margin: 0;
         padding: 0 16px;
     }
 
-    .pz-meus-perfil .grade-anuncios > .col {
-        cursor: pointer;
-        border-radius: 22px;
+        .pz-meus-perfil .grade-anuncios > .col {
+            cursor: pointer;
+            border-radius: 22px;
+        }
+
+        .pz-meus-perfil .grade-anuncios > .pz-anuncio-selecionado {
+            outline: 3px solid #03a057;
+            outline-offset: 2px;
+        }
+
+    .pz-meus-perfil .pz-anuncio {
+        border-radius: 18px;
     }
 
-    .pz-meus-perfil .grade-anuncios > .pz-anuncio-selecionado {
-        outline: 3px solid #03a057;
-        outline-offset: 2px;
+    .pz-meus-perfil .pz-anuncio-imagem {
+        aspect-ratio: 3 / 2;
+    }
+
+    .pz-meus-perfil .pz-anuncio-corpo,
+    .pz-meus-perfil .pz-anuncio-imagem + .pz-anuncio-corpo {
+        margin-top: 0;
+        padding: 8px 10px;
+        border-radius: 0;
+    }
+
+    .pz-meus-perfil .pz-anuncio-nome {
+        font-size: 0.85rem;
+    }
+
+    .pz-meus-perfil .pz-anuncio-loja {
+        margin-bottom: 6px;
+        font-size: 0.75rem;
+    }
+
+    .pz-meus-perfil .pz-anuncio-rodape {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .pz-meus-perfil .pz-anuncio-qtd {
+        font-size: 0.75rem;
+    }
+
+    .pz-meus-perfil .pz-anuncio-selo {
+        padding: 2px 6px;
+        font-size: 0.62rem;
     }
 
     .pz-pe-vazio {
@@ -98,17 +145,17 @@
         z-index: 3;
     }
 
-    .pz-pe-busca input {
-        width: 100%;
-        height: 48px;
-        padding: 0 20px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 30px;
-        outline: none;
-        background-color: rgba(255, 255, 255, 0.85);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-        color: #333333;
-    }
+        .pz-pe-busca input {
+            width: 100%;
+            height: 48px;
+            padding: 0 20px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 30px;
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+            color: #333333;
+        }
 
     body.dark-mode .pz-meus-perfil {
         background-color: #1a1a1a;
@@ -120,7 +167,7 @@
     }
 
     body.dark-mode .pz-pe-info {
-        background-color: #242424;
+        background-color: #1a1a1a;
     }
 
     body.dark-mode .pz-pe-titulo {
@@ -132,8 +179,12 @@
         color: #bbbbbb;
     }
 
+    body.dark-mode .pz-pe-texto a {
+        color: inherit !important;
+    }
+
     body.dark-mode .pz-pe-busca input {
-        background-color: rgba(36, 36, 36, 0.85);
+        background-color: rgba(36, 36, 36, 0.92);
         color: #eeeeee;
     }
 </style>
@@ -150,11 +201,11 @@
         <div class="pz-pe-info">
             <h2 class="pz-pe-titulo">@Model.NomeEstabelecimento</h2>
             <p class="pz-pe-texto">Ainda sem avaliações</p>
-            <p class="pz-pe-texto">@endereco</p>
+            <p class="pz-pe-texto"><a href="@linkMapa" target="_blank" rel="noopener">@endereco</a></p>
 
             @if (!string.IsNullOrEmpty(Model.Telefone))
             {
-                <p class="pz-pe-texto">@Model.Telefone</p>
+                <p class="pz-pe-texto"><a href="@linkTelefone">@Model.Telefone</a></p>
             }
         </div>
 
@@ -190,6 +241,10 @@
     var campoBusca = document.getElementById('buscaPerfil');
 
     perfil.addEventListener('click', function (e) {
+        if (e.target.closest('a[href]')) {
+            return;
+        }
+
         var item = e.target.closest('[data-anuncio]');
 
         if (!item) {

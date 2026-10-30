@@ -8,9 +8,6 @@
     var listaRequer = document.getElementById("listaRequer");
     var campoRegra = document.getElementById("RegraRetirada");
     var caixas = listaRequer.querySelectorAll("input[type=checkbox]");
-    var campoData = document.getElementById("validadeTexto");
-    var calendario = document.getElementById("validadeCalendario");
-    var selo = document.getElementById("seloVencimento");
 
     function atualizarCategoria() {
         var valor = campoCategoria.value;
@@ -37,56 +34,6 @@
         campoRegra.value = soma;
         botaoRequer.textContent = nomes.length > 0 ? nomes.join(", ") : "Nenhum";
         botaoRequer.classList.toggle("pz-an-vazio", nomes.length === 0);
-    }
-
-    function calcularDias(texto) {
-        var partes = texto.split("/");
-
-        if (partes.length !== 3 || texto.length !== 10) {
-            return null;
-        }
-
-        var vencimento = new Date(partes[2], partes[1] - 1, partes[0]);
-
-        if (isNaN(vencimento) || vencimento.getDate() !== Number(partes[0])) {
-            return null;
-        }
-
-        var hoje = new Date();
-        hoje.setHours(0, 0, 0, 0);
-
-        return Math.round((vencimento - hoje) / 86400000);
-    }
-
-    function atualizarSelo() {
-        var dias = calcularDias(campoData.value);
-
-        if (dias === null) {
-            selo.className = "badge pz-an-tarja-vermelha";
-            selo.textContent = "VENCE EM ...";
-            return;
-        }
-
-        var cor = "pz-an-tarja-amarela";
-
-        if (dias <= 3) {
-            cor = "pz-an-tarja-vermelha";
-        } else if (dias <= 7) {
-            cor = "pz-an-tarja-laranja";
-        }
-
-        var texto = "VENCE EM " + dias + " DIAS";
-
-        if (dias < 0) {
-            texto = "VENCIDO";
-        } else if (dias === 0) {
-            texto = "VENCE HOJE";
-        } else if (dias === 1) {
-            texto = "VENCE EM 1 DIA";
-        }
-
-        selo.className = "badge " + cor;
-        selo.textContent = texto;
     }
 
     botaoCategoria.addEventListener("click", function () {
@@ -118,11 +65,6 @@
         caixas[j].addEventListener("change", atualizarRequer);
     }
 
-    campoData.addEventListener("input", atualizarSelo);
-    calendario.addEventListener("input", atualizarSelo);
-    calendario.addEventListener("change", atualizarSelo);
-
     atualizarCategoria();
     atualizarRequer();
-    atualizarSelo();
 </script>

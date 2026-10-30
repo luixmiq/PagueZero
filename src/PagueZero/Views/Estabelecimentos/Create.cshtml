@@ -1,8 +1,11 @@
+@using System.Globalization
 @model PagueZero.Web.Models.Estabelecimento
 
 @{
     ViewData["Title"] = "Create";
     Layout = null;
+    var latitudeTexto = ViewData["LatitudeTexto"] as string ?? Model?.Latitude?.ToString(CultureInfo.InvariantCulture) ?? "";
+    var longitudeTexto = ViewData["LongitudeTexto"] as string ?? Model?.Longitude?.ToString(CultureInfo.InvariantCulture) ?? "";
 }
 <div class="w-100 p-3">
     <div class="text-center mb-4">
@@ -100,6 +103,20 @@
                             <option value="">Selecione um Estado...</option>
                         </select>
                         <span asp-validation-for="Estado" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Localização</label>
+                    <button type="button" class="btn btn-outline-success rounded-pill d-block mb-2" data-usar-localizacao>Usar minha localização</button>
+                    <small class="text-muted d-block mb-2" data-localizacao-status>Obrigatório. Use o botão ou digite as coordenadas.</small>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <input name="latitudeTexto" value="@latitudeTexto" placeholder="Latitude" inputmode="decimal" required data-latitude class="form-control Camp_Login" />
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <input name="longitudeTexto" value="@longitudeTexto" placeholder="Longitude" inputmode="decimal" required data-longitude class="form-control Camp_Login" />
+                        </div>
                     </div>
                 </div>
 

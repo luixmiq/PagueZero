@@ -63,7 +63,7 @@ namespace PagueZero.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SalvarPrazo(int prazo)
+        public async Task<IActionResult> SalvarPrazo(int prazo, bool resumos)
         {
             if (prazo != 0 && prazo != 30 && prazo != 90)
                 return RedirectToAction("Ajustes", "Estabelecimentos", null, "notificacoes");
@@ -74,6 +74,8 @@ namespace PagueZero.Controllers
                 .FirstOrDefaultAsync(e => e.Id == estabelecimentoId);
 
             if (estabelecimento == null) return NotFound();
+
+            var mudou = false;
 
             if ((estabelecimento.PrazoNotificacoes ?? 0) != prazo)
             {
@@ -92,6 +94,28 @@ namespace PagueZero.Controllers
                     DataNotificacao = DateTime.Now
                 });
 
+                mudou = true;
+            }
+
+            if (estabelecimento.ResumosAutomaticos != resumos)
+            {
+                estabelecimento.ResumosAutomaticos = resumos;
+
+                _context.Notificacoes.Add(new Notificacao
+                {
+                    EstabelecimentoId = estabelecimentoId,
+                    Titulo = resumos
+                        ? "Os resumos automáticos de insights foram ativados"
+                        : "Os resumos automáticos de insights foram desativados",
+                    Categoria = "Ajustes",
+                    DataNotificacao = DateTime.Now
+                });
+
+                mudou = true;
+            }
+
+            if (mudou)
+            {
                 await _context.SaveChangesAsync();
                 TempData["Sucesso"] = "Preferência de notificações salva.";
             }

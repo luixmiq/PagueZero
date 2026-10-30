@@ -53,7 +53,8 @@
 
         if (!data) {
             oculto.value = '';
-            selo.className = 'd-none';
+            selo.className = 'badge pz-an-tarja-vermelha';
+            selo.textContent = 'VENCE EM ...';
             return;
         }
 
@@ -63,22 +64,39 @@
         hoje.setHours(0, 0, 0, 0);
 
         var dias = Math.round((data - hoje) / 86400000);
-        var cor = dias <= 5 ? 'danger' : dias <= 10 ? 'warning' : 'success';
-        var mensagem = 'Vence em ' + dias + ' dias';
+        var cor = 'pz-an-tarja-amarela';
+
+        if (dias <= 3) {
+            cor = 'pz-an-tarja-vermelha';
+        } else if (dias <= 7) {
+            cor = 'pz-an-tarja-laranja';
+        }
+
+        var mensagem = 'VENCE EM ' + dias + ' DIAS';
 
         if (dias < 0) {
-            mensagem = 'Vencido';
+            mensagem = 'VENCIDO';
         } else if (dias === 0) {
-            mensagem = 'Vence hoje';
+            mensagem = 'VENCE HOJE';
         } else if (dias === 1) {
-            mensagem = 'Vence amanhã';
+            mensagem = 'VENCE EM 1 DIA';
         }
 
         selo.textContent = mensagem;
-        selo.className = 'badge rounded-pill text-bg-' + cor + ' mb-3';
+        selo.className = 'badge ' + cor;
     }
 
-    if (texto && oculto) {
+    function usarCalendario() {
+        if (!calendario.value) {
+            return;
+        }
+
+        var partes = calendario.value.split('-');
+        texto.value = partes[2] + '/' + partes[1] + '/' + partes[0];
+        atualizar();
+    }
+
+    if (texto && oculto && selo) {
         var amanha = new Date();
         amanha.setDate(amanha.getDate() + 1);
         calendario.min = amanha.getFullYear() + '-' + dois(amanha.getMonth() + 1) + '-' + dois(amanha.getDate());
@@ -96,15 +114,8 @@
             }
         });
 
-        calendario.addEventListener('change', function () {
-            if (!calendario.value) {
-                return;
-            }
-
-            var partes = calendario.value.split('-');
-            texto.value = partes[2] + '/' + partes[1] + '/' + partes[0].slice(2);
-            atualizar();
-        });
+        calendario.addEventListener('input', usarCalendario);
+        calendario.addEventListener('change', usarCalendario);
 
         atualizar();
     }

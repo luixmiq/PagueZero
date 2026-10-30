@@ -9,6 +9,7 @@
     var regra = (int)Model.RegraRetirada;
     var drogaria = ViewBag.Drogaria as bool? ?? false;
     var categorias = new[] { "Comida", "Bebida", "Higiene", "Limpeza", "Outros" };
+    var cancelandoEdicao = editando && !somenteLeitura;
 }
 
 <form asp-controller="Anuncios" asp-action="@acao" enctype="multipart/form-data" class="pz-an-form" autocomplete="off">
@@ -102,9 +103,9 @@
         <div asp-validation-summary="All" class="text-danger small mt-2"></div>
 
         <div class="pz-an-botoes">
-            <a asp-controller="Anuncios" asp-action="@(editando ? "Index" : "Create")" asp-route-id="@(editando ? Model.Id.ToString() : null)" class="pz-an-botao pz-an-roxo">
+            <a asp-controller="Anuncios" asp-action="@(editando ? "Index" : "Create")" asp-route-id="@(editando ? Model.Id.ToString() : null)" class="pz-an-botao @(cancelandoEdicao ? "pz-an-laranja" : "pz-an-roxo")">
                 <img src="~/img/ico/icones-estaticos/icones-abas/cancelar-anuncio.svg" alt="" width="22" height="22" />
-                <span>@(somenteLeitura ? "Voltar" : "Cancelar")</span>
+                <span>@(somenteLeitura ? "Voltar" : cancelandoEdicao ? "Cancelar edição" : "Cancelar")</span>
             </a>
 
             @if (editando && !somenteLeitura)

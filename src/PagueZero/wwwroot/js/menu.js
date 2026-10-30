@@ -5,6 +5,7 @@
     var pilula = document.querySelector('.pz-pilula-central');
     var campoBusca = pilula.querySelector('.pz-busca-input');
     var abasCarrinho = document.getElementById('menuCarrinho');
+    var botaoLogo = document.getElementById('btnLogo');
 
     function aplicarTema() {
         var tema = localStorage.getItem('tema_paguezero') === 'dark' ? 'dark' : 'light';
@@ -15,9 +16,59 @@
         }
     }
 
+    function atualizarEdicao() {
+        var campos = usuario.querySelector('.pz-perfil-corpo .pz-campos');
+        var aparencia = usuario.querySelector('.pz-perfil-corpo .pz-tema');
+        var editando = !!campos && !campos.disabled;
+
+        usuario.classList.toggle('editando', editando);
+
+        if (aparencia) {
+            aparencia.classList.toggle('d-none', editando);
+        }
+    }
+
+    function houveAlteracao(formulario) {
+        if (formulario.dataset.alterado === 'sim') {
+            return true;
+        }
+
+        var mudou = Array.prototype.some.call(
+            formulario.querySelectorAll('[name="NomeCompleto"], [name="EmailUsuario"]'),
+            function (campo) {
+                return campo.value !== campo.defaultValue;
+            });
+
+        var novaSenha = formulario.querySelector('[name="novaSenha"]');
+
+        return mudou || (!!novaSenha && novaSenha.value !== '');
+    }
+
+    function atualizarSalvar(formulario) {
+        var botao = formulario.querySelector('.pz-salvar');
+
+        if (botao) {
+            botao.disabled = !houveAlteracao(formulario);
+        }
+    }
+
+    function prepararFormularios(raiz) {
+        raiz.querySelectorAll('.pz-form-perfil').forEach(function (formulario) {
+            var campos = formulario.querySelector('.pz-campos');
+
+            if (campos && !campos.disabled) {
+                formulario.dataset.alterado = 'sim';
+            }
+
+            atualizarSalvar(formulario);
+        });
+    }
+
     function mostrar(corpo, html) {
         corpo.innerHTML = html;
         aplicarTema();
+        atualizarEdicao();
+        prepararFormularios(corpo);
     }
 
     function carregarPerfil(corpo, depois) {
@@ -36,6 +87,10 @@
 
     function carrinhoAberto() {
         return pilula.classList.contains('carrinho-aberto');
+    }
+
+    function sobreAberto() {
+        return topo.classList.contains('sobre-aberto');
     }
 
     function textoBusca() {
@@ -61,8 +116,13 @@
         }
     }
 
+    function fecharSobre() {
+        topo.classList.remove('sobre-aberto');
+        botaoLogo.setAttribute('aria-expanded', 'false');
+    }
+
     function fecharUsuario() {
-        usuario.classList.remove('aberto', 'ver-notificacoes', 'ver-perfil', 'ver-acesso');
+        usuario.classList.remove('aberto', 'ver-notificacoes', 'ver-perfil', 'ver-acesso', 'editando');
         topo.classList.remove('usuario-aberto');
     }
 
@@ -75,13 +135,23 @@
         pilula.classList.remove('carrinho-aberto');
     }
 
+    function abrirSobre() {
+        fecharUsuario();
+        fecharCarrinho();
+        fecharBusca();
+        topo.classList.add('sobre-aberto');
+        botaoLogo.setAttribute('aria-expanded', 'true');
+    }
+
     function abrirCarrinho() {
+        fecharSobre();
         fecharUsuario();
         fecharBusca();
         pilula.classList.add('carrinho-aberto');
     }
 
     function abrirUsuario(painel) {
+        fecharSobre();
         fecharCarrinho();
         fecharBusca();
         fecharUsuario();
@@ -98,6 +168,7 @@
     }
 
     function abrirBusca() {
+        fecharSobre();
         fecharUsuario();
         pilula.classList.add('pesquisando');
         campoBusca.placeholder = textoBusca();
@@ -141,7 +212,113 @@
         formulario.querySelector('.pz-editar').classList.add('d-none');
         formulario.querySelector('.pz-salvar').classList.remove('d-none');
         formulario.querySelector('.pz-cancelar').classList.remove('d-none');
+
+        atualizarEdicao();
+        atualizarSalvar(formulario);
     }
+
+    function alternarNovaSenha(formulario) {
+        var bloco = formulario.querySelector('.pz-nova-senha');
+        var confirmar = formulario.querySelector('.pz-confirmar-senha');
+        var abrir = bloco.classList.contains('d-none');
+
+        bloco.classList.toggle('d-none', !abrir);
+
+        if (abrir) {
+            bloco.querySelector('input').focus();
+            return;
+        }
+
+        bloco.querySelector('input').value = '';
+        confirmar.querySelector('input').value = '';
+        confirmar.classList.add('d-none');
+        atualizarSalvar(formulario);
+    }
+
+    function pedirSenha(aoConfirmar) {
+        var fundo = document.createElement('div');
+        fundo.className = 'pz-confirmacao';
+        fundo.innerHTML =
+            '<div class="pz-confirmacao-caixa" role="dialog" aria-modal="true">' +
+            '<h5>Confirme sua senha</h5>' +
+            '<p>Digite sua senha atual para salvar as alterações.</p>' +
+            '<input type="text" name="usuario" autocomplete="username" tabindex="-1" aria-hidden="true" style="position:absolute;width:0;height:0;padding:0;border:0;opacity:0;pointer-events:none">' +
+            '<input type="password" class="pz-confirmacao-campo" autocomplete="current-password" />' +
+            '<div class="pz-confirmacao-acoes">' +
+            '<button type="button" class="pz-confirmacao-cancelar">Cancelar</button>' +
+            '<button type="button" class="pz-confirmacao-ok verde">Confirmar</button>' +
+            '</div>' +
+            '</div>';
+
+        var campo = fundo.querySelector('.pz-confirmacao-campo');
+
+        function fechar() {
+            fundo.remove();
+        }
+
+        function confirmar() {
+            if (campo.value === '') {
+                campo.classList.add('erro');
+                campo.focus();
+                return;
+            }
+
+            var senha = campo.value;
+            fechar();
+            aoConfirmar(senha);
+        }
+
+        campo.addEventListener('input', function () {
+            campo.classList.remove('erro');
+        });
+
+        campo.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                confirmar();
+            }
+
+            if (e.key === 'Escape') {
+                fechar();
+            }
+        });
+
+        fundo.addEventListener('click', function (e) {
+            if (e.target.closest('.pz-confirmacao-cancelar')) {
+                fechar();
+            } else if (e.target.closest('.pz-confirmacao-ok')) {
+                confirmar();
+            }
+        });
+
+        document.body.appendChild(fundo);
+        campo.focus();
+    }
+
+    function enviarPerfil(formulario) {
+        var corpo = formulario.closest('.pz-perfil-corpo');
+
+        if (!corpo) {
+            formulario.submit();
+            return;
+        }
+
+        fetch(formulario.action, { method: 'POST', body: new FormData(formulario), headers: cabecalhos })
+            .then(function (resposta) {
+                return resposta.text();
+            })
+            .then(function (html) {
+                mostrar(corpo, html);
+            });
+    }
+
+    botaoLogo.addEventListener('click', function () {
+        if (sobreAberto()) {
+            fecharSobre();
+        } else {
+            abrirSobre();
+        }
+    });
 
     document.querySelectorAll('.pz-radio').forEach(function (radio) {
         radio.addEventListener('change', function () {
@@ -180,6 +357,12 @@
         }
     });
 
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            fecharSobre();
+        }
+    });
+
     var sino = document.querySelector('.pz-sino');
 
     if (sino) {
@@ -214,9 +397,10 @@
     }
 
     document.addEventListener('click', function (e) {
-        if (!e.target.closest('.pz-pilula, .pz-usuario, .modal')) {
+        if (!e.target.closest('.pz-pilula, .pz-usuario, .pz-logo, .pz-sobre, .pz-confirmacao, .modal')) {
             fecharUsuario();
             fecharCarrinho();
+            fecharSobre();
         }
 
         var formulario = e.target.closest('.pz-form-perfil');
@@ -227,6 +411,10 @@
 
         if (e.target.closest('.pz-editar')) {
             iniciarEdicao(formulario);
+        }
+
+        if (e.target.closest('.pz-alterar-senha')) {
+            alternarNovaSenha(formulario);
         }
 
         if (e.target.closest('.pz-cancelar')) {
@@ -241,42 +429,38 @@
     });
 
     document.addEventListener('input', function (e) {
-        if (e.target.name !== 'novaSenha') {
+        var formulario = e.target.closest('.pz-form-perfil');
+
+        if (!formulario) {
             return;
         }
 
-        e.target.closest('.pz-form-perfil').querySelector('.pz-confirmacao').classList.toggle('d-none', e.target.value === '');
+        if (e.target.name === 'novaSenha') {
+            formulario.querySelector('.pz-confirmar-senha').classList.toggle('d-none', e.target.value === '');
+        }
+
+        formulario.dataset.alterado = '';
+        atualizarSalvar(formulario);
     });
 
     document.addEventListener('submit', function (e) {
-        var corpo = e.target.closest('.pz-perfil-corpo');
+        var formulario = e.target.closest('.pz-form-perfil');
 
-        if (!corpo) {
+        if (!formulario) {
             return;
         }
 
         e.preventDefault();
 
-        fetch(e.target.action, { method: 'POST', body: new FormData(e.target), headers: cabecalhos })
-            .then(function (resposta) {
-                return resposta.text();
-            })
-            .then(function (html) {
-                mostrar(corpo, html);
-            });
+        if (!houveAlteracao(formulario)) {
+            return;
+        }
+
+        pedirSenha(function (senha) {
+            formulario.querySelector('[name="senhaAtual"]').value = senha;
+            enviarPerfil(formulario);
+        });
     });
 
-    var modalSair = document.getElementById('modalSair');
-
-    if (modalSair) {
-        var janela = new bootstrap.Modal(modalSair);
-
-        document.querySelectorAll('.pz-sair').forEach(function (link) {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.getElementById('confirmarSair').href = link.href;
-                janela.show();
-            });
-        });
-    }
+    prepararFormularios(document);
 })();

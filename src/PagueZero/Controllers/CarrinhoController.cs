@@ -22,6 +22,28 @@ namespace PagueZero.Controllers
             return PartialView("_Carrinho", await ObterCarrinhoAsync());
         }
 
+        public async Task<IActionResult> Doacao(int id)
+        {
+            var carrinho = await ObterCarrinhoAsync();
+
+            var referencia = carrinho.Itens.FirstOrDefault(i => i.Id == id && i.Status == StatusProduto.Resgatado);
+
+            if (referencia == null) return NotFound();
+
+            var estabelecimentoId = referencia.Anuncio!.EstabelecimentoId;
+
+            var itens = carrinho.Itens
+                .Where(i => i.Status == StatusProduto.Resgatado
+                         && i.DataResgatado == referencia.DataResgatado
+                         && i.Anuncio!.EstabelecimentoId == estabelecimentoId)
+                .OrderBy(i => i.Id)
+                .ToList();
+
+            await CarregarAvaliacoesAsync(carrinho.BeneficiarioId);
+
+            return PartialView("_DoacaoDetalhe", itens);
+        }
+
         [HttpPost]
         public async Task<IActionResult> Adicionar(int anuncioId)
         {
@@ -37,8 +59,6 @@ namespace PagueZero.Controllers
             if (anuncio != null)
             {
                 var jaNoCarrinho = carrinho.Itens.Count(i => i.AnuncioId == anuncioId && i.Status == StatusProduto.Selecionado);
-
-                // piso 1: evita limite 0 quando o banco tem QuantidadePorBeneficiario = 0
                 var limite = Math.Max(1, Math.Min(anuncio.QuantidadePorBeneficiario, anuncio.Quantidade));
 
                 if (jaNoCarrinho < limite)
@@ -74,6 +94,23 @@ namespace PagueZero.Controllers
             await _context.SaveChangesAsync();
 
             return await Painel();
+        }
+
+        private async Task CarregarAvaliacoesAsync(int beneficiarioId)
+        {
+            var lojas = await _context.Avaliacoes
+                .Where(a => a.BeneficiarioId == beneficiarioId)
+                .Select(a => new { a.EstabelecimentoId, a.Nota, a.Comentario })
+                .ToListAsync();
+
+            var produtos = await _context.AvaliacoesProduto
+                .Where(a => a.BeneficiarioId == beneficiarioId)
+                .Select(a => new { a.AnuncioId, a.Nota })
+                .ToListAsync();
+
+            ViewBag.NotasLojas = lojas.GroupBy(a => a.EstabelecimentoId).ToDictionary(g => g.Key, g => g.First().Nota);
+            ViewBag.ComentariosLojas = lojas.GroupBy(a => a.EstabelecimentoId).ToDictionary(g => g.Key, g => g.First().Comentario ?? "");
+            ViewBag.NotasProdutos = produtos.GroupBy(a => a.AnuncioId).ToDictionary(g => g.Key, g => g.First().Nota);
         }
 
         private async Task<Carrinho> ObterCarrinhoAsync()

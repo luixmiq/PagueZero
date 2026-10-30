@@ -3,7 +3,7 @@
 <div class="pz-lista" data-nao-lidas="@Model.Count(n => !n.Visualizada)">
     @foreach (var notificacao in Model)
     {
-        <div class="pz-notificacao @(notificacao.Visualizada ? "" : "nao-lida")">
+        <div class="pz-notificacao @(notificacao.Visualizada ? "" : "nao-lida")" data-destino="@notificacao.TipoDestino" data-referencia="@notificacao.IdReferencia">
             <div>@notificacao.Titulo</div>
             <div class="pz-notificacao-detalhe">@notificacao.DataNotificacao.ToString("dd/MM/yyyy HH:mm")</div>
         </div>
