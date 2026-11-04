@@ -80,6 +80,12 @@
     margin-bottom: 8px;
 }
 
+.pz-a-icone-guia {
+    width: 128px;
+    height: 128px;
+    filter: brightness(0);
+}
+
 .pz-a-grupo {
     margin: 0 0 8px 8px;
     font-size: 0.75rem;
@@ -90,7 +96,9 @@
 }
 
 .pz-a-opcao {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     width: 100%;
     margin-bottom: 4px;
     padding: 8px 16px;
@@ -101,6 +109,7 @@
     font-weight: 600;
     text-align: left;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
     .pz-a-opcao:last-child {
@@ -115,6 +124,14 @@
         background-color: #03a057;
         color: #ffffff;
     }
+
+.pz-a-opcao-icone {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    filter: brightness(0);
+    transition: filter 0.2s ease;
+}
 
 .pz-a-conjunto {
     width: 100%;
@@ -279,11 +296,24 @@
         flex: 0 1 180px;
         width: auto !important;
         margin: 0 !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pz-a-botoes [data-salvar]:disabled {
+        border-color: #d3d7d5 !important;
+        background-color: #d3d7d5 !important;
+        color: #8c9390 !important;
+        opacity: 1;
+        cursor: not-allowed;
     }
 
 .pz-a-bloco {
     width: 100%;
     margin-top: 20px;
+}
+
+.pz-a-grupo-opcoes {
+    width: 100%;
 }
 
 .pz-a-rotulo-grupo {
@@ -312,6 +342,7 @@
         font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
+        transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .pz-a-seg input:checked + label {
@@ -320,16 +351,38 @@
     }
 
 .pz-tema-seg {
-    display: inline-flex;
-    gap: 6px;
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
     padding: 6px;
     border-radius: 999px;
     background-color: #f1f1f1;
+    isolation: isolate;
+}
+
+.pz-tema-indicador {
+    position: absolute;
+    z-index: 0;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / 2);
+    border-radius: 999px;
+    background-color: #03a057;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.pz-tema-seg:has(#btn-theme-dark.ativo) .pz-tema-indicador {
+    transform: translateX(100%);
 }
 
 .pz-tema-btn {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     padding: 16px 32px;
     border: 0;
@@ -338,15 +391,16 @@
     color: #222222;
     font-size: 1.25rem;
     font-weight: 600;
+    transition: color 0.3s ease;
 }
 
     .pz-tema-btn img {
         width: 36px;
         height: 36px;
+        transition: filter 0.3s ease;
     }
 
     .pz-tema-btn.ativo {
-        background-color: #03a057;
         color: #ffffff;
     }
 
@@ -367,6 +421,7 @@
     font-weight: 600;
     text-align: left;
     cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
     .pz-a-radio input {
@@ -384,6 +439,18 @@
     margin: 0 0 12px;
     color: #777777;
 }
+
+.pz-a-instalar {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: 380px;
+}
+
+    .pz-a-instalar .btn {
+        width: 100% !important;
+        margin: 0 !important;
+    }
 
 .pz-a-contato {
     display: block;
@@ -515,16 +582,19 @@
     .pz-a-conteudo {
         overflow-y: auto;
     }
-}
 
-@media (orientation: landscape) and (min-width: 992px) and (min-height: 1000px) {
+    .pz-a-opcao.ativa .pz-a-opcao-icone {
+        filter: brightness(0) invert(1);
+    }
+
     .pz-a-dica {
         display: flex;
         flex: 1 1 auto;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-height: 170px;
+        min-height: 0;
+        overflow: hidden;
         text-align: center;
     }
 
@@ -539,6 +609,26 @@
             padding: 0 8px;
             color: #777777;
         }
+
+    .pz-a-bloco,
+    .pz-a-grupo-opcoes {
+        padding: 16px;
+        border: 1px solid #ececec;
+        border-radius: 24px;
+        background-color: #f7f8f7;
+    }
+
+        .pz-a-bloco .pz-a-seg {
+            background-color: #e8ebe9;
+        }
+
+        .pz-a-grupo-opcoes .pz-a-radio {
+            background-color: #e8ebe9;
+        }
+
+            .pz-a-grupo-opcoes .pz-a-radio:has(input:checked) {
+                background-color: #03a057;
+            }
 }
 
 @media (max-width: 575.98px) {
@@ -563,6 +653,24 @@ body.dark-mode .pz-a-lateral {
     body.dark-mode .pz-a-lateral {
         background-color: transparent;
     }
+
+    body.dark-mode .pz-a-bloco,
+    body.dark-mode .pz-a-grupo-opcoes {
+        border-color: #3c3c3c;
+        background-color: #323232;
+    }
+
+        body.dark-mode .pz-a-bloco .pz-a-seg {
+            background-color: #3f3f3f;
+        }
+
+        body.dark-mode .pz-a-grupo-opcoes .pz-a-radio {
+            background-color: #3f3f3f;
+        }
+
+            body.dark-mode .pz-a-grupo-opcoes .pz-a-radio:has(input:checked) {
+                background-color: #03a057;
+            }
 }
 
 @media (orientation: portrait), (max-width: 991.98px) {
@@ -602,6 +710,14 @@ body.dark-mode .pz-a-opcao {
         color: #ffffff;
     }
 
+body.dark-mode .pz-a-opcao-icone {
+    filter: brightness(0) invert(1);
+}
+
+body.dark-mode .pz-a-icone-guia {
+    filter: brightness(0) invert(1);
+}
+
 body.dark-mode .pz-p-campo,
 body.dark-mode .pz-p-campo:disabled {
     background-color: #3f3f3f;
@@ -634,19 +750,28 @@ body.dark-mode .pz-a-radio {
         color: #eeeeee;
     }
 
-        body.dark-mode .pz-a-seg input:checked + label,
-        body.dark-mode .pz-tema-btn.ativo,
-        body.dark-mode .pz-a-radio:has(input:checked) {
-            background-color: #03a057;
-            color: #ffffff;
-        }
-
-    body.dark-mode .pz-a-texto,
-    body.dark-mode .pz-a-grupo,
-    body.dark-mode .pz-p-rotulo,
-    body.dark-mode .pz-a-contato small {
-        color: #bbbbbb;
+    body.dark-mode .pz-a-seg input:checked + label,
+    body.dark-mode .pz-a-radio:has(input:checked) {
+        background-color: #03a057;
+        color: #ffffff;
     }
+
+body.dark-mode .pz-tema-btn.ativo {
+    color: #ffffff;
+}
+
+body.dark-mode .pz-a-texto,
+body.dark-mode .pz-a-grupo,
+body.dark-mode .pz-p-rotulo,
+body.dark-mode .pz-a-contato small {
+    color: #bbbbbb;
+}
+
+body.dark-mode .pz-a-botoes [data-salvar]:disabled {
+    border-color: #3f3f3f !important;
+    background-color: #3f3f3f !important;
+    color: #8a8a8a !important;
+}
 
 body.dark-mode .pz-confirmacao-campo {
     border-color: #3c3c3c;

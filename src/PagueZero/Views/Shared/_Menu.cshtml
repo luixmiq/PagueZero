@@ -6,10 +6,33 @@
 }
 
 <header class="pz-topo">
-    <button type="button" class="pz-logo" id="btnLogo" aria-expanded="false" aria-controls="pzSobre">
-        <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" />
-        <span>Pague Zero</span>
-    </button>
+    <div class="pz-marca">
+        <button type="button" class="pz-logo" id="btnLogo" aria-expanded="false" aria-controls="pzSobre">
+            <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" />
+            <span>Pague Zero</span>
+        </button>
+
+        <div class="pz-sobre" id="pzSobre">
+            <div class="pz-sobre-topo"></div>
+            <div class="pz-painel pz-painel-sobre">
+                <div class="pz-painel-interno">
+                    <div class="pz-sobre-corpo">
+                        <h5>O que é o Pague Zero?</h5>
+                        <p>O Pague Zero liga mercados e drogarias a quem mais precisa. Produtos próximos do vencimento, ainda próprios para uso, são anunciados para doação em vez de irem para o lixo.</p>
+                        <h6>Nosso propósito</h6>
+                        <p>Reduzir o desperdício e ajudar famílias a terem acesso a alimentos e produtos sem pagar nada: o custo é zero.</p>
+                        <h6>Como funciona</h6>
+                        <ol>
+                            <li>O estabelecimento anuncia os produtos disponíveis para doação.</li>
+                            <li>O beneficiário escolhe o que precisa e adiciona ao carrinho.</li>
+                            <li>Na retirada, o estabelecimento confirma a doação com o código do carrinho.</li>
+                        </ol>
+                        <a asp-controller="Home" asp-action="Index" class="pz-sobre-link">Ir para o início</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="pz-pilula pz-pilula-central">
         <div class="pz-barra pz-barra-normal">
@@ -125,26 +148,5 @@
         {
             <partial name="_PainelAcesso" />
         }
-    </div>
-
-    <div class="pz-sobre" id="pzSobre">
-        <div class="pz-sobre-topo"></div>
-        <div class="pz-painel pz-painel-sobre">
-            <div class="pz-painel-interno">
-                <div class="pz-sobre-corpo">
-                    <h5>O que é o Pague Zero?</h5>
-                    <p>O Pague Zero liga mercados e drogarias a quem mais precisa. Produtos próximos do vencimento, ainda próprios para uso, são anunciados para doação em vez de irem para o lixo.</p>
-                    <h6>Nosso propósito</h6>
-                    <p>Reduzir o desperdício e ajudar famílias a terem acesso a alimentos e produtos sem pagar nada: o custo é zero.</p>
-                    <h6>Como funciona</h6>
-                    <ol>
-                        <li>O estabelecimento anuncia os produtos disponíveis para doação.</li>
-                        <li>O beneficiário escolhe o que precisa e adiciona ao carrinho.</li>
-                        <li>Na retirada, o estabelecimento confirma a doação com o código do carrinho.</li>
-                    </ol>
-                    <a asp-controller="Home" asp-action="Index" class="pz-sobre-link">Ir para o início</a>
-                </div>
-            </div>
-        </div>
     </div>
 </header>

@@ -4,6 +4,33 @@
     var secoes = document.querySelectorAll('.pz-a-secao');
     var voltar = document.getElementById('ajustesVoltar');
     var paisagem = window.matchMedia('(orientation: landscape) and (min-width: 992px)');
+    var baseEstatico = pagina.getAttribute('data-estatico');
+    var baseAnimado = pagina.getAttribute('data-animado');
+
+    function atualizarIcones() {
+        opcoes.forEach(function (opcao) {
+            var imagem = opcao.querySelector('.pz-a-opcao-icone');
+
+            if (!imagem) {
+                return;
+            }
+
+            var caminho = opcao.getAttribute('data-icone');
+            var animado = baseAnimado + caminho;
+            var alvo = opcao.classList.contains('ativa') && paisagem.matches ? animado : baseEstatico + caminho;
+
+            if (imagem.getAttribute('data-src') === alvo) {
+                return;
+            }
+
+            imagem.setAttribute('data-src', alvo);
+            imagem.onerror = function () {
+                imagem.onerror = null;
+                imagem.src = animado;
+            };
+            imagem.src = alvo;
+        });
+    }
 
     function abrirAba(nome, marcar) {
         var existe = false;
@@ -25,6 +52,7 @@
             opcao.classList.toggle('ativa', opcao.getAttribute('data-aba') === nome);
         });
 
+        atualizarIcones();
         pagina.classList.add('em-aba');
 
         if (marcar) {
@@ -38,6 +66,8 @@
         if (paisagem.matches && !document.querySelector('.pz-a-secao:not([hidden])')) {
             abrirAba('perfil', false);
         }
+
+        atualizarIcones();
     }
 
     opcoes.forEach(function (opcao) {
@@ -72,6 +102,7 @@
         var imagem = form.querySelector('#perfilImagem');
         var erro = form.querySelector('#perfilErro');
         var campoSenha = form.querySelector('input[name="senhaAtual"]');
+        var ocultar = form.hasAttribute('data-ocultar-ate-editar');
         var comErro = !!form.querySelector('.validation-summary-errors');
         var editando = false;
 
@@ -111,6 +142,10 @@
             editar.hidden = valor;
             cancelar.hidden = !valor;
             salvar.hidden = !valor;
+
+            if (ocultar) {
+                conjunto.hidden = !valor;
+            }
 
             if (lapis) {
                 lapis.disabled = !valor;
@@ -157,6 +192,25 @@
         });
 
         ligar(comErro);
+    });
+
+    document.querySelectorAll('form[data-habilitar-ao-mudar]').forEach(function (form) {
+        var botao = form.querySelector('[data-salvar]');
+
+        function atualizar() {
+            var mudou = false;
+
+            Array.prototype.forEach.call(form.elements, function (campo) {
+                if ((campo.type === 'checkbox' || campo.type === 'radio') && campo.checked !== campo.defaultChecked) {
+                    mudou = true;
+                }
+            });
+
+            botao.disabled = !mudou;
+        }
+
+        form.addEventListener('change', atualizar);
+        atualizar();
     });
 
     var foto = document.getElementById('perfilFoto');

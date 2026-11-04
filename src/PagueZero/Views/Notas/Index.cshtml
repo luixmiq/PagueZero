@@ -6,15 +6,24 @@
 <link rel="stylesheet" href="~/css/notas.css" asp-append-version="true" />
 
 <div class="pz-nt-pagina" id="notasPagina">
-    <h4 class="pz-nt-titulo">Notas</h4>
+    <div class="pz-nt-topo">
+        <h4 class="pz-nt-titulo">Notas</h4>
+
+        <button type="button" class="pz-nt-nova-topo" data-nova-nota aria-label="Nova nota">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+            </svg>
+            <span>Nova nota</span>
+        </button>
+    </div>
 
     <div class="pz-nt-grade">
         <div class="pz-nt-lateral">
             <div class="pz-nt-barra">
                 <input type="search" id="notasBusca" class="pz-nt-busca" placeholder="Buscar nota" />
 
-                <button type="button" id="notasNova" class="pz-nt-botao pz-nt-verde" aria-label="Nova nota">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <button type="button" class="pz-nt-botao pz-nt-cinza pz-nt-botao-barra" data-nova-nota aria-label="Nova nota">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
                     </svg>
                 </button>

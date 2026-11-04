@@ -6,6 +6,11 @@
     var campoBusca = pilula.querySelector('.pz-busca-input');
     var abasCarrinho = document.getElementById('menuCarrinho');
     var botaoLogo = document.getElementById('btnLogo');
+    var painelSobre = document.getElementById('pzSobre');
+
+    function medirLogo() {
+        painelSobre.style.setProperty('--pz-logo-w', botaoLogo.offsetWidth + 'px');
+    }
 
     function aplicarTema() {
         var tema = localStorage.getItem('tema_paguezero') === 'dark' ? 'dark' : 'light';
@@ -139,6 +144,7 @@
         fecharUsuario();
         fecharCarrinho();
         fecharBusca();
+        medirLogo();
         topo.classList.add('sobre-aberto');
         botaoLogo.setAttribute('aria-expanded', 'true');
     }
@@ -319,6 +325,10 @@
             abrirSobre();
         }
     });
+
+    medirLogo();
+    window.addEventListener('resize', medirLogo);
+    window.addEventListener('load', medirLogo);
 
     document.querySelectorAll('.pz-radio').forEach(function (radio) {
         radio.addEventListener('change', function () {

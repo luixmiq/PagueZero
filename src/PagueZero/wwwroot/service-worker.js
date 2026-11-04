@@ -1,4 +1,4 @@
-﻿var CACHE = 'paguezero-v1';
+﻿var CACHE = 'paguezero-v2';
 var ARQUIVOS = ['/offline.html', '/img/logo-pague-zero-animado.svg'];
 
 self.addEventListener('install', function (evento) {
