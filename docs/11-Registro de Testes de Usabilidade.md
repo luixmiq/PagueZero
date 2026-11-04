@@ -15,9 +15,9 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 
 **Cenário 1**: O usuário deseja se cadastrar na aplicação PagueZero para visualizar os produtos disponiveis, selecionar um produto de interesse, visualizar as informações do estabelecimento "Imagine que você vai buscar o produto, precisa ver se está na sua região".
        
-| **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |     240            |                                 |        Sim      |     Não                |  Achou o sistema fácil de navegar, não teve nenhuma dificuldade                            |                     |      
+| **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** | ** Observações ** |
+|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|------------------------------|
+| Usuário 1   |     240            |                                 |        Sim      |     Não                |  Achou o sistema fácil de navegar, não teve nenhuma dificuldade                            | Idade : 24 anos, Escolariade : Ensino médio, Familiaridade com tecnologia : Moderada                    |      
 | Usuário 2    |                    |                                 |                 |                        |                              |                     |      
 | Usuário 3    |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4    |                    |                                 |                 |                        |                              |                     | 
