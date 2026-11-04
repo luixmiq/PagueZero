@@ -52,7 +52,7 @@
         new { Url = ajustesUrl + "#guia", Titulo = "Ajustes: Guia", Texto = "Tour guiado do sistema", Icone = "icones-abas/guia.svg", Busca = "guia tour tutorial ajuda" },
         new { Url = ajustesUrl + "#suporte", Titulo = "Ajustes: Suporte", Texto = "E-mail, telefone e WhatsApp", Icone = "icones-abas/ouvidoria.svg", Busca = "suporte contato email telefone whatsapp ajuda" },
         new { Url = ajustesUrl + "#privacidade", Titulo = "Ajustes: Privacidade", Texto = "Política de privacidade da aplicação", Icone = "icones-abas/pasta.svg", Busca = "privacidade dados termos politica" },
-        new { Url = ajustesUrl + "#instalacao", Titulo = "Ajustes: Instalação", Texto = "Instalar como aplicativo", Icone = "icones-dashboard/novo-cadastro.svg", Busca = "instalacao instalar webapp aplicativo windows exe baixar" },
+        new { Url = ajustesUrl + "#instalacao", Titulo = "Ajustes: Instalação", Texto = "Instalar como aplicativo", Icone = "icones-abas/instalacao.svg", Busca = "instalacao instalar webapp aplicativo windows exe baixar" },
         new { Url = Url.Action("Index", "Notificacoes") ?? "", Titulo = "Notificações", Texto = "Avisos e histórico do estabelecimento", Icone = "icones-dashboard/relatorios.svg", Busca = "notificacoes avisos alertas historico" },
         new { Url = Url.Action("Index", "Insights") ?? "", Titulo = "Insights", Texto = "Doações, anúncios, acessos e avaliações", Icone = "icones-dashboard/insights.svg", Busca = "insights graficos doacoes anuncios acessos avaliacoes comentarios" },
         new { Url = Url.Action("Create", "Anuncios") ?? "", Titulo = "Cadastro de anúncio", Texto = "Criar um novo anúncio de doação", Icone = "icones-dashboard/cadastro.svg", Busca = "cadastro cadastrar criar novo anuncio produto" },
@@ -66,7 +66,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03A057" />
     <title>@ViewData["Title"] - PagueZero</title>
+    <link rel="manifest" href="~/manifest.json" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" href="~/img/pwa/apple-touch-icon.png?v=2" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/Fontes.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Campos.css" asp-append-version="true" />
@@ -97,7 +101,6 @@
             box-shadow: 0 0 0 .25rem rgba(3, 160, 87, .25);
         }
 
-        /* Autofill: mantém o fundo do campo e deixa o texto sempre preto (claro) ou branco (escuro) */
         input:-webkit-autofill,
         input:-webkit-autofill:hover,
         input:-webkit-autofill:focus,
@@ -274,7 +277,7 @@
                     <div class="pz-notas-itens" id="notaMenuItens" hidden></div>
 
                     <div class="pz-notas-aviso">
-                        <img src="~/img/ico/icones-animados/icones-abas/notas.svg" alt="" width="56" height="56" />
+                        <img src="~/img/ico/icones-animados/icones-abas/notas.svg" alt="" width="72" height="56" />
                         <p>Faça anotações privadas e individuais</p>
                     </div>
                 </div>

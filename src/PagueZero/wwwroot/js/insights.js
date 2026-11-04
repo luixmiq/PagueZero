@@ -161,7 +161,9 @@
         } else if (evento.target.closest(".pz-i-enviar")) {
             responder(item);
         } else if (evento.target.closest(".pz-i-excluir-resposta")) {
-            excluirResposta(item);
+            window.pzConfirmar("Excluir resposta?", "Deseja realmente excluir a sua resposta a este comentário?", "Excluir", function () {
+                excluirResposta(item);
+            });
         }
     });
 

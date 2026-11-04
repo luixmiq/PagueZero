@@ -72,6 +72,8 @@
 
         if (cartao && cartao.classList.contains('pz-notas-aberta')) return;
 
+        var tituloCabecalho = cartao.querySelector('.anotacao-titulo');
+        var cabecalho = cartao.querySelector('.pz-notas-cabecalho');
         var notas = [];
         var atual = { id: 0, titulo: '' };
         var tempo = null;
@@ -84,10 +86,53 @@
             return notas.filter(function (n) { return n.id === id; })[0];
         }
 
+        function mostrarTitulo() {
+            var titulo = (atual.titulo || '').trim();
+            tituloCabecalho.textContent = titulo ? titulo : 'Notas';
+        }
+
+        function ajustarAltura() {
+            var menu = cartao.parentElement;
+            var lado = cartao.getBoundingClientRect().width;
+
+            if (!lado) return;
+
+            var estiloMenu = getComputedStyle(menu);
+            var espaco = parseFloat(estiloMenu.rowGap) || 0;
+            var margens = parseFloat(estiloMenu.paddingTop) + parseFloat(estiloMenu.paddingBottom);
+            var outros = 0;
+            var contagem = 0;
+
+            Array.prototype.forEach.call(menu.children, function (filho) {
+                if (filho === cartao || getComputedStyle(filho).display === 'none') return;
+                outros += filho.offsetHeight;
+                contagem++;
+            });
+
+            var livre = menu.clientHeight - margens - outros - espaco * contagem;
+            var altura = lado;
+
+            if (itens.hidden) {
+                forcar(campo, { 'flex': '0 0 auto', 'height': '0px' });
+                var conteudo = campo.scrollHeight;
+                forcar(campo, { 'flex': '1 1 auto', 'height': 'auto' });
+
+                var estiloCartao = getComputedStyle(cartao);
+                var extras = parseFloat(estiloCartao.paddingTop) + parseFloat(estiloCartao.paddingBottom)
+                    + parseFloat(estiloCartao.borderTopWidth) + parseFloat(estiloCartao.borderBottomWidth)
+                    + cabecalho.offsetHeight + 8;
+
+                altura = Math.max(lado, Math.min(conteudo + extras, livre));
+            }
+
+            cartao.style.setProperty('height', altura + 'px', 'important');
+        }
+
         function mostrarCampo(sim) {
             forcar(campo, { 'display': sim ? 'block' : 'none' });
             forcar(botaoLista, { 'display': 'flex' });
             itens.hidden = sim;
+            ajustarAltura();
         }
 
         function salvar() {
@@ -175,6 +220,7 @@
 
             atual = { id: nota.id, titulo: nota.titulo || '' };
             campo.value = nota.texto || '';
+            mostrarTitulo();
             mostrarCampo(true);
         }
 
@@ -183,6 +229,7 @@
 
             atual = { id: 0, titulo: '' };
             campo.value = '';
+            mostrarTitulo();
             mostrarCampo(true);
             campo.focus();
         }
@@ -194,12 +241,14 @@
                     tempo = null;
                     atual = { id: 0, titulo: '' };
                     campo.value = '';
+                    mostrarTitulo();
                 }
 
                 fila = fila.then(function () {
                     return pedir('/Notas/Excluir?id=' + id, 'POST').then(function () {
                         notas = notas.filter(function (n) { return n.id !== id; });
                         desenharLista();
+                        ajustarAltura();
                     });
                 }).catch(function () { });
             });
@@ -214,6 +263,8 @@
             }
 
             campo.disabled = false;
+            mostrarTitulo();
+            ajustarAltura();
         }).catch(function () {
             campo.disabled = false;
         });
@@ -250,13 +301,18 @@
         campo.addEventListener('input', function () {
             clearTimeout(tempo);
             tempo = setTimeout(salvar, 700);
+            ajustarAltura();
         });
+
+        window.addEventListener('resize', ajustarAltura);
+        window.addEventListener('load', ajustarAltura);
+        ajustarAltura();
     }
 
     function iniciarPagina() {
         var lista = document.getElementById('notasLista');
         var busca = document.getElementById('notasBusca');
-        var botaoNova = document.getElementById('notasNova');
+        var botoesNova = document.querySelectorAll('[data-nova-nota]');
         var campoTitulo = document.getElementById('notaTitulo');
         var campoTexto = document.getElementById('notaTexto');
         var editor = document.querySelector('.pz-nt-editor');
@@ -435,7 +491,10 @@
         campoTitulo.addEventListener('input', agendar);
         campoTexto.addEventListener('input', agendar);
         busca.addEventListener('input', desenhar);
-        botaoNova.addEventListener('click', nova);
+
+        botoesNova.forEach(function (botao) {
+            botao.addEventListener('click', nova);
+        });
 
         pedir('/Notas/Listar', 'GET').then(function (resposta) {
             notas = resposta;

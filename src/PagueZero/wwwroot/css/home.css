@@ -543,6 +543,18 @@ body.dark-mode .pz-anuncio-qtd {
     color: #bbbbbb;
 }
 
+body.dark-mode .alert-light {
+    background-color: #2a2a2a;
+    border-color: #3c3c3c !important;
+    color: #bbbbbb !important;
+}
+
+body.dark-mode .alert-info {
+    background-color: #1f3a33;
+    border-color: #2f5a4d !important;
+    color: #d6efe6 !important;
+}
+
 @media (min-width: 768px) {
     #paginaPrincipal .pz-destaques-area {
         max-width: none;

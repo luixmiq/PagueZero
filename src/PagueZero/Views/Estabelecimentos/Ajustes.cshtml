@@ -12,11 +12,17 @@
     var periodos = new[] { ("24h", "24h"), ("7d", "7 dias"), ("1m", "1 mês"), ("1a", "1 ano") };
     var latitudeTexto = ViewData["LatitudeTexto"] as string ?? Model.Latitude?.ToString(CultureInfo.InvariantCulture) ?? "";
     var longitudeTexto = ViewData["LongitudeTexto"] as string ?? Model.Longitude?.ToString(CultureInfo.InvariantCulture) ?? "";
+    var grupos = new[]
+    {
+        ("Conta", new[] { ("perfil", "Perfil", "icones-dashboard/perfil.svg"), ("seguranca", "Segurança", "icones-abas/seguranca.svg") }),
+        ("Exibição", new[] { ("aparencia", "Aparência", "icones-abas/olho.svg"), ("menu", "Menu", "icones-dashboard/ajustes.svg"), ("insights", "Insights", "icones-dashboard/insights.svg"), ("notificacoes", "Notificações", "icones-dashboard/notificacoes.svg") }),
+        ("Ajuda", new[] { ("guia", "Guia", "icones-abas/guia.svg"), ("suporte", "Suporte", "icones-abas/ouvidoria.svg"), ("privacidade", "Privacidade", "icones-abas/pasta.svg"), ("instalacao", "Instalação", "icones-abas/instalacao.svg") })
+    };
 }
 
 <link rel="stylesheet" href="~/css/ajustes.css" asp-append-version="true" />
 
-<div class="pz-a-pagina">
+<div class="pz-a-pagina" data-estatico="@Url.Content("~/img/ico/icones-estaticos/")" data-animado="@Url.Content("~/img/ico/icones-animados/")">
     <div class="pz-a-topo">
         <button type="button" id="ajustesVoltar" class="pz-a-voltar" aria-label="Voltar para o menu de ajustes">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
@@ -38,27 +44,19 @@
 
     <div class="pz-a-grade">
         <div class="pz-a-lateral">
-            <div class="pz-a-card">
-                <h6 class="pz-a-grupo">Conta</h6>
-                <button type="button" class="pz-a-opcao ativa" data-aba="perfil">Perfil</button>
-                <button type="button" class="pz-a-opcao" data-aba="seguranca">Segurança</button>
-            </div>
-
-            <div class="pz-a-card">
-                <h6 class="pz-a-grupo">Exibição</h6>
-                <button type="button" class="pz-a-opcao" data-aba="aparencia">Aparência</button>
-                <button type="button" class="pz-a-opcao" data-aba="menu">Menu</button>
-                <button type="button" class="pz-a-opcao" data-aba="insights">Insights</button>
-                <button type="button" class="pz-a-opcao" data-aba="notificacoes">Notificações</button>
-            </div>
-
-            <div class="pz-a-card">
-                <h6 class="pz-a-grupo">Ajuda</h6>
-                <button type="button" class="pz-a-opcao" data-aba="guia">Guia</button>
-                <button type="button" class="pz-a-opcao" data-aba="suporte">Suporte</button>
-                <button type="button" class="pz-a-opcao" data-aba="privacidade">Privacidade</button>
-                <button type="button" class="pz-a-opcao" data-aba="instalacao">Instalação</button>
-            </div>
+            @foreach (var (tituloGrupo, opcoesMenu) in grupos)
+            {
+                <div class="pz-a-card">
+                    <h6 class="pz-a-grupo">@tituloGrupo</h6>
+                    @foreach (var (abaMenu, nomeMenu, iconeMenu) in opcoesMenu)
+                    {
+                        <button type="button" class="pz-a-opcao" data-aba="@abaMenu" data-icone="@iconeMenu">
+                            <img class="pz-a-opcao-icone" src="@Url.Content("~/img/ico/icones-estaticos/" + iconeMenu)" alt="" width="22" height="22" onerror="this.onerror=null;this.src='@Url.Content("~/img/ico/icones-animados/" + iconeMenu)'" />
+                            <span>@nomeMenu</span>
+                        </button>
+                    }
+                </div>
+            }
 
             <div class="pz-a-card pz-a-dica">
                 <img src="@Ico("icones-dashboard/ajustes.svg")" alt="" />
@@ -159,10 +157,10 @@
                 <img src="@Ico("icones-abas/seguranca.svg")" alt="" class="pz-a-icone" />
                 <h5 class="mb-3">Segurança</h5>
 
-                <form asp-action="SalvarSenha" method="post" class="pz-p-form" data-editavel data-senha-titulo="Alterar a senha?" data-senha-texto="Digite sua senha atual para confirmar a troca de senha.">
+                <form asp-action="SalvarSenha" method="post" class="pz-p-form" data-editavel data-ocultar-ate-editar data-senha-titulo="Alterar a senha?" data-senha-texto="Digite sua senha atual para confirmar a troca de senha.">
                     <input type="hidden" name="senhaAtual" value="" />
 
-                    <fieldset class="pz-a-conjunto" disabled>
+                    <fieldset class="pz-a-conjunto" disabled hidden>
                         <div class="pz-p-linha">
                             <label for="novaSenha" class="pz-p-rotulo">Nova senha</label>
                             <input id="novaSenha" name="novaSenha" type="password" class="pz-p-campo" autocomplete="new-password" />
@@ -193,6 +191,7 @@
                 <h5 class="mb-4">Aparência</h5>
 
                 <div class="pz-tema-seg" role="group" aria-label="Seleção de tema">
+                    <span class="pz-tema-indicador"></span>
                     <button type="button" id="btn-theme-light" class="pz-tema-btn">
                         <img src="@Ico("icones-abas/sol.svg")" alt="" />
                         <span>Claro</span>
@@ -254,34 +253,38 @@
                 <h5 class="mb-2">Notificações</h5>
                 <p class="pz-a-texto">Escolha depois de quanto tempo suas notificações são excluídas automaticamente.</p>
 
-                <form asp-controller="Notificacoes" asp-action="SalvarPrazo" method="post" class="pz-p-form">
-                    <label class="pz-a-radio">
-                        <input type="radio" name="prazo" value="30" checked="@(prazo == 30)" />
-                        Excluir após 30 dias
-                    </label>
-                    <label class="pz-a-radio">
-                        <input type="radio" name="prazo" value="90" checked="@(prazo == 90)" />
-                        Excluir após 90 dias
-                    </label>
-                    <label class="pz-a-radio">
-                        <input type="radio" name="prazo" value="0" checked="@(prazo == 0)" />
-                        Nunca excluir
-                    </label>
+                <form asp-controller="Notificacoes" asp-action="SalvarPrazo" method="post" class="pz-p-form" data-habilitar-ao-mudar>
+                    <div class="pz-a-grupo-opcoes">
+                        <label class="pz-a-radio">
+                            <input type="radio" name="prazo" value="30" checked="@(prazo == 30)" />
+                            Excluir após 30 dias
+                        </label>
+                        <label class="pz-a-radio">
+                            <input type="radio" name="prazo" value="90" checked="@(prazo == 90)" />
+                            Excluir após 90 dias
+                        </label>
+                        <label class="pz-a-radio">
+                            <input type="radio" name="prazo" value="0" checked="@(prazo == 0)" />
+                            Nunca excluir
+                        </label>
 
-                    <p class="pz-a-texto mt-3">Ao mudar a opção, a contagem do prazo recomeça do zero a partir de hoje.</p>
+                        <p class="pz-a-texto mt-3">Ao mudar a opção, a contagem do prazo recomeça do zero a partir de hoje.</p>
 
-                    <div class="form-check form-switch mt-3">
-                        <input class="form-check-input" type="checkbox" role="switch" id="resumosAutomaticos" name="resumos" value="true" checked="@Model.ResumosAutomaticos" />
-                        <label class="form-check-label" for="resumosAutomaticos">Resumos automáticos de insights</label>
+                        <div class="form-check form-switch mt-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="resumosAutomaticos" name="resumos" value="true" checked="@Model.ResumosAutomaticos" />
+                            <label class="form-check-label" for="resumosAutomaticos">Resumos automáticos de insights</label>
+                        </div>
+                        <p class="pz-a-texto mt-1 mb-0">Receba nas notificações o resumo do dia, da semana, do mês e do ano.</p>
                     </div>
-                    <p class="pz-a-texto mt-1">Receba nas notificações o resumo do dia, da semana, do mês e do ano.</p>
 
-                    <button type="submit" class="btn btn-success BotaoVerde mt-2">Salvar</button>
+                    <div class="pz-a-botoes">
+                        <button type="submit" class="btn btn-success BotaoVerde" data-salvar disabled>Salvar</button>
+                    </div>
                 </form>
             </section>
 
             <section class="pz-a-secao" data-aba="guia" hidden>
-                <img src="@Ico("icones-abas/guia.svg")" alt="" class="pz-a-icone" />
+                <img src="@Ico("icones-abas/guia.svg")" alt="" class="pz-a-icone pz-a-icone-guia" />
                 <h5 class="mb-2">Guia</h5>
                 <p class="pz-a-texto">Um passo a passo mostrando as principais funções do sistema.</p>
                 <button type="button" class="btn btn-success BotaoVerde" data-tour>Iniciar tour</button>
@@ -311,11 +314,11 @@
             </section>
 
             <section class="pz-a-secao" data-aba="instalacao" hidden>
-                <img src="@Ico("icones-dashboard/novo-cadastro.svg")" alt="" class="pz-a-icone" />
+                <img src="@Ico("icones-abas/instalacao.svg")" alt="" class="pz-a-icone" />
                 <h5 class="mb-2">Instalação</h5>
                 <p class="pz-a-texto">Use o Pague Zero como um aplicativo no seu dispositivo.</p>
 
-                <div class="d-grid gap-2 mx-auto" style="max-width: 280px;">
+                <div class="pz-a-instalar">
                     <button type="button" class="btn btn-success BotaoVerde" data-instalar>Instalar como webapp</button>
                     <a href="~/downloads/PagueZero.exe" download="PagueZero.exe" class="btn btn-success BotaoVerde">Baixar para Windows (.exe)</a>
                 </div>

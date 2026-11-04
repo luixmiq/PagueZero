@@ -124,7 +124,7 @@
     box-shadow: none !important;
     overflow: hidden;
     cursor: text;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, height 0.2s ease;
 }
 
     .pz-menu .card-anotacao:focus-within {
@@ -136,6 +136,7 @@
         display: flex !important;
         align-items: center;
         gap: 10px;
+        min-width: 0;
         padding-right: 64px;
         color: #9a9a9a;
         line-height: 1;
@@ -151,11 +152,16 @@
             visibility: visible !important;
             opacity: 1 !important;
             position: static !important;
+            flex: 1 1 auto;
+            min-width: 0;
             margin: 0 !important;
             padding: 0 !important;
+            overflow: hidden;
             font-size: 1rem;
             font-weight: 700;
-            line-height: 1 !important;
+            line-height: 1.2 !important;
+            text-overflow: ellipsis;
+            white-space: nowrap;
             color: #9a9a9a !important;
         }
 
@@ -308,7 +314,7 @@
     }
 
         .pz-menu .card-anotacao.pz-notas-aberta .pz-notas-aviso img {
-            width: 56px;
+            width: 72px;
             height: 56px;
         }
 
@@ -614,6 +620,10 @@ body.dark-mode .pz-menu {
         body.dark-mode .pz-menu .card-anotacao.pz-notas-aberta .pz-notas-aviso {
             color: #eeeeee;
         }
+
+            body.dark-mode .pz-menu .card-anotacao.pz-notas-aberta .pz-notas-aviso img {
+                filter: brightness(0) invert(1);
+            }
 
     body.dark-mode .pz-menu input[type="search"] {
         background-color: #383838 !important;
