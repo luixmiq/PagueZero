@@ -739,4 +739,8 @@ body.dark-mode .pz-doa-concluir {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
+
+    body.dark-mode .carrinho-item {
+        border-color: #3c3c3c !important;
+    }
 }

@@ -79,8 +79,22 @@
         $.get("/Carrinho/Painel", atualizarCarrinho);
     }
 
-    $(document).on("click", ".btn-adicionar-carrinho", function () {
-        $.post("/Carrinho/Adicionar", { anuncioId: $(this).data("id") }, atualizarCarrinho);
+        $(document).on("click", ".btn-adicionar-carrinho", function () {
+        $.post("/Carrinho/Adicionar", { anuncioId: $(this).data("id") }, function (html) {
+            atualizarCarrinho(html);
+
+                        if (typeof Notyf !== "undefined") {
+                new Notyf({
+                    duration: 2500,
+                    position: { x: "center", y: "top" },
+                    types: [{
+                        type: "success",
+                        background: "#03A057",
+                        icon: { className: "notyf__icon--success", tagName: "i" }
+                    }]
+                }).success("Adicionado ao carrinho!");
+            }
+        });
     });
 
     $(document).on("click", ".btn-remover-carrinho", function () {
