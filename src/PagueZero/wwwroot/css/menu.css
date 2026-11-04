@@ -998,3 +998,7 @@ body.dark-mode .pz-sair-rodape .pz-baixar {
         font-size: 0;
     }
 }
+
+body.dark-mode .pz-painel-carrinho .carrinho-item {
+    border-color: #3c3c3c !important;
+}

@@ -181,10 +181,26 @@
     color: #ffffff;
 }
 
+    .pz-p-lapis:not(:disabled) {
+        cursor: pointer;
+    }
+
     .pz-p-lapis:disabled {
-        opacity: 0.45;
+        background-color: #e9ecef;
+        color: #6c757d;
         cursor: not-allowed;
     }
+
+        .pz-p-lapis:disabled::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 70%;
+            height: 2px;
+            background-color: #6c757d;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
 
 .pz-p-erro {
     margin: -8px 0 12px;
@@ -596,9 +612,14 @@ body.dark-mode .pz-p-foto {
     background-color: #3f3f3f;
 }
 
-body.dark-mode .pz-p-lapis {
-    border-color: #2b2b2b;
+body.dark-mode .pz-p-lapis:disabled {
+    background-color: #3f3f3f;
+    color: #9aa0a6;
 }
+
+    body.dark-mode .pz-p-lapis:disabled::after {
+        background-color: #9aa0a6;
+    }
 
 body.dark-mode .pz-a-seg,
 body.dark-mode .pz-tema-seg,

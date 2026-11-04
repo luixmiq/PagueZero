@@ -679,3 +679,24 @@ body.dark-mode .pz-campo-busca {
         color: #ffffff;
     }
 }
+
+.anotacao-campo,
+.pz-notas-itens {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+    .anotacao-campo::-webkit-scrollbar,
+    .pz-notas-itens::-webkit-scrollbar {
+        display: none;
+    }
+
+#buscaMenu {
+    padding-right: .5rem;
+    text-overflow: ellipsis;
+}
+
+    #buscaMenu::placeholder {
+        font-size: .72rem;
+        letter-spacing: -.1px;
+    }
