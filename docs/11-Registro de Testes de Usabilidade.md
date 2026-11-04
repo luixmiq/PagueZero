@@ -18,9 +18,6 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
 | Usuário 1   |     240            |                                 |        Sim      |     Não                |  Achou o sistema fácil de navegar, não teve nenhuma dificuldade                            |                     |      
-
-
-
 | Usuário 2    |                    |                                 |                 |                        |                              |                     |      
 | Usuário 3    |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4    |                    |                                 |                 |                        |                              |                     | 
