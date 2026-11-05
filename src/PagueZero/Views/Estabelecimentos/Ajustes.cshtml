@@ -5,6 +5,7 @@
     Layout = "_LayoutPainel";
     ViewData["Title"] = "Ajustes";
     var prazo = Model.PrazoNotificacoes ?? 0;
+    var prazoHistoricos = Model.PrazoHistoricos ?? 0;
     var temFoto = !string.IsNullOrEmpty(Model.ImagemCaminho);
     var fotoSrc = temFoto ? Url.Content(Model.ImagemCaminho!) : Url.Content("~/img/ico/icones-animados/icones-abas/loja-produtos.svg");
     string Ico(string caminho) => Url.Content("~/img/ico/icones-animados/" + caminho);
@@ -15,8 +16,8 @@
     var grupos = new[]
     {
         ("Conta", new[] { ("perfil", "Perfil", "icones-dashboard/perfil.svg"), ("seguranca", "Segurança", "icones-abas/seguranca.svg") }),
-        ("Exibição", new[] { ("aparencia", "Aparência", "icones-abas/olho.svg"), ("menu", "Menu", "icones-dashboard/ajustes.svg"), ("insights", "Insights", "icones-dashboard/insights.svg"), ("notificacoes", "Notificações", "icones-dashboard/notificacoes.svg") }),
-        ("Ajuda", new[] { ("guia", "Guia", "icones-abas/guia.svg"), ("suporte", "Suporte", "icones-abas/ouvidoria.svg"), ("privacidade", "Privacidade", "icones-abas/pasta.svg"), ("instalacao", "Instalação", "icones-abas/instalacao.svg") })
+        ("Exibição", new[] { ("aparencia", "Aparência", "icones-abas/olho.svg"), ("menu", "Menu", "icones-dashboard/ajustes.svg"), ("insights", "Insights", "icones-dashboard/insights.svg"), ("notificacoes", "Notificações", "icones-dashboard/notificacoes.svg"), ("historicos", "Históricos", "icones-dashboard/historico.svg") }),
+        ("Ajuda", new[] { ("guia", "Guia", "icones-abas/pin.svg"), ("suporte", "Suporte", "icones-abas/ouvidoria.svg"), ("privacidade", "Privacidade", "icones-abas/pasta.svg"), ("instalacao", "Instalação", "icones-abas/instalacao.svg") })
     };
 }
 
@@ -25,7 +26,7 @@
 <div class="pz-a-pagina" data-estatico="@Url.Content("~/img/ico/icones-estaticos/")" data-animado="@Url.Content("~/img/ico/icones-animados/")">
     <div class="pz-a-topo">
         <button type="button" id="ajustesVoltar" class="pz-a-voltar" aria-label="Voltar para o menu de ajustes">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                 <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
             </svg>
         </button>
@@ -44,6 +45,14 @@
 
     <div class="pz-a-grade">
         <div class="pz-a-lateral">
+            <button type="button" class="pz-a-perfil-bloco" data-abrir-perfil>
+                <img src="@fotoSrc" alt="" class="@(temFoto ? "" : "sem-foto")" />
+                <span class="pz-a-perfil-texto">
+                    <strong>@Model.NomeEstabelecimento</strong>
+                    <small>@Model.Email</small>
+                </span>
+            </button>
+
             @foreach (var (tituloGrupo, opcoesMenu) in grupos)
             {
                 <div class="pz-a-card">
@@ -59,7 +68,6 @@
             }
 
             <div class="pz-a-card pz-a-dica">
-                <img src="@Ico("icones-dashboard/ajustes.svg")" alt="" />
                 <p>Gerencie sua conta, a exibição e o menu do painel</p>
             </div>
         </div>
@@ -87,6 +95,10 @@
                         <div class="pz-p-linha">
                             <label asp-for="NomeEstabelecimento" class="pz-p-rotulo">Nome</label>
                             <input asp-for="NomeEstabelecimento" class="pz-p-campo" />
+                        </div>
+                        <div class="pz-p-linha">
+                            <label asp-for="Perfil" class="pz-p-rotulo">Tipo de estabelecimento</label>
+                            <select asp-for="Perfil" class="pz-p-campo" asp-items="Html.GetEnumSelectList<PagueZero.Classes.Global.Perfil>()"></select>
                         </div>
                         <div class="pz-p-linha">
                             <label asp-for="Email" class="pz-p-rotulo">E-mail</label>
@@ -208,12 +220,12 @@
                 <h5 class="mb-4">Menu</h5>
 
                 <div class="pz-a-bloco">
-                    <p class="pz-a-rotulo-grupo">Retrato</p>
+                    <p class="pz-a-rotulo-grupo">Retrato: menu de baixo</p>
                     <div class="pz-a-seg">
-                        <input type="radio" name="ladoRetrato" id="retratoEsquerda" value="esquerda" data-chave="ladoMenuRetrato" />
-                        <label for="retratoEsquerda">Esquerda</label>
-                        <input type="radio" name="ladoRetrato" id="retratoDireita" value="direita" data-chave="ladoMenuRetrato" data-padrao />
-                        <label for="retratoDireita">Direita</label>
+                        <input type="radio" name="modoRetrato" id="retratoFlutuante" value="flutuante" data-chave="pzMenuModo" data-padrao />
+                        <label for="retratoFlutuante">Flutuante</label>
+                        <input type="radio" name="modoRetrato" id="retratoFixo" value="fixo" data-chave="pzMenuModo" />
+                        <label for="retratoFixo">Fixo</label>
                     </div>
                 </div>
 
@@ -224,6 +236,18 @@
                         <label for="paisagemEsquerda">Esquerda</label>
                         <input type="radio" name="ladoPaisagem" id="paisagemDireita" value="direita" data-chave="ladoMenuPaisagem" />
                         <label for="paisagemDireita">Direita</label>
+                    </div>
+                </div>
+
+                <div class="pz-a-bloco">
+                    <p class="pz-a-rotulo-grupo">Notas</p>
+                    <div class="pz-a-seg">
+                        <input type="radio" name="modoNotas" id="notasCard" value="card" data-chave="pzNotasModo" data-padrao />
+                        <label for="notasCard">No menu</label>
+                        <input type="radio" name="modoNotas" id="notasBotao" value="botao" data-chave="pzNotasModo" />
+                        <label for="notasBotao">Botão</label>
+                        <input type="radio" name="modoNotas" id="notasOculto" value="oculto" data-chave="pzNotasModo" />
+                        <label for="notasOculto">Ocultas</label>
                     </div>
                 </div>
             </section>
@@ -283,6 +307,35 @@
                 </form>
             </section>
 
+            <section class="pz-a-secao" data-aba="historicos" hidden>
+                <img src="@Ico("icones-dashboard/historico.svg")" alt="" class="pz-a-icone" />
+                <h5 class="mb-2">Históricos</h5>
+                <p class="pz-a-texto">Escolha depois de quanto tempo anúncios cancelados ou vencidos são excluídos automaticamente. Doações já confirmadas são mantidas.</p>
+
+                <form asp-controller="Historicos" asp-action="SalvarPrazo" method="post" class="pz-p-form" data-habilitar-ao-mudar>
+                    <div class="pz-a-grupo-opcoes">
+                        <label class="pz-a-radio">
+                            <input type="radio" name="prazo" value="30" checked="@(prazoHistoricos == 30)" />
+                            Excluir após 30 dias
+                        </label>
+                        <label class="pz-a-radio">
+                            <input type="radio" name="prazo" value="90" checked="@(prazoHistoricos == 90)" />
+                            Excluir após 90 dias
+                        </label>
+                        <label class="pz-a-radio">
+                            <input type="radio" name="prazo" value="0" checked="@(prazoHistoricos == 0)" />
+                            Nunca excluir
+                        </label>
+
+                        <p class="pz-a-texto mt-3 mb-0">Ao mudar a opção, a contagem do prazo recomeça do zero a partir de hoje.</p>
+                    </div>
+
+                    <div class="pz-a-botoes">
+                        <button type="submit" class="btn btn-success BotaoVerde" data-salvar disabled>Salvar</button>
+                    </div>
+                </form>
+            </section>
+
             <section class="pz-a-secao" data-aba="guia" hidden>
                 <img src="@Ico("icones-abas/guia.svg")" alt="" class="pz-a-icone pz-a-icone-guia" />
                 <h5 class="mb-2">Guia</h5>
@@ -309,7 +362,7 @@
             </section>
 
             <section class="pz-a-secao pz-a-secao-larga" data-aba="privacidade" hidden>
-                <h5 class="mb-3">Política de Privacidade</h5>
+                <h3 class="pz-a-titulo-privacidade">Política de Privacidade</h3>
                 <partial name="_Privacidade" />
             </section>
 
@@ -331,4 +384,74 @@
 @section Scripts {
     <script src="~/js/ajustes.js" asp-append-version="true"></script>
     <script src="~/js/menu-ajustes.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var lateral = document.querySelector('.pz-a-lateral');
+            var dica = lateral ? lateral.querySelector('.pz-a-dica') : null;
+
+            if (!dica) {
+                return;
+            }
+
+            var cartoes = lateral.querySelectorAll('.pz-a-card:not(.pz-a-dica)');
+            var ajuda = cartoes[cartoes.length - 1];
+            var paisagem = window.matchMedia('(orientation: landscape) and (min-width: 992px)');
+            var espacoMinimo = 24;
+            var medindo = false;
+            var lacuna = getComputedStyle(lateral).rowGap;
+
+            function restaurar() {
+                lateral.style.display = '';
+                lateral.style.flexDirection = '';
+                lateral.style.rowGap = '';
+                dica.style.display = '';
+                dica.style.flex = '';
+                ajuda.style.flex = '';
+            }
+
+            function ajustar() {
+                if (medindo) {
+                    return;
+                }
+
+                medindo = true;
+                restaurar();
+
+                if (paisagem.matches) {
+                    dica.style.flex = 'none';
+
+                    var area = lateral.getBoundingClientRect().bottom - parseFloat(getComputedStyle(lateral).paddingBottom);
+                    var sobra = area - dica.getBoundingClientRect().bottom;
+
+                    if (sobra >= espacoMinimo) {
+                        dica.style.flex = '';
+                    } else {
+                        if (lacuna && lacuna !== 'normal') {
+                            lateral.style.rowGap = lacuna;
+                        }
+
+                        lateral.style.display = 'flex';
+                        lateral.style.flexDirection = 'column';
+                        dica.style.display = 'none';
+                        ajuda.style.flex = '1 1 auto';
+                    }
+                }
+
+                medindo = false;
+            }
+
+            window.addEventListener('resize', ajustar);
+            window.addEventListener('load', ajustar);
+
+            if (paisagem.addEventListener) {
+                paisagem.addEventListener('change', ajustar);
+            }
+
+            if (window.ResizeObserver) {
+                new ResizeObserver(ajustar).observe(document.querySelector('.pz-a-conteudo'));
+            }
+
+            ajustar();
+        })();
+    </script>
 }

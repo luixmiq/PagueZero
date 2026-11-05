@@ -17,7 +17,7 @@ namespace PagueZero.Controllers
         private readonly AppDbContext _context;
         private readonly IWebHostEnvironment _env;
         private readonly IConfiguration _config;
-        private readonly INotyfService _notyf;  
+        private readonly INotyfService _notyf;
 
         public EstabelecimentosController(AppDbContext context, IWebHostEnvironment env, IConfiguration config, INotyfService notyf)
         {
@@ -61,6 +61,14 @@ namespace PagueZero.Controllers
                 return View(estabelecimento);
             }
 
+            if (dados.SuspensoAte != null && dados.SuspensoAte > DateTime.Now)
+            {
+                ViewBag.Message = "Conta suspensa por denúncias até " + dados.SuspensoAte.Value.ToString("dd/MM/yyyy HH:mm");
+                if (ajax) return PartialView("Login", estabelecimento);
+                return View(estabelecimento);
+            }
+
+            await HistoricosController.LimparAsync(_context, dados);
             await EntrarAsync(dados);
 
             var destino = Url.Action("Index", "Insights")!;
@@ -113,14 +121,21 @@ namespace PagueZero.Controllers
 
             if (!ModelState.IsValid)
             {
+                modelo.Perfil ??= atual.Perfil;
                 modelo.ImagemCaminho = atual.ImagemCaminho;
                 modelo.PrazoNotificacoes = atual.PrazoNotificacoes;
+                modelo.PrazoHistoricos = atual.PrazoHistoricos;
                 modelo.ResumosAutomaticos = atual.ResumosAutomaticos;
                 modelo.Latitude ??= atual.Latitude;
                 modelo.Longitude ??= atual.Longitude;
                 ViewData["LatitudeTexto"] = string.IsNullOrWhiteSpace(latitudeTexto) ? null : latitudeTexto;
                 ViewData["LongitudeTexto"] = string.IsNullOrWhiteSpace(longitudeTexto) ? null : longitudeTexto;
                 return View(modelo);
+            }
+
+            if (modelo.Perfil.HasValue)
+            {
+                atual.Perfil = modelo.Perfil;
             }
 
             atual.NomeEstabelecimento = modelo.NomeEstabelecimento;
@@ -213,6 +228,10 @@ namespace PagueZero.Controllers
 
             if (estabelecimento == null) return NotFound();
 
+            var ehProprio = User.IsInRole("Estabelecimento") && User.FindFirstValue(ClaimTypes.NameIdentifier) == estabelecimento.Id?.ToString();
+
+            if (estabelecimento.SuspensoAte > DateTime.Now && !ehProprio) return NotFound();
+
             var hoje = DateTime.Today;
 
             ViewData["Anuncios"] = await _context.Anuncios.
@@ -234,7 +253,7 @@ namespace PagueZero.Controllers
         [AllowAnonymous]
         public IActionResult Create()
         {
-            
+
             return View();
         }
 
@@ -243,7 +262,7 @@ namespace PagueZero.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento, string? latitudeTexto, string? longitudeTexto)
         {
-            
+
 
             bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
@@ -278,7 +297,7 @@ namespace PagueZero.Controllers
 
                 return RedirectToAction("Index", "Home");
 
-                
+
             }
 
             ViewData["LatitudeTexto"] = string.IsNullOrWhiteSpace(latitudeTexto) ? null : latitudeTexto;

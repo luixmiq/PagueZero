@@ -28,14 +28,19 @@ body.dark-mode {
 
 @media (max-width: 767.98px) {
     :root {
-        --pz-topo-h: 72px;
-        --pz-topo-recuo: 21px;
+        --pz-topo-h: 76px;
+        --pz-topo-recuo: 20px;
         --pz-perfis-h: 48px;
-        --pz-nav-h: 76px;
+        --pz-nav-h: 80px;
     }
 
     body.menu-fixo {
         --pz-nav-h: 68px;
+    }
+
+    html,
+    body {
+        overscroll-behavior-y: none;
     }
 
     body {
@@ -70,8 +75,10 @@ body.dark-mode {
         }
 
         body.cabecalho-claro .pz-topo::before {
-            border-width: 0 0 1px;
-            background-color: rgba(248, 249, 250, 0.94);
+            border-width: 0;
+            background-color: var(--pz-fundo);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
         }
 
         body.cabecalho-claro .pz-logo {
@@ -80,7 +87,7 @@ body.dark-mode {
             gap: 0;
             width: 50px;
             height: 50px;
-            margin-top: -3px;
+            margin: 0;
             padding: 0;
             font-size: 0;
         }
@@ -95,7 +102,7 @@ body.dark-mode {
         align-items: center;
         flex: 1;
         min-width: 0;
-        height: 44px;
+        height: 50px;
         padding: 0 18px 0 4px;
     }
 
@@ -108,7 +115,7 @@ body.dark-mode {
         outline: 0;
         background: transparent;
         color: #333333;
-        font-size: 0.95rem;
+        font-size: 0.875rem;
     }
 
         .pz-busca-topo.erro::placeholder {
@@ -122,8 +129,8 @@ body.dark-mode {
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -137,8 +144,8 @@ body.dark-mode {
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        width: 44px;
-        height: 44px;
+        width: 50px;
+        height: 50px;
         padding: 0;
         overflow: visible;
         color: #5f6368;
@@ -150,9 +157,14 @@ body.dark-mode {
             color: #03a057;
         }
 
+    .pz-topo-sino .pz-nav-icone {
+        width: 26px;
+        height: 26px;
+    }
+
     .pz-topo-sino .pz-selo {
-        top: 0;
-        right: 0;
+        top: 2px;
+        right: 2px;
     }
 
     body .pz-pilula-central {
@@ -182,7 +194,7 @@ body.dark-mode {
             border: 0;
             border-radius: 0;
             overflow-y: auto;
-            overscroll-behavior: contain;
+            overscroll-behavior: none;
             background-color: var(--pz-fundo);
             box-shadow: none;
             -webkit-backdrop-filter: none;
@@ -330,10 +342,10 @@ body.dark-mode {
         }
 
     body.cabecalho-claro .pz-perfis {
-        border-bottom: 1px solid #e4e4e4;
-        background-color: rgba(248, 249, 250, 0.94);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
+        border-bottom: 0;
+        background-color: var(--pz-fundo);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
 
         body.cabecalho-claro .pz-perfis .pz-perfis-item {
@@ -357,6 +369,10 @@ body.dark-mode {
         height: var(--pz-perfis-h);
     }
 
+    body:not(.cabecalho-claro) .pz-perfis-espaco {
+        height: calc(var(--pz-perfis-h) + 12px);
+    }
+
     .pz-pilula.pz-nav {
         position: fixed;
         left: 50%;
@@ -367,9 +383,9 @@ body.dark-mode {
         gap: 6px;
         width: max-content;
         max-width: calc(100vw - 24px);
-        height: 60px;
-        padding: 0 10px;
-        border-radius: 30px;
+        height: 66px;
+        padding: 0 12px;
+        border-radius: 33px;
         background-color: rgba(255, 255, 255, 0.85);
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
         transform: translateX(-50%);
@@ -395,7 +411,7 @@ body.dark-mode {
 
     .pz-nav-item {
         display: flex;
-        flex: 0 1 72px;
+        flex: 0 1 74px;
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -433,9 +449,9 @@ body.dark-mode {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 56px;
-        height: 30px;
-        border-radius: 15px;
+        width: 58px;
+        height: 32px;
+        border-radius: 16px;
         transition: background-color 0.2s ease;
     }
 
@@ -461,9 +477,9 @@ body.dark-mode {
     }
 
         body.dark-mode .pz-pilula.pz-topo-sino.ativo {
-            border-color: #2f5a4d;
-            background-color: #1b3a2a;
-            color: #6ee7b7;
+            border-color: #6ee7b7;
+            background-color: #6ee7b7;
+            color: #0b3d2a;
         }
 
     body.dark-mode .pz-sobre,
@@ -474,13 +490,13 @@ body.dark-mode {
     }
 
     body.dark-mode.cabecalho-claro .pz-topo::before {
-        border-color: #333333;
-        background-color: rgba(18, 18, 18, 0.94);
+        border-width: 0;
+        background-color: var(--pz-fundo);
     }
 
     body.dark-mode.cabecalho-claro .pz-perfis {
-        border-color: #333333;
-        background-color: rgba(18, 18, 18, 0.94);
+        border-width: 0;
+        background-color: var(--pz-fundo);
     }
 
         body.dark-mode.cabecalho-claro .pz-perfis .pz-perfis-item:not(.ativo) {
@@ -529,6 +545,128 @@ body.dark-mode {
         }
 
             body.dark-mode .pz-nav-item.ativo .pz-nav-caixa {
-                background-color: #1b3a2a;
+                background-color: #6ee7b7;
             }
+
+            body.dark-mode .pz-nav-item.ativo .pz-nav-icone {
+                color: #0b3d2a !important;
+            }
+}
+.pz-pilula.pz-topo-filtros,
+.pz-sino-filtro,
+.pz-sino-fechar {
+    display: none;
+}
+
+@keyframes pz-surgir {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pz-icone-vida {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    35% {
+        transform: translateY(-3px) scale(1.12);
+    }
+
+    60% {
+        transform: translateY(0) scale(0.96);
+    }
+}
+
+@media (max-width: 767.98px) {
+    body .pz-usuario.aberto,
+    body .pz-pilula-central.carrinho-aberto {
+        transform-origin: var(--pz-origem-x, 50%) var(--pz-origem-y, 100%);
+        animation: pz-surgir 0.18s ease-out;
+    }
+
+    .pz-nav-item.ativo .pz-nav-icone {
+        animation: pz-icone-vida 2.4s ease-in-out infinite;
+    }
+
+    body .pz-carrinho-corpo {
+        zoom: 1.12;
+    }
+
+    body .carrinho-filtros {
+        display: none !important;
+    }
+
+    body.pz-em-carrinho .pz-topo-sino .pz-nav-icone,
+    body.pz-em-carrinho .pz-topo-sino .pz-selo {
+        display: none;
+    }
+
+    body.pz-em-carrinho .pz-topo-sino .pz-sino-filtro {
+        display: block;
+    }
+
+    body.pz-filtros-abertos .pz-topo-sino .pz-sino-filtro {
+        display: none;
+    }
+
+    body.pz-filtros-abertos .pz-topo-sino .pz-sino-fechar {
+        display: block;
+    }
+
+    body.pz-filtros-abertos .pz-topo-busca {
+        display: none;
+    }
+
+    body.pz-filtros-abertos .pz-pilula.pz-topo-filtros {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+        gap: 4px;
+        min-width: 0;
+        height: 50px;
+        padding: 0 6px;
+    }
+
+    .pz-filtro-opcao {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 4px;
+        border: 0;
+        border-radius: 30px;
+        background: none;
+        color: #555555;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+        .pz-filtro-opcao.ativo {
+            background-color: #03a057;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+    body.dark-mode .pz-filtro-opcao {
+        color: #eeeeee;
+    }
+
+        body.dark-mode .pz-filtro-opcao.ativo {
+            background-color: #03a057;
+            color: #ffffff;
+        }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .pz-usuario.aberto,
+    body .pz-pilula-central.carrinho-aberto,
+    .pz-nav-item.ativo .pz-nav-icone {
+        animation: none;
+    }
 }

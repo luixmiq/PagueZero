@@ -143,19 +143,46 @@
         right: 14px;
         bottom: 14px;
         z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
         .pz-pe-busca input {
-            width: 100%;
+            flex: 1;
+            min-width: 0;
             height: 48px;
             padding: 0 20px;
             border: 1px solid rgba(0, 0, 0, 0.08);
             border-radius: 30px;
             outline: none;
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.92);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
             color: #333333;
         }
+
+            .pz-pe-busca input:focus {
+                border-color: #03a057;
+            }
+
+    .pz-pe-busca-botao {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.92);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        color: #222222;
+    }
 
     body.dark-mode .pz-meus-perfil {
         background-color: #1a1a1a;
@@ -183,8 +210,10 @@
         color: inherit !important;
     }
 
-    body.dark-mode .pz-pe-busca input {
-        background-color: rgba(36, 36, 36, 0.92);
+    body.dark-mode .pz-pe-busca input,
+    body.dark-mode .pz-pe-busca-botao {
+        border-color: rgba(255, 255, 255, 0.1);
+        background-color: rgba(36, 36, 36, 0.94);
         color: #eeeeee;
     }
 </style>
@@ -233,12 +262,18 @@
 
     <div class="pz-pe-busca">
         <input type="search" id="buscaPerfil" placeholder="Pesquisar neste estabelecimento" autocomplete="off" />
+        <button type="button" id="botaoBuscaPerfil" class="pz-pe-busca-botao" aria-label="Pesquisar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+            </svg>
+        </button>
     </div>
 </div>
 
 <script>
     var perfil = document.querySelector('.pz-meus-perfil');
     var campoBusca = document.getElementById('buscaPerfil');
+    var botaoBusca = document.getElementById('botaoBuscaPerfil');
 
     perfil.addEventListener('click', function (e) {
         if (e.target.closest('a[href]')) {
@@ -255,6 +290,10 @@
         e.stopPropagation();
         window.location.href = '@Url.Action("Index", "Anuncios")?id=' + item.getAttribute('data-anuncio');
     }, true);
+
+    botaoBusca.addEventListener('click', function () {
+        campoBusca.focus();
+    });
 
     campoBusca.addEventListener('input', function () {
         var termo = campoBusca.value.trim().toLowerCase();

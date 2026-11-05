@@ -5,7 +5,7 @@
 @{
     var nome = Model.Estabelecimento?.NomeEstabelecimento ?? "";
     var dias = (Model.DataVencimento.Date - DateTime.Today).Days;
-    var cor = dias <= 5 ? "danger" : dias <= 10 ? "warning" : "success";
+    var prazo = dias <= 5 ? "vermelho" : dias <= 10 ? "laranja" : dias <= 30 ? "amarelo" : "verde";
     var textoSelo = dias < 0 ? "Vencido" : dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias";
     var ehDono = User.IsInRole("Estabelecimento") && Model.EstabelecimentoId.ToString() == User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -62,9 +62,9 @@
                 }
 
                 <p class="pz-an-rotulo">Validade:</p>
-                <div class="pz-an-validade">
+                <div class="pz-an-validade pz-prazo-@prazo">
                     <div class="pz-an-data"><span>@Model.DataVencimento.ToString("dd/MM/yyyy")</span></div>
-                    <span class="badge rounded-pill text-bg-@cor">@textoSelo</span>
+                    <span class="badge rounded-pill">@textoSelo</span>
                 </div>
 
                 <div class="pz-an-botoes">

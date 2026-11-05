@@ -34,6 +34,7 @@ namespace PagueZero.Controllers
             }
 
             var hoje = DateTime.Today;
+            var agora = DateTime.Now;
 
             var comPosicao = latitude.HasValue && longitude.HasValue
                 && Math.Abs(latitude.Value) <= 90
@@ -46,7 +47,8 @@ namespace PagueZero.Controllers
 
             IQueryable<Anuncio> query = _context.Anuncios
                 .Include(a => a.Estabelecimento)
-                .Where(a => a.Status == StatusAnuncio.Ativo && a.Quantidade > 0 && a.DataVencimento >= hoje);
+                .Where(a => a.Status == StatusAnuncio.Ativo && a.Quantidade > 0 && a.DataVencimento >= hoje)
+                .Where(a => a.Estabelecimento == null || a.Estabelecimento.SuspensoAte == null || a.Estabelecimento.SuspensoAte <= agora);
 
             if (!string.IsNullOrWhiteSpace(buscaNomeProduto))
             {
@@ -124,7 +126,8 @@ namespace PagueZero.Controllers
             if (!string.IsNullOrWhiteSpace(buscaNomeProduto))
             {
                 var queryEstabelecimentos = _context.Estabelecimentos
-                    .Where(e => e.NomeEstabelecimento != null && e.NomeEstabelecimento.Contains(buscaNomeProduto));
+                    .Where(e => e.NomeEstabelecimento != null && e.NomeEstabelecimento.Contains(buscaNomeProduto))
+                    .Where(e => e.SuspensoAte == null || e.SuspensoAte <= agora);
 
                 if (categoriaEstabelecimento.HasValue)
                 {

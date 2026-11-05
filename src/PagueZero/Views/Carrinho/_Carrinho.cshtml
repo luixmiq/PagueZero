@@ -104,18 +104,18 @@
                     .ToList();
                 var busca = ((loja?.NomeEstabelecimento ?? "") + " " + string.Join(" ", produtos.Select(p => p.Item.Anuncio!.Nome))).ToLower();
 
-                <div class="historico-item pz-doa-pasta" data-busca="@busca">
+                <div class="historico-item pz-doa-pasta" data-busca="@busca" data-perfil="@((int?)loja?.Perfil)">
                     <div class="pz-doa-pasta-topo">
                         @if (!string.IsNullOrEmpty(loja?.ImagemCaminho))
-                                {
-                                    <img src="@loja.ImagemCaminho" alt="@loja.NomeEstabelecimento" class="pz-doa-icone" style="object-fit:cover;" />
-                                }
-                                else
-                                {
-                                    <div class="pz-doa-icone @(drogaria ? "drogaria" : "mercado")">
-                                        @(drogaria ? iconeDrogaria : iconeMercado)
-                                    </div>
-                                }
+                        {
+                            <img src="@loja.ImagemCaminho" alt="@loja.NomeEstabelecimento" class="pz-doa-icone" style="object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div class="pz-doa-icone @(drogaria ? "drogaria" : "mercado")">
+                                @(drogaria ? iconeDrogaria : iconeMercado)
+                            </div>
+                        }
                         <div class="overflow-hidden">
                             <div class="pz-doa-loja text-truncate">@loja?.NomeEstabelecimento</div>
                             <div class="pz-doa-data">@dataTexto • Doação #@numero</div>

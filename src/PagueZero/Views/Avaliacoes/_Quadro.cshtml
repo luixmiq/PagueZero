@@ -56,12 +56,11 @@
                     @if (Model.PodeReagir && !c.Minha)
                     {
                         <button type="button" class="pz-av-reacao @(c.MinhaReacao == 1 ? "ativa" : "")" data-positiva="true">Gostei @c.Positivas</button>
-                        <button type="button" class="pz-av-reacao @(c.MinhaReacao == -1 ? "ativa" : "")" data-positiva="false">Não gostei @c.Negativas</button>
+                        <button type="button" class="pz-av-link pz-av-denunciar" disabled="@c.Denunciado">@(c.Denunciado ? "Denunciado" : "Denunciar")</button>
                     }
                     else
                     {
                         <span class="pz-av-contagem">Gostei @c.Positivas</span>
-                        <span class="pz-av-contagem">Não gostei @c.Negativas</span>
                     }
 
                     @if (c.Minha)

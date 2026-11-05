@@ -1,5 +1,30 @@
 ﻿@model IEnumerable<PagueZero.Models.Notificacao>
 
+<style>
+    .pz-lista .pz-notificacao {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pz-lista .pz-notificacao-detalhe {
+        order: 2;
+    }
+
+    @@media (orientation: portrait), (max-width: 991.98px) {
+        .pz-lista .pz-notificacao {
+            align-items: center;
+            text-align: center;
+        }
+
+        .pz-lista .pz-notificacao-detalhe {
+            order: -1;
+            margin-bottom: 2px;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+    }
+</style>
+
 <div class="pz-lista" data-nao-lidas="@Model.Count(n => !n.Visualizada)">
     @foreach (var notificacao in Model)
     {

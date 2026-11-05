@@ -3,6 +3,7 @@
     var opcoes = document.querySelectorAll('.pz-a-opcao[data-aba]');
     var secoes = document.querySelectorAll('.pz-a-secao');
     var voltar = document.getElementById('ajustesVoltar');
+    var blocoPerfil = document.querySelector('[data-abrir-perfil]');
     var paisagem = window.matchMedia('(orientation: landscape) and (min-width: 992px)');
     var baseEstatico = pagina.getAttribute('data-estatico');
     var baseAnimado = pagina.getAttribute('data-animado');
@@ -75,6 +76,12 @@
             abrirAba(opcao.getAttribute('data-aba'), true);
         });
     });
+
+    if (blocoPerfil) {
+        blocoPerfil.addEventListener('click', function () {
+            abrirAba('perfil', true);
+        });
+    }
 
     voltar.addEventListener('click', function () {
         pagina.classList.remove('em-aba');

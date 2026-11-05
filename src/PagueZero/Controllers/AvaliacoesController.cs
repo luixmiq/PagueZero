@@ -9,8 +9,6 @@ namespace PagueZero.Controllers
     [Authorize]
     public class AvaliacoesController : Controller
     {
-        private const int LimiteNegativas = 10;
-
         private readonly AppDbContext _context;
 
         public AvaliacoesController(AppDbContext context)
@@ -35,6 +33,13 @@ namespace PagueZero.Controllers
                 .Where(a => a.EstabelecimentoId == estabelecimentoId)
                 .AsNoTracking()
                 .ToListAsync();
+
+            var denunciados = papel == ""
+                ? new List<int>()
+                : await _context.DenunciasComentario
+                    .Where(d => d.Papel == papel && d.UsuarioId == usuarioId)
+                    .Select(d => d.AvaliacaoId)
+                    .ToListAsync();
 
             var modelo = new QuadroAvaliacoes
             {
@@ -66,12 +71,9 @@ namespace PagueZero.Controllers
                     Resposta = a.Resposta,
                     DataResposta = a.DataResposta,
                     Positivas = a.Reacoes.Count(r => r.Positiva),
-                    Negativas = a.Reacoes.Count(r => !r.Positiva),
-                    MinhaReacao = a.Reacoes
-                        .Where(r => papel != "" && r.Papel == papel && r.UsuarioId == usuarioId)
-                        .Select(r => r.Positiva ? 1 : -1)
-                        .FirstOrDefault(),
-                    Minha = papel == "Beneficiario" && a.BeneficiarioId == usuarioId
+                    MinhaReacao = a.Reacoes.Any(r => papel != "" && r.Papel == papel && r.UsuarioId == usuarioId && r.Positiva) ? 1 : 0,
+                    Minha = papel == "Beneficiario" && a.BeneficiarioId == usuarioId,
+                    Denunciado = denunciados.Contains(a.Id)
                 })
                 .ToList();
 
@@ -180,6 +182,7 @@ namespace PagueZero.Controllers
             avaliacao.DataResposta = null;
 
             _context.ReacoesAvaliacao.RemoveRange(avaliacao.Reacoes);
+            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => d.AvaliacaoId == avaliacao.Id).ToListAsync());
 
             await _context.SaveChangesAsync();
             return Ok();
@@ -250,6 +253,8 @@ namespace PagueZero.Controllers
         [Authorize(Roles = "Estabelecimento,Beneficiario")]
         public async Task<IActionResult> Reagir(int id, bool positiva)
         {
+            if (!positiva) return BadRequest();
+
             var papel = User.IsInRole("Estabelecimento") ? "Estabelecimento" : "Beneficiario";
             var usuarioId = UsuarioId();
 
@@ -262,7 +267,7 @@ namespace PagueZero.Controllers
             var reacao = await _context.ReacoesAvaliacao
                 .FirstOrDefaultAsync(r => r.AvaliacaoId == id && r.Papel == papel && r.UsuarioId == usuarioId);
 
-            var minha = positiva ? 1 : -1;
+            var minha = 1;
 
             if (reacao == null)
             {
@@ -271,55 +276,26 @@ namespace PagueZero.Controllers
                     AvaliacaoId = id,
                     UsuarioId = usuarioId,
                     Papel = papel,
-                    Positiva = positiva,
+                    Positiva = true,
                     Data = DateTime.Now
                 });
             }
-            else if (reacao.Positiva == positiva)
+            else if (reacao.Positiva)
             {
                 _context.ReacoesAvaliacao.Remove(reacao);
                 minha = 0;
             }
             else
             {
-                reacao.Positiva = positiva;
+                reacao.Positiva = true;
                 reacao.Data = DateTime.Now;
             }
 
             await _context.SaveChangesAsync();
 
             var positivas = await _context.ReacoesAvaliacao.CountAsync(r => r.AvaliacaoId == id && r.Positiva);
-            var negativas = await _context.ReacoesAvaliacao.CountAsync(r => r.AvaliacaoId == id && !r.Positiva);
 
-            if (negativas > LimiteNegativas)
-            {
-                var agora = DateTime.Now;
-
-                _context.Notificacoes.Add(new Notificacao
-                {
-                    EstabelecimentoId = avaliacao.EstabelecimentoId,
-                    Titulo = "Uma avaliação foi excluída automaticamente",
-                    Texto = $"Ela recebeu mais de {LimiteNegativas} reações negativas.",
-                    Categoria = "Avaliação",
-                    DataNotificacao = agora
-                });
-
-                _context.Notificacoes.Add(new Notificacao
-                {
-                    BeneficiarioId = avaliacao.BeneficiarioId,
-                    Titulo = "Seu comentário foi excluído automaticamente",
-                    Texto = $"Ele recebeu mais de {LimiteNegativas} reações negativas.",
-                    Categoria = "Avaliação",
-                    DataNotificacao = agora
-                });
-
-                _context.Avaliacoes.Remove(avaliacao);
-                await _context.SaveChangesAsync();
-
-                return Ok(new { excluida = true });
-            }
-
-            return Ok(new { excluida = false, positivas, negativas, minha });
+            return Ok(new { excluida = false, positivas, negativas = 0, minha });
         }
     }
 }

@@ -19,8 +19,12 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background-color: #f1f1f1;
+    background-color: transparent;
     color: #222222;
+}
+
+.pz-a-perfil-bloco {
+    display: none;
 }
 
 .pz-a-grade {
@@ -520,39 +524,97 @@
     }
 
     .pz-a-lateral {
-        gap: 0;
-        padding: 4px 0;
-        border: 1px solid #ececec;
-        border-radius: 24px;
-        background-color: #ffffff;
+        gap: 14px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+        overflow: visible;
     }
 
         .pz-a-lateral .pz-a-card {
-            padding: 0;
-            border: 0;
-            border-radius: 0;
-            background-color: transparent;
+            padding: 4px 0;
+            border: 1px solid #ececec;
+            border-radius: 24px;
+            background-color: #ffffff;
         }
 
-            .pz-a-lateral .pz-a-card + .pz-a-card {
-                border-top: 1px solid #ececec;
+    .pz-a-perfil-bloco {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        padding: 18px 20px;
+        border: 1px solid #ececec;
+        border-radius: 24px;
+        background-color: #ffffff;
+        color: #222222;
+        text-align: left;
+    }
+
+        .pz-a-perfil-bloco img {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: #e9ecea;
+            object-fit: cover;
+        }
+
+            .pz-a-perfil-bloco img.sem-foto {
+                padding: 14px;
+                object-fit: contain;
             }
+
+    .pz-a-perfil-texto {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+        .pz-a-perfil-texto strong {
+            overflow: hidden;
+            font-size: 1.2rem;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .pz-a-perfil-texto small {
+            overflow: hidden;
+            color: #777777;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
 
     .pz-a-grupo {
         display: none;
     }
 
     .pz-a-opcao {
+        gap: 16px;
         margin: 0;
-        padding: 16px 20px;
+        padding: 20px 22px;
         border-radius: 0;
         border-bottom: 1px solid #ececec;
         background-color: transparent !important;
         color: #222222 !important;
+        font-size: 1.1rem;
+    }
+
+    .pz-a-opcao-icone {
+        width: 28px;
+        height: 28px;
     }
 
     .pz-a-card .pz-a-opcao:last-child {
         border-bottom: 0;
+    }
+
+    .pz-a-conteudo.pz-a-card {
+        padding: 8px 0;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
     }
 
     .pz-a-pagina:not(.em-aba) .pz-a-conteudo {
@@ -674,17 +736,34 @@ body.dark-mode .pz-a-lateral {
 }
 
 @media (orientation: portrait), (max-width: 991.98px) {
-    body.dark-mode .pz-a-lateral .pz-a-card {
+    body.dark-mode .pz-a-lateral {
+        border: 0;
         background-color: transparent;
     }
 
-        body.dark-mode .pz-a-lateral .pz-a-card + .pz-a-card,
-        body.dark-mode .pz-a-opcao {
+        body.dark-mode .pz-a-lateral .pz-a-card,
+        body.dark-mode .pz-a-perfil-bloco {
             border-color: #3c3c3c;
+            background-color: #2b2b2b;
+            color: #eeeeee;
         }
 
+    body.dark-mode .pz-a-conteudo.pz-a-card {
+        border: 0;
+        background-color: transparent;
+    }
+
     body.dark-mode .pz-a-opcao {
+        border-color: #3c3c3c;
         color: #eeeeee !important;
+    }
+
+    body.dark-mode .pz-a-perfil-bloco img {
+        background-color: #3f3f3f;
+    }
+
+    body.dark-mode .pz-a-perfil-texto small {
+        color: #bbbbbb;
     }
 }
 
@@ -693,7 +772,7 @@ body.dark-mode .pz-a-dica p {
 }
 
 body.dark-mode .pz-a-voltar {
-    background-color: #383838;
+    background-color: transparent;
     color: #eeeeee;
 }
 

@@ -5,8 +5,39 @@
 
     window.pzAvaliacoes = true;
 
+    var estilo = document.createElement('style');
+    estilo.textContent = '.pz-i-denunciar{padding:2px 10px;border:0;border-radius:30px;background:transparent;color:#e5383b;font-size:.85rem;font-weight:600}.pz-i-denunciar:disabled,.pz-loja-denunciar:disabled{opacity:.6}';
+    document.head.appendChild(estilo);
+
     function quadro() {
         return document.getElementById('quadroAvaliacoes');
+    }
+
+    function token() {
+        var campo = document.querySelector('input[name="__RequestVerificationToken"]');
+
+        return campo ? campo.value : '';
+    }
+
+    function aviso(texto, tipo) {
+        if (window.pzToast) {
+            window.pzToast(texto, tipo);
+            return;
+        }
+
+        if (typeof Notyf !== 'undefined') {
+            var notificador = new Notyf({ duration: 3000, position: { x: 'center', y: 'top' } });
+
+            if (tipo === 'erro') {
+                notificador.error(texto);
+            } else {
+                notificador.success(texto);
+            }
+
+            return;
+        }
+
+        alert(texto);
     }
 
     function carregar() {
@@ -22,15 +53,40 @@
     }
 
     function enviar(url, dados) {
-        var token = quadro().querySelector('input[name="__RequestVerificationToken"]').value;
+        var campo = quadro().querySelector('input[name="__RequestVerificationToken"]');
 
         return fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'RequestVerificationToken': token },
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'RequestVerificationToken': campo.value },
             body: new URLSearchParams(dados).toString()
         }).then(function () {
             return carregar();
         });
+    }
+
+    function denunciar(url, id, depois) {
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'RequestVerificationToken': token() },
+            body: new URLSearchParams({ id: id }).toString()
+        })
+            .then(function (resposta) {
+                return resposta.json().catch(function () { return {}; }).then(function (dados) {
+                    return { ok: resposta.ok, dados: dados };
+                });
+            })
+            .then(function (resultado) {
+                if (!resultado.ok) {
+                    aviso(resultado.dados.mensagem || 'Não foi possível enviar a denúncia.', 'erro');
+                    return;
+                }
+
+                aviso('Denúncia enviada.', 'sucesso');
+
+                if (depois) {
+                    depois(resultado.dados);
+                }
+            });
     }
 
     function alternar(botao) {
@@ -62,11 +118,50 @@
         linha.querySelector('input').focus();
     }
 
+    document.querySelectorAll('.pz-i-reacao[data-reacao="false"]').forEach(function (botao) {
+        var novo = document.createElement('button');
+
+        novo.type = 'button';
+        novo.className = 'pz-i-denunciar';
+        novo.textContent = '🚩 Denunciar';
+        botao.replaceWith(novo);
+    });
+
     document.addEventListener('click', function (e) {
         var ver = e.target.closest('.pz-loja-ver-avaliacoes');
 
         if (ver) {
             alternar(ver);
+            return;
+        }
+
+        var loja = e.target.closest('.pz-loja-denunciar');
+
+        if (loja) {
+            window.pzConfirmar('Denunciar estabelecimento?', 'Use somente para problemas reais. A denúncia é registrada e analisada automaticamente.', 'Denunciar', function () {
+                denunciar('/Denuncias/DenunciarEstabelecimento', loja.getAttribute('data-id'), function () {
+                    loja.disabled = true;
+                    loja.textContent = 'Estabelecimento denunciado';
+                });
+            });
+            return;
+        }
+
+        var painel = e.target.closest('.pz-i-denunciar');
+
+        if (painel) {
+            var artigo = painel.closest('.pz-i-comentario');
+
+            window.pzConfirmar('Denunciar comentário?', 'Com 3 denúncias o comentário é excluído automaticamente.', 'Denunciar', function () {
+                denunciar('/Denuncias/DenunciarComentario', artigo.getAttribute('data-id'), function (dados) {
+                    if (dados.excluido) {
+                        artigo.remove();
+                    } else {
+                        painel.disabled = true;
+                        painel.textContent = 'Denunciado';
+                    }
+                });
+            });
             return;
         }
 
@@ -101,6 +196,17 @@
 
         if (alvo) {
             enviar('/Avaliacoes/Reagir', { id: item.getAttribute('data-id'), positiva: alvo.getAttribute('data-positiva') });
+            return;
+        }
+
+        alvo = e.target.closest('.pz-av-denunciar');
+
+        if (alvo) {
+            window.pzConfirmar('Denunciar comentário?', 'Com 3 denúncias o comentário é excluído automaticamente.', 'Denunciar', function () {
+                denunciar('/Denuncias/DenunciarComentario', item.getAttribute('data-id'), function () {
+                    carregar();
+                });
+            });
             return;
         }
 

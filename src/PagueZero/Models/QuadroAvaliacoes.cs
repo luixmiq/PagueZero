@@ -13,6 +13,7 @@
         public int Negativas { get; set; }
         public int MinhaReacao { get; set; }
         public bool Minha { get; set; }
+        public bool Denunciado { get; set; }
     }
 
     public class QuadroAvaliacoes

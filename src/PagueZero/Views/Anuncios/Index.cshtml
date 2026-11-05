@@ -41,18 +41,25 @@
     }
 
     .pz-an-pagina .pz-an-topo {
+        flex-wrap: nowrap;
+        gap: 12px;
         margin-top: -0.5rem;
         margin-bottom: 6px;
     }
 
     .pz-an-topo h4 {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
         line-height: 1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .pz-an-topo .menu-carrinho {
         flex: none;
         width: 200px;
-        max-width: 60%;
+        max-width: 55%;
         height: 36px;
         min-height: 0;
         margin: 0;
@@ -65,9 +72,28 @@
             line-height: 34px;
         }
 
+    .pz-linha-historico {
+        display: none;
+    }
+
     @@media (min-width: 992px) {
         .pz-an-grade {
             grid-template-rows: minmax(0, 1fr);
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        .pz-linha-historico {
+            display: block;
+            width: 100%;
+            margin: 4px 0;
+            border: 0;
+            border-top: 2px solid #ced4da;
+            opacity: 1;
+        }
+
+        body.dark-mode .pz-linha-historico {
+            border-top-color: #3c3c3c;
         }
     }
 </style>
@@ -105,6 +131,8 @@
         {
             <partial name="_AnuncioExpandido" model="selecionado" />
         }
+
+        <hr class="pz-linha-historico" />
 
         <div class="pz-an-direita">
             @if (estabelecimento != null)

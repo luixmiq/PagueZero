@@ -20,6 +20,9 @@ namespace PagueZero.Models
         public DbSet<ReacaoAvaliacao> ReacoesAvaliacao { get; set; }
         public DbSet<AvaliacaoProduto> AvaliacoesProduto { get; set; }
         public DbSet<VisitaPerfil> VisitasPerfil { get; set; }
+        public DbSet<DenunciaEstabelecimento> DenunciasEstabelecimento { get; set; }
+        public DbSet<DenunciaComentario> DenunciasComentario { get; set; }
+        public DbSet<ComentarioRemovido> ComentariosRemovidos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -41,6 +44,16 @@ namespace PagueZero.Models
 
             modelBuilder.Entity<VisitaPerfil>()
                 .HasIndex(v => new { v.EstabelecimentoId, v.Data });
+
+            modelBuilder.Entity<DenunciaEstabelecimento>()
+                .HasIndex(d => new { d.EstabelecimentoId, d.Data });
+
+            modelBuilder.Entity<DenunciaComentario>()
+                .HasIndex(d => new { d.AvaliacaoId, d.Papel, d.UsuarioId })
+                .IsUnique();
+
+            modelBuilder.Entity<ComentarioRemovido>()
+                .HasIndex(c => new { c.BeneficiarioId, c.Data });
 
             modelBuilder.Entity<Estabelecimento>()
                 .Property(e => e.ResumosAutomaticos)

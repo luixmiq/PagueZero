@@ -1,4 +1,5 @@
-﻿using PagueZero.Classes;
+﻿using Microsoft.AspNetCore.Http;
+using PagueZero.Classes;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -29,5 +30,11 @@ namespace PagueZero.Models
         [DataType(DataType.Password)]
         [Display(Name = "Senha")]
         public string SenhalUsuario { get; set; } = string.Empty;
+
+        public string? ImagemCaminho { get; set; }
+
+        [NotMapped]
+        [Display(Name = "Foto de perfil")]
+        public IFormFile? Imagem { get; set; }
     }
 }

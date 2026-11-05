@@ -98,6 +98,12 @@
     }
     string linha = string.Join(" ", pontos);
     string area = "0,300 " + linha + " 1000,300";
+
+    var marcas = new List<int> { 0, maximo };
+    if (maximo >= 4) marcas.Add(maximo / 2);
+    marcas = marcas.Distinct().OrderBy(v => v).ToList();
+
+    double PosicaoY(int v) => 280 - (v * 250.0 / maximo);
 }
 
 <link rel="stylesheet" href="~/css/notificacoes.css" asp-append-version="true" />
@@ -107,7 +113,7 @@
 <div class="pz-i-pagina" data-aba="@aba" data-periodo="@periodo">
 
     <div class="pz-i-topo">
-        <h4 class="fw-bold mb-0">Insights</h4>
+        <h4 class="fw-bold mb-0"><span class="pz-i-nome-retrato">Insights</span><span class="pz-i-nome-paisagem">Início</span></h4>
 
         <nav class="pz-i-abas aba-@indiceAba">
             <span class="pz-i-indicador"></span>
@@ -287,52 +293,70 @@
         <div class="card bg-white border rounded-4 pz-i-grafico">
             <div class="card-body p-2">
 
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 px-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 px-1 pz-i-cabecalho-grafico">
                     <h5 class="fw-semibold mb-0">@nomeAba ao longo do tempo</h5>
 
-                    <div class="d-flex gap-2 pz-i-periodos">
-                        @foreach (var o in opcoes)
+                    <div class="pz-i-linha-filtros">
+                        <div class="d-flex gap-2 pz-i-periodos">
+                            @foreach (var o in opcoes)
+                            {
+                                <a asp-action="Index" asp-route-aba="@aba" asp-route-periodo="@o.Item1" class="@Botao(o.Item1)">@o.Item2</a>
+                            }
+                        </div>
+
+                        @if (aba == "doacoes")
                         {
-                            <a asp-action="Index" asp-route-aba="@aba" asp-route-periodo="@o.Item1" class="@Botao(o.Item1)">@o.Item2</a>
+                            <form asp-action="GerarRelatorio" method="post" target="_blank">
+                                <input type="hidden" name="periodo" value="@periodo" />
+                                <button type="submit" class="pz-i-exportar btn rounded-pill btn-light border text-success fw-semibold d-flex align-items-center gap-2" aria-label="Exportar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3" /></svg>
+                                    <span class="pz-i-exportar-texto">Exportar</span>
+                                </button>
+                            </form>
                         }
                     </div>
-
-                    @if (aba == "doacoes")
-                    {
-                        <form asp-action="GerarRelatorio" method="post" target="_blank">
-                            <input type="hidden" name="periodo" value="@periodo" />
-                            <button type="submit" class="btn rounded-pill btn-light border text-success fw-semibold d-flex align-items-center gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3" /></svg>
-                                Exportar
-                            </button>
-                        </form>
-                    }
                 </div>
 
                 <div class="d-flex flex-column bg-body-tertiary border rounded-4 p-2 pz-i-caixa">
 
-                    <div class="position-relative flex-grow-1">
-                        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" class="position-absolute top-0 start-0 w-100 h-100 text-success">
-                            <polygon points="@area" fill="currentColor" fill-opacity="0.2" />
-                            <polyline points="@linha" fill="none" stroke="currentColor" stroke-width="2.5"
-                                      vector-effect="non-scaling-stroke" stroke-linejoin="round" />
-                        </svg>
+                    <div class="pz-i-area d-flex flex-grow-1">
+                        <div class="position-relative flex-grow-1">
+                            <svg viewBox="0 0 1000 300" preserveAspectRatio="none" class="position-absolute top-0 start-0 w-100 h-100 text-success">
+                                @foreach (var m in marcas)
+                                {
+                                    <line x1="0" x2="1000" y1="@N(PosicaoY(m))" y2="@N(PosicaoY(m))" stroke="currentColor" stroke-opacity="0.15" stroke-width="1" vector-effect="non-scaling-stroke" />
+                                }
+                                <polygon points="@area" fill="currentColor" fill-opacity="0.2" />
+                                <polyline points="@linha" fill="none" stroke="currentColor" stroke-width="2.5"
+                                          vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+                            </svg>
 
-                        <div class="position-absolute top-0 bottom-0 start-0 end-0 d-flex">
-                            @for (int i = 0; i < n; i++)
+                            <div class="position-absolute top-0 bottom-0 start-0 end-0 d-flex">
+                                @for (int i = 0; i < n; i++)
+                                {
+                                    <div class="flex-fill h-100" title="@rotulos[i]: @valores[i]"></div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="pz-i-eixo">
+                            @foreach (var m in marcas)
                             {
-                                <div class="flex-fill h-100" title="@rotulos[i]: @valores[i]"></div>
+                                <span style="top:@(N(PosicaoY(m) / 3))%;">@m</span>
                             }
                         </div>
                     </div>
 
                     <div class="d-flex mt-1">
-                        @for (int i = 0; i < rotulos.Count; i++)
-                        {
-                            <div class="flex-fill text-center text-muted" style="font-size:10px;">
-                                @(rotulos.Count <= 12 || i % 4 == 0 ? rotulos[i] : "")
-                            </div>
-                        }
+                        <div class="d-flex flex-fill">
+                            @for (int i = 0; i < rotulos.Count; i++)
+                            {
+                                <div class="flex-fill text-center text-muted" style="font-size:10px;">
+                                    @(rotulos.Count <= 12 || i % 4 == 0 ? rotulos[i] : "")
+                                </div>
+                            }
+                        </div>
+                        <div class="pz-i-eixo-folga"></div>
                     </div>
 
                 </div>

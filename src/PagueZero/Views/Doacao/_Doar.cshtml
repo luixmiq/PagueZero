@@ -17,6 +17,12 @@
     .pz-doar-icone .pi-spark { transform-box: fill-box; transform-origin: center; animation: pz-spark 1.8s ease-in-out infinite; }
     .pz-doar-icone .pi-s2 { animation-delay: .9s; }
 
+    .pz-doar-botoes .btn {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
     @@keyframes pz-give { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.2px) scale(1.08); } }
     @@keyframes pz-offer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(.6px); } }
     @@keyframes pz-spark { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
@@ -53,9 +59,9 @@
                     <input type="hidden" name="codigo" value="@codigo" />
                     <div id="idsSelecionados"></div>
 
-                    <div class="d-flex gap-3">
-                        <a asp-action="Index" class="btn btn-danger btn-lg rounded-pill flex-fill py-3">Cancelar</a>
-                        <button id="btnDoar" type="button" class="btn btn-success btn-lg rounded-pill flex-fill py-3"
+                    <div class="d-flex gap-3 pz-doar-botoes">
+                        <a asp-action="Index" class="btn btn-danger rounded-pill flex-fill">Cancelar</a>
+                        <button id="btnDoar" type="button" class="btn btn-success rounded-pill flex-fill"
                                 data-bs-toggle="modal" data-bs-target="#modalConfirmar" disabled>Doar</button>
                     </div>
                 </form>
@@ -75,9 +81,9 @@
                                style="letter-spacing:.35em;" />
                     </div>
 
-                    <div class="d-flex gap-3">
-                        <a id="btnCancelar" asp-action="Index" class="btn btn-danger btn-lg rounded-pill flex-fill py-3 disabled" aria-disabled="true">Cancelar</a>
-                        <button id="btnVerificar" type="submit" class="btn btn-success btn-lg rounded-pill flex-fill py-3" disabled>Verificar</button>
+                    <div class="d-flex gap-3 pz-doar-botoes">
+                        <a id="btnCancelar" asp-action="Index" class="btn btn-danger rounded-pill flex-fill disabled" aria-disabled="true">Cancelar</a>
+                        <button id="btnVerificar" type="submit" class="btn btn-success rounded-pill flex-fill" disabled>Verificar</button>
                     </div>
                 </form>
 

@@ -45,8 +45,11 @@
             });
 
         var novaSenha = formulario.querySelector('[name="novaSenha"]');
+        var foto = formulario.querySelector('[name="Imagem"]');
 
-        return mudou || (!!novaSenha && novaSenha.value !== '');
+        return mudou
+            || (!!novaSenha && novaSenha.value !== '')
+            || (!!foto && foto.files.length > 0);
     }
 
     function atualizarSalvar(formulario) {
@@ -241,6 +244,44 @@
         atualizarSalvar(formulario);
     }
 
+    function escolherFoto(campo) {
+        var formulario = campo.closest('.pz-form-perfil');
+        var erro = formulario.querySelector('.pz-foto-erro');
+        var imagem = formulario.querySelector('.pz-foto-img');
+        var inicial = formulario.querySelector('.pz-foto-inicial');
+        var arquivo = campo.files[0];
+
+        erro.hidden = true;
+        erro.textContent = '';
+
+        if (!arquivo) {
+            atualizarSalvar(formulario);
+            return;
+        }
+
+        var extensao = arquivo.name.split('.').pop().toLowerCase();
+        var mensagem = '';
+
+        if (['png', 'jpg', 'jpeg'].indexOf(extensao) === -1) {
+            mensagem = 'A imagem deve ser PNG ou JPG.';
+        } else if (arquivo.size > 2 * 1024 * 1024) {
+            mensagem = 'A imagem deve ter no máximo 2 MB.';
+        }
+
+        if (mensagem !== '') {
+            campo.value = '';
+            erro.textContent = mensagem;
+            erro.hidden = false;
+            atualizarSalvar(formulario);
+            return;
+        }
+
+        imagem.src = URL.createObjectURL(arquivo);
+        imagem.classList.remove('d-none');
+        inicial.classList.add('d-none');
+        atualizarSalvar(formulario);
+    }
+
     function pedirSenha(aoConfirmar) {
         var fundo = document.createElement('div');
         fundo.className = 'pz-confirmacao';
@@ -423,6 +464,10 @@
             iniciarEdicao(formulario);
         }
 
+        if (e.target.closest('.pz-foto-lapis')) {
+            formulario.querySelector('[name="Imagem"]').click();
+        }
+
         if (e.target.closest('.pz-alterar-senha')) {
             alternarNovaSenha(formulario);
         }
@@ -451,6 +496,12 @@
 
         formulario.dataset.alterado = '';
         atualizarSalvar(formulario);
+    });
+
+    document.addEventListener('change', function (e) {
+        if (e.target.matches && e.target.matches('.pz-form-perfil [name="Imagem"]')) {
+            escolherFoto(e.target);
+        }
     });
 
     document.addEventListener('submit', function (e) {

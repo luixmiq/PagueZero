@@ -168,3 +168,25 @@
         }
     }
 })();
+
+(function () {
+    var topo = document.querySelector('.pz-topo');
+    var chips = document.querySelector('.pz-chips');
+
+    if (!topo || !chips) {
+        return;
+    }
+
+    function ajustar() {
+        var posicao = getComputedStyle(topo).position;
+        var base = posicao === 'fixed' || posicao === 'sticky' ? topo.getBoundingClientRect().bottom : 0;
+
+        chips.style.setProperty('--pz-chips-top', Math.max(0, Math.round(base)) + 'px');
+    }
+
+    window.addEventListener('resize', ajustar);
+    window.addEventListener('orientationchange', ajustar);
+    window.addEventListener('load', ajustar);
+
+    ajustar();
+})();

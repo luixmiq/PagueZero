@@ -165,8 +165,63 @@
     }
 
     .pz-n-rolagem {
-        max-height: 60vh;
+        max-height: none;
+        overflow: visible;
     }
+
+    .pz-n-tabela,
+    .pz-n-tabela tbody {
+        display: block;
+        width: 100%;
+    }
+
+        .pz-n-tabela thead {
+            display: none;
+        }
+
+        .pz-n-tabela .pz-n-linha {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            column-gap: 8px;
+            padding: 14px 4px;
+            border-bottom: 1px solid #efefef;
+            text-align: center;
+        }
+
+            .pz-n-tabela .pz-n-linha[hidden] {
+                display: none;
+            }
+
+            .pz-n-tabela .pz-n-linha td {
+                display: block;
+                padding: 0;
+                border: 0;
+            }
+
+                .pz-n-tabela .pz-n-linha td:nth-child(1),
+                .pz-n-tabela .pz-n-linha td:nth-child(2) {
+                    flex: 0 0 auto;
+                    font-size: 0.72rem;
+                    color: #777777;
+                }
+
+                    .pz-n-tabela .pz-n-linha td:nth-child(2)::before {
+                        content: "•";
+                        margin-right: 8px;
+                    }
+
+                .pz-n-tabela .pz-n-linha td:nth-child(3) {
+                    flex: 0 0 100%;
+                    margin: 2px 0 4px;
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    color: #03a057;
+                }
+
+                .pz-n-tabela .pz-n-linha td:nth-child(4) {
+                    flex: 0 0 100%;
+                }
 }
 
 body.dark-mode .pz-n-card,
@@ -190,7 +245,8 @@ body.dark-mode .pz-n-todas:has(input:checked) {
     color: #ffffff;
 }
 
-body.dark-mode .pz-n-tabela td {
+body.dark-mode .pz-n-tabela td,
+body.dark-mode .pz-n-tabela .pz-n-linha {
     border-color: #3c3c3c;
 }
 
@@ -199,4 +255,15 @@ body.dark-mode .pz-n-contagem,
 body.dark-mode .pz-n-vazio,
 body.dark-mode .pz-n-aviso {
     color: #bbbbbb;
+}
+
+@media (max-width: 991.98px) {
+    body.dark-mode .pz-n-tabela .pz-n-linha td:nth-child(1),
+    body.dark-mode .pz-n-tabela .pz-n-linha td:nth-child(2) {
+        color: #bbbbbb;
+    }
+
+    body.dark-mode .pz-n-tabela .pz-n-linha td:nth-child(3) {
+        color: #6ee7b7;
+    }
 }

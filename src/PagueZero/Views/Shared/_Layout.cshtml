@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#03A057" />
     <title>@ViewData["Title"] - PagueZero</title>
 
@@ -22,9 +22,66 @@
     <link rel="stylesheet" href="~/css/menu.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/confirmacao.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/avaliacoes.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/introducao.css" asp-append-version="true" />
     <script src="~/js/mascaras.js" asp-append-version="true"></script>
+
+    <style>
+            #pzCarregando {
+                position: fixed;
+                inset: 0;
+                z-index: 100000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #03A057;
+                transition: opacity .4s ease;
+            }
+
+                #pzCarregando.some {
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+                #pzCarregando img {
+                    width: min(60vw, 260px);
+                    height: auto;
+                }
+    </style>
 </head>
 <body>
+    <div id="pzCarregando" hidden>
+        <img src="~/img/PagueZero-logo-animado.gif" alt="Pague Zero" />
+    </div>
+
+    <script>
+            (function () {
+                var tela = document.getElementById('pzCarregando');
+                var jaAbriu = false;
+
+                try { jaAbriu = sessionStorage.getItem('pz_abriu') === '1'; } catch (e) { }
+
+                if (jaAbriu) {
+                    tela.remove();
+                    return;
+                }
+
+                tela.hidden = false;
+
+                window.addEventListener('load', function () {
+                    setTimeout(function () {
+                        tela.classList.add('some');
+                        setTimeout(function () { tela.remove(); }, 450);
+                        try { sessionStorage.setItem('pz_abriu', '1'); } catch (e) { }
+                    }, 900);
+                });
+            })();
+    </script>
+
+    @if (!(User.Identity?.IsAuthenticated ?? false))
+    {
+        <partial name="_Introducao" />
+    }
+
     <div class="container-fluid p-0" id="paginaPrincipal">
         <div class="d-flex flex-column bg-light min-vh-100">
             <partial name="_Menu" />
@@ -46,6 +103,8 @@
     <script src="~/js/confirmar-limpar.js" asp-append-version="true"></script>
     <script src="~/js/instalar.js" asp-append-version="true"></script>
     <script src="~/js/avaliacoes.js" asp-append-version="true"></script>
+    <script src="~/js/tema-barra.js" asp-append-version="true"></script>
+    <script src="~/js/introducao.js" asp-append-version="true"></script>
 
     @await Component.InvokeAsync("Notyf")
 

@@ -12,11 +12,15 @@ namespace PagueZero.Controllers
     {
         private readonly AppDbContext _context;
         private readonly INotyfService _notyf;
+        private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _config;
 
-        public PerfilController(AppDbContext context, INotyfService notyf)
+        public PerfilController(AppDbContext context, INotyfService notyf, IWebHostEnvironment env, IConfiguration config)
         {
             _context = context;
             _notyf = notyf;
+            _env = env;
+            _config = config;
         }
 
         private bool EhRequisicaoAjax()
@@ -80,12 +84,20 @@ namespace PagueZero.Controllers
                 ModelState.AddModelError(string.Empty, "As senhas não coincidem.");
             }
 
+            ValidarImagem(modelo.Imagem);
+
             modelo.NomeUsuario = atual.NomeUsuario;
+            modelo.ImagemCaminho = atual.ImagemCaminho;
 
             if (!ModelState.IsValid) return Exibir(modelo);
 
             atual.NomeCompleto = modelo.NomeCompleto;
             atual.EmailUsuario = modelo.EmailUsuario;
+
+            if (modelo.Imagem != null)
+            {
+                atual.ImagemCaminho = await SalvarImagem(modelo.Imagem);
+            }
 
             Notificar(atual.Id, "Os dados do seu perfil foram atualizados", "Perfil", "Perfil");
 
@@ -105,6 +117,32 @@ namespace PagueZero.Controllers
             }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        private void ValidarImagem(IFormFile? imagem)
+        {
+            if (imagem == null) return;
+
+            var extensao = Path.GetExtension(imagem.FileName).ToLowerInvariant();
+
+            if (extensao != ".png" && extensao != ".jpg" && extensao != ".jpeg")
+                ModelState.AddModelError(nameof(Beneficiario.Imagem), "A imagem deve ser PNG ou JPG.");
+            else if (imagem.Length > 2 * 1024 * 1024)
+                ModelState.AddModelError(nameof(Beneficiario.Imagem), "A imagem deve ter no máximo 2 MB.");
+        }
+
+        private async Task<string> SalvarImagem(IFormFile arquivo)
+        {
+            var raiz = _config["PastaUploads"] ?? Path.Combine(_env.WebRootPath, "uploads");
+            var pasta = Path.Combine(raiz, "beneficiarios");
+            Directory.CreateDirectory(pasta);
+
+            var nome = Guid.NewGuid() + Path.GetExtension(arquivo.FileName).ToLowerInvariant();
+
+            using var stream = new FileStream(Path.Combine(pasta, nome), FileMode.Create);
+            await arquivo.CopyToAsync(stream);
+
+            return "/uploads/beneficiarios/" + nome;
         }
 
         private void Notificar(int? beneficiarioId, string titulo, string categoria, string? destino)

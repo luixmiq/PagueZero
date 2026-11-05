@@ -103,7 +103,30 @@
         flex: 1 1 auto;
     }
 
+    .pz-linha-historico {
+        display: none;
+    }
+
+    @@media (max-width: 991.98px), (orientation: portrait) {
+        .pz-linha-historico {
+            display: block;
+            width: 100%;
+            margin: 4px 0;
+            border: 0;
+            border-top: 2px solid #ced4da;
+            opacity: 1;
+        }
+
+        body.dark-mode .pz-linha-historico {
+            border-top-color: #3c3c3c;
+        }
+    }
+
     @@media (min-width: 992px) and (orientation: landscape) {
+        .pz-linha-historico {
+            display: none;
+        }
+
         .pz-doa-linha {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -141,6 +164,8 @@
         <div class="col-12">
             <partial name="_Doar" />
         </div>
+
+        <hr class="pz-linha-historico" />
 
         <div class="col-12">
             <div class="card bg-white border rounded-4 h-100" style="min-height:78vh;">

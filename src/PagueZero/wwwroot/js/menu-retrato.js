@@ -9,8 +9,10 @@
     var itens = document.querySelectorAll('.pz-nav-item');
     var botoesModo = document.querySelectorAll('[data-menu-modo]');
     var botoesCabecalho = document.querySelectorAll('[data-cabecalho]');
+    var botoesFiltro = document.querySelectorAll('.pz-filtro-opcao');
     var termoHome = new URLSearchParams(window.location.search).get('buscaNomeProduto') || '';
     var noCarrinho = false;
+    var ultimoAtivo = null;
 
     function naHome() {
         return /^\/(Home(\/Index)?)?\/?$/i.test(window.location.pathname);
@@ -84,8 +86,40 @@
         });
     }
 
+    function definirOrigem(elemento, deCima) {
+        var caixa = elemento.getBoundingClientRect();
+        var raiz = document.documentElement.style;
+
+        raiz.setProperty('--pz-origem-x', (caixa.left + caixa.width / 2) + 'px');
+        raiz.setProperty('--pz-origem-y', deCima ? '0%' : '100%');
+    }
+
+    function animarPainel() {
+        var painel = document.querySelector('.pz-usuario.aberto, .pz-pilula-central.carrinho-aberto');
+
+        if (!painel) {
+            return;
+        }
+
+        painel.style.animation = 'none';
+        void painel.offsetWidth;
+        painel.style.animation = '';
+    }
+
+    function sincronizarFiltros() {
+        var marcado = document.querySelector('input[name="filtroCarrinho"]:checked');
+        var valor = marcado ? marcado.value : '';
+
+        botoesFiltro.forEach(function (botao) {
+            botao.classList.toggle('ativo', botao.getAttribute('data-filtro') === valor);
+        });
+    }
+
+    window.sincronizarFiltrosCarrinho = sincronizarFiltros;
+
     function atualizar() {
         var ativo = itemAtivo();
+        var emCarrinho = carrinhoAberto();
 
         itens.forEach(function (item) {
             item.classList.toggle('ativo', item.getAttribute('data-nav') === ativo);
@@ -95,14 +129,26 @@
             sinoTopo.classList.toggle('ativo', ativo === 'notificacoes');
         }
 
-        if (carrinhoAberto() !== noCarrinho) {
-            noCarrinho = carrinhoAberto();
+        document.body.classList.toggle('pz-em-carrinho', emCarrinho);
+
+        if (!emCarrinho) {
+            document.body.classList.remove('pz-filtros-abertos');
+        }
+
+        if (emCarrinho !== noCarrinho) {
+            noCarrinho = emCarrinho;
             campo.value = noCarrinho ? '' : termoHome;
 
             if (window.definirBuscaCarrinho) {
                 window.definirBuscaCarrinho('');
             }
         }
+
+        if (ultimoAtivo !== null && ativo !== ultimoAtivo) {
+            animarPainel();
+        }
+
+        ultimoAtivo = ativo;
 
         campo.classList.remove('erro');
         campo.placeholder = textoBusca();
@@ -171,6 +217,8 @@
         item.addEventListener('click', function () {
             var acao = acoes[item.getAttribute('data-nav')];
 
+            definirOrigem(item, false);
+
             if (acao) {
                 acao();
             }
@@ -203,8 +251,27 @@
         });
     });
 
+    botoesFiltro.forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            var radio = document.querySelector('input[name="filtroCarrinho"][value="' + botao.getAttribute('data-filtro') + '"]');
+
+            if (radio) {
+                radio.checked = true;
+                radio.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            sincronizarFiltros();
+        });
+    });
+
     if (sinoTopo) {
         sinoTopo.addEventListener('click', function () {
+            if (carrinhoAberto()) {
+                document.body.classList.toggle('pz-filtros-abertos');
+                return;
+            }
+
+            definirOrigem(sinoTopo, true);
             document.querySelector('.pz-sino').click();
         });
     }

@@ -25,6 +25,28 @@
 <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/setas.css" asp-append-version="true" />
 
+<style>
+    @@media (max-width: 767.98px) {
+        #formFiltros {
+            display: contents;
+        }
+
+        .pz-chips {
+            position: sticky;
+            top: var(--pz-chips-top, 0px);
+            z-index: 1020;
+            margin-top: 0;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            background-color: #f8f9fa;
+        }
+
+        body.dark-mode .pz-chips {
+            background-color: #121212;
+        }
+    }
+</style>
+
 <div id="areaDetalhes" class="area-detalhes">
     <div class="area-detalhes-conteudo">
 

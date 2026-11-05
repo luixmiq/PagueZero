@@ -27,7 +27,8 @@
 
         $(".historico-item").each(function () {
             const item = $(this);
-            const mostrar = String(item.attr("data-busca") || "").indexOf(termoCarrinho) !== -1;
+            const mostrar = String(item.attr("data-busca") || "").indexOf(termoCarrinho) !== -1
+                && (perfil === "" || item.attr("data-perfil") === perfil);
 
             item.toggleClass("d-none", !mostrar);
 
@@ -61,6 +62,10 @@
         sincronizarBotoes();
         filtrarCarrinho();
         aplicarTela(telaAtual);
+
+        if (window.sincronizarFiltrosCarrinho) {
+            window.sincronizarFiltrosCarrinho();
+        }
     }
 
     function fecharDoacao() {
@@ -79,11 +84,11 @@
         $.get("/Carrinho/Painel", atualizarCarrinho);
     }
 
-        $(document).on("click", ".btn-adicionar-carrinho", function () {
+    $(document).on("click", ".btn-adicionar-carrinho", function () {
         $.post("/Carrinho/Adicionar", { anuncioId: $(this).data("id") }, function (html) {
             atualizarCarrinho(html);
 
-                        if (typeof Notyf !== "undefined") {
+            if (typeof Notyf !== "undefined") {
                 new Notyf({
                     duration: 2500,
                     position: { x: "center", y: "top" },

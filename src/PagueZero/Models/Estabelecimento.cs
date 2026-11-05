@@ -74,6 +74,12 @@ namespace PagueZero.Web.Models
 
         public DateTime? PrazoNotificacoesAlteradoEm { get; set; }
 
+        public int? PrazoHistoricos { get; set; }
+
+        public DateTime? PrazoHistoricosAlteradoEm { get; set; }
+
+        public DateTime? SuspensoAte { get; set; }
+
         public double? Latitude { get; set; }
 
         public double? Longitude { get; set; }
@@ -86,4 +92,4 @@ namespace PagueZero.Web.Models
         public IFormFile? Imagem { get; set; }
 
     }
-};
+}
