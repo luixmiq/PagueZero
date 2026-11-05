@@ -3,7 +3,11 @@
     var beneficiario = User.IsInRole("Beneficiario");
     var consultaPerfil = Context.Request.Query["categoriaEstabelecimento"].ToString();
     var perfilAtual = consultaPerfil == "1" || consultaPerfil == "Drogaria" ? "1" : "0";
+
+    string IconeNav(string arquivo) => "--pz-icone:url('" + Url.Content("~/img/ico/icones-estaticos/icones-abas/" + arquivo) + "')";
 }
+
+<link rel="stylesheet" href="~/css/menu-retrato.css" asp-append-version="true" />
 
 <header class="pz-topo">
     <div class="pz-marca">
@@ -33,6 +37,23 @@
             </div>
         </div>
     </div>
+
+    <div class="pz-pilula pz-topo-busca">
+        <input type="text" class="pz-busca-topo" placeholder="Pesquisar produtos ou lojas" maxlength="80" autocomplete="off" enterkeyhint="search" />
+        <button type="button" class="pz-busca-topo-botao" aria-label="Pesquisar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+            </svg>
+        </button>
+    </div>
+
+    @if (beneficiario)
+    {
+        <button type="button" class="pz-pilula pz-topo-sino" aria-label="Notificações">
+            <span class="pz-nav-icone" style="@IconeNav("nav-notificacoes.svg")"></span>
+            <span class="pz-selo d-none"></span>
+        </button>
+    }
 
     <div class="pz-pilula pz-pilula-central">
         <div class="pz-barra pz-barra-normal">
@@ -150,3 +171,39 @@
         }
     </div>
 </header>
+
+<nav class="pz-pilula pz-nav" aria-label="Navegação principal">
+    <button type="button" class="pz-nav-item" data-nav="inicio">
+        <span class="pz-nav-caixa"><span class="pz-nav-icone" style="@IconeNav("nav-inicio.svg")"></span></span>
+        <span class="pz-nav-rotulo">Início</span>
+    </button>
+
+    @if (beneficiario)
+    {
+        <button type="button" class="pz-nav-item" data-nav="carrinho">
+            <span class="pz-nav-caixa"><span class="pz-nav-icone" style="@IconeNav("nav-carrinho.svg")"></span></span>
+            <span class="pz-nav-rotulo">Carrinho</span>
+        </button>
+        <button type="button" class="pz-nav-item" data-nav="recebidos">
+            <span class="pz-nav-caixa"><span class="pz-nav-icone" style="@IconeNav("nav-recebidos.svg")"></span></span>
+            <span class="pz-nav-rotulo">Recebidos</span>
+        </button>
+    }
+
+    @if (beneficiario || !autenticado)
+    {
+        <button type="button" class="pz-nav-item" data-nav="voce">
+            <span class="pz-nav-caixa"><span class="pz-nav-icone" style="@IconeNav("nav-voce.svg")"></span></span>
+            <span class="pz-nav-rotulo">@(autenticado ? "Você" : "Entrar")</span>
+        </button>
+    }
+    else
+    {
+        <a asp-controller="Conta" asp-action="Sair" class="pz-nav-item" data-confirmar data-confirmar-titulo="Sair da conta?" data-confirmar-texto="Deseja realmente sair?" data-confirmar-botao="Sair">
+            <span class="pz-nav-caixa"><span class="pz-nav-icone" style="@IconeNav("nav-voce.svg")"></span></span>
+            <span class="pz-nav-rotulo">Sair</span>
+        </a>
+    }
+</nav>
+
+<script src="~/js/menu-retrato.js" asp-append-version="true"></script>

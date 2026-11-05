@@ -1,0 +1,534 @@
+﻿.pz-nav,
+.pz-topo-busca,
+.pz-topo-sino,
+.pz-perfis,
+.pz-perfis-espaco,
+.pz-ajuste-menu {
+    display: none;
+}
+
+.pz-nav-icone {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    -webkit-mask: var(--pz-icone) center / contain no-repeat;
+    mask: var(--pz-icone) center / contain no-repeat;
+}
+
+:root {
+    --pz-fundo: #f8f9fa;
+    --pz-cabecalho: #03a057;
+}
+
+body.dark-mode {
+    --pz-fundo: #121212;
+    --pz-cabecalho: #03a057;
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --pz-topo-h: 72px;
+        --pz-topo-recuo: 21px;
+        --pz-perfis-h: 48px;
+        --pz-nav-h: 76px;
+    }
+
+    body.menu-fixo {
+        --pz-nav-h: 68px;
+    }
+
+    body {
+        margin-bottom: 0;
+        padding-top: calc(var(--pz-topo-h) + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(var(--pz-nav-h) + env(safe-area-inset-bottom, 0px) + 8px);
+    }
+
+        body .pz-topo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            width: 100%;
+            height: calc(var(--pz-topo-h) + env(safe-area-inset-top, 0px));
+            margin: 0;
+            padding: calc(env(safe-area-inset-top, 0px) + var(--pz-topo-recuo)) 12px 0;
+        }
+
+            body .pz-topo::before {
+                border-width: 0;
+                border-radius: 0;
+                background-color: var(--pz-cabecalho);
+                box-shadow: none;
+            }
+
+        body:not(.cabecalho-claro) .pz-marca {
+            display: none;
+        }
+
+        body.cabecalho-claro .pz-topo::before {
+            border-width: 0 0 1px;
+            background-color: rgba(248, 249, 250, 0.94);
+        }
+
+        body.cabecalho-claro .pz-logo {
+            flex-shrink: 0;
+            justify-content: center;
+            gap: 0;
+            width: 50px;
+            height: 50px;
+            margin-top: -3px;
+            padding: 0;
+            font-size: 0;
+        }
+
+            body.cabecalho-claro .pz-logo img {
+                width: 46px;
+                height: 46px;
+            }
+
+    .pz-topo-busca {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        height: 44px;
+        padding: 0 18px 0 4px;
+    }
+
+    .pz-busca-topo {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #333333;
+        font-size: 0.95rem;
+    }
+
+        .pz-busca-topo.erro::placeholder {
+            color: #e5383b;
+            opacity: 1;
+        }
+
+    .pz-busca-topo-botao {
+        order: -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: #555555;
+    }
+
+    .pz-pilula.pz-topo-sino {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        overflow: visible;
+        color: #5f6368;
+    }
+
+        .pz-pilula.pz-topo-sino.ativo {
+            border-color: #b7e4cc;
+            background-color: #d9f2e6;
+            color: #03a057;
+        }
+
+    .pz-topo-sino .pz-selo {
+        top: 0;
+        right: 0;
+    }
+
+    body .pz-pilula-central {
+        display: none;
+    }
+
+        body .pz-pilula-central .pz-barra {
+            display: none !important;
+        }
+
+    body .pz-usuario {
+        display: none;
+    }
+
+        body .pz-sobre,
+        body .pz-usuario.aberto,
+        body .pz-pilula-central.carrinho-aberto {
+            position: fixed;
+            top: calc(var(--pz-topo-h) + env(safe-area-inset-top, 0px));
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: auto;
+            max-width: none;
+            margin: 0;
+            padding-bottom: calc(var(--pz-nav-h) + env(safe-area-inset-bottom, 0px));
+            border: 0;
+            border-radius: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background-color: var(--pz-fundo);
+            box-shadow: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        body .pz-usuario.aberto {
+            display: block;
+        }
+
+    body .pz-pilula-central.carrinho-aberto {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body .pz-sobre {
+        transition: none;
+    }
+
+    body .carrinho-filtros {
+        bottom: calc(var(--pz-nav-h) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pz-sobre-topo {
+        display: none;
+    }
+
+    .pz-sobre-corpo {
+        max-height: none;
+        padding: 20px;
+    }
+
+    .pz-notif-corpo,
+    .pz-acesso-corpo,
+    .pz-perfil-corpo,
+    .pz-carrinho-corpo {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .pz-carrinho-corpo {
+        padding: 8px 12px;
+    }
+
+    body .pz-usuario .pz-barra-usuario {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background-color: var(--pz-fundo);
+    }
+
+    body .pz-usuario .pz-grupo-icones,
+    body .pz-usuario .pz-icone {
+        display: none;
+    }
+
+    body .pz-usuario-login .pz-barra-usuario {
+        display: none;
+    }
+
+    .pz-ajuste-menu {
+        display: block;
+        margin: 12px 16px;
+        padding: 14px;
+        border-radius: 18px;
+        background-color: #ffffff;
+        color: #333333;
+    }
+
+    .pz-ajuste-titulo {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    .pz-ajuste-opcoes {
+        display: flex;
+        gap: 8px;
+    }
+
+    .pz-ajuste-opcao {
+        flex: 1;
+        padding: 10px 0;
+        border: 0;
+        border-radius: 30px;
+        background-color: #e9e9e9;
+        color: #555555;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+        .pz-ajuste-opcao.ativo {
+            background-color: #03a057;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+    body .pz-perfis {
+        position: fixed;
+        top: calc(var(--pz-topo-h) + env(safe-area-inset-top, 0px));
+        left: 0;
+        right: 0;
+        z-index: 1039;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-evenly;
+        height: var(--pz-perfis-h);
+        background-color: var(--pz-cabecalho);
+    }
+
+        body .pz-perfis .pz-perfis-item {
+            position: relative;
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            color: #ffffff !important;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            body .pz-perfis .pz-perfis-item.ativo {
+                font-weight: 800;
+            }
+
+                body .pz-perfis .pz-perfis-item.ativo::before {
+                    content: "";
+                    position: absolute;
+                    left: -10px;
+                    right: -10px;
+                    bottom: 0;
+                    height: 3px;
+                    border-radius: 3px 3px 0 0;
+                }
+
+        body .pz-perfis .pz-perfis-mercado.ativo::before {
+            background-color: #f5b700;
+        }
+
+        body .pz-perfis .pz-perfis-drogaria.ativo::before {
+            background-color: #ff7a00;
+        }
+
+    body.cabecalho-claro .pz-perfis {
+        border-bottom: 1px solid #e4e4e4;
+        background-color: rgba(248, 249, 250, 0.94);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+        body.cabecalho-claro .pz-perfis .pz-perfis-item {
+            color: #5f6368 !important;
+        }
+
+            body.cabecalho-claro .pz-perfis .pz-perfis-item.ativo {
+                font-weight: 600;
+            }
+
+        body.cabecalho-claro .pz-perfis .pz-perfis-mercado.ativo {
+            color: #b88700 !important;
+        }
+
+        body.cabecalho-claro .pz-perfis .pz-perfis-drogaria.ativo {
+            color: #e8590c !important;
+        }
+
+    .pz-perfis-espaco {
+        display: block;
+        height: var(--pz-perfis-h);
+    }
+
+    .pz-pilula.pz-nav {
+        position: fixed;
+        left: 50%;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 1041;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        height: 60px;
+        padding: 0 10px;
+        border-radius: 30px;
+        background-color: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        transform: translateX(-50%);
+    }
+
+    body.menu-fixo .pz-pilula.pz-nav {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        align-items: flex-start;
+        justify-content: space-around;
+        gap: 0;
+        width: auto;
+        max-width: none;
+        height: calc(var(--pz-nav-h) + env(safe-area-inset-bottom, 0px));
+        padding: 8px 4px env(safe-area-inset-bottom, 0px);
+        border-width: 1px 0 0;
+        border-radius: 0;
+        background-color: rgba(248, 249, 250, 0.96);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .pz-nav-item {
+        display: flex;
+        flex: 0 1 72px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #5f6368;
+        font-size: 0.72rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    body.menu-fixo .pz-nav-item {
+        flex: 1;
+        justify-content: flex-start;
+        gap: 4px;
+        height: auto;
+    }
+
+    .pz-nav-item .pz-nav-icone,
+    .pz-nav-item .pz-nav-rotulo,
+    .pz-topo-sino .pz-nav-icone {
+        color: inherit !important;
+    }
+
+    .pz-nav-rotulo {
+        white-space: nowrap;
+    }
+
+    .pz-nav-caixa {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 30px;
+        border-radius: 15px;
+        transition: background-color 0.2s ease;
+    }
+
+    .pz-nav-item.ativo {
+        color: #03a057;
+        font-weight: 700;
+    }
+
+        .pz-nav-item.ativo .pz-nav-caixa {
+            background-color: #d9f2e6;
+        }
+
+    body.dark-mode .pz-busca-topo {
+        color: #eeeeee;
+    }
+
+    body.dark-mode .pz-busca-topo-botao {
+        color: #eeeeee;
+    }
+
+    body.dark-mode .pz-pilula.pz-topo-sino {
+        color: #eeeeee;
+    }
+
+        body.dark-mode .pz-pilula.pz-topo-sino.ativo {
+            border-color: #2f5a4d;
+            background-color: #1b3a2a;
+            color: #6ee7b7;
+        }
+
+    body.dark-mode .pz-sobre,
+    body.dark-mode .pz-usuario.aberto,
+    body.dark-mode .pz-pilula-central.carrinho-aberto {
+        border-color: #333333;
+        background-color: var(--pz-fundo);
+    }
+
+    body.dark-mode.cabecalho-claro .pz-topo::before {
+        border-color: #333333;
+        background-color: rgba(18, 18, 18, 0.94);
+    }
+
+    body.dark-mode.cabecalho-claro .pz-perfis {
+        border-color: #333333;
+        background-color: rgba(18, 18, 18, 0.94);
+    }
+
+        body.dark-mode.cabecalho-claro .pz-perfis .pz-perfis-item:not(.ativo) {
+            color: #b5b5b5 !important;
+        }
+
+        body.dark-mode.cabecalho-claro .pz-perfis .pz-perfis-mercado.ativo {
+            color: #f5b700 !important;
+        }
+
+        body.dark-mode.cabecalho-claro .pz-perfis .pz-perfis-drogaria.ativo {
+            color: #ff9a3d !important;
+        }
+
+    body.dark-mode .pz-ajuste-menu {
+        background-color: #2a2a2a;
+        color: #e0e0e0;
+    }
+
+    body.dark-mode .pz-ajuste-opcao {
+        background-color: #3a3a3a;
+        color: #e0e0e0;
+    }
+
+        body.dark-mode .pz-ajuste-opcao.ativo {
+            background-color: #03a057;
+            color: #ffffff;
+        }
+
+    body.dark-mode .pz-pilula.pz-nav {
+        border-color: #3c3c3c;
+        background-color: rgba(43, 43, 43, 0.88);
+    }
+
+    body.dark-mode.menu-fixo .pz-pilula.pz-nav {
+        border-color: #333333;
+        background-color: rgba(18, 18, 18, 0.96);
+    }
+
+    body.dark-mode .pz-nav-item {
+        color: #b5b5b5;
+    }
+
+        body.dark-mode .pz-nav-item.ativo {
+            color: #6ee7b7;
+        }
+
+            body.dark-mode .pz-nav-item.ativo .pz-nav-caixa {
+                background-color: #1b3a2a;
+            }
+}

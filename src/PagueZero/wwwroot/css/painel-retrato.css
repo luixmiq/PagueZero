@@ -1,0 +1,190 @@
+﻿.pz-etopo,
+.pz-enav {
+    display: none;
+}
+
+.pz-enav-icone {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    -webkit-mask: var(--pz-icone) center / contain no-repeat;
+    mask: var(--pz-icone) center / contain no-repeat;
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --pz-etopo-h: 64px;
+        --pz-enav-h: 68px;
+    }
+
+    body {
+        margin-bottom: 0;
+        padding-top: calc(var(--pz-etopo-h) + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(var(--pz-enav-h) + env(safe-area-inset-bottom, 0px) + 8px);
+    }
+
+    .pz-coluna-menu,
+    .pz-barra-inferior {
+        display: none !important;
+    }
+
+    .pz-resultado[href*="/Notas"] {
+        display: none;
+    }
+
+    .pz-etopo {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1040;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: calc(var(--pz-etopo-h) + env(safe-area-inset-top, 0px));
+        padding: env(safe-area-inset-top, 0px) 12px 0;
+        border-bottom: 1px solid #e4e4e4;
+        background-color: rgba(248, 249, 250, 0.94);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .pz-etopo-sino {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #e4e4e4;
+        border-radius: 50%;
+        background-color: #ffffff;
+        color: #5f6368;
+        text-decoration: none;
+    }
+
+        .pz-etopo-sino.ativo {
+            border-color: #b7e4cc;
+            background-color: #d9f2e6;
+            color: #03a057;
+        }
+
+    .pz-etopo-busca {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+        height: 44px;
+        padding: 0 16px;
+        border: 1px solid #e4e4e4;
+        border-radius: 30px;
+        background-color: #ffffff;
+        color: #5f6368;
+    }
+
+    .pz-etopo-campo {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #333333;
+        font-size: 0.95rem;
+    }
+
+    .pz-enav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1040;
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        height: calc(var(--pz-enav-h) + env(safe-area-inset-bottom, 0px));
+        padding: 8px 4px env(safe-area-inset-bottom, 0px);
+        border-top: 1px solid #e4e4e4;
+        background-color: rgba(248, 249, 250, 0.96);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .pz-enav-item {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        color: #5f6368;
+        font-size: 0.72rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+        .pz-enav-item .pz-enav-icone,
+        .pz-enav-item .pz-enav-rotulo {
+            color: inherit !important;
+        }
+
+    .pz-enav-rotulo {
+        white-space: nowrap;
+    }
+
+    .pz-enav-caixa {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 30px;
+        border-radius: 15px;
+        transition: background-color 0.2s ease;
+    }
+
+    .pz-enav-item.ativo {
+        color: #03a057;
+        font-weight: 700;
+    }
+
+        .pz-enav-item.ativo .pz-enav-caixa {
+            background-color: #d9f2e6;
+        }
+
+    body.dark-mode .pz-etopo,
+    body.dark-mode .pz-enav {
+        border-color: #333333;
+        background-color: rgba(18, 18, 18, 0.96);
+    }
+
+    body.dark-mode .pz-etopo-sino,
+    body.dark-mode .pz-etopo-busca {
+        border-color: #3c3c3c;
+        background-color: #2b2b2b;
+        color: #d1d1d1 !important;
+    }
+
+        body.dark-mode .pz-etopo-sino.ativo {
+            background-color: #1b3a2a;
+            color: #6ee7b7 !important;
+        }
+
+    body.dark-mode .pz-etopo-campo {
+        color: #eeeeee;
+    }
+
+    body.dark-mode .pz-enav-item {
+        color: #b5b5b5 !important;
+    }
+
+        body.dark-mode .pz-enav-item.ativo {
+            color: #6ee7b7 !important;
+        }
+
+            body.dark-mode .pz-enav-item.ativo .pz-enav-caixa {
+                background-color: #1b3a2a;
+            }
+}

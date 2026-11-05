@@ -19,6 +19,7 @@
     var longitudeAtual = ViewBag.Longitude as string ?? "";
     var semNaRegiao = ViewBag.SemNaRegiao as bool? ?? false;
     var semFiltros = localAtual == "" && estabelecimentoAtual == "" && categoriaAtual == "" && regraAtual == "" && produtoAtual == "" && !vencimentoAtivo;
+    var ehDrogaria = perfilAtual == "Drogaria" || perfilAtual == "1";
 }
 
 <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
@@ -26,6 +27,12 @@
 
 <div id="areaDetalhes" class="area-detalhes">
     <div class="area-detalhes-conteudo">
+
+        <nav class="pz-perfis" aria-label="Tipo de estabelecimento">
+            <a asp-action="Index" asp-route-categoriaEstabelecimento="0" class="pz-perfis-item pz-perfis-mercado @(!ehDrogaria ? "ativo" : "")">Mercados</a>
+            <a asp-action="Index" asp-route-categoriaEstabelecimento="1" class="pz-perfis-item pz-perfis-drogaria @(ehDrogaria ? "ativo" : "")">Drogarias</a>
+        </nav>
+        <div class="pz-perfis-espaco" aria-hidden="true"></div>
 
         @if (estabelecimentos.Any())
         {
