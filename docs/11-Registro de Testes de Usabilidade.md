@@ -18,7 +18,7 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** | **Observações** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|------------------------------|
 | Usuário 1   |     240            |                                 |        Sim      |     Não                |  Achou o sistema fácil de navegar, não teve nenhuma dificuldade                            | Idade : 24 anos, Escolariade : Ensino médio, Familiaridade com tecnologia : Moderada                    |      
-| Usuário 2    |                    |                                 |                 |                        |                              |                     |      
+| Usuário 2    |                    |                                 |                 |          Sim              |  Dificuldade para localizar o botão de criação do estabelecimento                            |   Idade : 24 anos, Escolariade : Ensino médio, Familiaridade com tecnologia : Moderada                  |      
 | Usuário 3    |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4    |                    |                                 |                 |                        |                              |                     | 
 | Usuário 5    |                    |                                 |                 |                        |                              |                     | 
