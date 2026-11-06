@@ -20,6 +20,10 @@
         transform: none;
     }
 
+.pz-i-titulo-curto {
+    display: none;
+}
+
 .pz-i-topo {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -345,8 +349,8 @@
     }
 
     .pz-i-periodos {
-        order: 3;
-        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
         gap: 0.35rem !important;
     }
 
@@ -356,6 +360,51 @@
             font-size: 0.78rem;
             white-space: nowrap;
         }
+}
+
+@media (max-width: 767.98px) {
+    .pz-i-titulo-longo {
+        display: none;
+    }
+
+    .pz-i-titulo-curto {
+        display: inline;
+        white-space: nowrap;
+    }
+
+    .pz-i-topo {
+        margin-bottom: 6px;
+    }
+
+    body .pz-i-pagina .pz-i-bloco {
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+        body .pz-i-pagina .pz-i-bloco > .card-body {
+            padding: 0 !important;
+        }
+
+    body .pz-i-pagina .pz-i-cabecalho-grafico {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    body .pz-i-pagina .pz-i-coment-card {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.dark-mode .pz-i-pagina .pz-i-coment-card {
+        border: 0;
+        background: transparent;
+    }
 }
 
 body.dark-mode .pz-i-abas {

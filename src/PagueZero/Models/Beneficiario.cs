@@ -15,16 +15,13 @@ namespace PagueZero.Models
         [Display(Name = "Nome completo")]
         public string NomeCompleto { get; set; } = string.Empty;
 
-
         [Required(ErrorMessage = "É obrigatório informar o nome de usuário")]
         [Display(Name = "Nome de usuário")]
         public string NomeUsuario { get; set; } = string.Empty;
 
-
         [Required(ErrorMessage = "É obrigatório informar o e-mail de usuário")]
         [Display(Name = "E-mail")]
         public string EmailUsuario { get; set; } = string.Empty;
-
 
         [Required(ErrorMessage = "A senha é obrigatória")]
         [DataType(DataType.Password)]
@@ -32,6 +29,12 @@ namespace PagueZero.Models
         public string SenhalUsuario { get; set; } = string.Empty;
 
         public string? ImagemCaminho { get; set; }
+
+        public DateTime? SuspensoAte { get; set; }
+
+        public int Suspensoes { get; set; }
+
+        public bool Banido { get; set; }
 
         [NotMapped]
         [Display(Name = "Foto de perfil")]

@@ -75,6 +75,48 @@
         text-align: center;
     }
 
+    .pz-excluir-conta {
+        display: none;
+        margin-top: 24px;
+        padding-top: 12px;
+        border-top: 1px solid #e4e4e4;
+        text-align: center;
+    }
+
+        .pz-excluir-conta.em-edicao,
+        .pz-usuario.editando .pz-excluir-conta {
+            display: block;
+        }
+
+        .pz-excluir-conta summary {
+            display: inline-block;
+            color: #e5383b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+        }
+
+            .pz-excluir-conta summary::-webkit-details-marker {
+                display: none;
+            }
+
+    .pz-excluir-form {
+        margin-top: 12px;
+        text-align: left;
+    }
+
+        .pz-excluir-form p {
+            margin: 0 0 10px;
+            color: #777777;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .pz-excluir-form .form-control {
+            margin-bottom: 10px;
+        }
+
     body.dark-mode .pz-foto {
         background-color: #2a2a2a;
     }
@@ -82,11 +124,24 @@
     body.dark-mode .pz-foto-lapis {
         border-color: #1e1e1e;
     }
+
+    body.dark-mode .pz-excluir-conta {
+        border-top-color: #3c3c3c;
+    }
+
+    body.dark-mode .pz-excluir-form p {
+        color: #bbbbbb;
+    }
 </style>
 
 @if (TempData["Sucesso"] != null)
 {
     <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erro"]</div>
 }
 
 <form asp-controller="Perfil" asp-action="Index" method="post" enctype="multipart/form-data" class="pz-form-perfil p-2">
@@ -153,3 +208,13 @@
         </div>
     </div>
 </form>
+
+<details class="pz-excluir-conta @(editando ? "em-edicao" : "")">
+    <summary>Excluir conta</summary>
+
+    <form asp-controller="Perfil" asp-action="Excluir" method="post" class="pz-excluir-form">
+        <p>Seus dados são apagados e essa ação não pode ser desfeita. Digite sua senha atual para confirmar.</p>
+        <input type="password" name="senhaAtual" class="form-control" placeholder="Senha atual" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-danger rounded-pill w-100">Excluir minha conta</button>
+    </form>
+</details>

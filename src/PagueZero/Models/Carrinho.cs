@@ -15,7 +15,7 @@ namespace PagueZero.Models
         [StringLength(8)]
         public string Codigo { get; set; } = string.Empty;
 
-        public int BeneficiarioId { get; set; }
+        public int? BeneficiarioId { get; set; }
         public Beneficiario? Beneficiario { get; set; }
 
         public List<CarrinhoItem> Itens { get; set; } = new List<CarrinhoItem>();

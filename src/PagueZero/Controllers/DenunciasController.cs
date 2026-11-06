@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
+using PagueZero.Services;
 using PagueZero.Web.Models;
 using System.Security.Claims;
 
@@ -13,9 +14,6 @@ namespace PagueZero.Controllers
         private const int LimiteSuspensaoDia = 10;
         private const int LimiteSuspensaoSemana = 15;
         private const int LimiteExclusao = 20;
-        private const int LimiteComentario = 3;
-        private const int LimiteUsuario = 10;
-        private const int AvisoUsuario = 5;
 
         private readonly AppDbContext _context;
 
@@ -27,6 +25,11 @@ namespace PagueZero.Controllers
         private int UsuarioId()
         {
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        }
+
+        private string Papel()
+        {
+            return User.IsInRole("Estabelecimento") ? "Estabelecimento" : "Beneficiario";
         }
 
         private void Notificar(int? estabelecimentoId, int? beneficiarioId, string titulo, string? texto)
@@ -98,77 +101,102 @@ namespace PagueZero.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Estabelecimento,Beneficiario")]
-        public async Task<IActionResult> DenunciarComentario(int id)
+        public async Task<IActionResult> Denunciar(int id, string? alvo, string[]? motivos)
         {
-            var papel = User.IsInRole("Estabelecimento") ? "Estabelecimento" : "Beneficiario";
+            if (!RegrasModeracao.AlvoValido(alvo)) return BadRequest();
+
+            var escolhidos = (motivos ?? Array.Empty<string>())
+                .Where(RegrasModeracao.MotivoValido)
+                .Distinct()
+                .ToList();
+
+            if (escolhidos.Count == 0) return BadRequest(new { mensagem = "Escolha ao menos um motivo." });
+
+            var papel = Papel();
             var usuarioId = UsuarioId();
 
-            var avaliacao = await _context.Avaliacoes
-                .Include(a => a.Reacoes)
-                .FirstOrDefaultAsync(a => a.Id == id);
+            var avaliacao = await _context.Avaliacoes.FirstOrDefaultAsync(a => a.Id == id);
 
-            if (avaliacao == null || string.IsNullOrWhiteSpace(avaliacao.Comentario)) return NotFound();
-            if (papel == "Beneficiario" && avaliacao.BeneficiarioId == usuarioId) return BadRequest();
-            if (papel == "Estabelecimento" && avaliacao.EstabelecimentoId != usuarioId) return Forbid();
+            if (avaliacao == null) return NotFound();
+
+            if (alvo == RegrasModeracao.AlvoComentario)
+            {
+                if (string.IsNullOrWhiteSpace(avaliacao.Comentario)) return NotFound();
+                if (papel == "Beneficiario" && avaliacao.BeneficiarioId == usuarioId) return BadRequest();
+                if (papel == "Estabelecimento" && avaliacao.EstabelecimentoId != usuarioId) return Forbid();
+            }
+            else
+            {
+                if (string.IsNullOrWhiteSpace(avaliacao.Resposta)) return NotFound();
+                if (papel != "Beneficiario") return Forbid();
+            }
 
             var jaDenunciou = await _context.DenunciasComentario
-                .AnyAsync(d => d.AvaliacaoId == id && d.Papel == papel && d.UsuarioId == usuarioId);
+                .AnyAsync(d => d.AvaliacaoId == id && d.Alvo == alvo && d.Papel == papel && d.UsuarioId == usuarioId);
 
-            if (jaDenunciou) return Conflict(new { mensagem = "Você já denunciou este comentário." });
+            if (jaDenunciou) return Conflict(new { mensagem = "Você já denunciou este conteúdo." });
 
             _context.DenunciasComentario.Add(new DenunciaComentario
             {
                 AvaliacaoId = id,
                 UsuarioId = usuarioId,
                 Papel = papel,
+                Alvo = alvo!,
+                Motivos = string.Join(",", escolhidos),
                 Data = DateTime.Now
             });
 
             await _context.SaveChangesAsync();
 
-            var total = await _context.DenunciasComentario.CountAsync(d => d.AvaliacaoId == id);
-
-            if (total < LimiteComentario) return Ok(new { excluido = false });
-
-            var agora = DateTime.Now;
-
-            avaliacao.Comentario = null;
-            avaliacao.Resposta = null;
-            avaliacao.DataResposta = null;
-
-            _context.ReacoesAvaliacao.RemoveRange(avaliacao.Reacoes);
-            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => d.AvaliacaoId == id).ToListAsync());
-
-            _context.ComentariosRemovidos.Add(new ComentarioRemovido
-            {
-                BeneficiarioId = avaliacao.BeneficiarioId,
-                EstabelecimentoId = avaliacao.EstabelecimentoId,
-                Data = agora
-            });
-
-            Notificar(avaliacao.EstabelecimentoId, null, "Um comentário foi excluído por denúncias", $"Ele recebeu {LimiteComentario} denúncias.");
-
+            await RegrasModeracao.AtualizarAgendamentoAsync(_context, avaliacao, alvo!);
             await _context.SaveChangesAsync();
 
-            var removidos = await _context.ComentariosRemovidos
-                .CountAsync(c => c.BeneficiarioId == avaliacao.BeneficiarioId && c.Data >= agora.AddMonths(-1));
+            return Ok(new { excluido = false });
+        }
 
-            if (removidos >= LimiteUsuario)
-            {
-                await ExcluirBeneficiarioAsync(avaliacao.BeneficiarioId);
-                return Ok(new { excluido = true });
-            }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Estabelecimento,Beneficiario")]
+        public async Task<IActionResult> Retirar(int id, string? alvo)
+        {
+            if (!RegrasModeracao.AlvoValido(alvo)) return BadRequest();
 
-            Notificar(null, avaliacao.BeneficiarioId, "Seu comentário foi excluído por denúncias", $"Ele recebeu {LimiteComentario} denúncias.");
+            var papel = Papel();
+            var usuarioId = UsuarioId();
 
-            if (removidos >= AvisoUsuario)
-            {
-                Notificar(null, avaliacao.BeneficiarioId, "Atenção à sua conta", $"Você já teve {removidos} comentários excluídos neste mês. Com {LimiteUsuario} a sua conta será excluída.");
-            }
+            var denuncia = await _context.DenunciasComentario
+                .FirstOrDefaultAsync(d => d.AvaliacaoId == id && d.Alvo == alvo && d.Papel == papel && d.UsuarioId == usuarioId);
 
+            if (denuncia == null) return NotFound();
+
+            _context.DenunciasComentario.Remove(denuncia);
             await _context.SaveChangesAsync();
 
-            return Ok(new { excluido = true });
+            var avaliacao = await _context.Avaliacoes.FirstOrDefaultAsync(a => a.Id == id);
+
+            if (avaliacao != null)
+            {
+                await RegrasModeracao.AtualizarAgendamentoAsync(_context, avaliacao, alvo!);
+                await _context.SaveChangesAsync();
+            }
+
+            return Ok();
+        }
+
+        [Authorize(Roles = "Estabelecimento,Beneficiario")]
+        public async Task<IActionResult> Minhas(string? alvo)
+        {
+            if (!RegrasModeracao.AlvoValido(alvo)) return BadRequest();
+
+            var papel = Papel();
+            var usuarioId = UsuarioId();
+
+            var ids = await _context.DenunciasComentario
+                .Where(d => d.Alvo == alvo && d.Papel == papel && d.UsuarioId == usuarioId)
+                .Select(d => d.AvaliacaoId)
+                .ToListAsync();
+
+            return Json(ids);
         }
 
         private async Task ExcluirEstabelecimentoAsync(Estabelecimento estabelecimento)
@@ -181,29 +209,11 @@ namespace PagueZero.Controllers
             _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => idsAvaliacoes.Contains(d.AvaliacaoId)).ToListAsync());
             _context.Avaliacoes.RemoveRange(avaliacoes);
             _context.DenunciasEstabelecimento.RemoveRange(await _context.DenunciasEstabelecimento.Where(d => d.EstabelecimentoId == id).ToListAsync());
+            _context.ComentariosRemovidos.RemoveRange(await _context.ComentariosRemovidos.Where(c => c.EstabelecimentoId == id).ToListAsync());
             _context.Notificacoes.RemoveRange(await _context.Notificacoes.Where(n => n.EstabelecimentoId == id).ToListAsync());
             _context.Notas.RemoveRange(await _context.Notas.Where(n => n.EstabelecimentoId == id).ToListAsync());
             _context.VisitasPerfil.RemoveRange(await _context.VisitasPerfil.Where(v => v.EstabelecimentoId == id).ToListAsync());
             _context.Estabelecimentos.Remove(estabelecimento);
-
-            await _context.SaveChangesAsync();
-        }
-
-        private async Task ExcluirBeneficiarioAsync(int beneficiarioId)
-        {
-            _context.Notificacoes.RemoveRange(await _context.Notificacoes.Where(n => n.BeneficiarioId == beneficiarioId).ToListAsync());
-            _context.AvaliacoesProduto.RemoveRange(await _context.AvaliacoesProduto.Where(p => p.BeneficiarioId == beneficiarioId).ToListAsync());
-            _context.ReacoesAvaliacao.RemoveRange(await _context.ReacoesAvaliacao.Where(r => r.Papel == "Beneficiario" && r.UsuarioId == beneficiarioId).ToListAsync());
-            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => d.Papel == "Beneficiario" && d.UsuarioId == beneficiarioId).ToListAsync());
-            _context.DenunciasEstabelecimento.RemoveRange(await _context.DenunciasEstabelecimento.Where(d => d.BeneficiarioId == beneficiarioId).ToListAsync());
-            _context.ComentariosRemovidos.RemoveRange(await _context.ComentariosRemovidos.Where(c => c.BeneficiarioId == beneficiarioId).ToListAsync());
-
-            var beneficiario = await _context.Beneficiarios.FirstOrDefaultAsync(b => b.Id == beneficiarioId);
-
-            if (beneficiario != null)
-            {
-                _context.Beneficiarios.Remove(beneficiario);
-            }
 
             await _context.SaveChangesAsync();
         }

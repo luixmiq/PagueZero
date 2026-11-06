@@ -1,4 +1,4 @@
-﻿var CACHE = 'paguezero-v2';
+﻿var CACHE = 'paguezero-v3';
 var ARQUIVOS = ['/offline.html', '/img/logo-pague-zero-animado.svg'];
 
 self.addEventListener('install', function (evento) {
@@ -28,13 +28,23 @@ self.addEventListener('activate', function (evento) {
 });
 
 self.addEventListener('fetch', function (evento) {
-    if (evento.request.mode !== 'navigate') {
+    var requisicao = evento.request;
+    var caminho = new URL(requisicao.url).pathname;
+
+    if (requisicao.mode === 'navigate') {
+        evento.respondWith(
+            fetch(requisicao).catch(function () {
+                return caches.match('/offline.html');
+            })
+        );
         return;
     }
 
-    evento.respondWith(
-        fetch(evento.request).catch(function () {
-            return caches.match('/offline.html');
-        })
-    );
+    if (ARQUIVOS.indexOf(caminho) !== -1) {
+        evento.respondWith(
+            caches.match(requisicao).then(function (guardado) {
+                return guardado || fetch(requisicao);
+            })
+        );
+    }
 });

@@ -88,10 +88,12 @@
             border-radius: 22px;
         }
 
+    @@media (min-width: 768px) {
         .pz-meus-perfil .grade-anuncios > .pz-anuncio-selecionado {
             outline: 3px solid #03a057;
             outline-offset: 2px;
         }
+    }
 
     .pz-meus-perfil .pz-anuncio {
         border-radius: 18px;
@@ -101,12 +103,12 @@
         aspect-ratio: 3 / 2;
     }
 
-    .pz-meus-perfil .pz-anuncio-corpo,
-    .pz-meus-perfil .pz-anuncio-imagem + .pz-anuncio-corpo {
-        margin-top: 0;
-        padding: 8px 10px;
-        border-radius: 0;
-    }
+        .pz-meus-perfil .pz-anuncio-corpo,
+        .pz-meus-perfil .pz-anuncio-imagem + .pz-anuncio-corpo {
+            margin-top: 0;
+            padding: 8px 10px;
+            border-radius: 0;
+        }
 
     .pz-meus-perfil .pz-anuncio-nome {
         font-size: 0.85rem;
@@ -206,9 +208,9 @@
         color: #bbbbbb;
     }
 
-    body.dark-mode .pz-pe-texto a {
-        color: inherit !important;
-    }
+        body.dark-mode .pz-pe-texto a {
+            color: inherit !important;
+        }
 
     body.dark-mode .pz-pe-busca input,
     body.dark-mode .pz-pe-busca-botao {
@@ -261,7 +263,7 @@
     </div>
 
     <div class="pz-pe-busca">
-        <input type="search" id="buscaPerfil" placeholder="Pesquisar neste estabelecimento" autocomplete="off" />
+        <input type="search" id="buscaPerfil" placeholder="Buscar neste estabelecimento" autocomplete="off" />
         <button type="button" id="botaoBuscaPerfil" class="pz-pe-busca-botao" aria-label="Pesquisar">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
@@ -288,7 +290,7 @@
 
         e.preventDefault();
         e.stopPropagation();
-        window.location.href = '@Url.Action("Index", "Anuncios")?id=' + item.getAttribute('data-anuncio');
+        window.location.href = '@Url.Action("Index", "Anuncios")?abrir=true&id=' + item.getAttribute('data-anuncio');
     }, true);
 
     botaoBusca.addEventListener('click', function () {

@@ -5,6 +5,7 @@
 
     var selecionado = ViewBag.Selecionado as Anuncio;
     var editando = ViewBag.Editando as bool? ?? false;
+    var abrir = ViewBag.Abrir as bool? ?? false;
     var estabelecimento = ViewBag.Estabelecimento as Estabelecimento;
     var lista = ViewBag.Lista as List<Anuncio> ?? new List<Anuncio>();
     var sucesso = TempData["Sucesso"] as string;
@@ -76,9 +77,66 @@
         display: none;
     }
 
+    .pz-an-selecionado {
+        display: contents;
+    }
+
+    .pz-an-popup-fechar {
+        display: none;
+    }
+
     @@media (min-width: 992px) {
         .pz-an-grade {
             grid-template-rows: minmax(0, 1fr);
+        }
+    }
+
+    @@media (max-width: 767.98px) {
+        .pz-an-selecionado {
+            display: none;
+        }
+
+            .pz-an-selecionado.aberto {
+                position: fixed;
+                inset: 0;
+                z-index: 1060;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                background-color: rgba(0, 0, 0, 0.55);
+            }
+
+                .pz-an-selecionado.aberto .pz-an-form {
+                    width: 100%;
+                    max-width: 460px;
+                    max-height: 100%;
+                }
+
+                .pz-an-selecionado.aberto .pz-an-popup-fechar {
+                    position: absolute;
+                    top: 24px;
+                    right: 24px;
+                    z-index: 2;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%;
+                    background-color: rgba(255, 255, 255, 0.9);
+                    color: #222222;
+                    font-size: 1.5rem;
+                    line-height: 1;
+                    text-decoration: none;
+                }
+
+        .pz-linha-historico {
+            display: none;
+        }
+
+        .pz-an-topo .menu-carrinho {
+            width: 140px;
         }
     }
 
@@ -125,11 +183,17 @@
         }
         else if (editando)
         {
-            <partial name="_FormAnuncio" model="selecionado" />
+            <div class="pz-an-selecionado @(abrir ? "aberto" : "")">
+                <a asp-action="Index" class="pz-an-popup-fechar" aria-label="Fechar">&times;</a>
+                <partial name="_FormAnuncio" model="selecionado" />
+            </div>
         }
         else
         {
-            <partial name="_AnuncioExpandido" model="selecionado" />
+            <div class="pz-an-selecionado @(abrir ? "aberto" : "")">
+                <a asp-action="Index" class="pz-an-popup-fechar" aria-label="Fechar">&times;</a>
+                <partial name="_AnuncioExpandido" model="selecionado" />
+            </div>
         }
 
         <hr class="pz-linha-historico" />
@@ -151,7 +215,7 @@
 
                     @foreach (var h in lista)
                     {
-                        <a asp-action="Index" asp-route-id="@h.Id" class="pz-an-item @(h.Id == selecionado?.Id ? "pz-an-item-ativo" : "")">
+                        <a asp-action="Index" asp-route-id="@h.Id" asp-route-abrir="true" class="pz-an-item @(h.Id == selecionado?.Id ? "pz-an-item-ativo" : "")">
                             @if (!string.IsNullOrEmpty(h.ImagemCaminho))
                             {
                                 <img src="@h.ImagemCaminho" alt="@h.Nome" />

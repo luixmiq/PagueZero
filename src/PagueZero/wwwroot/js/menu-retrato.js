@@ -8,11 +8,11 @@
     var sinoTopo = document.querySelector('.pz-topo-sino');
     var itens = document.querySelectorAll('.pz-nav-item');
     var botoesModo = document.querySelectorAll('[data-menu-modo]');
-    var botoesCabecalho = document.querySelectorAll('[data-cabecalho]');
     var botoesFiltro = document.querySelectorAll('.pz-filtro-opcao');
     var termoHome = new URLSearchParams(window.location.search).get('buscaNomeProduto') || '';
     var noCarrinho = false;
     var ultimoAtivo = null;
+    var ultimoY = window.scrollY;
 
     function naHome() {
         return /^\/(Home(\/Index)?)?\/?$/i.test(window.location.pathname);
@@ -28,17 +28,13 @@
 
     function textoBusca() {
         if (!carrinhoAberto()) {
-            return 'Pesquisar produtos ou lojas';
+            return 'Buscar produtos e lojas';
         }
 
         return noHistorico() ? 'Pesquisar nas doações' : 'Pesquisar no carrinho';
     }
 
     function itemAtivo() {
-        if (topo.classList.contains('sobre-aberto')) {
-            return '';
-        }
-
         if (usuario.classList.contains('ver-notificacoes')) {
             return 'notificacoes';
         }
@@ -62,27 +58,15 @@
         }
     }
 
-    function cabecalhoSalvo() {
-        try {
-            return localStorage.getItem('pzCabecalho') === 'claro' ? 'claro' : 'verde';
-        } catch (e) {
-            return 'verde';
-        }
-    }
-
     function aplicarModo(modo) {
         document.body.classList.toggle('menu-fixo', modo === 'fixo' && !!sinoTopo);
 
         botoesModo.forEach(function (botao) {
-            botao.classList.toggle('ativo', botao.getAttribute('data-menu-modo') === modo);
-        });
-    }
+            var ativo = botao.getAttribute('data-menu-modo') === modo;
 
-    function aplicarCabecalho(valor) {
-        document.body.classList.toggle('cabecalho-claro', valor === 'claro');
-
-        botoesCabecalho.forEach(function (botao) {
-            botao.classList.toggle('ativo', botao.getAttribute('data-cabecalho') === valor);
+            botao.classList.toggle('bg-success', ativo);
+            botao.classList.toggle('text-white', ativo);
+            botao.classList.toggle('bg-transparent', !ativo);
         });
     }
 
@@ -130,6 +114,11 @@
         }
 
         document.body.classList.toggle('pz-em-carrinho', emCarrinho);
+        document.body.classList.toggle('pz-em-voce', ativo === 'voce');
+
+        if (ativo !== 'inicio') {
+            document.body.classList.remove('pz-rolou');
+        }
 
         if (!emCarrinho) {
             document.body.classList.remove('pz-filtros-abertos');
@@ -238,19 +227,6 @@
         });
     });
 
-    botoesCabecalho.forEach(function (botao) {
-        botao.addEventListener('click', function () {
-            var valor = botao.getAttribute('data-cabecalho');
-
-            try {
-                localStorage.setItem('pzCabecalho', valor);
-            } catch (e) {
-            }
-
-            aplicarCabecalho(valor);
-        });
-    });
-
     botoesFiltro.forEach(function (botao) {
         botao.addEventListener('click', function () {
             var radio = document.querySelector('input[name="filtroCarrinho"][value="' + botao.getAttribute('data-filtro') + '"]');
@@ -293,6 +269,24 @@
 
     botaoBusca.addEventListener('click', pesquisar);
 
+    window.addEventListener('scroll', function () {
+        var retrato = window.matchMedia('(max-width: 767.98px)').matches;
+
+        if (!retrato || !naHome() || itemAtivo() !== 'inicio') {
+            document.body.classList.remove('pz-rolou');
+            return;
+        }
+
+        var y = Math.max(0, window.scrollY);
+
+        if (Math.abs(y - ultimoY) < 6) {
+            return;
+        }
+
+        document.body.classList.toggle('pz-rolou', y > ultimoY && y > 80);
+        ultimoY = y;
+    }, { passive: true });
+
     var observador = new MutationObserver(atualizar);
 
     [topo, usuario, pilula, abas].forEach(function (elemento) {
@@ -302,7 +296,6 @@
     });
 
     aplicarModo(modoSalvo());
-    aplicarCabecalho(cabecalhoSalvo());
     campo.value = termoHome;
     atualizar();
 })();

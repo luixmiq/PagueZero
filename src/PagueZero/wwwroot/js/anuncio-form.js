@@ -6,9 +6,20 @@
     var selo = document.getElementById('seloVencimento');
     var fotoInput = document.getElementById('fotoInput');
     var fotoBox = document.getElementById('fotoBox');
+    var faixas = ['pz-an-v-neutra', 'pz-an-v-verde', 'pz-an-v-amarela', 'pz-an-v-laranja', 'pz-an-v-vermelha'];
 
     function dois(numero) {
         return numero < 10 ? '0' + numero : String(numero);
+    }
+
+    function definirFaixa(nome) {
+        var faixa = selo.parentElement;
+
+        faixas.forEach(function (classe) {
+            faixa.classList.remove(classe);
+        });
+
+        faixa.classList.add(nome);
     }
 
     function aplicarMascara() {
@@ -53,7 +64,7 @@
 
         if (!data) {
             oculto.value = '';
-            selo.className = 'badge pz-an-tarja-vermelha';
+            definirFaixa('pz-an-v-neutra');
             selo.textContent = 'VENCE EM ...';
             return;
         }
@@ -64,12 +75,14 @@
         hoje.setHours(0, 0, 0, 0);
 
         var dias = Math.round((data - hoje) / 86400000);
-        var cor = 'pz-an-tarja-amarela';
+        var faixa = 'pz-an-v-verde';
 
         if (dias <= 3) {
-            cor = 'pz-an-tarja-vermelha';
+            faixa = 'pz-an-v-vermelha';
         } else if (dias <= 7) {
-            cor = 'pz-an-tarja-laranja';
+            faixa = 'pz-an-v-laranja';
+        } else if (dias <= 15) {
+            faixa = 'pz-an-v-amarela';
         }
 
         var mensagem = 'VENCE EM ' + dias + ' DIAS';
@@ -83,7 +96,7 @@
         }
 
         selo.textContent = mensagem;
-        selo.className = 'badge ' + cor;
+        definirFaixa(faixa);
     }
 
     function usarCalendario() {

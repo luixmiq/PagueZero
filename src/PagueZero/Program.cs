@@ -35,6 +35,7 @@ builder.Services.AddNotyf(config =>
 builder.Services.AddAuthorization();
 
 builder.Services.AddHostedService<ResumoInsightsService>();
+builder.Services.AddHostedService<ExclusaoAutomaticaService>();
 
 builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
 

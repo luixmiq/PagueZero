@@ -56,7 +56,15 @@
                     @if (Model.PodeReagir && !c.Minha)
                     {
                         <button type="button" class="pz-av-reacao @(c.MinhaReacao == 1 ? "ativa" : "")" data-positiva="true">Gostei @c.Positivas</button>
-                        <button type="button" class="pz-av-link pz-av-denunciar" disabled="@c.Denunciado">@(c.Denunciado ? "Denunciado" : "Denunciar")</button>
+
+                        if (c.Denunciado)
+                        {
+                            <button type="button" class="pz-av-link pz-av-retirar" data-alvo="Comentario">Retirar denúncia</button>
+                        }
+                        else
+                        {
+                            <button type="button" class="pz-av-link pz-av-denunciar" data-alvo="Comentario">Denunciar</button>
+                        }
                     }
                     else
                     {
@@ -76,9 +84,22 @@
                         <strong>Resposta do estabelecimento</strong>
                         <p>@c.Resposta</p>
                         <small>@(c.DataResposta?.ToString("dd/MM/yyyy HH:mm"))</small>
+
                         @if (Model.PodeResponder)
                         {
                             <button type="button" class="pz-av-link pz-av-excluir-resposta">Excluir resposta</button>
+                        }
+
+                        @if (Model.EhBeneficiario)
+                        {
+                            if (c.RespostaDenunciada)
+                            {
+                                <button type="button" class="pz-av-link pz-av-retirar" data-alvo="Resposta">Retirar denúncia</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="pz-av-link pz-av-denunciar" data-alvo="Resposta">Denunciar resposta</button>
+                            }
                         }
                     </div>
                 }

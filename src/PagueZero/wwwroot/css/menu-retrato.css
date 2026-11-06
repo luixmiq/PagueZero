@@ -3,7 +3,9 @@
 .pz-topo-sino,
 .pz-perfis,
 .pz-perfis-espaco,
-.pz-ajuste-menu {
+.pz-ajuste-menu,
+.pz-boasvindas,
+.pz-acesso-voltar {
     display: none;
 }
 
@@ -18,12 +20,10 @@
 
 :root {
     --pz-fundo: #f8f9fa;
-    --pz-cabecalho: #03a057;
 }
 
 body.dark-mode {
     --pz-fundo: #121212;
-    --pz-cabecalho: #03a057;
 }
 
 @media (max-width: 767.98px) {
@@ -31,7 +31,7 @@ body.dark-mode {
         --pz-topo-h: 76px;
         --pz-topo-recuo: 20px;
         --pz-perfis-h: 48px;
-        --pz-nav-h: 80px;
+        --pz-nav-h: 82px;
     }
 
     body.menu-fixo {
@@ -66,36 +66,37 @@ body.dark-mode {
             body .pz-topo::before {
                 border-width: 0;
                 border-radius: 0;
-                background-color: var(--pz-cabecalho);
+                background-color: var(--pz-fundo);
                 box-shadow: none;
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
             }
 
-        body:not(.cabecalho-claro) .pz-marca {
-            display: none;
-        }
-
-        body.cabecalho-claro .pz-topo::before {
-            border-width: 0;
-            background-color: var(--pz-fundo);
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
-
-        body.cabecalho-claro .pz-logo {
-            flex-shrink: 0;
-            justify-content: center;
-            gap: 0;
-            width: 50px;
-            height: 50px;
-            margin: 0;
-            padding: 0;
-            font-size: 0;
-        }
-
-            body.cabecalho-claro .pz-logo img {
-                width: 46px;
-                height: 46px;
+            body .pz-topo .pz-logo {
+                flex-shrink: 0;
+                justify-content: center;
+                gap: 0;
+                width: 50px;
+                height: 50px;
+                margin: 0;
+                padding: 0;
+                font-size: 0;
             }
+
+                body .pz-topo .pz-logo img {
+                    width: 46px;
+                    height: 46px;
+                }
+
+        body.pz-rolou .pz-perfis {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        body.pz-rolou .pz-chips {
+            top: calc(var(--pz-topo-h) + env(safe-area-inset-top, 0px));
+        }
 
     .pz-topo-busca {
         display: flex;
@@ -103,7 +104,7 @@ body.dark-mode {
         flex: 1;
         min-width: 0;
         height: 50px;
-        padding: 0 18px 0 4px;
+        padding: 0 12px 0 4px;
     }
 
     .pz-busca-topo {
@@ -115,7 +116,7 @@ body.dark-mode {
         outline: 0;
         background: transparent;
         color: #333333;
-        font-size: 0.875rem;
+        font-size: 0.85rem;
     }
 
         .pz-busca-topo.erro::placeholder {
@@ -179,7 +180,6 @@ body.dark-mode {
         display: none;
     }
 
-        body .pz-sobre,
         body .pz-usuario.aberto,
         body .pz-pilula-central.carrinho-aberto {
             position: fixed;
@@ -210,21 +210,8 @@ body.dark-mode {
         flex-direction: column;
     }
 
-    body .pz-sobre {
-        transition: none;
-    }
-
     body .carrinho-filtros {
         bottom: calc(var(--pz-nav-h) + env(safe-area-inset-bottom, 0px));
-    }
-
-    .pz-sobre-topo {
-        display: none;
-    }
-
-    .pz-sobre-corpo {
-        max-height: none;
-        padding: 20px;
     }
 
     .pz-notif-corpo,
@@ -235,9 +222,47 @@ body.dark-mode {
         overflow: visible;
     }
 
-    .pz-carrinho-corpo {
-        padding: 8px 12px;
+    body .pz-notif-corpo {
+        padding: 0 8px 8px;
     }
+
+    .pz-carrinho-corpo {
+        padding: 4px 8px;
+    }
+
+    body #carrinhoRaiz {
+        padding: 6px !important;
+    }
+
+        body #carrinhoRaiz .carrinho-codigo {
+            margin-bottom: 8px !important;
+            padding: 10px 12px !important;
+        }
+
+            body #carrinhoRaiz .carrinho-codigo .d-flex {
+                flex-wrap: nowrap;
+                gap: 6px !important;
+            }
+
+                body #carrinhoRaiz .carrinho-codigo .d-flex .d-flex {
+                    flex-shrink: 0;
+                }
+
+        body #carrinhoRaiz .carrinho-codigo-texto {
+            min-width: 0;
+            font-size: clamp(1rem, 6.4vw, 1.5rem) !important;
+            white-space: nowrap;
+        }
+
+        body #carrinhoRaiz .carrinho-codigo .carrinho-btn {
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        body #carrinhoRaiz .carrinho-item {
+            padding: 6px !important;
+        }
 
     body .pz-usuario .pz-barra-usuario {
         position: sticky;
@@ -255,42 +280,168 @@ body.dark-mode {
         display: none;
     }
 
-    .pz-ajuste-menu {
-        display: block;
-        margin: 12px 16px;
-        padding: 14px;
-        border-radius: 18px;
-        background-color: #ffffff;
-        color: #333333;
+    body.pz-em-voce {
+        padding-top: 0;
     }
 
-    .pz-ajuste-titulo {
+        body.pz-em-voce .pz-topo {
+            height: 0;
+            padding: 0;
+        }
+
+            body.pz-em-voce .pz-topo::before,
+            body.pz-em-voce .pz-marca,
+            body.pz-em-voce .pz-topo-busca,
+            body.pz-em-voce .pz-topo-sino {
+                display: none;
+            }
+
+        body.pz-em-voce .pz-usuario.aberto {
+            top: 0;
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+
+    .pz-ajuste-menu {
         display: block;
-        margin-bottom: 10px;
+        margin: 16px 0;
+        text-align: center;
+    }
+
+    body .pz-usuario .pz-ajuste-menu [role="group"],
+    body .pz-usuario .pz-tema [role="group"] {
+        display: flex !important;
+        width: min(100%, 260px);
+        margin: 0 auto;
+    }
+
+    body .pz-usuario .pz-ajuste-menu .btn,
+    body .pz-usuario .pz-tema .btn {
+        flex: 1;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    body .pz-usuario .pz-sair-rodape {
+        align-items: center;
+        padding: 0 0 12px;
+    }
+
+        body .pz-usuario .pz-sair-rodape a,
+        body .pz-usuario .pz-sair-rodape button {
+            width: min(100%, 260px);
+        }
+
+    body .pz-usuario.editando .pz-ajuste-menu,
+    body .pz-usuario.editando .pz-painel-rodape {
+        display: none;
+    }
+
+    .pz-acesso-corpo[data-etapa="boasvindas"] #vistaLogin,
+    .pz-acesso-corpo[data-etapa="boasvindas"] #vistaCadastro {
+        display: none;
+    }
+
+    .pz-acesso-corpo[data-etapa="boasvindas"] .pz-boasvindas {
+        display: flex;
+    }
+
+    .pz-acesso-corpo[data-etapa="formulario"] #vistaLogin:not(.d-none) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - var(--pz-nav-h) - 110px);
+        min-height: calc(100dvh - var(--pz-nav-h) - 110px);
+    }
+
+    .pz-acesso-voltar {
+        display: inline-flex;
+        align-items: center;
+        margin: 4px 0 8px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 20px;
+        background-color: #e6f6ed;
+        color: #03a057;
+        font-weight: 600;
+    }
+
+    .pz-acesso-corpo[data-etapa="boasvindas"] .pz-acesso-voltar {
+        display: none;
+    }
+
+    body.pz-acesso-inicial .pz-usuario.aberto.ver-acesso {
+        padding-bottom: 0;
+        background-color: #03a057;
+    }
+
+    body.pz-acesso-inicial .pz-acesso-corpo {
+        padding: 0;
+    }
+
+    .pz-boasvindas {
+        flex-direction: column;
+        min-height: calc(100vh - env(safe-area-inset-top, 0px));
+        min-height: calc(100dvh - env(safe-area-inset-top, 0px));
+        background-color: #03a057;
+    }
+
+    .pz-boasvindas-topo {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 24px;
+        color: #ffffff;
+    }
+
+        .pz-boasvindas-topo img {
+            width: min(54vw, 230px);
+            height: auto;
+        }
+
+    .pz-boasvindas-nome {
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    .pz-boasvindas-base {
+        padding: 28px 24px calc(var(--pz-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+        border-radius: 28px 28px 0 0;
+        background-color: #ffffff;
+        text-align: center;
+    }
+
+    .pz-boasvindas-titulo {
+        margin: 0 0 8px;
+        color: #1c2b3a;
+        font-size: 1.35rem;
+        font-weight: 800;
+    }
+
+    .pz-boasvindas-texto {
+        margin: 0 0 22px;
+        color: #4b5563;
         font-size: 0.95rem;
+    }
+
+    .pz-boasvindas-botao {
+        display: block;
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 14px 0;
+        border: 2px solid #03a057;
+        border-radius: 30px;
+        background-color: #03a057;
+        color: #ffffff;
+        font-size: 1.05rem;
         font-weight: 700;
     }
 
-    .pz-ajuste-opcoes {
-        display: flex;
-        gap: 8px;
-    }
-
-    .pz-ajuste-opcao {
-        flex: 1;
-        padding: 10px 0;
-        border: 0;
-        border-radius: 30px;
-        background-color: #e9e9e9;
-        color: #555555;
-        font-size: 0.95rem;
-        font-weight: 500;
-    }
-
-        .pz-ajuste-opcao.ativo {
-            background-color: #03a057;
-            color: #ffffff;
-            font-weight: 700;
+        .pz-boasvindas-botao.contorno {
+            background-color: transparent;
+            color: #03a057;
         }
 
     body .pz-perfis {
@@ -303,7 +454,8 @@ body.dark-mode {
         align-items: stretch;
         justify-content: space-evenly;
         height: var(--pz-perfis-h);
-        background-color: var(--pz-cabecalho);
+        background-color: var(--pz-fundo);
+        transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
         body .pz-perfis .pz-perfis-item {
@@ -313,64 +465,41 @@ body.dark-mode {
             align-items: center;
             justify-content: center;
             padding: 0;
-            color: #ffffff !important;
+            color: #5f6368 !important;
             font-size: 1.1rem;
             font-weight: 600;
             text-decoration: none;
         }
 
-            body .pz-perfis .pz-perfis-item.ativo {
-                font-weight: 800;
+            body .pz-perfis .pz-perfis-item.ativo::before {
+                content: "";
+                position: absolute;
+                left: -10px;
+                right: -10px;
+                bottom: 0;
+                height: 3px;
+                border-radius: 3px 3px 0 0;
             }
 
-                body .pz-perfis .pz-perfis-item.ativo::before {
-                    content: "";
-                    position: absolute;
-                    left: -10px;
-                    right: -10px;
-                    bottom: 0;
-                    height: 3px;
-                    border-radius: 3px 3px 0 0;
-                }
-
-        body .pz-perfis .pz-perfis-mercado.ativo::before {
-            background-color: #f5b700;
-        }
-
-        body .pz-perfis .pz-perfis-drogaria.ativo::before {
-            background-color: #ff7a00;
-        }
-
-    body.cabecalho-claro .pz-perfis {
-        border-bottom: 0;
-        background-color: var(--pz-fundo);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
-
-        body.cabecalho-claro .pz-perfis .pz-perfis-item {
-            color: #5f6368 !important;
-        }
-
-            body.cabecalho-claro .pz-perfis .pz-perfis-item.ativo {
-                font-weight: 600;
-            }
-
-        body.cabecalho-claro .pz-perfis .pz-perfis-mercado.ativo {
+        body .pz-perfis .pz-perfis-mercado.ativo {
             color: #b88700 !important;
         }
 
-        body.cabecalho-claro .pz-perfis .pz-perfis-drogaria.ativo {
+            body .pz-perfis .pz-perfis-mercado.ativo::before {
+                background-color: #f5b700;
+            }
+
+        body .pz-perfis .pz-perfis-drogaria.ativo {
             color: #e8590c !important;
         }
+
+            body .pz-perfis .pz-perfis-drogaria.ativo::before {
+                background-color: #ff7a00;
+            }
 
     .pz-perfis-espaco {
         display: block;
         height: var(--pz-perfis-h);
-    }
-
-    body:not(.cabecalho-claro) .pz-perfis-espaco {
-        height: calc(var(--pz-perfis-h) + 12px);
     }
 
     .pz-pilula.pz-nav {
@@ -380,15 +509,28 @@ body.dark-mode {
         z-index: 1041;
         display: flex;
         align-items: center;
+        justify-content: space-around;
         gap: 6px;
-        width: max-content;
-        max-width: calc(100vw - 24px);
-        height: 66px;
+        width: calc(100vw - 24px);
+        max-width: 560px;
+        height: 68px;
         padding: 0 12px;
-        border-radius: 33px;
+        border-radius: 34px;
         background-color: rgba(255, 255, 255, 0.85);
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
         transform: translateX(-50%);
+    }
+
+    body:not(.menu-fixo) .pz-pilula.pz-nav.pz-nav-compacto {
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    body:not(.menu-fixo) .pz-nav-compacto .pz-nav-item {
+        flex: 0 0 auto;
+        min-width: 84px;
     }
 
     body.menu-fixo .pz-pilula.pz-nav {
@@ -411,7 +553,7 @@ body.dark-mode {
 
     .pz-nav-item {
         display: flex;
-        flex: 0 1 74px;
+        flex: 1 1 0;
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -422,7 +564,7 @@ body.dark-mode {
         border: 0;
         background: none;
         color: #5f6368;
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         font-weight: 500;
         text-decoration: none;
     }
@@ -432,6 +574,11 @@ body.dark-mode {
         justify-content: flex-start;
         gap: 4px;
         height: auto;
+    }
+
+    .pz-nav-item .pz-nav-icone {
+        width: 26px;
+        height: 26px;
     }
 
     .pz-nav-item .pz-nav-icone,
@@ -449,9 +596,10 @@ body.dark-mode {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 58px;
-        height: 32px;
-        border-radius: 16px;
+        width: 100%;
+        max-width: 60px;
+        height: 34px;
+        border-radius: 17px;
         transition: background-color 0.2s ease;
     }
 
@@ -463,6 +611,11 @@ body.dark-mode {
         .pz-nav-item.ativo .pz-nav-caixa {
             background-color: #d9f2e6;
         }
+
+    body.dark-mode .pz-topo::before {
+        border-width: 0;
+        background-color: var(--pz-fundo);
+    }
 
     body.dark-mode .pz-busca-topo {
         color: #eeeeee;
@@ -477,54 +630,37 @@ body.dark-mode {
     }
 
         body.dark-mode .pz-pilula.pz-topo-sino.ativo {
-            border-color: #6ee7b7;
-            background-color: #6ee7b7;
-            color: #0b3d2a;
+            border-color: #1b3a2a;
+            background-color: #1b3a2a;
+            color: #6ee7b7;
         }
 
-    body.dark-mode .pz-sobre,
     body.dark-mode .pz-usuario.aberto,
     body.dark-mode .pz-pilula-central.carrinho-aberto {
         border-color: #333333;
         background-color: var(--pz-fundo);
     }
 
-    body.dark-mode.cabecalho-claro .pz-topo::before {
-        border-width: 0;
-        background-color: var(--pz-fundo);
+    body.dark-mode .pz-perfis .pz-perfis-item:not(.ativo) {
+        color: #b5b5b5 !important;
     }
 
-    body.dark-mode.cabecalho-claro .pz-perfis {
-        border-width: 0;
-        background-color: var(--pz-fundo);
+    body.dark-mode .pz-perfis .pz-perfis-mercado.ativo {
+        color: #f5b700 !important;
     }
 
-        body.dark-mode.cabecalho-claro .pz-perfis .pz-perfis-item:not(.ativo) {
-            color: #b5b5b5 !important;
-        }
-
-        body.dark-mode.cabecalho-claro .pz-perfis .pz-perfis-mercado.ativo {
-            color: #f5b700 !important;
-        }
-
-        body.dark-mode.cabecalho-claro .pz-perfis .pz-perfis-drogaria.ativo {
-            color: #ff9a3d !important;
-        }
-
-    body.dark-mode .pz-ajuste-menu {
-        background-color: #2a2a2a;
-        color: #e0e0e0;
+    body.dark-mode .pz-perfis .pz-perfis-drogaria.ativo {
+        color: #ff9a3d !important;
     }
 
-    body.dark-mode .pz-ajuste-opcao {
-        background-color: #3a3a3a;
-        color: #e0e0e0;
+    body.dark-mode .pz-boasvindas-base {
+        background-color: #1e1e1e;
     }
 
-        body.dark-mode .pz-ajuste-opcao.ativo {
-            background-color: #03a057;
-            color: #ffffff;
-        }
+    body.dark-mode .pz-boasvindas-botao.contorno {
+        color: #6ee7b7;
+        border-color: #6ee7b7;
+    }
 
     body.dark-mode .pz-pilula.pz-nav {
         border-color: #3c3c3c;
@@ -545,13 +681,14 @@ body.dark-mode {
         }
 
             body.dark-mode .pz-nav-item.ativo .pz-nav-caixa {
-                background-color: #6ee7b7;
+                background-color: #1b3a2a;
             }
 
             body.dark-mode .pz-nav-item.ativo .pz-nav-icone {
-                color: #0b3d2a !important;
+                color: #6ee7b7 !important;
             }
 }
+
 .pz-pilula.pz-topo-filtros,
 .pz-sino-filtro,
 .pz-sino-fechar {
@@ -596,7 +733,7 @@ body.dark-mode {
     }
 
     body .pz-carrinho-corpo {
-        zoom: 1.12;
+        zoom: 1.05;
     }
 
     body .carrinho-filtros {

@@ -11,35 +11,14 @@
 
 <header class="pz-topo">
     <div class="pz-marca">
-        <button type="button" class="pz-logo" id="btnLogo" aria-expanded="false" aria-controls="pzSobre">
+        <button type="button" class="pz-logo" id="btnLogo" aria-label="Ver introdução">
             <img src="~/img/logo-pague-zero-animado.svg" alt="Logo Pague Zero" />
             <span>Pague Zero</span>
         </button>
-
-        <div class="pz-sobre" id="pzSobre">
-            <div class="pz-sobre-topo"></div>
-            <div class="pz-painel pz-painel-sobre">
-                <div class="pz-painel-interno">
-                    <div class="pz-sobre-corpo">
-                        <h5>O que é o Pague Zero?</h5>
-                        <p>O Pague Zero liga mercados e drogarias a quem mais precisa. Produtos próximos do vencimento, ainda próprios para uso, são anunciados para doação em vez de irem para o lixo.</p>
-                        <h6>Nosso propósito</h6>
-                        <p>Reduzir o desperdício e ajudar famílias a terem acesso a alimentos e produtos sem pagar nada: o custo é zero.</p>
-                        <h6>Como funciona</h6>
-                        <ol>
-                            <li>O estabelecimento anuncia os produtos disponíveis para doação.</li>
-                            <li>O beneficiário escolhe o que precisa e adiciona ao carrinho.</li>
-                            <li>Na retirada, o estabelecimento confirma a doação com o código do carrinho.</li>
-                        </ol>
-                        <a asp-controller="Home" asp-action="Index" class="pz-sobre-link">Ir para o início</a>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="pz-pilula pz-topo-busca">
-        <input type="text" class="pz-busca-topo" placeholder="Pesquisar produtos ou lojas" maxlength="80" autocomplete="off" enterkeyhint="search" />
+        <input type="text" class="pz-busca-topo" placeholder="Buscar produtos e lojas" maxlength="80" autocomplete="off" enterkeyhint="search" />
         <button type="button" class="pz-busca-topo-botao" aria-label="Pesquisar">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
@@ -184,7 +163,7 @@
     </div>
 </header>
 
-<nav class="pz-pilula pz-nav" aria-label="Navegação principal">
+<nav class="pz-pilula pz-nav @(beneficiario ? "" : "pz-nav-compacto")" aria-label="Navegação principal">
     <button type="button" class="pz-nav-item" data-nav="inicio">
         <span class="pz-nav-caixa"><span class="pz-nav-icone" style="@IconeNav("nav-inicio.svg")"></span></span>
         <span class="pz-nav-rotulo">Início</span>

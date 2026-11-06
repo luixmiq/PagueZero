@@ -29,6 +29,10 @@ namespace PagueZero.Models
 
         public DateTime? DataResposta { get; set; }
 
+        public DateTime? ExclusaoComentarioEm { get; set; }
+
+        public DateTime? ExclusaoRespostaEm { get; set; }
+
         public List<ReacaoAvaliacao> Reacoes { get; set; } = new List<ReacaoAvaliacao>();
     }
 }

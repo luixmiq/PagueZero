@@ -39,7 +39,7 @@ namespace PagueZero.Controllers
                 .OrderBy(i => i.Id)
                 .ToList();
 
-            await CarregarAvaliacoesAsync(carrinho.BeneficiarioId);
+            await CarregarAvaliacoesAsync(carrinho.BeneficiarioId!.Value);
 
             return PartialView("_DoacaoDetalhe", itens);
         }

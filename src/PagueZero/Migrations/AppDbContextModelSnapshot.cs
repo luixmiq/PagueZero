@@ -46,6 +46,12 @@ namespace PagueZero.Migrations
                     b.Property<int>("EstabelecimentoId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("ExclusaoComentarioEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ExclusaoRespostaEm")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Nota")
                         .HasColumnType("int");
 
@@ -98,6 +104,9 @@ namespace PagueZero.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Banido")
+                        .HasColumnType("bit");
+
                     b.Property<string>("EmailUsuario")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -117,6 +126,12 @@ namespace PagueZero.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("SuspensoAte")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Suspensoes")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Beneficiarios");
@@ -130,7 +145,7 @@ namespace PagueZero.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BeneficiarioId")
+                    b.Property<int?>("BeneficiarioId")
                         .HasColumnType("int");
 
                     b.Property<string>("Codigo")
@@ -141,7 +156,8 @@ namespace PagueZero.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("BeneficiarioId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[BeneficiarioId] IS NOT NULL");
 
                     b.HasIndex("Codigo")
                         .IsUnique();
@@ -186,6 +202,13 @@ namespace PagueZero.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Alvo")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Comentario");
+
                     b.Property<int>("BeneficiarioId")
                         .HasColumnType("int");
 
@@ -210,11 +233,23 @@ namespace PagueZero.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Alvo")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Comentario");
+
                     b.Property<int>("AvaliacaoId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Data")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Motivos")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
 
                     b.Property<string>("Papel")
                         .IsRequired()
@@ -226,7 +261,7 @@ namespace PagueZero.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AvaliacaoId", "Papel", "UsuarioId")
+                    b.HasIndex("AvaliacaoId", "Papel", "UsuarioId", "Alvo")
                         .IsUnique();
 
                     b.ToTable("DenunciasComentario");
@@ -430,6 +465,9 @@ namespace PagueZero.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("Banido")
+                        .HasColumnType("bit");
+
                     b.Property<string>("CNPJ")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -500,6 +538,9 @@ namespace PagueZero.Migrations
                     b.Property<DateTime?>("SuspensoAte")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Suspensoes")
+                        .HasColumnType("int");
+
                     b.Property<string>("Telefone")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
@@ -553,9 +594,7 @@ namespace PagueZero.Migrations
                 {
                     b.HasOne("PagueZero.Models.Beneficiario", "Beneficiario")
                         .WithMany()
-                        .HasForeignKey("BeneficiarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("BeneficiarioId");
 
                     b.Navigation("Beneficiario");
                 });

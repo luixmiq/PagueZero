@@ -6,11 +6,6 @@
     var campoBusca = pilula.querySelector('.pz-busca-input');
     var abasCarrinho = document.getElementById('menuCarrinho');
     var botaoLogo = document.getElementById('btnLogo');
-    var painelSobre = document.getElementById('pzSobre');
-
-    function medirLogo() {
-        painelSobre.style.setProperty('--pz-logo-w', botaoLogo.offsetWidth + 'px');
-    }
 
     function aplicarTema() {
         var tema = localStorage.getItem('tema_paguezero') === 'dark' ? 'dark' : 'light';
@@ -97,10 +92,6 @@
         return pilula.classList.contains('carrinho-aberto');
     }
 
-    function sobreAberto() {
-        return topo.classList.contains('sobre-aberto');
-    }
-
     function textoBusca() {
         if (!carrinhoAberto()) {
             return 'Pesquisar produtos ou estabelecimentos';
@@ -124,11 +115,6 @@
         }
     }
 
-    function fecharSobre() {
-        topo.classList.remove('sobre-aberto');
-        botaoLogo.setAttribute('aria-expanded', 'false');
-    }
-
     function fecharUsuario() {
         usuario.classList.remove('aberto', 'ver-notificacoes', 'ver-perfil', 'ver-acesso', 'editando');
         topo.classList.remove('usuario-aberto');
@@ -143,24 +129,13 @@
         pilula.classList.remove('carrinho-aberto');
     }
 
-    function abrirSobre() {
-        fecharUsuario();
-        fecharCarrinho();
-        fecharBusca();
-        medirLogo();
-        topo.classList.add('sobre-aberto');
-        botaoLogo.setAttribute('aria-expanded', 'true');
-    }
-
     function abrirCarrinho() {
-        fecharSobre();
         fecharUsuario();
         fecharBusca();
         pilula.classList.add('carrinho-aberto');
     }
 
     function abrirUsuario(painel) {
-        fecharSobre();
         fecharCarrinho();
         fecharBusca();
         fecharUsuario();
@@ -177,7 +152,6 @@
     }
 
     function abrirBusca() {
-        fecharSobre();
         fecharUsuario();
         pilula.classList.add('pesquisando');
         campoBusca.placeholder = textoBusca();
@@ -360,16 +334,8 @@
     }
 
     botaoLogo.addEventListener('click', function () {
-        if (sobreAberto()) {
-            fecharSobre();
-        } else {
-            abrirSobre();
-        }
+        window.abrirIntroducao();
     });
-
-    medirLogo();
-    window.addEventListener('resize', medirLogo);
-    window.addEventListener('load', medirLogo);
 
     document.querySelectorAll('.pz-radio').forEach(function (radio) {
         radio.addEventListener('change', function () {
@@ -408,12 +374,6 @@
         }
     });
 
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            fecharSobre();
-        }
-    });
-
     var sino = document.querySelector('.pz-sino');
 
     if (sino) {
@@ -448,10 +408,9 @@
     }
 
     document.addEventListener('click', function (e) {
-        if (!e.target.closest('.pz-pilula, .pz-usuario, .pz-logo, .pz-sobre, .pz-confirmacao, .modal')) {
+        if (!e.target.closest('.pz-pilula, .pz-usuario, .pz-logo, .pz-confirmacao, .modal')) {
             fecharUsuario();
             fecharCarrinho();
-            fecharSobre();
         }
 
         var formulario = e.target.closest('.pz-form-perfil');

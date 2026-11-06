@@ -1,4 +1,3 @@
-using AspNetCoreHero.ToastNotification.Abstractions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,35 +8,10 @@ namespace PagueZero.Controllers
     public class BeneficiariosController : Controller
     {
         private readonly AppDbContext _context;
-        private readonly INotyfService _notyf;
 
-        public BeneficiariosController(AppDbContext context, INotyfService notyf)
+        public BeneficiariosController(AppDbContext context)
         {
             _context = context;
-            _notyf = notyf;
-        }
-
-        public async Task<IActionResult> Index()
-        {
-            _notyf.Success("Order archived.");
-            return View(await _context.Beneficiarios.ToListAsync());
-        }
-
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var beneficiario = await _context.Beneficiarios.FirstOrDefaultAsync(m => m.Id == id);
-
-            if (beneficiario == null)
-            {
-                return NotFound();
-            }
-
-            return View(beneficiario);
         }
 
         [AllowAnonymous]
@@ -84,93 +58,6 @@ namespace PagueZero.Controllers
             }
 
             return View(beneficiario);
-        }
-
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var beneficiario = await _context.Beneficiarios.FindAsync(id);
-
-            if (beneficiario == null)
-            {
-                return NotFound();
-            }
-
-            return View(beneficiario);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, Beneficiario beneficiario)
-        {
-            if (id != beneficiario.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    beneficiario.SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(beneficiario.SenhalUsuario);
-                    _context.Update(beneficiario);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!BeneficiarioExists(beneficiario.Id))
-                    {
-                        return NotFound();
-                    }
-
-                    throw;
-                }
-
-                return RedirectToAction(nameof(Index));
-            }
-
-            return View(beneficiario);
-        }
-
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var beneficiario = await _context.Beneficiarios.FirstOrDefaultAsync(m => m.Id == id);
-
-            if (beneficiario == null)
-            {
-                return NotFound();
-            }
-
-            return View(beneficiario);
-        }
-
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int? id)
-        {
-            var beneficiario = await _context.Beneficiarios.FindAsync(id);
-
-            if (beneficiario != null)
-            {
-                _context.Beneficiarios.Remove(beneficiario);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
-        private bool BeneficiarioExists(int? id)
-        {
-            return _context.Beneficiarios.Any(e => e.Id == id);
         }
     }
 }

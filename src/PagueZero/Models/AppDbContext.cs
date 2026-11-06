@@ -49,11 +49,19 @@ namespace PagueZero.Models
                 .HasIndex(d => new { d.EstabelecimentoId, d.Data });
 
             modelBuilder.Entity<DenunciaComentario>()
-                .HasIndex(d => new { d.AvaliacaoId, d.Papel, d.UsuarioId })
+                .HasIndex(d => new { d.AvaliacaoId, d.Papel, d.UsuarioId, d.Alvo })
                 .IsUnique();
+
+            modelBuilder.Entity<DenunciaComentario>()
+                .Property(d => d.Alvo)
+                .HasDefaultValue("Comentario");
 
             modelBuilder.Entity<ComentarioRemovido>()
                 .HasIndex(c => new { c.BeneficiarioId, c.Data });
+
+            modelBuilder.Entity<ComentarioRemovido>()
+                .Property(c => c.Alvo)
+                .HasDefaultValue("Comentario");
 
             modelBuilder.Entity<Estabelecimento>()
                 .Property(e => e.ResumosAutomaticos)

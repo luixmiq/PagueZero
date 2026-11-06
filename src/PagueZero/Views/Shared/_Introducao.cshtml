@@ -1,4 +1,8 @@
-﻿<div id="pzIntro" class="pz-intro" hidden>
+﻿@{
+    var automatica = !(User.Identity?.IsAuthenticated ?? false);
+}
+
+<div id="pzIntro" class="pz-intro" data-automatica="@(automatica ? "1" : "0")" hidden>
     <button type="button" class="pz-intro-pular" id="introPular">Pular</button>
 
     <div class="pz-intro-palco">

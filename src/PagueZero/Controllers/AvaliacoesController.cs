@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PagueZero.Models;
+using PagueZero.Services;
 using System.Security.Claims;
 
 namespace PagueZero.Controllers
@@ -34,11 +35,11 @@ namespace PagueZero.Controllers
                 .AsNoTracking()
                 .ToListAsync();
 
-            var denunciados = papel == ""
-                ? new List<int>()
+            var minhasDenuncias = papel == ""
+                ? new List<DenunciaComentario>()
                 : await _context.DenunciasComentario
                     .Where(d => d.Papel == papel && d.UsuarioId == usuarioId)
-                    .Select(d => d.AvaliacaoId)
+                    .AsNoTracking()
                     .ToListAsync();
 
             var modelo = new QuadroAvaliacoes
@@ -46,7 +47,8 @@ namespace PagueZero.Controllers
                 EstabelecimentoId = estabelecimentoId,
                 Total = avaliacoes.Count,
                 PodeReagir = papel != "",
-                PodeResponder = papel == "Estabelecimento" && usuarioId == estabelecimentoId
+                PodeResponder = papel == "Estabelecimento" && usuarioId == estabelecimentoId,
+                EhBeneficiario = papel == "Beneficiario"
             };
 
             for (int estrela = 1; estrela <= 5; estrela++)
@@ -73,7 +75,8 @@ namespace PagueZero.Controllers
                     Positivas = a.Reacoes.Count(r => r.Positiva),
                     MinhaReacao = a.Reacoes.Any(r => papel != "" && r.Papel == papel && r.UsuarioId == usuarioId && r.Positiva) ? 1 : 0,
                     Minha = papel == "Beneficiario" && a.BeneficiarioId == usuarioId,
-                    Denunciado = denunciados.Contains(a.Id)
+                    Denunciado = minhasDenuncias.Any(d => d.AvaliacaoId == a.Id && d.Alvo == RegrasModeracao.AlvoComentario),
+                    RespostaDenunciada = minhasDenuncias.Any(d => d.AvaliacaoId == a.Id && d.Alvo == RegrasModeracao.AlvoResposta)
                 })
                 .ToList();
 
@@ -180,6 +183,8 @@ namespace PagueZero.Controllers
             avaliacao.Comentario = null;
             avaliacao.Resposta = null;
             avaliacao.DataResposta = null;
+            avaliacao.ExclusaoComentarioEm = null;
+            avaliacao.ExclusaoRespostaEm = null;
 
             _context.ReacoesAvaliacao.RemoveRange(avaliacao.Reacoes);
             _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => d.AvaliacaoId == avaliacao.Id).ToListAsync());
@@ -226,6 +231,11 @@ namespace PagueZero.Controllers
 
             avaliacao.Resposta = null;
             avaliacao.DataResposta = null;
+            avaliacao.ExclusaoRespostaEm = null;
+
+            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario
+                .Where(d => d.AvaliacaoId == id && d.Alvo == RegrasModeracao.AlvoResposta)
+                .ToListAsync());
 
             await _context.SaveChangesAsync();
             return Ok();
@@ -243,6 +253,7 @@ namespace PagueZero.Controllers
 
             if (avaliacao == null) return NotFound();
 
+            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => d.AvaliacaoId == id).ToListAsync());
             _context.Avaliacoes.Remove(avaliacao);
             await _context.SaveChangesAsync();
             return Ok();

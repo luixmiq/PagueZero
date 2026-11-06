@@ -13,6 +13,9 @@ namespace PagueZero.Models
 
         public int EstabelecimentoId { get; set; }
 
+        [StringLength(20)]
+        public string Alvo { get; set; } = "Comentario";
+
         public DateTime Data { get; set; }
     }
 }

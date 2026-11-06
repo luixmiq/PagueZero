@@ -1,4 +1,10 @@
 ﻿(function () {
+    if (window.pzPainelAnuncioCarregado) {
+        return;
+    }
+
+    window.pzPainelAnuncioCarregado = true;
+
     var atual = null;
     var lojaAtual = null;
 

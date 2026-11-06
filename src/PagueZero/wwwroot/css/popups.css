@@ -30,24 +30,44 @@
     padding-bottom: 88px;
 }
 
-.pz-loja-fechar {
+.pz-loja-acoes {
     position: absolute;
     top: 14px;
     right: 14px;
     z-index: 3;
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 40px;
+    gap: 2px;
     height: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
+    padding: 0 4px;
+    border-radius: 20px;
     background-color: rgba(255, 255, 255, 0.9);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     color: #222222;
 }
+
+.pz-loja-fechar,
+.pz-loja-denunciar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+}
+
+.pz-loja-denunciar {
+    color: #e5383b;
+}
+
+    .pz-loja-denunciar:disabled {
+        opacity: 0.5;
+    }
 
 .pz-loja-capa {
     height: 276px;
@@ -71,22 +91,23 @@
 .pz-loja-info {
     position: relative;
     margin-top: -32px;
-    padding: 24px 20px 12px;
+    padding: 18px 20px 8px;
     border-radius: 32px 32px 0 0;
     background-color: #f6f7f6;
     text-align: center;
 }
 
 .pz-loja-titulo {
-    margin: 0 0 8px;
-    font-size: 1.7rem;
+    margin: 0 0 4px;
+    font-size: 1.4rem;
     font-weight: 700;
     line-height: 1.2;
     color: #12261b;
 }
 
 .pz-loja-nota {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
     color: #666666;
 }
 
@@ -98,8 +119,9 @@
 
 .pz-loja-endereco {
     max-width: 360px;
-    margin: 0 auto 6px;
-    font-size: 1.05rem;
+    margin: 0 auto 2px;
+    font-size: 0.9rem;
+    line-height: 1.3;
     color: #555555;
 }
 
@@ -109,7 +131,7 @@
     justify-content: center;
     gap: 6px;
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     color: #555555;
 }
 
@@ -139,12 +161,14 @@
     aspect-ratio: 3 / 2;
 }
 
-    #popupEstabelecimento .pz-anuncio-corpo,
-    #popupEstabelecimento .pz-anuncio-imagem + .pz-anuncio-corpo {
-        margin-top: 0;
-        padding: 8px 10px;
-        border-radius: 0;
-    }
+#popupEstabelecimento .pz-anuncio-corpo {
+    padding: 8px 10px;
+}
+
+#popupEstabelecimento .pz-anuncio-imagem + .pz-anuncio-corpo {
+    margin-top: -14px;
+    border-radius: 16px 16px 0 0;
+}
 
 #popupEstabelecimento .pz-anuncio-nome {
     font-size: 0.85rem;
@@ -235,36 +259,6 @@
     margin-top: 18px;
 }
 
-.pz-an-validade.pz-prazo-vermelho {
-    background-color: #ff3b3b;
-}
-
-.pz-an-validade.pz-prazo-laranja {
-    background-color: #ff8a00;
-}
-
-.pz-an-validade.pz-prazo-amarelo {
-    background-color: #ffcc00;
-}
-
-.pz-an-validade.pz-prazo-verde {
-    background-color: #03a057;
-}
-
-.pz-an-validade[class*="pz-prazo-"] .badge {
-    background-color: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-}
-
-.pz-an-validade.pz-prazo-amarelo .badge {
-    background-color: rgba(0, 0, 0, 0.1);
-    color: #111111;
-}
-
-.pz-an-validade.pz-prazo-amarelo .pz-an-data {
-    color: #111111;
-}
-
 @keyframes pz-loja-fundo {
     from {
         opacity: 0;
@@ -319,7 +313,7 @@ body.dark-mode .pz-loja-estrelas {
     color: #f5b700 !important;
 }
 
-body.dark-mode .pz-loja-fechar,
+body.dark-mode .pz-loja-acoes,
 body.dark-mode .pz-loja-busca-botao {
     border-color: rgba(255, 255, 255, 0.1);
     background-color: rgba(36, 36, 36, 0.92);

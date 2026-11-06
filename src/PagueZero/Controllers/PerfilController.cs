@@ -1,4 +1,6 @@
 ﻿using AspNetCoreHero.ToastNotification.Abstractions;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -117,6 +119,65 @@ namespace PagueZero.Controllers
             }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Excluir(string? senhaAtual)
+        {
+            var atual = await ObterLogadoAsync();
+            if (atual == null) return RedirectToAction("Login", "Conta");
+
+            if (string.IsNullOrEmpty(senhaAtual) || !BCrypt.Net.BCrypt.Verify(senhaAtual, atual.SenhalUsuario))
+            {
+                TempData["Erro"] = "A senha atual está incorreta.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var id = atual.Id;
+
+            var avaliacoes = await _context.Avaliacoes.Where(a => a.BeneficiarioId == id).ToListAsync();
+            var idsAvaliacoes = avaliacoes.Select(a => a.Id).ToList();
+
+            _context.ReacoesAvaliacao.RemoveRange(await _context.ReacoesAvaliacao
+                .Where(r => idsAvaliacoes.Contains(r.AvaliacaoId) || (r.Papel == "Beneficiario" && r.UsuarioId == id))
+                .ToListAsync());
+
+            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario
+                .Where(d => idsAvaliacoes.Contains(d.AvaliacaoId) || (d.Papel == "Beneficiario" && d.UsuarioId == id))
+                .ToListAsync());
+
+            _context.Avaliacoes.RemoveRange(avaliacoes);
+            _context.AvaliacoesProduto.RemoveRange(await _context.AvaliacoesProduto.Where(p => p.BeneficiarioId == id).ToListAsync());
+            _context.DenunciasEstabelecimento.RemoveRange(await _context.DenunciasEstabelecimento.Where(d => d.BeneficiarioId == id).ToListAsync());
+            _context.ComentariosRemovidos.RemoveRange(await _context.ComentariosRemovidos.Where(c => c.BeneficiarioId == id).ToListAsync());
+            _context.Notificacoes.RemoveRange(await _context.Notificacoes.Where(n => n.BeneficiarioId == id).ToListAsync());
+
+            var carrinho = await _context.Carrinhos
+                .Include(c => c.Itens)
+                .FirstOrDefaultAsync(c => c.BeneficiarioId == id);
+
+            if (carrinho != null)
+            {
+                _context.CarrinhoItens.RemoveRange(carrinho.Itens.Where(i => i.Status != StatusProduto.Resgatado));
+
+                if (carrinho.Itens.Any(i => i.Status == StatusProduto.Resgatado))
+                {
+                    carrinho.BeneficiarioId = null;
+                }
+                else
+                {
+                    _context.Carrinhos.Remove(carrinho);
+                }
+            }
+
+            _context.Beneficiarios.Remove(atual);
+            await _context.SaveChangesAsync();
+
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            _notyf.Success("Sua conta foi excluída.");
+
+            return RedirectToAction("Index", "Home");
         }
 
         private void ValidarImagem(IFormFile? imagem)

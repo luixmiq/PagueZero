@@ -1,6 +1,46 @@
-﻿<div class="pz-painel pz-painel-acesso">
+﻿<style>
+    .pz-boasvindas-nome,
+    .pz-boasvindas-titulo,
+    .pz-boasvindas-texto,
+    .pz-boasvindas-botao {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @@media (max-width: 767.98px) {
+        body.pz-acesso-inicial .pz-usuario.aberto.ver-acesso {
+            animation: none;
+        }
+
+        body.pz-acesso-inicial .pz-boasvindas-topo,
+        body.pz-acesso-inicial .pz-boasvindas-topo * {
+            animation: none !important;
+        }
+
+        body.pz-acesso-inicial .pz-boasvindas-base {
+            transform-origin: var(--pz-origem-x, 50%) 100%;
+            animation: pz-surgir 0.18s ease-out;
+        }
+    }
+</style>
+
+<div class="pz-painel pz-painel-acesso">
     <div class="pz-painel-interno">
-        <div class="pz-acesso-corpo">
+        <div class="pz-acesso-corpo" data-etapa="boasvindas">
+            <div class="pz-boasvindas">
+                <div class="pz-boasvindas-topo">
+                    <img src="~/img/logo-pague-zero-animado.svg" alt="Pague Zero" />
+                    <div class="pz-boasvindas-nome">Pague Zero</div>
+                </div>
+                <div class="pz-boasvindas-base">
+                    <h2 class="pz-boasvindas-titulo">Doe antes de vencer, receba sem pagar</h2>
+                    <p class="pz-boasvindas-texto">Crie sua conta ou entre para ajudar a zerar o desperdício.</p>
+                    <button type="button" class="pz-boasvindas-botao" data-abrir-cadastro-inicial>Cadastrar</button>
+                    <button type="button" class="pz-boasvindas-botao contorno" data-abrir-login-inicial>Acessar minha conta</button>
+                </div>
+            </div>
+
+            <button type="button" class="pz-acesso-voltar" data-mostrar-boasvindas>&larr; Voltar</button>
+
             <div id="vistaLogin" class="w-100">
                 <partial name="_Acesso" model="new PagueZero.Models.LoginViewModel()" />
             </div>

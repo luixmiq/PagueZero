@@ -73,7 +73,8 @@ namespace PagueZero.Web.Models
 
     }
 
-    public enum RegraRetiradaAnuncio { Nenhuma, CPF, CadUnico }
+    [Flags]
+    public enum RegraRetiradaAnuncio { Nenhuma = 0, CPF = 1, CadUnico = 2, Receita = 4 }
     public enum StatusAnuncio { Ativo, Doado, Vencido, Cancelado }
 
 

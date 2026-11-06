@@ -74,7 +74,9 @@ namespace PagueZero.Controllers
 
             if (regraRetirada.HasValue)
             {
-                query = query.Where(a => a.RegraRetirada == regraRetirada.Value);
+                query = regraRetirada.Value == RegraRetiradaAnuncio.Nenhuma
+                    ? query.Where(a => a.RegraRetirada == RegraRetiradaAnuncio.Nenhuma)
+                    : query.Where(a => (a.RegraRetirada & regraRetirada.Value) == regraRetirada.Value);
             }
 
             var queryBase = query;

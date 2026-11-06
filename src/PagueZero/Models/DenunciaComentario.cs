@@ -16,6 +16,12 @@ namespace PagueZero.Models
         [StringLength(20)]
         public string Papel { get; set; } = string.Empty;
 
+        [StringLength(20)]
+        public string Alvo { get; set; } = "Comentario";
+
+        [StringLength(120)]
+        public string Motivos { get; set; } = string.Empty;
+
         public DateTime Data { get; set; }
     }
 }

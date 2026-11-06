@@ -142,7 +142,7 @@ namespace PagueZero.Controllers
             return "/uploads/anuncios/" + nome;
         }
 
-        public async Task<IActionResult> Index(int? id, bool editar = false)
+        public async Task<IActionResult> Index(int? id, bool editar = false, bool abrir = false)
         {
             var meuId = EstabelecimentoLogadoId();
             if (meuId == null) return Challenge();
@@ -172,6 +172,7 @@ namespace PagueZero.Controllers
 
             ViewBag.Selecionado = selecionado;
             ViewBag.Editando = editar && selecionado != null;
+            ViewBag.Abrir = (abrir || editar) && selecionado != null;
 
             return View();
         }
@@ -292,6 +293,7 @@ namespace PagueZero.Controllers
 
                 ViewBag.Selecionado = form;
                 ViewBag.Editando = true;
+                ViewBag.Abrir = true;
 
                 return View("Index");
             }

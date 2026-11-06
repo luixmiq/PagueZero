@@ -27,13 +27,14 @@
 
 <div id="popupAnuncio" class="pz-popup">
     <div class="pz-popup-caixa">
-        <div class="pz-popup-topo">
-            <h5 class="mb-0">Detalhes do anúncio</h5>
-            <button type="button" class="btn-close btn-fechar-detalhes" aria-label="Fechar"></button>
-        </div>
+        <button type="button" class="pz-popup-fechar btn-fechar-detalhes" aria-label="Fechar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+            </svg>
+        </button>
 
         <div class="pz-popup-corpo">
-            <div class="pz-an-card">
+            <div class="pz-an-card pz-an-curvo">
                 <div class="pz-an-foto">
                     @if (!string.IsNullOrEmpty(Model.ImagemCaminho))
                     {
@@ -45,59 +46,60 @@
                     }
                 </div>
 
-                <h4 class="pz-an-nome-fixo">@Model.Nome</h4>
-                <p class="pz-an-estab">@nome</p>
+                <div class="pz-an-corpo">
+                    <h4 class="pz-an-nome-fixo">@Model.Nome</h4>
+                    <p class="pz-an-estab">@nome</p>
 
-                <div class="pz-an-dados">
-                    <div class="pz-an-dado"><strong>Categoria:</strong><span>@Model.Categoria</span></div>
-                    <div class="pz-an-dado"><strong>Requer:</strong><span>@TextoRegra(Model.RegraRetirada)</span></div>
-                    <div class="pz-an-dado"><strong>Disponível:</strong><span>@Model.Quantidade</span></div>
-                    <div class="pz-an-dado"><strong>Quant. por cliente:</strong><span>@Model.QuantidadePorBeneficiario</span></div>
-                </div>
+                    <div class="pz-an-dados">
+                        <div class="pz-an-dado"><strong>Categoria:</strong><span>@Model.Categoria</span></div>
+                        <div class="pz-an-dado"><strong>Requer:</strong><span>@TextoRegra(Model.RegraRetirada)</span></div>
+                        <div class="pz-an-dado"><strong>Disponível:</strong><span>@Model.Quantidade</span></div>
+                        <div class="pz-an-dado"><strong>Quant. por cliente:</strong><span>@Model.QuantidadePorBeneficiario</span></div>
+                    </div>
 
-                @if (!string.IsNullOrWhiteSpace(Model.Observacoes))
-                {
-                    <p class="pz-an-rotulo">Observações:</p>
-                    <p class="pz-an-texto-obs">@Model.Observacoes</p>
-                }
-
-                <p class="pz-an-rotulo">Validade:</p>
-                <div class="pz-an-validade pz-prazo-@prazo">
-                    <div class="pz-an-data"><span>@Model.DataVencimento.ToString("dd/MM/yyyy")</span></div>
-                    <span class="badge rounded-pill">@textoSelo</span>
-                </div>
-
-                <div class="pz-an-botoes">
-                    @if (User.IsInRole("Beneficiario"))
+                    @if (!string.IsNullOrWhiteSpace(Model.Observacoes))
                     {
-                        <button type="button" class="pz-an-botao pz-an-verde btn-adicionar-carrinho" data-id="@Model.Id">
-                            <img src="~/img/ico/icones-estaticos/icones-abas/carrinho-anuncio.svg" alt="" width="24" height="24" />
-                            <span>Adicionar</span>
-                        </button>
+                        <p class="pz-an-rotulo">Observações:</p>
+                        <p class="pz-an-texto-obs">@Model.Observacoes</p>
                     }
 
-                    @if (!ehDono)
-                    {
-                        <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@Model.EstabelecimentoId" class="pz-an-botao pz-an-azul">
-                            <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="24" height="24" />
-                            <span>Ver mercado</span>
-                        </a>
-                    }
+                    <div class="pz-an-validade pz-prazo-@prazo">
+                        <div class="pz-an-data"><span>@Model.DataVencimento.ToString("dd/MM/yyyy")</span></div>
+                        <span class="badge rounded-pill">@textoSelo</span>
+                    </div>
 
-                    @if (ehDono)
-                    {
-                        <a asp-controller="Anuncios" asp-action="Edit" asp-route-id="@Model.Id" class="pz-an-botao pz-an-verde">
-                            <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="24" height="24" />
-                            <span>Editar Anúncio</span>
-                        </a>
-
-                        <form asp-controller="Anuncios" asp-action="Delete" asp-route-id="@Model.Id" method="post" style="display:contents">
-                            <button type="submit" class="pz-an-botao pz-an-vermelho" data-confirmar data-confirmar-titulo="Excluir anúncio?" data-confirmar-texto="@($"Tem certeza que quer excluir {Model.Nome}?")" data-confirmar-botao="Excluir">
-                                <img src="~/img/ico/icones-estaticos/icones-abas/excluir-anuncio.svg" alt="" width="24" height="24" />
-                                <span>Excluir Anúncio</span>
+                    <div class="pz-an-botoes">
+                        @if (User.IsInRole("Beneficiario"))
+                        {
+                            <button type="button" class="pz-an-botao pz-an-verde btn-adicionar-carrinho" data-id="@Model.Id">
+                                <img src="~/img/ico/icones-estaticos/icones-abas/carrinho-anuncio.svg" alt="" width="24" height="24" />
+                                <span>Adicionar</span>
                             </button>
-                        </form>
-                    }
+                        }
+
+                        @if (!ehDono)
+                        {
+                            <a asp-controller="Estabelecimentos" asp-action="Perfil" asp-route-id="@Model.EstabelecimentoId" class="pz-an-botao pz-an-azul">
+                                <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="24" height="24" />
+                                <span>Ver mercado</span>
+                            </a>
+                        }
+
+                        @if (ehDono)
+                        {
+                            <a asp-controller="Anuncios" asp-action="Edit" asp-route-id="@Model.Id" class="pz-an-botao pz-an-verde">
+                                <img src="~/img/ico/icones-estaticos/icones-abas/mercado-anuncio.svg" alt="" width="24" height="24" />
+                                <span>Editar Anúncio</span>
+                            </a>
+
+                            <form asp-controller="Anuncios" asp-action="Delete" asp-route-id="@Model.Id" method="post" style="display:contents">
+                                <button type="submit" class="pz-an-botao pz-an-vermelho" data-confirmar data-confirmar-titulo="Excluir anúncio?" data-confirmar-texto="@($"Tem certeza que quer excluir {Model.Nome}?")" data-confirmar-botao="Excluir">
+                                    <img src="~/img/ico/icones-estaticos/icones-abas/excluir-anuncio.svg" alt="" width="24" height="24" />
+                                    <span>Excluir Anúncio</span>
+                                </button>
+                            </form>
+                        }
+                    </div>
                 </div>
             </div>
         </div>

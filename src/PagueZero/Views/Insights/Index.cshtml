@@ -3,7 +3,7 @@
 @using Microsoft.AspNetCore.Html
 @using PagueZero.Models
 @{
-    ViewData["Title"] = "Insights";
+    ViewData["Title"] = "Visão Geral";
     Layout = "~/Views/Shared/_LayoutPainel.cshtml";
 
     string aba = ViewBag.Aba;
@@ -42,6 +42,10 @@
         ("1m", "1 mês"),
         ("1a", "1 ano")
     };
+
+    string NomeCurto() => abas[indiceAba].Item2;
+
+    string RotuloPeriodo(string p) => Array.Find(opcoes, x => x.Item1 == p).Item2;
 
     string colunaCartao = ehAvaliacoes ? "col-6" : "col-6 col-lg-3";
 
@@ -113,7 +117,7 @@
 <div class="pz-i-pagina" data-aba="@aba" data-periodo="@periodo">
 
     <div class="pz-i-topo">
-        <h4 class="fw-bold mb-0"><span class="pz-i-nome-retrato">Insights</span><span class="pz-i-nome-paisagem">Início</span></h4>
+        <h4 class="fw-bold mb-0">Visão Geral</h4>
 
         <nav class="pz-i-abas aba-@indiceAba">
             <span class="pz-i-indicador"></span>
@@ -124,7 +128,7 @@
         </nav>
     </div>
 
-    <div class="card bg-white border rounded-4 mb-2 flex-shrink-0">
+    <div class="card bg-white border rounded-4 mb-2 flex-shrink-0 pz-i-bloco">
         <div class="card-body p-2">
             <div class="row g-2">
 
@@ -139,7 +143,10 @@
                                         <div class="fs-3 fw-bold text-success lh-1">@c.Atual</div>
                                         @Seta(c.Tendencia)
                                     </div>
-                                    <div class="small text-muted mt-1">@c.Titulo</div>
+                                    <div class="small text-muted mt-1">
+                                        <span class="pz-i-titulo-longo">@c.Titulo</span>
+                                        <span class="pz-i-titulo-curto">@NomeCurto() @RotuloPeriodo(c.Periodo)</span>
+                                    </div>
                                 </a>
                             </div>
                         }
@@ -290,7 +297,7 @@
     }
     else
     {
-        <div class="card bg-white border rounded-4 pz-i-grafico">
+        <div class="card bg-white border rounded-4 pz-i-grafico pz-i-bloco">
             <div class="card-body p-2">
 
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 px-1 pz-i-cabecalho-grafico">

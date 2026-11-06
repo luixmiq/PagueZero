@@ -53,15 +53,17 @@
                 <div class="carrinho-item d-flex align-items-center gap-2 border rounded-4 p-2"
                      data-perfil="@((int?)anuncio.Estabelecimento?.Perfil)"
                      data-busca="@((anuncio.Nome + " " + anuncio.Estabelecimento?.NomeEstabelecimento).ToLower())">
-                    @if (!string.IsNullOrEmpty(anuncio.ImagemCaminho))
-                    {
-                        <img src="@anuncio.ImagemCaminho" alt="@anuncio.Nome" class="rounded-3 object-fit-cover flex-shrink-0" style="width:56px;height:56px;" />
-                    }
-                    <div class="flex-grow-1 overflow-hidden">
-                        <div class="fw-semibold text-truncate">@anuncio.Nome</div>
-                        <div class="text-muted small text-truncate">@anuncio.Estabelecimento?.NomeEstabelecimento</div>
-                        <span class="badge text-bg-@(dias <= 5 ? "danger" : "warning")">@(dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias")</span>
-                        <span class="badge text-bg-secondary">@grupo.Qtd de @limite</span>
+                    <div class="btn-detalhes-anuncio d-flex align-items-center gap-2 flex-grow-1 overflow-hidden" data-id="@anuncio.Id" role="button" style="cursor:pointer;min-width:0;">
+                        @if (!string.IsNullOrEmpty(anuncio.ImagemCaminho))
+                        {
+                            <img src="@anuncio.ImagemCaminho" alt="@anuncio.Nome" class="rounded-3 object-fit-cover flex-shrink-0" style="width:56px;height:56px;" />
+                        }
+                        <div class="flex-grow-1 overflow-hidden">
+                            <div class="fw-semibold text-truncate">@anuncio.Nome</div>
+                            <div class="text-muted small text-truncate">@anuncio.Estabelecimento?.NomeEstabelecimento</div>
+                            <span class="badge text-bg-@(dias <= 5 ? "danger" : "warning")">@(dias == 0 ? "Vence hoje" : dias == 1 ? "Vence amanhã" : "Vence em " + dias + " dias")</span>
+                            <span class="badge text-bg-secondary">@grupo.Qtd de @limite</span>
+                        </div>
                     </div>
                     <button type="button" class="btn btn-sm text-danger btn-remover-carrinho" data-id="@anuncio.Id" aria-label="Remover uma unidade">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">

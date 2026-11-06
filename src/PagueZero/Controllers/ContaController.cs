@@ -37,7 +37,7 @@ namespace PagueZero.Controllers
 
             if (destino == null)
             {
-                if (ModelState.IsValid)
+                if (ModelState.IsValid && ViewData["Erro"] == null)
                 {
                     ViewData["Erro"] = "Usuário ou senha incorretos";
                 }
@@ -54,6 +54,23 @@ namespace PagueZero.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        private bool ContaBloqueada(bool banido, DateTime? suspensoAte)
+        {
+            if (banido)
+            {
+                ViewData["Erro"] = "Esta conta foi banida permanentemente.";
+                return true;
+            }
+
+            if (suspensoAte != null && suspensoAte > DateTime.Now)
+            {
+                ViewData["Erro"] = $"Esta conta está suspensa até {suspensoAte:dd/MM/yyyy HH:mm}.";
+                return true;
+            }
+
+            return false;
+        }
+
         private async Task<string?> AutenticarAsync(LoginViewModel modelo)
         {
             var identificador = modelo.Identificador.Trim();
@@ -63,6 +80,11 @@ namespace PagueZero.Controllers
 
             if (estabelecimento != null && SenhaConfere(modelo.Senha, estabelecimento.Senha))
             {
+                if (ContaBloqueada(estabelecimento.Banido, estabelecimento.SuspensoAte))
+                {
+                    return null;
+                }
+
                 await EntrarAsync(new List<Claim>
                 {
                     new(ClaimTypes.Name, estabelecimento.NomeEstabelecimento ?? ""),
@@ -78,6 +100,11 @@ namespace PagueZero.Controllers
 
             if (beneficiario != null && SenhaConfere(modelo.Senha, beneficiario.SenhalUsuario))
             {
+                if (ContaBloqueada(beneficiario.Banido, beneficiario.SuspensoAte))
+                {
+                    return null;
+                }
+
                 await EntrarAsync(new List<Claim>
                 {
                     new(ClaimTypes.Name, beneficiario.NomeUsuario),

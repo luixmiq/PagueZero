@@ -14,6 +14,7 @@
         public int MinhaReacao { get; set; }
         public bool Minha { get; set; }
         public bool Denunciado { get; set; }
+        public bool RespostaDenunciada { get; set; }
     }
 
     public class QuadroAvaliacoes
@@ -24,6 +25,7 @@
         public int[] Distribuicao { get; set; } = new int[5];
         public bool PodeReagir { get; set; }
         public bool PodeResponder { get; set; }
+        public bool EhBeneficiario { get; set; }
         public List<ComentarioAvaliacao> Comentarios { get; set; } = new List<ComentarioAvaliacao>();
     }
 }
