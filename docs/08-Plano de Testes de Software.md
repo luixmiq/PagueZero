@@ -11,20 +11,20 @@ Este documento detalha o plano de execução passo a passo para a validação si
 
 # Requisitos Funcionais
  
-## RF-01: Perfis de beneficiários
+## RF-01: A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis.
  
-| Caso de Teste | CT-01 - Cadastro de beneficiário (PF) com dados válidos |
+| Caso de Teste | CT-01 - Cadastro de beneficiário com dados válidos |
 | :--- | :--- |
 | Requisito Associado | RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
 | Objetivo do Teste | Verificar: Cadastro de beneficiário PF com dados válidos |
 | Passos | - Clicar em Criar Conta (quando em modo retrato)<br>- Selecionar Beneficiário<br>- Preencher os dados<br>- Confirmar |
 | Critério de Êxito | - Conta criada, login automático efetuado, tour inicial exibido na tela. |
  
-| Caso de Teste | CT-02 - Cadastro de beneficiário (PF) com dados inválidos |
+| Caso de Teste | CT-02 - Cadastro de beneficiário com dados inválidos |
 | :--- | :--- |
 | Requisito Associado | RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
 | Objetivo do Teste | Verificar: Cadastro de beneficiário PF com dados inválidos |
-| Passos | - Clicar em Criar Conta (quando em modo retrato)<br>- Preencher o CPF com um valor inválido<br>- Confirmar |
+| Passos | - Clicar em Criar Conta <br>- Preencher o CPF com um valor inválido<br>- Confirmar |
 | Critério de Êxito | - A aplicação informa dados inválidos e rejeita o cadastro. |
  
 | Caso de Teste | CT-03 - Edição de dados de perfil do beneficiário |
@@ -419,7 +419,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Estabelecimento logado com ações de tipos e datas diferentes<br>- Acessar a aba de relatórios<br>- Aplicar o filtro por tipo de ação e por período<br>- Limpar o filtro |
 | Critério de Êxito | - Somente as ações correspondentes ao filtro são exibidas.<br>- Ao limpar o filtro, a lista completa volta a ser exibida.<br>- Sem correspondência, a aplicação informa que nenhuma ação foi encontrada. |
  
-## RF-16: Filtros de anúncios
+## RF-16: A aplicação deve permitir que os beneficiários filtrem anúncios
  
 | Caso de Teste | CT-55 - Filtrar anúncios por localização |
 | :--- | :--- |
@@ -499,7 +499,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Login como estabelecimento e ter cadastrado um ou mais anúncios<br>- Clicar em "Cadastro"<br>- Na seção "Histórico", escolher o anúncio cujos dados serão reutilizados |
 | Critério de Êxito | - A aplicação adiciona a foto de capa do anúncio e preenche automaticamente os campos do novo cadastro, exceto a data de validade. |
  
-## RF-21: Relatórios de doações
+## RF-21: A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações
  
 | Caso de Teste | CT-65 - Gerar relatório em PDF |
 | :--- | :--- |
@@ -513,7 +513,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Requisito Associado | RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. |
 | Objetivo do Teste | Verificar: Verificar o conteúdo do relatório |
 | Passos | - **Pré-condição:** Estabelecimento com anúncios, doações e produtos vencidos<br>- Acessar a aba "Insights"<br>- Clicar em "Exportar"<br>- Abrir o PDF na pasta "Downloads" |
-| Critério de Êxito | - O PDF abre corretamente e exibe logo e nome da aplicação e nome do estabelecimento.<br>- O PDF exibe o total de anúncios cadastrados no período.<br>- O PDF exibe o total de doações efetivadas no período.<br>- O PDF exibe o total de produtos vencidos no período. |
+| Critério de Êxito | - O PDF exibe o total de anúncios cadastrados no período.<br>- O PDF exibe o total de doações efetivadas no período.<br>- O PDF exibe o total de produtos vencidos no período. |
  
 | Caso de Teste | CT-67 - Trocar o período do relatório |
 | :--- | :--- |
@@ -604,7 +604,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Estabelecimento A com anotação salva; segundo estabelecimento B cadastrado<br>- Sair da conta A e entrar na conta B no mesmo navegador<br>- Abrir o bloco de notas |
 | Critério de Êxito | - O bloco de notas da conta B não exibe a anotação da conta A. |
  
-## RF-28: Histórico de produtos recebidos pelo beneficiário
+## RF-28: A aplicação deve exibir para o beneficiário o histórico de produtos recebidos
  
 | Caso de Teste | CT-78 - Produto retirado aparece no histórico do beneficiário |
 | :--- | :--- |
