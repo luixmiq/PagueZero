@@ -29,6 +29,18 @@ jobs:
       - name: dotnet publish
         run: dotnet publish src/PagueZero/PagueZero.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
 
+      - name: Instalar dotnet-ef
+        run: dotnet tool install --global dotnet-ef --version 10.0.13
+
+      - name: Gerar bundle de migrations
+        run: dotnet ef migrations bundle --project src/PagueZero/PagueZero.csproj --configuration Release --runtime linux-x64 --self-contained --output ${{ runner.temp }}/efbundle/efbundle --force
+
+      - name: Enviar bundle para o deploy
+        uses: actions/upload-artifact@v4
+        with:
+          name: efbundle
+          path: ${{ runner.temp }}/efbundle
+
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
@@ -40,12 +52,25 @@ jobs:
     needs: build
     
     steps:
-      - name: Download artifact from build job
+      - name: Baixar artefato de build
         uses: actions/download-artifact@v4
         with:
           name: .net-app
+
+      - name: Baixar bundle de migrations
+        uses: actions/download-artifact@v4
+        with:
+          name: efbundle
+          path: ${{ runner.temp }}/efbundle
+
+      - name: Aplicar migrations no BD Azure
+        env:
+          CONEXAO: ${{ secrets.AZURE_SQL_CONNECTION }}
+        run: |
+          chmod +x ${{ runner.temp }}/efbundle/efbundle
+          ${{ runner.temp }}/efbundle/efbundle --connection "$CONEXAO"
       
-      - name: Deploy to Azure Web App
+      - name: Deploy do Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
