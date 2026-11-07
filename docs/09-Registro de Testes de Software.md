@@ -228,14 +228,11 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-21:** A aplicação deve apresentar um tour inicial para todos os usuários.
+| **RF-21** 	| **CT65,CT66,CT67** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	| RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações. |
+|Registro de evidência |<img width="480" height="270" alt="rf21" src="https://github.com/user-attachments/assets/53940ecb-9bd0-4fae-9aa6-59f46d9192c8" /> <img width="480" height="270" alt="rf21 m" src="https://github.com/user-attachments/assets/59630276-0255-45c9-b4e3-a3d4761d7e05" />|
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-67 | Exibir tour inicial | Usuário realiza o primeiro acesso. | Nenhum, aparece automaticamente. | A aplicação apresenta um tour inicial para o usuário. |
-| CT-68 | Navegar pelas telas do tour pelo usuário | Tour iniciado | 1. Acessar a aba Conta<br>2. Clicar em 'Repetir tour' | A aplicação possibilita navegar corretamente pelo tour. |
-| CT-69 | Pular / cancelar o tour | Usuário realizar o primeiro acesso | 1. Clicar no botão 'pular' | A aplicação encerra o tour e permite que o usuário utilize normalmente. |
-| CT-70 | Exibir tour para diferentes usuários | Usuário realizar o primeiro acesso | A aplicação filtra qual o tipo de usuário e exibe o tour correspondente. | O tour inicial é apresentado para todos os tipos de usuários. |
 
 ---
 
