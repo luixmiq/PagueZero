@@ -31,10 +31,12 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-| **RF-01** 	| **CT01,CT02,CT03,CT03** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
-|Registro de evidência |<img width="480" height="270" alt="video_parte_1" src="https://github.com/user-attachments/assets/e7a08c05-59ba-45ff-b048-0b16bd73fb30" />   <img width="480" height="270" alt="rf01 m" src="https://github.com/user-attachments/assets/d1018800-c890-436b-85a1-5eea363bd689" />|
+## RF-01: Cadastro e gestão de perfil do beneficiário
+
+| Caso de Teste | <ul><li>CT-01 – Cadastro de beneficiário com dados válidos</li><li>CT-02 – Cadastro de beneficiário com dados inválidos</li><li>CT-03 – Edição de dados de perfil do beneficiário</li><li>CT-04 – Exclusão de conta do beneficiário com senha correta</li></ul> |
+| :---: | :--- |
+| Requisito Associado | RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
+| Registro de evidência | <img width="420" alt="video_parte_1" src="https://github.com/user-attachments/assets/e7a08c05-59ba-45ff-b048-0b16bd73fb30" /> <img width="420" alt="rf01 m" src="https://github.com/user-attachments/assets/d1018800-c890-436b-85a1-5eea363bd689" /> |
 
 ---
 
@@ -116,30 +118,19 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 ---
 ## RF-09: Carrinho (adicionar e remover itens)
 
-| Caso de Teste | CT-32 – Adicionar item ao carrinho |
+| Caso de Teste | <ul><li>CT-32 – Adicionar item ao carrinho</li><li>CT-33 – Remover item do carrinho</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. |
 | Registro de evidência | <img width="420" alt="01-rf09-desktop" src="https://github.com/user-attachments/assets/a97685ba-2e9b-4ecc-ba97-bec6b896b002" /> <img width="180" alt="01-rf09-mobile" src="https://github.com/user-attachments/assets/1fb0db45-8cf8-41cc-b3d3-4b8383ae5cd2" /> |
-
-| Caso de Teste | CT-33 – Remover item do carrinho |
-| :---: | :--- |
-| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. |
-| Registro de evidência | <img width="420" alt="01-rf09-desktop" src="https://github.com/user-attachments/assets/a97685ba-2e9b-4ecc-ba97-bec6b896b002" /> <img width="180" alt="01-rf09-mobile" src="https://github.com/user-attachments/assets/1fb0db45-8cf8-41cc-b3d3-4b8383ae5cd2" /> |
-
 
 ---
 
 ## RF-10: Código individual do carrinho e troca do código
 
-| Caso de Teste | CT-33 – Código do carrinho individual por usuário |
+| Caso de Teste | <ul><li>CT-33 – Código do carrinho individual por usuário</li> <li>CT-34 – Trocar o código do carrinho</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. |
 | Registro de evidência | <img width="420" height="376" alt="01-rf10-desktop" src="https://github.com/user-attachments/assets/08869baa-8c25-4d53-9cbb-7b500315e007" /> <img width="180" alt="01-rf10-mobile" src="https://github.com/user-attachments/assets/cb871c23-e543-4b04-8e26-98c19efe40de" />|
-
-| Caso de Teste | CT-34 – Trocar o código do carrinho |
-| :---: | :--- |
-| Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. |
-| Registro de evidência | <img width="420" height="376" alt="01-rf10-desktop" src="https://github.com/user-attachments/assets/08869baa-8c25-4d53-9cbb-7b500315e007" /> <img width="180" alt="01-rf10-mobile" src="https://github.com/user-attachments/assets/cb871c23-e543-4b04-8e26-98c19efe40de"/> |
 
 ---
 
@@ -172,28 +163,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ## RF-14: Notificações
 
-| Caso de Teste | CT-46 – Notificação de doação confirmada (beneficiário) |
-| :---: | :--- |
-| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
-
-
-| Caso de Teste | CT-47 – Notificação de alteração de senha (estabelecimento) |
-| :---: | :--- |
-| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
-
-| Caso de Teste | CT-48 – Notificação de doação confirmada (estabelecimento) |
-| :---: | :--- |
-| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
-
-| Caso de Teste | CT-49 – Notificação de alteração de perfil (estabelecimento) |
-| :---: | :--- |
-| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
-
-| Caso de Teste | CT-50 – Notificação de novo anúncio (estabelecimento) |
+| Caso de Teste | <ul><li>CT-46 – Notificação de doação confirmada (beneficiário)</li><li>CT-47 – Notificação de alteração de senha (estabelecimento)</li><li>CT-48 – Notificação de doação confirmada (estabelecimento)</li><li>CT-49 – Notificação de alteração de perfil (estabelecimento)</li><li>CT-50 – Notificação de novo anúncio (estabelecimento)</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
 | Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
@@ -208,10 +178,12 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-| **RF-16** 	| **CT55,CT56,CT57,CT58,CT59** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios |
-|Registro de evidência |<img width="320" height="180" alt="rf16" src="https://github.com/user-attachments/assets/f3138c6c-47aa-4ff1-b7e9-f9f4bcb56fc9" /> <img width="480" height="270" alt="rf016 m" src="https://github.com/user-attachments/assets/dc7674f4-6d05-40e5-abe8-fc0d76e189a3" />|
+## RF-16: Filtro de anúncios pelo beneficiário
+
+| Caso de Teste | <ul><li>CT-53 – Filtrar anúncios por localização</li><li>CT-54 – Filtrar anúncios por categoria do produto</li><li>CT-55 – Filtrar anúncios por nome do produto</li><li>CT-56 – Filtrar anúncios por vencimento próximo</li><li>CT-57 – Filtrar anúncios por requisito de retirada</li></ul> |
+| :---: | :--- |
+| Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
+| Registro de evidência | <img width="420" alt="rf16" src="https://github.com/user-attachments/assets/f3138c6c-47aa-4ff1-b7e9-f9f4bcb56fc9" /> <img width="420" alt="rf016 m" src="https://github.com/user-attachments/assets/dc7674f4-6d05-40e5-abe8-fc0d76e189a3" /> |
 
 ---
 
@@ -253,18 +225,22 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-| **RF-21** 	| **CT65,CT66,CT67** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações. |
-|Registro de evidência |<img width="480" height="270" alt="rf21" src="https://github.com/user-attachments/assets/53940ecb-9bd0-4fae-9aa6-59f46d9192c8" /> <img width="480" height="270" alt="rf21 m" src="https://github.com/user-attachments/assets/59630276-0255-45c9-b4e3-a3d4761d7e05" />|
+## RF-21: Relatórios de doações
+
+| Caso de Teste | <ul><li>CT-63 – Gerar relatório em PDF</li><li>CT-64 – Verificar o conteúdo do relatório</li><li>CT-65 – Trocar o período do relatório</li></ul> |
+| :---: | :--- |
+| Requisito Associado | RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. |
+| Registro de evidência | <img width="420" alt="rf21" src="https://github.com/user-attachments/assets/53940ecb-9bd0-4fae-9aa6-59f46d9192c8" /> <img width="420" alt="rf21 m" src="https://github.com/user-attachments/assets/59630276-0255-45c9-b4e3-a3d4761d7e05" /> |
 
 
 ---
 
-| **RF-22** 	| **CT68** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-22 - Histórico de anúncios doados. |
-|Registro de evidência |<img width="480" height="270" alt="rf22" src="https://github.com/user-attachments/assets/bd66d846-0a5b-4a71-899c-dd052054f76c" /> <img width="480" height="270" alt="rf22 m" src="https://github.com/user-attachments/assets/945003f0-1180-47b7-9579-42da1301feea" />|
+## RF-22: Histórico de anúncios doados
+
+| Caso de Teste | CT-66 – Consultar o histórico de doações |
+| :---: | :--- |
+| Requisito Associado | RF-22 - A aplicação deve exibir um histórico de anúncios doados. |
+| Registro de evidência | <img width="420" alt="rf22" src="https://github.com/user-attachments/assets/bd66d846-0a5b-4a71-899c-dd052054f76c" /> <img width="420" alt="rf22 m" src="https://github.com/user-attachments/assets/945003f0-1180-47b7-9579-42da1301feea" /> |
 
 ---
 
