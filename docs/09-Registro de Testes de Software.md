@@ -33,7 +33,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | **Caso de Teste** 	| **CT01,CT02,CT03,CT03 – Cadastrar perfil** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
-|Registro de evidência | [meus_gifs_github.zip](https://github.com/user-attachments/files/34518512/meus_gifs_github.zip)|
+|Registro de evidência |<img width="480" height="270" alt="video_parte_1" src="https://github.com/user-attachments/assets/e7a08c05-59ba-45ff-b048-0b16bd73fb30" />|
 
 ---
 
