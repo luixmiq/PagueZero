@@ -6,10 +6,16 @@
     var endereco = $"{Model.Logradouro}, {Model.Numero} — {Model.Bairro}, {Model.Cidade}/{Model.Estado}";
     var linkMapa = "https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString($"{Model.Logradouro}, {Model.Numero}, {Model.Bairro}, {Model.Cidade} - {Model.Estado}");
     var linkTelefone = string.IsNullOrEmpty(Model.Telefone) ? "" : "tel:" + new string(Model.Telefone.Where(c => char.IsDigit(c) || c == '+').ToArray());
+    double? notaMedia = ViewData["NotaMedia"] != null ? Convert.ToDouble(ViewData["NotaMedia"]) : null;
+    var totalAvaliacoes = ViewData["TotalAvaliacoes"] != null ? Convert.ToInt32(ViewData["TotalAvaliacoes"]) : 0;
+    var estrelasCheias = notaMedia.HasValue ? (int)Math.Round(notaMedia.Value) : 0;
     var selecionadoId = ViewData["SelecionadoId"] as int?;
 }
 
 <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/avaliacoes.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/popups.css" asp-append-version="true" />
+
 
 <style>
     .pz-meus-perfil {
@@ -231,7 +237,23 @@
 
         <div class="pz-pe-info">
             <h2 class="pz-pe-titulo">@Model.NomeEstabelecimento</h2>
-            <p class="pz-pe-texto">Ainda sem avaliações</p>
+
+                <div class="pz-loja-nota">
+                    @if (notaMedia.HasValue)
+                    {
+                        <span class="pz-loja-estrelas" aria-label="Nota @notaMedia.Value.ToString("0.0") de 5">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                @(i <= estrelasCheias ? "★" : "☆")
+                            }
+                        </span>
+                    }
+                    else
+                    {
+                        <span>Ainda sem avaliações</span>
+                    }
+                </div>
+
             <p class="pz-pe-texto"><a href="@linkMapa" target="_blank" rel="noopener">@endereco</a></p>
 
             @if (!string.IsNullOrEmpty(Model.Telefone))
