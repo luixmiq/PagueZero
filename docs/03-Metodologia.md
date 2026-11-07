@@ -24,7 +24,7 @@ O processo de *merge* (integração) para a branch `main` ocorre apenas após a 
 
 A equipe está organizada de forma multidisciplinar, dividindo as responsabilidades para cobrir todas as frentes (Documentação, Design, Dados, Front-end e Back-end). A divisão de papéis é a seguinte:
 
-* **Emily Alves Costa:** Responsável por supervisionar e organizar a documentação do projeto, incluindo vídeos. Desenvolvedora e documentadora 
+* **Emily Alves Costa:** Responsável por supervisionar e organizar a documentação do projeto, incluindo vídeos. Desenvolvedora e documentadora. 
 * **Gustavo Henrique Carvalho Ferreira:** Responsável pela definição da lógica de negócio (Product Owner) e pelo desenvolvimento da proposta de solução. Desenvolvedor, documentador, designer de interface e coordenador da equipe durante o processo. 
 * **Kaique Gabriel da Silva Paiva:** Responsável pela criação do modelo inicial da base de dados. Desenvolvedor, documentador, arquiteto de dados.
 * **Kaique Silveira Sampaio:** Responsável por coordenar a implementação da proposta de solução e auxiliar com experiência técnica. Desenvolvedor, documentador e arquiteto de dados.
@@ -56,7 +56,7 @@ A equipe realiza reuniões de alinhamento semanalmente (ou com maior frequência
 * **Diagramação e Arquitetura - Lucidchart / Draw.io:** Escolhidos pela facilidade técnica na elaboração dos Diagramas de Fluxo, Diagrama de Classes UML e Modelo Entidade-Relacionamento (MER).
 * **Gestão do Projeto - GitHub Projects:** Utilizado para concentrar o código (repositório) e a gestão das tarefas (Issues e Quadro Kanban) em uma única plataforma unificada, garantindo a rastreabilidade das entregas.
 * **Banco de dados SQL Server:** Para definição e visualização das tabelas foi utilizado o SGBD do SQL Server Management Studio.
-* **Serviço de hospedagem do Banco de dados em nuvem:**
-* **Serviço de hospedagem da Aplicação Web:**
+* **Serviço de hospedagem do Banco de dados em nuvem: - Azure**Utilizado para armazenar e gerenciar os dados da aplicação, proporcionando um ambiente centralizado, escalável e confiável para a persistência e consulta das informações.
+* **Serviço de hospedagem da Aplicação Web:**  Responsável por hospedar e disponibilizar a aplicação web Pague Zero na internet, garantindo uma infraestrutura em nuvem para sua implantação e execução.
 
 
