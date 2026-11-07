@@ -186,8 +186,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | **RF-16** 	| **CT55,CT56,CT57,CT58,CT59** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios |
-|Registro de evidência |<img width="320" height="180" alt="rf16" src="https://github.com/user-attachments/assets/f3138c6c-47aa-4ff1-b7e9-f9f4bcb56fc9" />
-<img width="480" height="270" alt="rf016 m" src="https://github.com/user-attachments/assets/dc7674f4-6d05-40e5-abe8-fc0d76e189a3" />|
+|Registro de evidência |<img width="320" height="180" alt="rf16" src="https://github.com/user-attachments/assets/f3138c6c-47aa-4ff1-b7e9-f9f4bcb56fc9" /> <img width="480" height="270" alt="rf016 m" src="https://github.com/user-attachments/assets/dc7674f4-6d05-40e5-abe8-fc0d76e189a3" />|
 
 ---
 
