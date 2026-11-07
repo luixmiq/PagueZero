@@ -236,13 +236,10 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-22:** A aplicação deve destacar visualmente anúncios com validade igual ou inferior a três dias e informar o prazo restante para vencimento.
-
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-71 | Destacar anúncio com validade de até três dias | Existem anúncios com validade inferior a três dias | Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>1. Clicar no card do anúncio<br>2. Clicar no ícone da loja<br>ou<br>1. Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>2. Clicar na opção correspondente que aparecer na lista de pesquisas encontradas | O anúncio é destacado (aparecendo no topo da tela em vermelho) e informa o prazo restante. |
-| CT-72 | Não destacar anúncio com validade superior a três dias | Existem anúncios com validade superior a três dias | Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>1. Clicar no card do anúncio<br>2. Clicar no ícone da loja<br>ou<br>1. Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>2. Clicar na opção correspondente que aparecer na lista de pesquisas encontradas | O anúncio não recebe destaque. |
-| CT-73 | Destacar anúncio com validade exatamente de três dias | Existem anúncios com validade exatamente de 3 dias | Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>1. Clicar no card do anúncio<br>2. Clicar no ícone da loja<br>ou<br>1. Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>2. Clicar na opção correspondente que aparecer na lista de pesquisas encontradas | O anúncio é destacado e informa o prazo restante. |
+| **RF-22** 	| **CT68** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	| RF-22 - Histórico de anúncios doados. |
+|Registro de evidência |<img width="480" height="270" alt="rf22" src="https://github.com/user-attachments/assets/bd66d846-0a5b-4a71-899c-dd052054f76c" /> <img width="480" height="270" alt="rf22 m" src="https://github.com/user-attachments/assets/945003f0-1180-47b7-9579-42da1301feea" />|
 
 ---
 
