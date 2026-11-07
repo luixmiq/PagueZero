@@ -260,5 +260,14 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | CT-77 | Gerar relatórios sem doações | Estabelecimento logado sem doações | 1. Abrir a aba 'Gerência' (se em modo retrato)<br>2. Abrir a aba 'Doar'<br>3. Acessar o relatório rolando a tela para baixo na seção 'Histórico' | O sistema gera relatórios informando que não existem doações realizadas. |
 | CT-78 | Verificar dados do relatório | Estabelecimento logado e possuir doações | 1. Abrir a aba 'Gerência' (se em modo retrato)<br>2. Abrir a aba 'Doar'<br>3. Acessar o relatório rolando a tela para baixo na seção 'Histórico' | O relatório apresenta corretamente os dados das doações. |
 
+---
+
+| **RF-28** 	| **CT78,CT79** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	| RF-28 - A aplicação deve exibir para o beneficiário o histórico de produtos recebidos. |
+|Registro de evidência |<img width="320" height="180" alt="rf28" src="https://github.com/user-attachments/assets/9097f56f-98ba-4b9b-9bbb-d13d11c2ddcf" /> <img width="480" height="270" alt="rf28 m" src="https://github.com/user-attachments/assets/1d035b7a-2982-4e00-8b1d-a900e373e547" />|
+
+---
+
 > **Links Úteis**:
 > - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
