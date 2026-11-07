@@ -30,7 +30,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-| **Caso de Teste** 	| **CT01,CT02,CT03,CT03 – Cadastrar perfil** 	|
+| **RF-01** 	| **CT01,CT02,CT03,CT03** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
 |Registro de evidência |<img width="480" height="270" alt="video_parte_1" src="https://github.com/user-attachments/assets/e7a08c05-59ba-45ff-b048-0b16bd73fb30" />   <img width="480" height="270" alt="rf01 m" src="https://github.com/user-attachments/assets/d1018800-c890-436b-85a1-5eea363bd689" />|
@@ -182,11 +182,13 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-16:** A aplicação deve permitir que clientes filtrem anúncios por: categoria de estabelecimento (mercados ou drogarias); estabelecimento (nome); localização (pesquisar endereço); categoria do produto (alimento, higiene, bebida, petshop / medicamentos, curativos e cosméticos); nome do produto; vencimento próximo; documento exigido (CPF, CAD Único, etc.).
+| **RF-16** 	| **CT55,CT56,CT57,CT58,CT59** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	| RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios |
+|Registro de evidência | 
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-56 | Filtragem de anúncios | Terem anúncios cadastrados no sistema | 1. Clicar em algum filtro<br>2. Selecionar a opção de filtragem na lista em popup que abrir | A aplicação irá filtrar a exibição de anúncios para exibir apenas os que corresponderem ao filtro selecionado. |
+<img width="480" height="270" alt="rf016 m" src="https://github.com/user-attachments/assets/071840f9-c801-4624-a34c-6d1985c1d259" />
+<img width="480" height="270" alt="rf016 m" src="https://github.com/user-attachments/assets/dc7674f4-6d05-40e5-abe8-fc0d76e189a3" />|
 
 ---
 
