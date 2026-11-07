@@ -81,9 +81,15 @@ namespace PagueZero.Controllers
                 .OrderBy(a => a.DataVencimento)
                 .ToListAsync();
 
+            var avaliacoes = await _context.Avaliacoes
+                    .Where(a => a.EstabelecimentoId == meuId)
+                    .Include(a => a.Beneficiario)
+                    .AsNoTracking()
+                    .ToListAsync();
+
             ViewData["Anuncios"] = ativos;
-            ViewData["NotaMedia"] = null;
-            ViewData["TotalAvaliacoes"] = 0;
+            ViewData["NotaMedia"] = avaliacoes.Count == 0 ? null : avaliacoes.Average(a => a.Nota);
+            ViewData["TotalAvaliacoes"] = avaliacoes.Count;
 
             return ativos;
         }

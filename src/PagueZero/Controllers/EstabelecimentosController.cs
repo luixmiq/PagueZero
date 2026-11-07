@@ -242,16 +242,16 @@ namespace PagueZero.Controllers
             ViewData["BannerUrl"] = estabelecimento.ImagemCaminho;
 
             var avaliacoes = await _context.Avaliacoes
-                    .Where(a => a.EstabelecimentoId == id)
+                    .Where(a => a.EstabelecimentoId == estabelecimento.Id)
                     .Include(a => a.Beneficiario)
                     .AsNoTracking()
                     .ToListAsync();
 
-            ViewData["NotaMedia"] = avaliacoes.Average(a => a.Nota);
+            ViewData["NotaMedia"] = avaliacoes.Count == 0 ? null : avaliacoes.Average(a => a.Nota);
 
-            ViewData["TotalAvaliacoes"] = 0;
+            ViewData["TotalAvaliacoes"] = avaliacoes.Count;
 
-            ViewData["DistribuicaoNotas"] = new int[5];
+            ViewData["DistribuicaoNotas"] = Enumerable.Range(1, 5).Select(n => avaliacoes.Count(a => a.Nota == n)).ToArray();
 
             return View(estabelecimento);
         }
