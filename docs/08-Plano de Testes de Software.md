@@ -248,42 +248,28 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 | Caso de Teste | CT-32 - Adicionar item ao carrinho |
 | :--- | :--- |
-| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens num carrinho. |
+| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. |
 | Objetivo do Teste | Verificar: Adicionar item ao carrinho |
-| Passos | - **Pré-condição:** Beneficiário logado e item disponível<br>- Acessar o anúncio<br>- Clicar em "Adicionar ao carrinho" |
+| Passos | - **Pré-condição:** Beneficiário logado e item disponível<br>- Escolher o anúncio<br>- Clicar em "+" do mesmo anúncio |
 | Critério de Êxito | - A aplicação adiciona o item e ele fica disponível para visualização no carrinho. |
  
 | Caso de Teste | CT-33 - Remover item do carrinho |
 | :--- | :--- |
-| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens num carrinho. |
+| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. |
 | Objetivo do Teste | Verificar: Remover item do carrinho |
 | Passos | - **Pré-condição:** Beneficiário logado e com itens no carrinho<br>- Acessar o carrinho<br>- Clicar no ícone da lixeira do item |
 | Critério de Êxito | - O item selecionado é removido do carrinho e os demais permanecem. |
  
-| Caso de Teste | CT-34 - Adicionar ao carrinho uma quantidade maior que a permitida do mesmo anúncio |
-| :--- | :--- |
-| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens num carrinho. |
-| Objetivo do Teste | Verificar: Adicionar ao carrinho uma quantidade maior que a permitida do mesmo anúncio |
-| Passos | - **Pré-condição:** Beneficiário logado e já com a quantidade máxima por beneficiário do anúncio<br>- Clicar em adicionar item pelo botão "+" no card do anúncio |
-| Critério de Êxito | - A aplicação mostra um aviso de erro e informa que o usuário já reservou a quantidade máxima permitida para aquele anúncio. |
- 
-| Caso de Teste | CT-35 - Adicionar ao carrinho um anúncio indisponível |
-| :--- | :--- |
-| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens num carrinho. |
-| Objetivo do Teste | Verificar: Anúncio sem estoque, cancelado ou vencido não é adicionado ao carrinho |
-| Passos | - **Pré-condição:** Beneficiário logado com a página de um anúncio aberta; em seguida, o anúncio fica indisponível (quantidade zero, cancelado ou vencido)<br>- Clicar em "Adicionar ao carrinho" |
-| Critério de Êxito | - O item não é adicionado e a aplicação informa que o anúncio está indisponível. |
- 
 ## RF-10: Código individual do carrinho e troca do código
  
-| Caso de Teste | CT-36 - Código do carrinho individual por usuário |
+| Caso de Teste | CT-33 - Código do carrinho individual por usuário |
 | :--- | :--- |
 | Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. |
 | Objetivo do Teste | Verificar: Código do carrinho individual por usuário |
 | Passos | - **Pré-condição:** Dois beneficiários com itens no carrinho<br>- Acessar o carrinho do beneficiário A e anotar o código<br>- Acessar o carrinho do beneficiário B e anotar o código |
 | Critério de Êxito | - Os códigos são diferentes entre os usuários.<br>- Cada código tem 8 caracteres (4 letras seguidas de 4 números). |
  
-| Caso de Teste | CT-37 - Trocar o código do carrinho |
+| Caso de Teste | CT-34 - Trocar o código do carrinho |
 | :--- | :--- |
 | Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. |
 | Objetivo do Teste | Verificar: Troca do código do carrinho |
@@ -292,56 +278,56 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-11: Confirmação de retirada pelo código do carrinho
  
-| Caso de Teste | CT-38 - Confirmar retirada com código de carrinho válido |
+| Caso de Teste | CT-35 - Confirmar retirada com código de carrinho válido |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Confirmar retirada com código de carrinho válido |
 | Passos | - **Pré-condição:** Beneficiário com 2 produtos do estabelecimento no carrinho; estabelecimento logado em outra janela<br>- Anotar o código do carrinho (8 caracteres)<br>- No estabelecimento, clicar em "Doação"<br>- Digitar o código e clicar em "Verificar"<br>- Clicar em "Selecionar" em um produto<br>- Clicar em "Doar"<br>- Clicar em "Confirmar doação" |
 | Critério de Êxito | - Após "Verificar", a coluna da esquerda exibe "Produtos no carrinho" e a da direita o nome do beneficiário, o código e a contagem de selecionados.<br>- O botão do produto escolhido muda de azul "Selecionar" para verde "Selecionado".<br>- Ao clicar em "Doar", é exibido o aviso "Confirmar a doação de 1 produto(s) para (nome)?".<br>- Ao confirmar, a doação é concluída e exibida ("Doação confirmada!").<br>- A retirada fica registrada (item com status "Resgatado" e data/hora da retirada). |
  
-| Caso de Teste | CT-39 - Confirmar retirada com código de carrinho inexistente |
+| Caso de Teste | CT-36 - Confirmar retirada com código de carrinho inexistente |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Confirmar retirada com código de carrinho inexistente |
 | Passos | - **Pré-condição:** Estabelecimento logado<br>- Clicar em "Doação"<br>- Digitar um código inexistente com 8 caracteres (ex.: ZZZZ9999)<br>- Clicar em "Verificar" |
 | Critério de Êxito | - A aplicação exibe o aviso "Código não encontrado." e não lista nenhum produto. |
  
-| Caso de Teste | CT-40 - Confirmar retirada com o campo de código em branco |
+| Caso de Teste | CT-37 - Confirmar retirada com o campo de código em branco |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Confirmar retirada com o campo de código em branco |
 | Passos | - **Pré-condição:** Estabelecimento logado<br>- Clicar em "Doação"<br>- Deixar o campo de código em branco<br>- Clicar em "Verificar" |
 | Critério de Êxito | - A aplicação exibe o aviso "Informe o código de 8 caracteres do carrinho." e não avança. |
  
-| Caso de Teste | CT-41 - Carrinho com produtos de outro estabelecimento |
+| Caso de Teste | CT-38 - Carrinho com produtos de outro estabelecimento |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Estabelecimento não confirma retirada de produtos de outro estabelecimento |
 | Passos | - **Pré-condição:** Carrinho que contém apenas produtos do estabelecimento B; estabelecimento A logado<br>- Clicar em "Doação"<br>- Digitar o código desse carrinho<br>- Clicar em "Verificar" |
 | Critério de Êxito | - A aplicação exibe "Esse carrinho não tem produtos do seu estabelecimento disponíveis para retirada." e não permite doar.<br>- Nenhum item do carrinho é alterado. |
  
-| Caso de Teste | CT-42 - Retirada parcial dos produtos do carrinho |
+| Caso de Teste | CT-39 - Retirada parcial dos produtos do carrinho |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Somente os produtos selecionados são dados baixa |
 | Passos | - **Pré-condição:** Beneficiário com 2 produtos do estabelecimento no carrinho<br>- Clicar em "Doação", digitar o código e clicar em "Verificar"<br>- Selecionar apenas o primeiro produto e confirmar a doação<br>- Digitar novamente o mesmo código e clicar em "Verificar" |
 | Critério de Êxito | - Apenas o produto selecionado é dado baixa.<br>- Na nova verificação, a lista exibe somente o produto que não foi selecionado.<br>- No carrinho do beneficiário permanece somente o produto não retirado. |
  
-| Caso de Teste | CT-43 - Reutilizar o código de uma retirada já concluída |
+| Caso de Teste | CT-40 - Reutilizar o código de uma retirada já concluída |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Um produto já retirado não pode ser retirado novamente |
 | Passos | - **Pré-condição:** Retirada concluída de todos os produtos de um carrinho<br>- Clicar em "Doação"<br>- Digitar o mesmo código<br>- Clicar em "Verificar" |
 | Critério de Êxito | - A aplicação exibe "Esse carrinho não tem produtos do seu estabelecimento disponíveis para retirada." e não permite nova baixa. |
  
-| Caso de Teste | CT-44 - Comprovante da doação |
+| Caso de Teste | CT-41 - Comprovante da doação |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Comprovante gerado após a confirmação da doação |
 | Passos | - **Pré-condição:** Código de carrinho válido verificado e produtos selecionados<br>- Clicar em "Doar"<br>- Clicar em "Confirmar doação"<br>- Conferir a coluna da esquerda |
 | Critério de Êxito | - O comprovante é exibido na mesma tela, sobrepondo a lista de produtos.<br>- Ele traz a data e a hora da doação, o estabelecimento, o nome do beneficiário, o código do carrinho e somente os produtos doados.<br>- O botão "Voltar ao histórico" retorna ao estado inicial da aba. |
  
-| Caso de Teste | CT-45 - Acesso restrito à aba Doação |
+| Caso de Teste | CT-42 - Acesso restrito à aba Doação |
 | :--- | :--- |
 | Requisito Associado | RF-11 - A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. |
 | Objetivo do Teste | Verificar: Beneficiário e usuário não logado não acessam a aba Doação |
@@ -350,14 +336,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-12: Atualização da quantidade do anúncio
  
-| Caso de Teste | CT-46 - Atualização da quantidade do anúncio após a retirada |
+| Caso de Teste | CT-43 - Atualização da quantidade do anúncio após a retirada |
 | :--- | :--- |
 | Requisito Associado | RF-12 - A aplicação deve atualizar a quantidade disponível do anúncio após a retirada do produto. |
 | Objetivo do Teste | Verificar: Atualização da quantidade do anúncio após a retirada |
 | Passos | - **Pré-condição:** Anúncio com quantidade conhecida e beneficiário com item desse anúncio no carrinho<br>- Beneficiário obtém o código do carrinho<br>- Estabelecimento confirma a retirada com o código<br>- Consultar a quantidade disponível do anúncio |
 | Critério de Êxito | - A quantidade disponível diminui exatamente na quantidade retirada. |
  
-| Caso de Teste | CT-47 - Anúncio com quantidade zerada deixa de constar como ativo |
+| Caso de Teste | CT-44 - Anúncio com quantidade zerada deixa de constar como ativo |
 | :--- | :--- |
 | Requisito Associado | RF-12 - A aplicação deve atualizar a quantidade disponível do anúncio após a retirada do produto. |
 | Objetivo do Teste | Verificar: Anúncio com quantidade zerada deixa de constar como ativo |
@@ -366,7 +352,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-13: Remoção automática de anúncios vencidos
  
-| Caso de Teste | CT-48 - Remoção de anúncio vencido da aplicação |
+| Caso de Teste | CT-45 - Remoção de anúncio vencido da aplicação |
 | :--- | :--- |
 | Requisito Associado | RF-13 - A aplicação deve remover automaticamente da aplicação os anúncios de produtos cuja data de validade tenha sido atingida. |
 | Objetivo do Teste | Verificar: Remoção de anúncio vencido da listagem |
@@ -375,44 +361,51 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-14: Notificações
  
-| Caso de Teste | CT-49 - Notificação de adição de produto ao carrinho |
-| :--- | :--- |
-| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Objetivo do Teste | Verificar: Notificação de adição de produto ao carrinho |
-| Passos | - **Pré-condição:** Beneficiário logado<br>- Adicionar um produto ao carrinho |
-| Critério de Êxito | - A aplicação notifica que o produto foi adicionado ao carrinho. |
- 
-| Caso de Teste | CT-50 - Notificação ao beneficiário de avaliação confirmada |
-| :--- | :--- |
-| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Objetivo do Teste | Verificar: Notificação ao beneficiário de avaliação confirmada |
-| Passos | - **Pré-condição:** Retirada confirmada pelo estabelecimento<br>- Beneficiário avalia o estabelecimento<br>- Consultar as notificações |
-| Critério de Êxito | - A aplicação notifica o beneficiário que a avaliação foi registrada. |
- 
-| Caso de Teste | CT-51 - Notificação de alteração de senha |
-| :--- | :--- |
-| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Objetivo do Teste | Verificar: Notificação de alteração de senha |
-| Passos | - **Pré-condição:** Estar logado (testar como beneficiário e como estabelecimento)<br>- Clicar em Conta<br>- Clicar em Editar Conta<br>- Digitar a nova senha<br>- Digitar a senha atual<br>- Confirmar |
-| Critério de Êxito | - A aplicação notifica que a senha foi alterada. |
- 
-| Caso de Teste | CT-52 - Notificação de doação confirmada |
+| Caso de Teste | CT-46 - Notificação de doação confirmada (Beneficiario) |
 | :--- | :--- |
 | Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
 | Objetivo do Teste | Verificar: Notificação ao beneficiário quando o estabelecimento confirma a retirada |
 | Passos | - **Pré-condição:** Beneficiário com produto no carrinho e estabelecimento logado em outra janela<br>- Estabelecimento confirma a retirada pelo código<br>- Na janela do beneficiário, consultar as notificações |
 | Critério de Êxito | - A aplicação notifica o beneficiário de que a retirada foi confirmada. |
+
+| Caso de Teste | CT-47 - Notificação de alteração de senha (estabelecimento) |
+| :--- | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Objetivo do Teste | Verificar: Notificação ao estabelecimento quando a senha da conta é alterada |
+| Passos | - **Pré-condição:** Estabelecimento logado<br>- Acessar Ajustes e alterar a senha da conta<br>- Confirmar a alteração<br>- Consultar as notificações |
+| Critério de Êxito | - A aplicação notifica o estabelecimento de que a senha da conta foi alterada. |
+
+| Caso de Teste | CT-48 - Notificação de doação confirmada (estabelecimento) |
+| :--- | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Objetivo do Teste | Verificar: Notificação ao estabelecimento quando uma doação é confirmada |
+| Passos | - **Pré-condição:** Beneficiário com produto no carrinho e estabelecimento logado em outra janela<br>- Estabelecimento confirma a retirada pelo código do carrinho na tela de Doação<br>- Na janela do estabelecimento, consultar as notificações |
+| Critério de Êxito | - A aplicação notifica o estabelecimento de que a doação foi confirmada. |
+
+| Caso de Teste | CT-49 - Notificação de alteração de perfil (estabelecimento) |
+| :--- | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Objetivo do Teste | Verificar: Notificação ao estabelecimento quando os dados do perfil são alterados |
+| Passos | - **Pré-condição:** Estabelecimento logado<br>- Acessar Ajustes, clicar em Editar e alterar um dado do perfil (por exemplo, telefone ou foto)<br>- Salvar as alterações<br>- Consultar as notificações |
+| Critério de Êxito | - A aplicação notifica o estabelecimento de que os dados do perfil foram alterados. |
+
+| Caso de Teste | CT-50 - Notificação de novo anúncio (estabelecimento) |
+| :--- | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Objetivo do Teste | Verificar: Notificação ao estabelecimento quando um novo anúncio é cadastrado |
+| Passos | - **Pré-condição:** Estabelecimento logado<br>- Acessar Cadastro e preencher os dados do novo anúncio<br>- Salvar o anúncio<br>- Consultar as notificações |
+| Critério de Êxito | - A aplicação notifica o estabelecimento de que o anúncio foi cadastrado com sucesso. |
  
 ## RF-15: Relatórios individuais das ações do estabelecimento
  
-| Caso de Teste | CT-53 - Estabelecimento acessa a aba de relatórios das suas ações |
+| Caso de Teste | CT-51 - Estabelecimento acessa a aba de relatórios das suas ações |
 | :--- | :--- |
 | Requisito Associado | RF-15 - A aplicação deve disponibilizar uma aba de relatórios individuais das ações do estabelecimento dentro do sistema com mecanismo para filtro das mesmas. |
 | Objetivo do Teste | Verificar: Acesso à aba de relatórios individuais das ações |
 | Passos | - **Pré-condição:** Estabelecimento logado com ações realizadas (anúncios criados, editados ou cancelados e doações confirmadas)<br>- Clicar em "Relatórios" no menu lateral |
 | Critério de Êxito | - A aplicação exibe a lista das ações do estabelecimento, com tipo da ação e data/hora.<br>- Somente ações do estabelecimento logado são exibidas. |
  
-| Caso de Teste | CT-54 - Filtrar as ações na aba de relatórios |
+| Caso de Teste | CT-52 - Filtrar as ações na aba de relatórios |
 | :--- | :--- |
 | Requisito Associado | RF-15 - A aplicação deve disponibilizar uma aba de relatórios individuais das ações do estabelecimento dentro do sistema com mecanismo para filtro das mesmas. |
 | Objetivo do Teste | Verificar: Mecanismo de filtro das ações |
@@ -421,35 +414,35 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-16: A aplicação deve permitir que os beneficiários filtrem anúncios
  
-| Caso de Teste | CT-55 - Filtrar anúncios por localização |
+| Caso de Teste | CT-53 - Filtrar anúncios por localização |
 | :--- | :--- |
 | Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
 | Objetivo do Teste | Verificar: Filtrar anúncios por localização |
 | Passos | - **Pré-condição:** Existirem anúncios em localizações diferentes<br>- Abrir o filtro de localização<br>- Selecionar uma localização |
 | Critério de Êxito | - Somente anúncios da localização selecionada são exibidos. |
  
-| Caso de Teste | CT-56 - Filtrar anúncios por categoria do produto |
+| Caso de Teste | CT-54 - Filtrar anúncios por categoria do produto |
 | :--- | :--- |
 | Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
 | Objetivo do Teste | Verificar: Filtrar anúncios por categoria do produto |
 | Passos | - **Pré-condição:** Existirem anúncios de categorias de produto diferentes<br>- Abrir o filtro de categoria do produto<br>- Selecionar uma categoria |
 | Critério de Êxito | - Somente anúncios da categoria de produto selecionada são exibidos. |
  
-| Caso de Teste | CT-57 - Filtrar anúncios por nome do produto |
+| Caso de Teste | CT-55 - Filtrar anúncios por nome do produto |
 | :--- | :--- |
 | Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
 | Objetivo do Teste | Verificar: Filtrar anúncios por nome do produto |
 | Passos | - **Pré-condição:** Existirem anúncios cadastrados<br>- Pesquisar o nome de um produto |
 | Critério de Êxito | - Somente anúncios cujo produto corresponde ao nome pesquisado são exibidos. |
  
-| Caso de Teste | CT-58 - Filtrar anúncios por vencimento próximo |
+| Caso de Teste | CT-56 - Filtrar anúncios por vencimento próximo |
 | :--- | :--- |
 | Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
 | Objetivo do Teste | Verificar: Filtrar anúncios por vencimento próximo |
 | Passos | - **Pré-condição:** Existirem anúncios com datas de vencimento diferentes<br>- Selecionar o filtro de vencimento próximo |
 | Critério de Êxito | - Os anúncios com vencimento mais próximo são exibidos ou priorizados conforme o filtro. |
  
-| Caso de Teste | CT-59 - Filtrar anúncios por requisito de retirada |
+| Caso de Teste | CT-57 - Filtrar anúncios por requisito de retirada |
 | :--- | :--- |
 | Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
 | Objetivo do Teste | Verificar: Filtrar anúncios por requisito de retirada |
@@ -458,7 +451,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-17: Gráfico dos itens doados
  
-| Caso de Teste | CT-60 - Visualizar gráfico dos itens doados |
+| Caso de Teste | CT-58 - Visualizar gráfico dos itens doados |
 | :--- | :--- |
 | Requisito Associado | RF-17 - A aplicação deve ter uma tela para que o estabelecimento visualize o gráfico dos itens doados. |
 | Objetivo do Teste | Verificar: Visualizar gráfico dos itens doados |
@@ -467,14 +460,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-18: Avaliação do estabelecimento
  
-| Caso de Teste | CT-61 - Avaliar estabelecimento com nota válida |
+| Caso de Teste | CT-59 - Avaliar estabelecimento com nota válida |
 | :--- | :--- |
 | Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
 | Objetivo do Teste | Verificar: Avaliar estabelecimento com nota válida |
 | Passos | - **Pré-condição:** Retirada confirmada pelo estabelecimento (beneficiário obteve código e estabelecimento confirmou)<br>- Voltar à aba Home (caso em modo retrato)<br>- Abrir as notificações<br>- Clicar na nota (ícone de estrela, de 1 a 5) desejada |
 | Critério de Êxito | - O sistema registra a nota e atualiza a nota geral do estabelecimento. |
  
-| Caso de Teste | CT-62 - Avaliar estabelecimento antes da retirada |
+| Caso de Teste | CT-60 - Avaliar estabelecimento antes da retirada |
 | :--- | :--- |
 | Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
 | Objetivo do Teste | Verificar: Avaliar estabelecimento antes da retirada |
@@ -483,7 +476,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-19: Avaliações individuais
  
-| Caso de Teste | CT-63 - Estabelecimento visualiza as avaliações recebidas |
+| Caso de Teste | CT-61 - Estabelecimento visualiza as avaliações recebidas |
 | :--- | :--- |
 | Requisito Associado | RF-19 - A aplicação deve exibir as avaliações individuais para o estabelecimento. |
 | Objetivo do Teste | Verificar: Estabelecimento visualiza a avaliação do seu estabelecimento |
@@ -492,7 +485,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-20: Reutilização de dados de anúncios
  
-| Caso de Teste | CT-64 - Reutilização de dados de anúncios para novos cadastros |
+| Caso de Teste | CT-62 - Reutilização de dados de anúncios para novos cadastros |
 | :--- | :--- |
 | Requisito Associado | RF-20 - A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. |
 | Objetivo do Teste | Verificar: Reutilização de dados de anúncios para novos cadastramentos |
@@ -501,21 +494,21 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-21: A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações
  
-| Caso de Teste | CT-65 - Gerar relatório em PDF |
+| Caso de Teste | CT-63 - Gerar relatório em PDF |
 | :--- | :--- |
 | Requisito Associado | RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. |
 | Objetivo do Teste | Verificar: Gerar relatório em PDF |
 | Passos | - **Pré-condição:** Estabelecimento logado com doações e produtos<br>- Acessar a aba "Insights"<br>- Clicar em "Exportar" |
 | Critério de Êxito | - A aplicação fornece o relatório do período selecionado em PDF. |
  
-| Caso de Teste | CT-66 - Verificar o conteúdo do relatório |
+| Caso de Teste | CT-64 - Verificar o conteúdo do relatório |
 | :--- | :--- |
 | Requisito Associado | RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. |
 | Objetivo do Teste | Verificar: Verificar o conteúdo do relatório |
 | Passos | - **Pré-condição:** Estabelecimento com anúncios, doações e produtos vencidos<br>- Acessar a aba "Insights"<br>- Clicar em "Exportar"<br>- Abrir o PDF na pasta "Downloads" |
 | Critério de Êxito | - O PDF exibe o total de anúncios cadastrados no período.<br>- O PDF exibe o total de doações efetivadas no período.<br>- O PDF exibe o total de produtos vencidos no período. |
  
-| Caso de Teste | CT-67 - Trocar o período do relatório |
+| Caso de Teste | CT-65 - Trocar o período do relatório |
 | :--- | :--- |
 | Requisito Associado | RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. |
 | Objetivo do Teste | Verificar: Trocar o período do relatório |
@@ -524,7 +517,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-22: Histórico de anúncios doados
  
-| Caso de Teste | CT-68 - Consultar o histórico de doações |
+| Caso de Teste | CT-66 - Consultar o histórico de doações |
 | :--- | :--- |
 | Requisito Associado | RF-22 - A aplicação deve exibir um histórico de anúncios doados. |
 | Objetivo do Teste | Verificar: Consultar o histórico de anúncios |
@@ -533,39 +526,39 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-23: Tour inicial
  
-| Caso de Teste | CT-69 - Exibir tour inicial |
+| Caso de Teste | CT-67 - Exibir tour inicial |
 | :--- | :--- |
-| Requisito Associado | RF-23 - A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. |
+| Requisito Associado | RF-23 - A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os estabelecimentos recém-cadastrados. |
 | Objetivo do Teste | Verificar: Exibir tour inicial |
 | Passos | - **Pré-condição:** Usuário realiza o primeiro acesso<br>- Nenhum, o tour aparece automaticamente |
-| Critério de Êxito | - A aplicação apresenta um tour inicial para o usuário. |
+| Critério de Êxito | - A aplicação apresenta um tour inicial para o estabelecimento. |
  
 ## RF-24: Repetir o tour
  
-| Caso de Teste | CT-70 - Repetir o tour inicial |
+| Caso de Teste | CT-68 - Repetir o tour inicial |
 | :--- | :--- |
-| Requisito Associado | RF-24 - A aplicação deve ter uma tela para que o usuário repita o tour inicial. |
+| Requisito Associado | RF-24 - A aplicação deve ter uma tela para que o estabelecimento repita o tour inicial. |
 | Objetivo do Teste | Verificar: Repetir o tour inicial |
-| Passos | - **Pré-condição:** Usuário logado (testar com beneficiário e estabelecimento)<br>- Acessar a aba "Ajustes"<br>- Clicar em "Guia"<br>- Clicar em "Repetir tour" |
+| Passos | - **Pré-condição:** estabelecimento logado <br>- Acessar a aba "Ajustes"<br>- Clicar em "Guia"<br>- Clicar em "Repetir tour" |
 | Critério de Êxito | - A aplicação exibe novamente o tour inicial. |
  
 ## RF-25: Destaque e ordenação por vencimento
  
-| Caso de Teste | CT-71 - Anúncios em ordem crescente de vencimento |
+| Caso de Teste | CT-69 - Anúncios em ordem crescente de vencimento |
 | :--- | :--- |
 | Requisito Associado | RF-25 - A aplicação deve destacar anúncios em ordem crescente para vencimento. |
 | Objetivo do Teste | Verificar: Ordenação dos anúncios por vencimento |
 | Passos | - **Pré-condição:** Existem anúncios ativos com datas de vencimento diferentes<br>- Abrir a Home |
 | Critério de Êxito | - Os anúncios aparecem do vencimento mais próximo para o mais distante. |
  
-| Caso de Teste | CT-72 - Destacar anúncio com validade inferior a três dias |
+| Caso de Teste | CT-70 - Destacar anúncio com validade inferior a três dias |
 | :--- | :--- |
 | Requisito Associado | RF-25 - A aplicação deve destacar anúncios em ordem crescente para vencimento. |
 | Objetivo do Teste | Verificar: Destacar anúncio com validade inferior a três dias |
 | Passos | - **Pré-condição:** Existe anúncio com validade menor que 3 dias<br>- Visualizar o anúncio (Home, card do anúncio ou página do estabelecimento) |
 | Critério de Êxito | - O anúncio é destacado (topo da tela, em vermelho) e informa o prazo restante. |
  
-| Caso de Teste | CT-73 - Não destacar anúncio com validade superior a três dias |
+| Caso de Teste | CT-71 - Não destacar anúncio com validade superior a três dias |
 | :--- | :--- |
 | Requisito Associado | RF-25 - A aplicação deve destacar anúncios em ordem crescente para vencimento. |
 | Objetivo do Teste | Verificar: Não destacar anúncio com validade superior a três dias |
@@ -574,14 +567,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-26: Ajustes da interface (modo claro e escuro)
  
-| Caso de Teste | CT-74 - Alternar entre modo claro e escuro |
+| Caso de Teste | CT-72 - Alternar entre modo claro e escuro |
 | :--- | :--- |
 | Requisito Associado | RF-26 - A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro). |
 | Objetivo do Teste | Verificar: Alternância dos modos claro e escuro em toda a interface |
 | Passos | - **Pré-condição:** Usuário logado (testar com beneficiário e estabelecimento)<br>- Alternar para o modo escuro<br>- Navegar pelas principais telas (Home, anúncio, carrinho, conta)<br>- Alternar para o modo claro e repetir a navegação |
 | Critério de Êxito | - Todas as telas principais acompanham o modo selecionado, sem elementos que permaneçam no modo anterior. |
  
-| Caso de Teste | CT-75 - Persistência do modo claro ou escuro |
+| Caso de Teste | CT-73 - Persistência do modo claro ou escuro |
 | :--- | :--- |
 | Requisito Associado | RF-26 - A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro). |
 | Objetivo do Teste | Verificar: Modo escolhido mantido após recarregar a página e após novo login |
@@ -590,14 +583,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-27: Bloco de notas
  
-| Caso de Teste | CT-76 - Escrever uma anotação no bloco de notas |
+| Caso de Teste | CT-74 - Escrever uma anotação no bloco de notas |
 | :--- | :--- |
 | Requisito Associado | RF-27 - A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas. |
 | Objetivo do Teste | Verificar: Escrever e salvar uma anotação |
 | Passos | - **Pré-condição:** Estar logado como estabelecimento<br>- Clicar no bloco "Faça anotações privadas e individuais" do menu lateral<br>- Digitar um texto no campo de notas |
 | Critério de Êxito | - O campo aceita a digitação e salva o texto automaticamente.<br>- O ícone do lápis desaparece quando há texto no campo. |
  
-| Caso de Teste | CT-77 - Anotações privadas por usuário |
+| Caso de Teste | CT-75 - Anotações privadas por usuário |
 | :--- | :--- |
 | Requisito Associado | RF-27 - A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas. |
 | Objetivo do Teste | Verificar: Anotações são individuais |
@@ -606,14 +599,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-28: A aplicação deve exibir para o beneficiário o histórico de produtos recebidos
  
-| Caso de Teste | CT-78 - Produto retirado aparece no histórico do beneficiário |
+| Caso de Teste | CT-76 - Produto retirado aparece no histórico do beneficiário |
 | :--- | :--- |
 | Requisito Associado | RF-28 - A aplicação deve exibir para o beneficiário o histórico de produtos recebidos. |
 | Objetivo do Teste | Verificar: Retirada confirmada é refletida no histórico |
 | Passos | - **Pré-condição:** Beneficiário com produto no carrinho<br>- Estabelecimento confirma a retirada pelo código<br>- Beneficiário acessa o histórico de produtos recebidos |
 | Critério de Êxito | - O produto retirado aparece no histórico e deixa de constar no carrinho. |
  
-| Caso de Teste | CT-79 - Histórico vazio para beneficiário sem retiradas |
+| Caso de Teste | CT-77 - Histórico vazio para beneficiário sem retiradas |
 | :--- | :--- |
 | Requisito Associado | RF-28 - A aplicação deve exibir para o beneficiário o histórico de produtos recebidos. |
 | Objetivo do Teste | Verificar: Beneficiário sem retiradas |
@@ -622,21 +615,21 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-29: Localização atual do beneficiário (API)
  
-| Caso de Teste | CT-80 - Solicitação de permissão antes de obter a localização |
+| Caso de Teste | CT-78 - Solicitação de permissão antes de obter a localização |
 | :--- | :--- |
 | Requisito Associado | RF-29 - A aplicação deve ter integração com uma api para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la. |
 | Objetivo do Teste | Verificar: A permissão do usuário é solicitada antes de obter a localização |
 | Passos | - **Pré-condição:** Beneficiário logado e permissão de localização ainda não concedida<br>- Abrir a Home<br>- Acionar o filtro de localização (uso da localização atual) |
 | Critério de Êxito | - A aplicação solicita a permissão do usuário antes de obter a localização.<br>- Nenhuma localização é obtida antes da resposta do usuário. |
  
-| Caso de Teste | CT-81 - Filtrar anúncios pela localização atual com permissão concedida |
+| Caso de Teste | CT-79 - Filtrar anúncios pela localização atual com permissão concedida |
 | :--- | :--- |
 | Requisito Associado | RF-29 - A aplicação deve ter integração com uma api para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la. |
 | Objetivo do Teste | Verificar: Filtro de local usando a localização atual |
 | Passos | - **Pré-condição:** Beneficiário logado e anúncios em localizações diferentes<br>- Acionar o filtro de localização<br>- Permitir o acesso à localização |
 | Critério de Êxito | - A aplicação obtém a localização atual e exibe na Home os anúncios do local do beneficiário. |
  
-| Caso de Teste | CT-82 - Permissão de localização negada |
+| Caso de Teste | CT-80 - Permissão de localização negada |
 | :--- | :--- |
 | Requisito Associado | RF-29 - A aplicação deve ter integração com uma api para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la. |
 | Objetivo do Teste | Verificar: Comportamento quando o usuário nega a permissão |
@@ -645,14 +638,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RF-30: Disposição e proporção do menu do dashboard
  
-| Caso de Teste | CT-83 - Alterar a disposição e a proporção do menu do dashboard |
+| Caso de Teste | CT-81 - Alterar a disposição e a proporção do menu do dashboard |
 | :--- | :--- |
 | Requisito Associado | RF-30 - A aplicação deve exibir uma tela de ajustes para mudar a disposição e proporção do menu do dashboard do estabelecimento. |
 | Objetivo do Teste | Verificar: Alteração da disposição e da proporção do menu |
 | Passos | - **Pré-condição:** Estabelecimento logado<br>- Acessar a tela de ajustes do menu do dashboard<br>- Escolher outra disposição do menu<br>- Alterar a proporção do menu<br>- Confirmar |
 | Critério de Êxito | - O menu é exibido na disposição e na proporção escolhidas, com todas as opções acessíveis. |
  
-| Caso de Teste | CT-84 - Persistência da disposição e da proporção do menu |
+| Caso de Teste | CT-82 - Persistência da disposição e da proporção do menu |
 | :--- | :--- |
 | Requisito Associado | RF-30 - A aplicação deve exibir uma tela de ajustes para mudar a disposição e proporção do menu do dashboard do estabelecimento. |
 | Objetivo do Teste | Verificar: Ajustes do menu mantidos após recarregar e após novo login |
@@ -665,7 +658,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-01: Linguagem C#
  
-| Caso de Teste | CT-85 - Verificar desenvolvimento da aplicação em C# |
+| Caso de Teste | CT-83 - Verificar desenvolvimento da aplicação em C# |
 | :--- | :--- |
 | Requisito Associado | RNF-01 - A aplicação deverá ser desenvolvida utilizando a linguagem C#. |
 | Objetivo do Teste | Verificar: Verificar desenvolvimento da aplicação em C# |
@@ -674,21 +667,21 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-02: Interface responsiva
  
-| Caso de Teste | CT-86 - Responsividade em dispositivo móvel no modo retrato |
+| Caso de Teste | CT-84 - Responsividade em dispositivo móvel no modo retrato |
 | :--- | :--- |
 | Requisito Associado | RNF-02 - A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. |
 | Objetivo do Teste | Verificar: Responsividade em dispositivo móvel no modo retrato |
 | Passos | - **Pré-condição:** Aplicação disponível<br>- Acessar em dispositivo móvel no modo retrato<br>- Navegar pelas principais telas<br>- Verificar a disposição dos elementos e a disponibilidade das funcionalidades |
 | Critério de Êxito | - Sem sobreposição, corte ou perda de funcionalidades essenciais. |
  
-| Caso de Teste | CT-87 - Responsividade em dispositivo móvel no modo paisagem |
+| Caso de Teste | CT-85 - Responsividade em dispositivo móvel no modo paisagem |
 | :--- | :--- |
 | Requisito Associado | RNF-02 - A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. |
 | Objetivo do Teste | Verificar: Responsividade em dispositivo móvel no modo paisagem |
 | Passos | - **Pré-condição:** Aplicação disponível<br>- Acessar em dispositivo móvel no modo paisagem<br>- Navegar pelas principais telas<br>- Verificar a disposição dos elementos e a disponibilidade das funcionalidades |
 | Critério de Êxito | - Sem sobreposição, corte ou perda de funcionalidades essenciais. |
  
-| Caso de Teste | CT-88 - Responsividade em desktop |
+| Caso de Teste | CT-86 - Responsividade em desktop |
 | :--- | :--- |
 | Requisito Associado | RNF-02 - A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. |
 | Objetivo do Teste | Verificar: Responsividade em desktop |
@@ -697,7 +690,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-03: Armazenamento seguro de senhas
  
-| Caso de Teste | CT-89 - Armazenamento seguro das senhas |
+| Caso de Teste | CT-87 - Armazenamento seguro das senhas |
 | :--- | :--- |
 | Requisito Associado | RNF-03 - As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro. |
 | Objetivo do Teste | Verificar: Armazenamento seguro das senhas |
@@ -706,14 +699,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-04: Dados pessoais e anonimato
  
-| Caso de Teste | CT-90 - Restrição de acesso aos dados pessoais |
+| Caso de Teste | CT-88 - Restrição de acesso aos dados pessoais |
 | :--- | :--- |
 | Requisito Associado | RNF-04 - A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial. |
 | Objetivo do Teste | Verificar: Restrição de acesso aos dados pessoais |
 | Passos | - **Pré-condição:** Usuários com níveis de acesso diferentes<br>- Acessar dados pessoais com usuário autorizado<br>- Tentar acessar os mesmos dados com usuário não autorizado |
 | Critério de Êxito | - Somente usuários autorizados acessam os dados pessoais. |
  
-| Caso de Teste | CT-91 - Anonimato do beneficiário na avaliação |
+| Caso de Teste | CT-89 - Anonimato do beneficiário na avaliação |
 | :--- | :--- |
 | Requisito Associado | RNF-04 - A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial. |
 | Objetivo do Teste | Verificar: Anonimato do beneficiário na avaliação |
@@ -722,7 +715,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-05: Banco de dados relacional
  
-| Caso de Teste | CT-92 - Utilização de banco de dados relacional |
+| Caso de Teste | CT-90 - Utilização de banco de dados relacional |
 | :--- | :--- |
 | Requisito Associado | RNF-05 - A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. |
 | Objetivo do Teste | Verificar: Utilização de banco de dados relacional |
@@ -731,7 +724,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-06: Contraste e legibilidade
  
-| Caso de Teste | CT-93 - Contraste e legibilidade nos temas claro e escuro |
+| Caso de Teste | CT-91 - Contraste e legibilidade nos temas claro e escuro |
 | :--- | :--- |
 | Requisito Associado | RNF-06 - A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. |
 | Objetivo do Teste | Verificar: Contraste e legibilidade nos temas claro e escuro |
@@ -740,7 +733,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-07: Notificação de estados das operações
  
-| Caso de Teste | CT-94 - Notificação visual e textual dos estados das operações |
+| Caso de Teste | CT-92 - Notificação visual e textual dos estados das operações |
 | :--- | :--- |
 | Requisito Associado | RNF-07 - A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). |
 | Objetivo do Teste | Verificar: Notificação visual e textual dos estados das operações |
@@ -749,7 +742,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-08: Relatórios em PDF
  
-| Caso de Teste | CT-95 - Relatório disponibilizado em formato PDF |
+| Caso de Teste | CT-93 - Relatório disponibilizado em formato PDF |
 | :--- | :--- |
 | Requisito Associado | RNF-08 - A aplicação deve gerar relatórios para o estabelecimento comercial em formato PDF. |
 | Objetivo do Teste | Verificar: Relatório disponibilizado em formato PDF |
