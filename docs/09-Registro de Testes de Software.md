@@ -186,8 +186,6 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios |
 |Registro de evidência | 
-
-<img width="480" height="270" alt="rf016 m" src="https://github.com/user-attachments/assets/071840f9-c801-4624-a34c-6d1985c1d259" />
 <img width="480" height="270" alt="rf016 m" src="https://github.com/user-attachments/assets/dc7674f4-6d05-40e5-abe8-fc0d76e189a3" />|
 
 ---
