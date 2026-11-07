@@ -636,29 +636,22 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Passos | - **Pré-condição:** Beneficiário logado<br>- Acionar o filtro de localização<br>- Negar o acesso à localização |
 | Critério de Êxito | - A aplicação não obtém a localização e informa que não foi possível usá-la.<br>- A Home continua funcionando e permite filtrar a localização manualmente. |
  
-## RF-30: Disposição e proporção do menu do dashboard
- 
-| Caso de Teste | CT-81 - Alterar a disposição e a proporção do menu do dashboard |
+## RF-30: Comprovante de doação
+
+| Caso de Teste | CT-81 - Comprovante de doação exibido ao estabelecimento |
 | :--- | :--- |
-| Requisito Associado | RF-30 - A aplicação deve exibir uma tela de ajustes para mudar a disposição e proporção do menu do dashboard do estabelecimento. |
-| Objetivo do Teste | Verificar: Alteração da disposição e da proporção do menu |
-| Passos | - **Pré-condição:** Estabelecimento logado<br>- Acessar a tela de ajustes do menu do dashboard<br>- Escolher outra disposição do menu<br>- Alterar a proporção do menu<br>- Confirmar |
-| Critério de Êxito | - O menu é exibido na disposição e na proporção escolhidas, com todas as opções acessíveis. |
- 
-| Caso de Teste | CT-82 - Persistência da disposição e da proporção do menu |
-| :--- | :--- |
-| Requisito Associado | RF-30 - A aplicação deve exibir uma tela de ajustes para mudar a disposição e proporção do menu do dashboard do estabelecimento. |
-| Objetivo do Teste | Verificar: Ajustes do menu mantidos após recarregar e após novo login |
-| Passos | - **Pré-condição:** Estabelecimento logado com disposição e proporção do menu alteradas<br>- Recarregar a página<br>- Sair e entrar novamente |
-| Critério de Êxito | - A disposição e a proporção escolhidas continuam aplicadas. |
- 
+| Requisito Associado | RF-30 - A aplicação deve gerar um comprovante de doação e exibir para o estabelecimento e para o beneficiário. |
+| Objetivo do Teste | Verificar: Geração e exibição do comprovante ao estabelecimento após confirmar a doação |
+| Passos | - Pré-condição: Beneficiário com produto no carrinho e estabelecimento logado<br>- Acessar a aba "Doação"<br>- Informar o código do carrinho do beneficiário<br>- Selecionar os produtos a resgatar<br>- Confirmar a doação |
+| Critério de Êxito | - A aplicação exibe o comprovante da doação com estabelecimento, data e hora, código do carrinho, beneficiário que retirou e produtos doados. |
+
 ---
  
 # Requisitos Não Funcionais
  
 ## RNF-01: Linguagem C#
  
-| Caso de Teste | CT-83 - Verificar desenvolvimento da aplicação em C# |
+| Caso de Teste | CT-82 - Verificar desenvolvimento da aplicação em C# |
 | :--- | :--- |
 | Requisito Associado | RNF-01 - A aplicação deverá ser desenvolvida utilizando a linguagem C#. |
 | Objetivo do Teste | Verificar: Verificar desenvolvimento da aplicação em C# |
@@ -667,21 +660,21 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-02: Interface responsiva
  
-| Caso de Teste | CT-84 - Responsividade em dispositivo móvel no modo retrato |
+| Caso de Teste | CT-83 - Responsividade em dispositivo móvel no modo retrato |
 | :--- | :--- |
 | Requisito Associado | RNF-02 - A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. |
 | Objetivo do Teste | Verificar: Responsividade em dispositivo móvel no modo retrato |
 | Passos | - **Pré-condição:** Aplicação disponível<br>- Acessar em dispositivo móvel no modo retrato<br>- Navegar pelas principais telas<br>- Verificar a disposição dos elementos e a disponibilidade das funcionalidades |
 | Critério de Êxito | - Sem sobreposição, corte ou perda de funcionalidades essenciais. |
  
-| Caso de Teste | CT-85 - Responsividade em dispositivo móvel no modo paisagem |
+| Caso de Teste | CT-84 - Responsividade em dispositivo móvel no modo paisagem |
 | :--- | :--- |
 | Requisito Associado | RNF-02 - A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. |
 | Objetivo do Teste | Verificar: Responsividade em dispositivo móvel no modo paisagem |
 | Passos | - **Pré-condição:** Aplicação disponível<br>- Acessar em dispositivo móvel no modo paisagem<br>- Navegar pelas principais telas<br>- Verificar a disposição dos elementos e a disponibilidade das funcionalidades |
 | Critério de Êxito | - Sem sobreposição, corte ou perda de funcionalidades essenciais. |
  
-| Caso de Teste | CT-86 - Responsividade em desktop |
+| Caso de Teste | CT-85 - Responsividade em desktop |
 | :--- | :--- |
 | Requisito Associado | RNF-02 - A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. |
 | Objetivo do Teste | Verificar: Responsividade em desktop |
@@ -690,7 +683,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-03: Armazenamento seguro de senhas
  
-| Caso de Teste | CT-87 - Armazenamento seguro das senhas |
+| Caso de Teste | CT-86 - Armazenamento seguro das senhas |
 | :--- | :--- |
 | Requisito Associado | RNF-03 - As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro. |
 | Objetivo do Teste | Verificar: Armazenamento seguro das senhas |
@@ -699,14 +692,14 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-04: Dados pessoais e anonimato
  
-| Caso de Teste | CT-88 - Restrição de acesso aos dados pessoais |
+| Caso de Teste | CT-87 - Restrição de acesso aos dados pessoais |
 | :--- | :--- |
 | Requisito Associado | RNF-04 - A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial. |
 | Objetivo do Teste | Verificar: Restrição de acesso aos dados pessoais |
 | Passos | - **Pré-condição:** Usuários com níveis de acesso diferentes<br>- Acessar dados pessoais com usuário autorizado<br>- Tentar acessar os mesmos dados com usuário não autorizado |
 | Critério de Êxito | - Somente usuários autorizados acessam os dados pessoais. |
  
-| Caso de Teste | CT-89 - Anonimato do beneficiário na avaliação |
+| Caso de Teste | CT-88 - Anonimato do beneficiário na avaliação |
 | :--- | :--- |
 | Requisito Associado | RNF-04 - A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial. |
 | Objetivo do Teste | Verificar: Anonimato do beneficiário na avaliação |
@@ -715,7 +708,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-05: Banco de dados relacional
  
-| Caso de Teste | CT-90 - Utilização de banco de dados relacional |
+| Caso de Teste | CT-89 - Utilização de banco de dados relacional |
 | :--- | :--- |
 | Requisito Associado | RNF-05 - A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. |
 | Objetivo do Teste | Verificar: Utilização de banco de dados relacional |
@@ -724,7 +717,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-06: Contraste e legibilidade
  
-| Caso de Teste | CT-91 - Contraste e legibilidade nos temas claro e escuro |
+| Caso de Teste | CT-90 - Contraste e legibilidade nos temas claro e escuro |
 | :--- | :--- |
 | Requisito Associado | RNF-06 - A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. |
 | Objetivo do Teste | Verificar: Contraste e legibilidade nos temas claro e escuro |
@@ -733,7 +726,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-07: Notificação de estados das operações
  
-| Caso de Teste | CT-92 - Notificação visual e textual dos estados das operações |
+| Caso de Teste | CT-91 - Notificação visual e textual dos estados das operações |
 | :--- | :--- |
 | Requisito Associado | RNF-07 - A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). |
 | Objetivo do Teste | Verificar: Notificação visual e textual dos estados das operações |
@@ -742,7 +735,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
  
 ## RNF-08: Relatórios em PDF
  
-| Caso de Teste | CT-93 - Relatório disponibilizado em formato PDF |
+| Caso de Teste | CT-92 - Relatório disponibilizado em formato PDF |
 | :--- | :--- |
 | Requisito Associado | RNF-08 - A aplicação deve gerar relatórios para o estabelecimento comercial em formato PDF. |
 | Objetivo do Teste | Verificar: Relatório disponibilizado em formato PDF |
