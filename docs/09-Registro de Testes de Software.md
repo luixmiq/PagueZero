@@ -114,25 +114,32 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | CT-36 | Adicionar ao carrinho uma quantidade maior que o permitido do mesmo anúncio | Cliente logado | 1. Clicar em adicionar item pelo botão '+' no card do anúncio | A aplicação mostra um aviso de erro e informa que o usuário já reservou a quantidade máxima permitida para aquele anúncio. |
 
 ---
+## RF-09: Carrinho (adicionar e remover itens)
 
-**RF-09:** A aplicação deve permitir que o usuário confirme a retirada dos produtos adicionados ao carrinho.
+| Caso de Teste | CT-32 – Adicionar item ao carrinho |
+| :---: | :--- |
+| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. |
+| Registro de evidência | <img width="420" alt="01-rf09-desktop" src="https://github.com/user-attachments/assets/a97685ba-2e9b-4ecc-ba97-bec6b896b002" /> <img width="180" alt="01-rf09-mobile" src="https://github.com/user-attachments/assets/1fb0db45-8cf8-41cc-b3d3-4b8383ae5cd2" /> |
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-37 | Confirmar retirada dos produtos do carrinho | Cliente logado e com itens no carrinho | 1. Acessar o carrinho.<br>2. Conferir os produtos selecionados.<br>3. Clicar em "Confirmar retirada".<br>4. Confirmar a operação. | O sistema confirma a retirada dos produtos selecionados e registra a solicitação de retirada. |
-| CT-38 | Tentar confirmar retirada com carrinho vazio | Cliente logado e com o carrinho vazio | 1. Acessar o carrinho.<br>2. Tentar confirmar a retirada. | O sistema não permite a confirmação e informa que não há produtos no carrinho. |
-| CT-39 | Cancelar confirmação da retirada com produtos no carrinho | Cliente logado e com produtos no carrinho | 1. Acessar o carrinho.<br>2. Clicar em "Confirmar retirada".<br>3. Cancelar a confirmação. | A retirada não é confirmada e os produtos permanecem no carrinho. |
+| Caso de Teste | CT-33 – Remover item do carrinho |
+| :---: | :--- |
+| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. |
+| Registro de evidência | <img width="420" alt="01-rf09-desktop" src="https://github.com/user-attachments/assets/a97685ba-2e9b-4ecc-ba97-bec6b896b002" /> <img width="180" alt="01-rf09-mobile" src="https://github.com/user-attachments/assets/1fb0db45-8cf8-41cc-b3d3-4b8383ae5cd2" /> |
+
 
 ---
 
-**RF-10:** A aplicação deve gerar um voucher individual após a confirmação da retirada do produto, com data de validade de 24 horas.
+## RF-10: Código individual do carrinho e troca do código
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-40 | Gerar voucher após confirmação da retirada | Cliente logado e com produto no carrinho | 1. Acessar o carrinho.<br>2. Confirmar a retirada do produto.<br>3. Acessar os vouchers.<br>4. Apertar em "Confirmar". | O sistema gera um voucher individual para cada tipo de produto. |
-| CT-41 | Verificar validade do voucher | Cliente possui um voucher gerado após a confirmação | 1. Acessar o voucher.<br>2. Verificar a data e horário de validade. | O voucher apresenta validade de 24h. |
-| CT-42 | Verificar voucher da retirada | Cliente confirma a retirada de um produto | 1. Confirmar a retirada.<br>2. Consultar o voucher gerado. | O sistema gera um voucher individual, associado à retirada realizada pelo cliente. |
-| CT-43 | Voucher após expiração | Cliente possui um voucher cuja validade de 24 horas foi atingida | 1. Acessar o voucher após o prazo de 24 horas. | O voucher é considerado expirado e não pode mais ser utilizado para a retirada. |
+| Caso de Teste | CT-33 – Código do carrinho individual por usuário |
+| :---: | :--- |
+| Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. |
+| Registro de evidência | <img width="420" height="376" alt="01-rf10-desktop" src="https://github.com/user-attachments/assets/08869baa-8c25-4d53-9cbb-7b500315e007" /> <img width="180" alt="01-rf10-mobile" src="https://github.com/user-attachments/assets/cb871c23-e543-4b04-8e26-98c19efe40de" />|
+
+| Caso de Teste | CT-34 – Trocar o código do carrinho |
+| :---: | :--- |
+| Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. |
+| Registro de evidência | <img width="420" height="376" alt="01-rf10-desktop" src="https://github.com/user-attachments/assets/08869baa-8c25-4d53-9cbb-7b500315e007" /> <img width="180" alt="01-rf10-mobile" src="https://github.com/user-attachments/assets/cb871c23-e543-4b04-8e26-98c19efe40de"/> |
 
 ---
 
@@ -163,15 +170,33 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-14:** A aplicação deve notificar: Clientes: quando um voucher for criado, estiver próximo de expirar ou for invalidado; Estabelecimentos: quando um produto for cadastrado; Todos: quando ocorrer alteração da senha de sua conta.
+## RF-14: Notificações
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-50 | Notificação de criação de voucher | Login como cliente | 1. Adicionar um produto ao carrinho<br>2. Acessar o carrinho<br>3. Clicar no botão 'reservar' no anúncio desejado | A aplicação notifica que o produto do anúncio foi reservado e o voucher foi gerado. |
-| CT-51 | Notificação de voucher expirando | Login como cliente | 1. Adicionar um produto ao carrinho<br>2. Acessar o carrinho<br>3. Clicar no botão 'reservar' no anúncio desejado<br>4. Faltar menos de 6 horas pro voucher expirar | A aplicação notifica que o voucher está expirando. |
-| CT-52 | Notificação de voucher invalidado ou deletado | Login como cliente | 1. Adicionar um produto ao carrinho<br>2. Acessar o carrinho<br>3. Clicar no botão 'reservar' no anúncio desejado<br>4. O voucher ser invalidado por algum dos motivos a seguir:<br>- Tempo de validade do voucher (24h) expirado;<br>- Voucher removido pelo estabelecimento | A aplicação notifica o nome do produto do anúncio e notifica que o voucher foi invalidado ou excluído. |
-| CT-53 | Notificação de cadastramento de produto | Login como estabelecimento | 1. Clicar na tela administrativa (quando em modo retrato)<br>2. Clicar em Novo Anúncio<br>3. Preencher dados de anúncio<br>4. Clicar em 'Postar' | A aplicação notifica que o anúncio foi criado e informa o nome do mesmo. |
-| CT-54 | Notificação de alteração de senha | Login como usuário | 1. Clicar em Conta<br>2. Clicar em Editar Conta<br>3. Digitar a nova senha<br>4. Digitar a senha atual<br>5. Confirmar | A aplicação notifica que a senha foi alterada. |
+| Caso de Teste | CT-46 – Notificação de doação confirmada (beneficiário) |
+| :---: | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
+
+
+| Caso de Teste | CT-47 – Notificação de alteração de senha (estabelecimento) |
+| :---: | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
+
+| Caso de Teste | CT-48 – Notificação de doação confirmada (estabelecimento) |
+| :---: | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
+
+| Caso de Teste | CT-49 – Notificação de alteração de perfil (estabelecimento) |
+| :---: | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
+
+| Caso de Teste | CT-50 – Notificação de novo anúncio (estabelecimento) |
+| :---: | :--- |
+| Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
+| Registro de evidência | <img width="420" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" /> <img width="180" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
 
 ---
 
@@ -243,22 +268,23 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-23:** A aplicação deve exibir cards informando quanto tempo falta para os produtos vencerem.
+## RF-23: Tour inicial
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-74 | Exibir tempo restante do card | Existem produtos disponíveis com data definida | Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>1. Clicar no card do anúncio<br>2. Clicar no ícone da loja<br>ou<br>1. Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>2. Clicar na opção correspondente que aparecer na lista de pesquisas encontradas | O card do produto exibe corretamente quanto tempo falta para o vencimento. |
-| CT-75 | Exibir e ordenar cards próximos ao vencimento | Existem produtos disponíveis com tempo de vencimento | Visualizar os anúncios na aba home ou em alguma página de estabelecimento da seguinte maneira:<br>1. Clicar no card do anúncio<br>2. Clicar no ícone da loja<br>ou<br>1. Pesquisar o nome de algum estabelecimento existente na barra de pesquisa da Home<br>2. Clicar na opção correspondente que aparecer na lista de pesquisas encontradas | Os cards com vencimento mais próximo aparecem primeiro na lista. |
+| Caso de Teste | CT-67 – Exibir tour inicial |
+| :---: | :--- |
+| Requisito Associado | RF-23 - A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os estabelecimentos recém-cadastrados. |
+| Registro de evidência | <img width="420" alt="01-rf23-desktop" src="https://github.com/user-attachments/assets/5e0165e2-368c-4264-81a6-47d13f238906" /> <img width="180" alt="01-rf23-mobile" src="https://github.com/user-attachments/assets/6cbe58b4-6896-43ed-a8f2-d0dd1a04aba6" /> |
 
 ---
 
-**RF-24:** A aplicação deve gerar um relatório de doações realizadas para o estabelecimento.
+## RF-24: Repetir o tour
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-76 | Gerar relatórios de doações realizadas | Estabelecimento logado e possuir doações realizadas | 1. Abrir a aba 'Gerência' (se em modo retrato)<br>2. Abrir a aba 'Doar'<br>3. Acessar o relatório rolando a tela para baixo na seção 'Histórico' | O sistema gera o relatório contendo as doações realizadas para o estabelecimento. |
-| CT-77 | Gerar relatórios sem doações | Estabelecimento logado sem doações | 1. Abrir a aba 'Gerência' (se em modo retrato)<br>2. Abrir a aba 'Doar'<br>3. Acessar o relatório rolando a tela para baixo na seção 'Histórico' | O sistema gera relatórios informando que não existem doações realizadas. |
-| CT-78 | Verificar dados do relatório | Estabelecimento logado e possuir doações | 1. Abrir a aba 'Gerência' (se em modo retrato)<br>2. Abrir a aba 'Doar'<br>3. Acessar o relatório rolando a tela para baixo na seção 'Histórico' | O relatório apresenta corretamente os dados das doações. |
+| Caso de Teste | CT-68 – Repetir o tour inicial |
+| :---: | :--- |
+| Requisito Associado | RF-24 - A aplicação deve ter uma tela para que o estabelecimento repita o tour inicial. |
+| Registro de evidência | <img width="420" height="376" alt="01-rf24-desktop" src="https://github.com/user-attachments/assets/a4903e3f-d809-4fc0-a090-7ad38a7a8f5e" /> <img width="180" alt="01-rf24-mobile" src="https://github.com/user-attachments/assets/4d75d868-9dcd-42c9-af88-7e0df32b3823" />
+
+ |
 
 ---
 
@@ -268,6 +294,17 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 |Registro de evidência |<img width="320" height="180" alt="rf28" src="https://github.com/user-attachments/assets/9097f56f-98ba-4b9b-9bbb-d13d11c2ddcf" /> <img width="480" height="270" alt="rf28 m" src="https://github.com/user-attachments/assets/1d035b7a-2982-4e00-8b1d-a900e373e547" />|
 
 ---
+## RF-30: Comprovante de doação
+
+| Caso de Teste | CT-83 – Comprovante de doação exibido ao estabelecimento |
+| :---: | :--- |
+| Requisito Associado | RF-30 - A aplicação deve gerar um comprovante de doação e exibir para o estabelecimento e para o beneficiário. |
+| Registro de evidência | <img width="420" height="376" alt="01-rf30-desktop" src="https://github.com/user-attachments/assets/5defcedc-384a-43c4-946d-51614280ef80" /> <img width="180" alt="01-rf30-mobile" src="https://github.com/user-attachments/assets/5adb3e47-f306-45b7-a8df-710079f16cf4" />
+
+ |
+
+---
+
 
 > **Links Úteis**:
 > - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
