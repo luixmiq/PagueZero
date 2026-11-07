@@ -382,7 +382,7 @@ Os diagramas foram desenvolvidos com o objetivo de definir o funcionamento da l�
 C#, HTML, CSS, Java Script, SQL
 
 ### Serviços Web
-Lucid Chart, Pinterest, Google Imagens, IA`s (Gemini e ChatGPT para documentação)
+Lucid Chart, Pinterest, Azure, Google Imagens, IA`s (Gemini e ChatGPT para documentação)
 
 ### Frameworks
 Bootstrap
