@@ -26,7 +26,7 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 **Cenário 2**:         
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
+| Usuário 1-Estabelecimento    |   1380(23m)               |        21                         |     sim            |         3               |Um pouco difícil, Muitas funções desnecessárias, tutorial muito grande ter menos funções explicadas ,melhorar tutorial|Idade:48 Escolaridade :Ensino médio Familiaridade com tecnologia: médio |      
 | Usuário 2   |                    |                                 |                 |                        |                              |                     |      
 | Usuário 3   |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4   |                    |                                 |                 |                        |                              |                     | 
