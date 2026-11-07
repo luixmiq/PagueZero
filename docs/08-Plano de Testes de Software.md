@@ -455,33 +455,47 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | :--- | :--- |
 | Requisito Associado | RF-17 - A aplicação deve ter uma tela para que o estabelecimento visualize o gráfico dos itens doados. |
 | Objetivo do Teste | Verificar: Visualizar gráfico dos itens doados |
-| Passos | - **Pré-condição:** Estabelecimento logado com doações efetivadas<br>- Acessar a aba "Insights" |
-| Critério de Êxito | - A aplicação exibe o gráfico com os itens doados, coerente com as doações registradas. |
+| Passos | - **Pré-condição:** Estabelecimento logado com doações efetivadas<br>- Acessar a aba "Início"<br>- Aplicar os diferentes filtros de tempo na aba "Doação" |
+| Critério de Êxito | - A aplicação exibe o gráfico com os itens doados, coerente com as doações registradas e o período de tempo selecionado. |
  
 ## RF-18: Avaliação do estabelecimento
  
-| Caso de Teste | CT-59 - Avaliar estabelecimento com nota válida |
+| Caso de Teste | CT-59 - Avaliar estabelecimento pela notificação |
 | :--- | :--- |
 | Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
-| Objetivo do Teste | Verificar: Avaliar estabelecimento com nota válida |
-| Passos | - **Pré-condição:** Retirada confirmada pelo estabelecimento (beneficiário obteve código e estabelecimento confirmou)<br>- Voltar à aba Home (caso em modo retrato)<br>- Abrir as notificações<br>- Clicar na nota (ícone de estrela, de 1 a 5) desejada |
+| Objetivo do Teste | Verificar: Avaliar estabelecimento |
+| Passos | - **Pré-condição:** Retirada confirmada pelo estabelecimento (beneficiário obteve código e estabelecimento confirmou)<br>- Começar na aba Home<br>- Abrir as notificações<br>- Clicar na notificação de avaliação<br>- Escolher na nota desejada (ícone de estrela, de 1 a 5) e escrever um comentário<br>- Concluir |
 | Critério de Êxito | - O sistema registra a nota e atualiza a nota geral do estabelecimento. |
- 
-| Caso de Teste | CT-60 - Avaliar estabelecimento antes da retirada |
+
+| Caso de Teste | CT-60 - Avaliar estabelecimento pela aba de "recebidos" |
 | :--- | :--- |
 | Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
-| Objetivo do Teste | Verificar: Avaliar estabelecimento antes da retirada |
-| Passos | - **Pré-condição:** Beneficiário com itens no carrinho e retirada ainda não confirmada<br>- Procurar a opção de avaliar o estabelecimento |
-| Critério de Êxito | - O sistema não permite a avaliação antes da confirmação da retirada. |
+| Objetivo do Teste | Verificar: Avaliar estabelecimento |
+| Passos | - **Pré-condição:** Retirada confirmada pelo estabelecimento (beneficiário obteve código e estabelecimento confirmou)<br>- Começar na aba Home<br>- Abrir o carrinho<br>-Abrir a aba de "recebidos"<br>- Clicar uma doação confirmada<br>- Escolher a nota desejada (ícone de estrela, de 1 a 5) e escrever um comentário<br>- Concluir |
+| Critério de Êxito | - O sistema registra a nota e atualiza a nota geral do estabelecimento. |
+
+| Caso de Teste | CT-61 - Editar uma avaliação |
+| :--- | :--- |
+| Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
+| Objetivo do Teste | Verificar: Editar avaliação |
+| Passos | - **Pré-condição:** Avaliação sobre um estabelecimento já realizada previamente<br>- Tentar avaliar um estabelecimento que o usuário já avaliou<br>- Alterar o número de estrelas<br>- Clicar em editar<br>- Escrever um novo comentário <br>- Concluir |
+| Critério de Êxito | - O sistema registra a alteração e atualiza tanto a nota geral do estabelecimento como o valor e o comentário da avaliação. |
+
+| Caso de Teste | CT-62 - Excluir o comentário em uma avaliação |
+| :--- | :--- |
+| Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
+| Objetivo do Teste | Verificar: Excluir comentário de avaliação |
+| Passos | - **Pré-condição:** Avaliação sobre o estabelecimento já realizada previamente<br>- Tentar avaliar um estabelecimento que o usuário já avaliou<br>- Cliar em excluir comentário<br>- Concluir |
+| Critério de Êxito | - O sistema registra a a atualização e remove o comentário do usuário, mas não a nota. |
  
 ## RF-19: Avaliações individuais
  
-| Caso de Teste | CT-61 - Estabelecimento visualiza as avaliações recebidas |
+| Caso de Teste | CT-63 - Estabelecimento visualiza as avaliações recebidas |
 | :--- | :--- |
 | Requisito Associado | RF-19 - A aplicação deve exibir as avaliações individuais para o estabelecimento. |
-| Objetivo do Teste | Verificar: Estabelecimento visualiza a avaliação do seu estabelecimento |
-| Passos | - **Pré-condição:** Estabelecimento logado com avaliações recebidas<br>- Acessar a aba "Insights"<br>- Acessar a tela de avaliações |
-| Critério de Êxito | - A aplicação exibe a nota geral e as avaliações recebidas, sem identificar os beneficiários. |
+| Objetivo do Teste | Verificar: Estabelecimento visualiza as suas avaliações recebidas |
+| Passos | - **Pré-condição:** Estabelecimento logado com avaliações recebidas<br>- Acessar a aba "Início"<br>- Acessar a tela de avaliações<br>- Usar os filtros de nota |
+| Critério de Êxito | - A aplicação exibe a nota geral e as avaliações recebidas, de acordo com o filtro aplicado |
  
 ## RF-20: Reutilização de dados de anúncios
  
@@ -588,7 +602,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Requisito Associado | RF-27 - A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas. |
 | Objetivo do Teste | Verificar: Escrever e salvar uma anotação |
 | Passos | - **Pré-condição:** Estar logado como estabelecimento<br>- Clicar no bloco "Faça anotações privadas e individuais" do menu lateral<br>- Digitar um texto no campo de notas |
-| Critério de Êxito | - O campo aceita a digitação e salva o texto automaticamente.<br>- O ícone do lápis desaparece quando há texto no campo. |
+| Critério de Êxito | - O campo aceita a digitação e salva o texto automaticamente. |
  
 | Caso de Teste | CT-75 - Anotações privadas por usuário |
 | :--- | :--- |
@@ -596,6 +610,7 @@ Este documento detalha o plano de execução passo a passo para a validação si
 | Objetivo do Teste | Verificar: Anotações são individuais |
 | Passos | - **Pré-condição:** Estabelecimento A com anotação salva; segundo estabelecimento B cadastrado<br>- Sair da conta A e entrar na conta B no mesmo navegador<br>- Abrir o bloco de notas |
 | Critério de Êxito | - O bloco de notas da conta B não exibe a anotação da conta A. |
+
  
 ## RF-28: A aplicação deve exibir para o beneficiário o histórico de produtos recebidos
  
