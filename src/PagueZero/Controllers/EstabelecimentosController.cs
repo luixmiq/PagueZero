@@ -241,7 +241,13 @@ namespace PagueZero.Controllers
 
             ViewData["BannerUrl"] = estabelecimento.ImagemCaminho;
 
-            ViewData["NotaMedia"] = null;
+            var avaliacoes = await _context.Avaliacoes
+                    .Where(a => a.EstabelecimentoId == id)
+                    .Include(a => a.Beneficiario)
+                    .AsNoTracking()
+                    .ToListAsync();
+
+            ViewData["NotaMedia"] = avaliacoes.Average(a => a.Nota);
 
             ViewData["TotalAvaliacoes"] = 0;
 
