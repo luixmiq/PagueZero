@@ -30,18 +30,10 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-01:** A aplicação deve permitir que pessoas físicas cadastrem e gerenciem seus próprios perfis de usuário.
-
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-01 | Cadastro Cliente PF dados válidos | Nenhuma | 1. Clicar em Criar Conta (quando em modo retrato)<br>2. Preencher dados<br>3. Confirmar | Conta criada, login automático efetuado, Tour Inicial exibido na tela. |
-| CT-02 | Cadastro Cliente PF dados inválidos | Nenhuma | 1. Clicar em Criar Conta (quando em modo retrato)<br>2. Preencher CPF<br>3. Confirmar | A aplicação deve informar dados inválidos e rejeitar os dados. |
-| CT-03 | Cadastro Cliente PF dados em branco | Nenhuma | 1. Clicar em Criar Conta (quando em modo retrato)<br>2. Selecionar Pessoa Física<br>3. Não Preencher CPF<br>4. Confirmar | A aplicação deve informar para digitar os dados. |
-| CT-04 | Fazer login com dados corretos como Cliente PF | Conta cadastrada | 1. Clicar em Login (quando em modo retrato)<br>3. Preencher com dados corretos<br>4. Confirmar | A aplicação deve efetuar o login com sucesso. |
-| CT-05 | Fazer login com dados incorretos como Cliente PF | Conta cadastrada | 1. Clicar em Login (quando em modo retrato)<br>3. Preencher com dados incorretos<br>4. Confirmar | A aplicação deve impedir efetuar o login com sucesso. |
-| CT-06 | Edição de dados de perfil | Estar logado | 1. Clicar em Editar Conta<br>3. Preencher com novos dados<br>4. Confirmar | A aplicação deve atualizar os dados editados. |
-| CT-07 | Exclusão de conta com senha correta | Estar logado | 1. Clicar em Conta<br>3. Clicar em Editar<br>4. Clicar em Excluir Conta<br>5. Digitar senha correta<br>6. Confirmar exclusão | A aplicação deve excluir a conta com sucesso. |
-| CT-08 | Exclusão de conta com senha incorreta | Estar logado | 1. Clicar em Conta<br>3. Clicar em Editar<br>4. Clicar em Excluir Conta<br>5. Digitar senha incorreta<br>6. Confirmar exclusão | A aplicação deve informar que a senha está incorreta e impedir a exclusão da conta. |
+| **Caso de Teste** 	| **CT01,CT02,CT03,CT03 – Cadastrar perfil** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	| RF-01 - A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. |
+|Registro de evidência | [meus_gifs_github.zip](https://github.com/user-attachments/files/34518512/meus_gifs_github.zip)|
 
 ---
 
