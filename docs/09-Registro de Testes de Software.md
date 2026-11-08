@@ -52,7 +52,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | CT-14 | Edição de dados de perfil | Estar logado | 1. Clicar em Conta<br>2. Editar Conta<br>3. Preencher com novos dados<br>4. Confirmar | A aplicação deve atualizar os dados editados. |
 | CT-15 | Exclusão de conta com senha incorreta | Estar logado | 1. Clicar em Conta<br>3. Clicar em Editar<br>4. Clicar em Excluir Conta<br>5. Digitar senha incorreta<br>6. Confirmar exclusão | A aplicação deve informar que a senha está incorreta e impedir a exclusão da conta. |
 | CT-16 | Exclusão de conta com senha correta | Estar logado | 1. Clicar em Conta<br>3. Clicar em Editar<br>4. Clicar em Excluir Conta<br>5. Digitar senha correta<br>6. Confirmar exclusão | A aplicação deve excluir a conta com sucesso. |
-
+|Registro de evidência | [https://drive.google.com/file/d/1wUv5l52GrILI-HU3QN-t8vs18S1Iqtmj/view?usp=sharing] | [https://drive.google.com/file/d/1yulaFZG7qGPXzfp4qa4P_jvdn-6Ug24W/view?usp=drive_link] |
 ---
 
 **RF-03:** A aplicação deve permitir que ONGs e entidades parceiras cadastrem e gerenciem seus próprios perfis de usuário.
@@ -67,6 +67,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | CT-22 | Edição de dados de perfil | Estar logado | 1. Clicar em Conta<br>2. Clicar em Editar Conta<br>3. Preencher com novos dados<br>4. Confirmar | A aplicação deve atualizar os dados editados. |
 | CT-23 | Exclusão de conta com senha incorreta | Estar logado | 1. Clicar em Conta<br>2. Clicar em Editar<br>3. Clicar em Excluir Conta<br>4. Digitar senha incorreta<br>5. Confirmar exclusão | A aplicação deve informar que a senha está incorreta e impedir a exclusão da conta. |
 | CT-24 | Exclusão de conta com senha correta | Estar logado | 1. Clicar em Conta (quando em modo retrato)<br>2. Clicar em Editar<br>3. Clicar em Excluir Conta<br>4. Digitar senha correta<br>5. Confirmar exclusão | A aplicação deve excluir a conta com sucesso. |
+|Registro de evidência | [https://drive.google.com/file/d/1GYkgAe1GkKqhnESqpBUpRp6Wo_TC0oNC/view?usp=drive_link] | [https://drive.google.com/file/d/1vAwPEPbYAfi57E-VCm8gazdjJW43SL8U/view?usp=drive_link] |
 
 ---
 
@@ -158,6 +159,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
 | :--- | :--- | :--- | :--- | :--- |
 | CT-49 | Exclusão de anúncio de produto vencido | Anúncio ser criado | 1. A data de validade mencionada no produto já passou | A aplicação remove o anúncio permanentemente. |
+|Registro de evidência | [https://drive.google.com/file/d/12WNWkRu1wjUC08Gq2fKDHOPujClydYAT/view?usp=drive_link] | |
 
 ---
 
@@ -215,13 +217,12 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-20:** A aplicação deve disponibilizar ao estabelecimento um histórico pesquisável de anúncios ativos, doados e vencidos.
+**RF-20:** Reutilização de dados de anúncios.
 
 | ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
 | :--- | :--- | :--- | :--- | :--- |
-| CT-64 | Consultar histórico de anúncios | Estabelecimento logado e possui anúncios ativos, histórico de doados e vencidos | 1. Acessar a aba 'Gerência', clicando em seu ícone (caso em modo retrato)<br>2. Acessar a aba 'Doar', clicando em seu ícone<br>3. Rolar pra baixo pra acessar a seção 'Histórico de doações' | O sistema apresenta o histórico contendo os anúncios ativos, doados e vencidos. |
-| CT-65 | Pesquisar anúncio no histórico | Estabelecimento logado e possui anúncios ativos, histórico de doados e vencidos | 1. Acessar a aba 'Gerência', clicando em seu ícone (caso em modo retrato)<br>2. Acessar a aba 'Doar', clicando em seu ícone<br>3. Rolar pra baixo pra acessar a seção 'Histórico de doações'<br>4. Clicar em 'Buscar'<br>5. Digitar o nome do anúncio que quer encontrar | O sistema apresenta o anúncio correspondente ao que foi pesquisado. |
-| CT-66 | Pesquisar anúncio inexistente | Estabelecimento logado e possui anúncios ativos, histórico de doados e vencidos | 1. Acessar a aba 'Gerência', clicando em seu ícone (caso em modo retrato)<br>2. Acessar a aba 'Doar', clicando em seu ícone<br>3. Rolar pra baixo pra acessar a seção 'Histórico de doações'<br>4. Clicar em 'Buscar'<br>5. Digitar o nome do anúncio que quer encontrar | O sistema informa que nenhum anúncio foi encontrado. |
+| CT-62 | RF-20 - A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios.|
+|Registro de evidência | [https://drive.google.com/file/d/1LxYradQOfcPMRInOSnMg-W_AtgusnUbD/view?usp=drive_link] | [https://drive.google.com/file/d/1nyJFCbx68_3Shbot2My1HY2HfOZQPd4f/view?usp=drive_link] |
 
 ---
 
@@ -260,7 +261,17 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Requisito Associado | RF-24 - A aplicação deve ter uma tela para que o estabelecimento repita o tour inicial. |
 | Registro de evidência | <img width="420" height="376" alt="01-rf24-desktop" src="https://github.com/user-attachments/assets/a4903e3f-d809-4fc0-a090-7ad38a7a8f5e" /> <img width="180" alt="01-rf24-mobile" src="https://github.com/user-attachments/assets/4d75d868-9dcd-42c9-af88-7e0df32b3823" />
 
- |
+
+
+## RF-26: A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro)
+
+| Caso de Teste | CT-72 – Ajuste modo claro e escuro |
+| :---: | :--- |
+| Requisito Associado | RF-26 - A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro). |
+|Registro de evidência | [https://drive.google.com/file/d/1mmo83IDcdTpKlzBcAJ70q2igiPfOEhyD/view?usp=drive_link] | [https://drive.google.com/file/d/1G_e0lVU8avg8XtwZG2X47pvR8-85Snlz/view?usp=drive_link] |
+
+
+
 
 ---
 
