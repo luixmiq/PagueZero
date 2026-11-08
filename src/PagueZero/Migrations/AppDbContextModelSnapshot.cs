@@ -531,10 +531,6 @@ namespace PagueZero.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("SenhaConfirmacao")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime?>("SuspensoAte")
                         .HasColumnType("datetime2");
 
