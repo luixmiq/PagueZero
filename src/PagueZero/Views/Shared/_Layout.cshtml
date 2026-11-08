@@ -26,6 +26,7 @@
     <script src="~/js/mascaras.js" asp-append-version="true"></script>
 </head>
 <body class="cabecalho-claro">
+    <partial name="_CookieConsentPartial" />
     <partial name="_Introducao" />
 
     <div class="container-fluid p-0" id="paginaPrincipal">
@@ -56,5 +57,6 @@
     @await Component.InvokeAsync("Notyf")
 
     @await RenderSectionAsync("Scripts", required: false)
+    
 </body>
 </html>
