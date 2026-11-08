@@ -134,8 +134,14 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 
 ## Protótipo de Alta Fidelidade
 
-### 1. Tela Inicial
-![Figura 1: Tela Inicial](img/Tela%20inicial.png)
+### 1. Tela Inicial desktop
+
+https://github.com/user-attachments/assets/357ce8bc-1d26-4bd8-8551-5793a80a6d3e
+
+### 1.1 Tela Inicial Mobile
+
+https://github.com/user-attachments/assets/824567cf-e61c-4c27-9b1c-c09dd9bf96fd
+
 
 **Figura 1:** Interface principal contendo o feed de anúncios e o sistema de busca.
 * **[RF-04]**: Exibição da Home em duas páginas, uma exibindo apenas anúncios de mercados e outra exibindo apenas anúncios de drogarias.
@@ -145,47 +151,66 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 *  **[RF-29]**: Filtro de exibição por localização
 * **[RNF-02]**: Adequação da grade de anúncios para redimensionamento automático de colunas dependendo da resolução do dispositivo utilizado.
 
-### 2. Detalhes do Anúncio
-![Figura 2: Detalhes do Anúncio](img/Anuncio.png)
+### 2. Detalhes do Anúncio desktop
+
+<img width="1916" height="901" alt="image" src="https://github.com/user-attachments/assets/81783164-a9fc-4c7b-9dd7-9065dbd8924e" />
+
+### 2.1 detalhes do Anúncio Mobile
+<center>
+<img width="399" height="819" alt="image" src="https://github.com/user-attachments/assets/8efd29e4-458c-4a05-92b9-d804eb6b9aff" />
+</center>
 
 **Figura 2:** Detalhamento das informações de um produto específico.
 * **[RF-06]**: Interface dedicada para visualização expandida do anúncio selecionado, contendo informações do produto, quantidade disponível, validade, documento exigido e contato.
 * **[RF-07]**: Disposição de links de atalho para que o usuário possa acessar diretamente a página do estabelecimento comercial autor do anúncio.
 * **[RNF-02]**: Componentização dos dados de forma que a leitura e a área de toque dos botões permaneçam ergonômicas tanto em visores pequenos quanto em telas amplas.
 
-### 3. Perfil do Estabelecimento Comercial
-![Figura 3: Perfil do Estabelecimento Comercial](img/perfil%20publico%20estabelecimento.png)
+### 3. Perfil do Estabelecimento Comercial desktop
+
+<img width="1918" height="905" alt="image" src="https://github.com/user-attachments/assets/eb75f135-37c2-4aca-8d5a-acb2b76ec1ed" />
+
+### 3.1 Perfil do Estabelecimento Comercial mobile
+
+<img width="395" height="825" alt="image" src="https://github.com/user-attachments/assets/9d87c143-f28b-4fd8-a884-78b668f57242" />
+
 
 **Figura 3:** Página pública da loja do estabelecimento parceiro.
 * **[RF-07]**: Integração do fluxo de navegação, permitindo que o clique na autoria de um anúncio direcione o usuário para esta tela de perfil.
 * **[RNF-02]**: Adaptação dos blocos de informações de contato e catálogo para alinhar verticalmente em telas menores e horizontalmente em telas maiores.
 
-### 4. Cadastro de Beneficiário (Pessoa Física)
-![Figura 4: Cadastro de Pessoa Física](img/cadastro%20pessoa.png)
+### 4. Cadastro de Beneficiário (Pessoa Física) desktop
+
+https://github.com/user-attachments/assets/fa9e0f92-d5d2-48f9-b1fb-8562441c6f38
+
+### 4.1 Cadastro de Beneficiário (Pessoa Física) Mobile
+
+https://github.com/user-attachments/assets/b11d40b2-8f40-4089-93e8-754859871c0b
 
 **Figura 4:** Formulário de registro para novos beneficiários.
 * **[RF-01]**: Interface com os campos necessários para a criação e posterior gestão do perfil pessoal do beneficiário.
 * **[RNF-02]**: Ajuste do tamanho dos campos de formulário e botões para garantir acessibilidade e facilidade de digitação em qualquer dispositivo.
 * **[RNF-03]**: Implementação de validações visuais no campo de senha, informando o usuário em tempo real sobre os requisitos de segurança e armazenamento em hash.
 
-### 5. Cadastro de Estabelecimento Comercial
-![Figura 5: Cadastro de Estabelecimento](img/cadastro%20estabelecimento.png)
+### 5. Cadastro de Estabelecimento Comercial desktop
+
+https://github.com/user-attachments/assets/0074a052-c63a-467c-8746-3d6a006f2843
+
+### 5.1 Cadastro de Estabelecimento Comercial Mobile
+
+https://github.com/user-attachments/assets/f5043361-1498-4e23-82fa-38a5bc690e16
 
 **Figura 5:** Formulário de registro voltado para parceiros comerciais.
 * **[RF-02]**: Layout de entrada de dados otimizado para que representantes de estabelecimentos comerciais (supermercados e drogarias) criem e gerenciem o perfil empresarial.
 * **[RNF-02]**: Disposição dos inputs de dados empresariais de forma fluida, dividindo etapas longas para evitar rolagem excessiva.
 * **[RNF-03]**: Aplicação das diretrizes visuais de segurança para proteção de dados sensíveis e autenticação da conta.
 
-### 6. Cadastro de Entidade Parceira (ONG)
-![Figura 6: Cadastro de ONG](img/cadastro%20ong.png)
+### 6. Painel do Cliente e Configurações de Interface desktop
 
-**Figura 6:** Formulário de registro institucional para entidades parceiras.
-* **[RF-03]**: Interface dedicada à inserção de dados corporativos e de regularidade (CNPJ) para entidades parceiras gerenciarem seus perfis.
-* **[RNF-02]**: Garantia de alinhamento e legibilidade do formulário independente da orientação de tela (retrato/paisagem).
-* **[RNF-03]**: Inclusão de requisitos de autenticação e armazenamento seguro de credenciais.
+<img width="1919" height="906" alt="image" src="https://github.com/user-attachments/assets/dfccb0a2-850a-467a-9b13-47dfdb01eb32" />
 
-### 7. Painel do Cliente e Configurações de Interface
-![Figura 7: Painel do Cliente](img/visao%20geral%20conta%20cliente.png)
+### 6.1 Painel do Cliente e Configurações de Interface Mobile
+
+https://github.com/user-attachments/assets/2d26173a-bac6-4d14-9b6d-7d51090fefc3
 
 **Figura 7:** Visão geral da conta do usuário e customização de tema.
 * **[RF-01] e [RF-03]**: Central de controle unificada contendo menus de acesso aos dados cadastrais e opções de autogestão do perfil.
@@ -193,8 +218,13 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Comportamento dinâmico dos menus em dispositivos móveis e desktops.
 * **[RNF-06]**: Aplicação de paletas de cores que mantêm níveis adequados de contraste e legibilidade tanto no tema claro quanto no tema escuro.
 
-### 8. Gerenciamento de Carrinho
-![Figura 8: Carrinho](img/carrinho.png)
+### 7. Gerenciamento de Carrinho desktop
+
+https://github.com/user-attachments/assets/e6249ed1-7194-46c9-8de6-a24644ffdc95
+
+### 7.1 Gerenciamento de Carrinho mobile
+
+https://github.com/user-attachments/assets/59952319-2cce-45b8-a5dc-95ac59e89e86
 
 **Figura 8:** Visualização da sacola de itens selecionados e código.
 * **[RF-09]**: Exibição dos itens adicionados ao carrinho e botão para removê-los..
@@ -202,8 +232,13 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RF-12]**: Atualização em tempo real do estoque do anúncio refletida na interface após a confirmação da reserva.
 * **[RNF-02]**: Lista de itens expansível e adaptável para evitar sobreposições de texto.
 
-### 9. Central de Notificações
-![Figura 9: Notificações](img/notifica%C3%A7%C3%B5es.png)
+### 8. Central de Notificações desktop
+
+https://github.com/user-attachments/assets/03baf7ad-59a5-41f6-9613-9fa5ee890ce5
+
+### 8.1 Central de Notificações mobile
+
+https://github.com/user-attachments/assets/9fb88503-5a1b-48a4-8c6e-a8369f6eed7e
 
 **Figura 9:** Painel de avisos, alertas e avaliações.
 * **[RF-14]**: Listagem cronológica de notificações informando os usuários sobre vencimento de vouchers, novos produtos cadastrados e alertas de segurança.
@@ -212,8 +247,13 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RF-23]**: Incorporação de avisos visuais claros e informativos sobre o status das operações processadas pelo sistema.
 * **[RNF-02]**: Painel fluido que exibe as notificações adaptando-se às dimensões da tela.
 
-### 10. Pagina Inicial do Estabelecimento Comercial
-<img width="7680" height="3532" alt="oi (3)" src="https://github.com/user-attachments/assets/b6ae649c-4414-4445-8cb1-cc9d8b5a535e" />
+### 9. Pagina Inicial do Estabelecimento Comercial desktop
+
+https://github.com/user-attachments/assets/ebd0c7a2-888a-4a66-847a-ef4690714b24
+
+### 9.1 Pagina Inicial do Estabelecimento Comercial Mobile
+
+https://github.com/user-attachments/assets/5529b7f6-f8f7-40fa-9a37-d780dd23bd7c
 
 **Figura 10:** Dashboard principal sob a visão do lojista autenticado.
 * **[RNF-02]**: Painel estruturado para exibir dados e métricas de forma legível em smartphones ou computadores.
@@ -221,37 +261,45 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 ### 11. Painel de Atualizar dados do Estabelecimento Comercial
 <img width="7680" height="3532" alt="ajustes (1)" src="https://github.com/user-attachments/assets/73eba7dd-1075-426f-a60f-824f41188004" />
 
-**Figura 11:** Painel para alterar dados cadastrais.
+**Figura 10:** Painel para alterar dados cadastrais.
 * **[RF-01]**: A aplicação deve permitir que beneficiários (pessoas físicas) cadastrem e gerenciem seus próprios perfis.
 * **[RNF-02]**: Interface resposiva na alteração de dados
 
-### 12. Alterar senha
-<img width="7680" height="3532" alt="alterar senha" src="https://github.com/user-attachments/assets/4a2cc96e-b8e6-4156-88d5-152e678254f8" />
+### 10. Alterar senha desktop
+
+https://github.com/user-attachments/assets/3699fac7-36ea-4261-8ab9-95868296e4f4
+
+### 10. Alterar senha mobile
+
+https://github.com/user-attachments/assets/ea1179fd-d3e8-4198-9203-ce500834a49d
 
 **Figura 12:** Atualização de senha da conta do Estabelecimento Comercial.
 * **[RF-01]**: A aplicação deve permitir que beneficiários (pessoas físicas) cadastrem e gerenciem seus próprios perfis.
 * **[RNF-03]**: As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro.
 
-### 13. Modo Claro e Escuro
+### 12 Aparência
+
+
+. Modo Claro e Escuro
 <img width="7680" height="3532" alt="CORES" src="https://github.com/user-attachments/assets/439c0987-c175-497a-a137-59fa79a7e77c" />
 
 **Figura 13:** Alternância entre os modos de exibição claro e escuro.
 * **[RF-26]**: A aplicação deve permitir que o usuário alterne a exibição da interface entre os modos claro e escuro.
 * **[RNF-06]**: A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro.
 
-### 14. Menu de Ajustes
+### 13. Menu de Ajustes
 <img width="7680" height="3532" alt="AJUSTES (2)" src="https://github.com/user-attachments/assets/dcdf4b37-14cf-47d2-94a2-ace2f9e87fb9" />
 
 **Figura 14:** Ferramentas de personalização da interface.
 * **[RNF-02]**: Interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais.
 * **[RNF-06]**: A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro.
 
-### 15. Guia da aplicação
+### 14. Guia da aplicação
 <img width="7680" height="3532" alt="Guia" src="https://github.com/user-attachments/assets/b0820a19-c1f8-4491-927a-b37dfdc9c5d8" />
 
 * **[RF-23]**: A aplicação deve ter uma tela para que o usuário repita o tour inicial.
 
-### 16. Painel de Relatório do Estabelecimento Comercial
+### 15. Painel de Relatório do Estabelecimento Comercial
 <img width="7680" height="3532" alt="relatorio" src="https://github.com/user-attachments/assets/be11e00b-67f4-4e45-9bd5-134a8365d4c6" />
 
 **Figura 16:** Relatorios das ações na conta e das doações
@@ -259,7 +307,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RF-20]**: Exibição de uma lista interativa contendo o histórico de anúncios da loja, com filtros por situação (ativos, doados e vencidos).
 
 
-### 17. Cadastro de Produtos e Histórico
+### 16. Cadastro de Produtos e Histórico
 <img width="7680" height="3532" alt="cadastrar anuncio" src="https://github.com/user-attachments/assets/23fc1874-80a6-4213-a5e1-e9ae565ed7f3" />
 
 **Figura 17:** Ferramentas de criação de anúncios e gestão de histórico.
@@ -269,7 +317,7 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Adaptação de tabelas e formulários para garantir preenchimento ergonômico em dispositivos móveis.
 
 
-### 18. Confirmação de Doação e Relatórios
+### 17. Confirmação de Doação e Relatórios
 <img width="7680" height="3532" alt="doar" src="https://github.com/user-attachments/assets/c944978d-5b10-46ce-8030-978ec8393d47" />
 
 **Figura 18:** Interface para validação de vouchers e geração de relatórios.
@@ -279,21 +327,21 @@ Abaixo, apresentamos as principais telas do sistema e a discussão detalhada de 
 * **[RNF-02]**: Layout simplificado para garantir agilidade na conferência de balcão.
 
 
-### 19. Perfil Público do Estabelecimento e Reputação
+### 18. Perfil Público do Estabelecimento e Reputação
 ![Figura 13: Perfil Público do Estabelecimento](img/perfil%20publico%20estabelecimento.png)
 
 **Figura 19:** Exibição da nota de avaliação do local.
 * **[RF-18]**: Exibição da nota média acumulada de avaliações (escala de 1 a 5 estrelas) recebidas pelo estabelecimento comercial após as retiradas.
 * **[RNF-02]**: Distribuição harmoniosa dos elementos visuais evitando truncamento de textos longos em telas menores.
 
-### 20. Tour Interativo (Onboarding)
+### 19. Tour Interativo (Onboarding)
 ![Figura 14: Tour Interativo](img/tutorial.png)
 
 **Figura 20:** Guia de orientação inicial.
 * **[RF-21]**: Camada de tour inicial de orientação disponibilizada para guiar os usuários recém-cadastrados pelas funções centrais da aplicação.
 * **[RNF-02]**: Posicionamento inteligente das caixas explicativas para garantir que permaneçam visíveis em qualquer resolução.
 
-### 21. Sistema de Feedbacks Visuais
+### 20. Sistema de Feedbacks Visuais
 ![Figura 15: Sistema de Feedbacks Visuais](img/feedbacks1.png)
 ![Figura 15.1: Variações de Feedbacks](img/Feedbacks2.png)
 
