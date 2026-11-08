@@ -1,6 +1,6 @@
 # Plano de Testes de Usabilidade
 
-Os testes de usabilidade a seguir permitirão avaliar a qualidade da interface com o usuário da aplicação interativa de doações, garantindo que as jornadas de Estabelecimentos, Clientes (Pessoa Física) e ONGs sejam fluidas.
+Os testes de usabilidade a seguir permitirão avaliar a qualidade da interface com o usuário da aplicação interativa de doações, garantindo que as jornadas de Estabelecimentos e Clientes (Pessoa Física).
 
 ## Definição do(s) objetivo(s)
 
