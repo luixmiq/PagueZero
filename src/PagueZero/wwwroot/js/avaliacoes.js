@@ -1,4 +1,4 @@
-﻿(function () {
+﻿﻿(function () {
     if (window.pzAvaliacoes) {
         return;
     }
@@ -84,16 +84,29 @@
             });
     }
 
-    function enviar(url, dados) {
+    function enviar(url, dados, mensagem) {
         var campo = quadro().querySelector('input[name="__RequestVerificationToken"]');
 
         return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'RequestVerificationToken': campo.value },
             body: new URLSearchParams(dados).toString()
-        }).then(function () {
+        }).then(function (resposta) {
+            if (mensagem && resposta.ok) {
+                avisoSucesso(mensagem);
+            }
+
             return carregar();
         });
+    }
+
+    // Mesmo aviso verde do "Adicionado ao carrinho!" (definido em carrinho.js)
+    function avisoSucesso(texto) {
+        if (window.pzAvisoSucesso) {
+            window.pzAvisoSucesso(texto);
+        } else {
+            aviso(texto, 'sucesso');
+        }
     }
 
     function postar(url, corpo) {
@@ -334,7 +347,7 @@
 
         if (alvo) {
             if (minha.classList.contains('editando')) {
-                enviar('/Avaliacoes/Avaliar', { estabelecimentoId: estabelecimento, nota: alvo.getAttribute('data-valor') });
+                enviar('/Avaliacoes/Avaliar', { estabelecimentoId: estabelecimento, nota: alvo.getAttribute('data-valor') }, 'Avaliação enviada!');
             }
 
             return;
@@ -387,7 +400,7 @@
                 return;
             }
 
-            enviar('/Avaliacoes/Avaliar', { estabelecimentoId: estabelecimento, nota: minha.getAttribute('data-nota'), comentario: texto });
+            enviar('/Avaliacoes/Avaliar', { estabelecimentoId: estabelecimento, nota: minha.getAttribute('data-nota'), comentario: texto }, 'Avaliação enviada!');
             return;
         }
 

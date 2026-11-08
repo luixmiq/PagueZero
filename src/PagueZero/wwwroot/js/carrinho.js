@@ -1,6 +1,24 @@
 ﻿$(document).ready(function () {
 
     let termoCarrinho = "";
+
+    function avisoSucesso(texto) {
+        if (typeof Notyf === "undefined")
+            return;
+
+        new Notyf({
+            duration: 2500,
+            position: { x: "center", y: "top" },
+
+            types: [{
+                type: "success",
+                background: "#03A057",
+                icon: { className: "notyf__icon--success", tagName: "i" }
+            }]
+        }).success(texto);
+    }
+
+    window.pzAvisoSucesso = avisoSucesso;
     let telaAtual = "carrinho";
 
     function sincronizarBotoes() {
@@ -84,21 +102,12 @@
         $.get("/Carrinho/Painel", atualizarCarrinho);
     }
 
+
+
     $(document).on("click", ".btn-adicionar-carrinho", function () {
         $.post("/Carrinho/Adicionar", { anuncioId: $(this).data("id") }, function (html) {
             atualizarCarrinho(html);
-
-            if (typeof Notyf !== "undefined") {
-                new Notyf({
-                    duration: 2500,
-                    position: { x: "center", y: "top" },
-                    types: [{
-                        type: "success",
-                        background: "#03A057",
-                        icon: { className: "notyf__icon--success", tagName: "i" }
-                    }]
-                }).success("Adicionado ao carrinho!");
-            }
+            avisoSucesso("Adicionado ao carrinho!");
         });
     });
 
@@ -228,10 +237,12 @@
             processData: false,
             contentType: false
         })
-            .done(fecharDoacao)
+            .done(function() { 
+                fecharDoacao();
+                avisoSucesso("Avaliação enviada");
+                })
             .fail(function () {
                 alert("Não foi possível enviar a avaliação.");
             });
     });
-
 });
