@@ -1,12 +1,10 @@
 # Registro de Testes de Usabilidade – PagueZero
 
-O registro de testes de usabilidade é um documento essencial onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com o sistema **PagueZero**. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e _feedback_ dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo *insights* quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
+O registro de testes de usabilidade é um documento onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com o sistema **PagueZero**. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e *feedback* dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo *insights* quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
 
 ---
 
 ## Perfil dos usuários que participaram do teste (20 participantes)
-
-Para garantir a robustez dos testes, a amostra de 20 usuários foi dividida igualmente entre os dois cenários da aplicação, contemplando faixas etárias amplas (dos 14 aos 72 anos), diversos níveis de escolaridade, perfis socioeconômicos variados e diferentes graus de familiaridade com a tecnologia.
 
 ### Cenário 1 – Beneficiários (10 Usuários)
 
@@ -40,9 +38,7 @@ Para garantir a robustez dos testes, a amostra de 20 usuários foi dividida igua
 
 ---
 
-## Exemplo de tabela de registro dos testes de usabilidade
-
-Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos definidos no plano de testes de usabilidade.
+## Tabela de registro dos testes de usabilidade
 
 ### Cenário 1 – Beneficiários
 
@@ -50,16 +46,16 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 
 | **Usuário** | **Tempo Total (min)** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** | **Observações** |
 | :---: | :---: | :---: | :---: | :--- | :--- |
-| **B1** | 4:00 | Sim | Não | Achou o sistema fácil de navegar, não teve nenhuma dificuldade. | Perfil: 24 anos, Ensino Médio, Atendente, Familiaridade Moderada. |
-| **B2** | 3:00 | Sim | 1 | Muito bem feito, cuidado nos detalhes, ponto positivo ao ver o mercado e suas informações. | Perfil: 23 anos, Ensino Médio Completo, Assistente, Familiaridade Boa. |
-| **B3** | 5:00 | Sim | 2 | <ul><li>Dificuldade para encontrar o carrinho.</li><li>Sugestão: indicador no carrinho quando item for adicionado.</li><li>Pop-up de confirmação desaparece rápido e tem a mesma cor da aplicação.</li><li>Confundiu a logo com o campo de pesquisa.</li></ul> | Perfil: 44 anos, Ensino Médio, Do Lar, Familiaridade Moderada. |
-| **B4** | 2:30 | Sim | 0 | Muito rápido e intuitivo. Acha que as fontes poderiam ser um pouco maiores em algumas telas. | Perfil: 14 anos, Ensino Fundamental (Incompleto), Estudante, Familiaridade Alta. |
-| **B5** | 8:30 | Sim | 4 | Teve muita dificuldade para ler as letras miúdas e achar os botões de filtro por região. | Perfil: 65 anos, Ensino Fundamental Completo, Aposentado, Familiaridade Baixa. |
-| **B6** | 2:00 | Sim | 0 | Excelente interface, muito limpa e com ótimo direcionamento visual. | Perfil: 35 anos, Superior Completo, Professor, Familiaridade Alta. |
-| **B7** | 9:15 | Não (Parcial) | 5 | Ficou perdido sem saber como filtrar por proximidade; precisou de auxílio para concluir a listagem. | Perfil: 52 anos, Ensino Fundamental, Auxiliar de Serviços Gerais, Familiaridade Baixa. |
-| **B8** | 2:15 | Sim | 0 | Perfeito, navegação muito fluida, lembra aplicativos de delivery modernos. | Perfil: 19 anos, Superior Incompleto, Estudante Universitário, Familiaridade Alta. |
-| **B9** | 4:45 | Sim | 1 | Demorou um pouco para localizar as informações de endereço do estabelecimento no mapa. | Perfil: 41 anos, Ensino Médio, Vendedor Autônomo, Familiaridade Moderada. |
-| **B10** | 7:00 | Sim | 3 | Achou o contraste de cores um pouco fraco para leitura prolongada, mas concluiu bem. | Perfil: 72 anos, Superior Completo, Aposentado, Familiaridade Moderada-Baixa. |
+| **B1** | 4:00 | Sim | Não | Achou o sistema fácil de navegar, não teve nenhuma dificuldade | Idade: 24 anos, Escolaridade: Ensino médio, Familiaridade com tecnologia: Moderada |
+| **B2** | 3:00 | Sim | 1 | Muito bem feito, muito cuidado e detalhes muito bons, ponto positivo ao ver o mercado e suas informações, facilidade de navegar e visualização de informações | Idade: 23 anos, Escolaridade: Ensino médio completo, Familiaridade com tecnologia: Bom |
+| **B3** | 5:00 | Sim | 2 | <ul><li> Dificuldade para encontrar o carrinho. </li><li>Sugestão: mostrar um indicador no carrinho quando um item for adicionado.</li><li>O pop-up de confirmação desaparece rápido e tem a mesma cor da aplicação, o que não deu tempo de ler.</li><li>Confundiu a logo com o campo de pesquisa.</li></ul> | Idade: 44 anos, Escolaridade: Ensino médio, Familiaridade com tecnologia: Moderada |
+| **B4** | 2:30 | Sim | 0 | Achou o design geral da aplicação meio estranho e sem graça. Sugeriu mudar o menu de navegação lateral para um menu flutuante mais moderno e colorir mais os botões de doação. | Idade: 14 anos, Escolaridade: Ensino fundamental incompleto, Familiaridade com tecnologia: Alta |
+| **B5** | 8:30 | Sim | 4 | Relatou que o visual da tela estava muito difícil de entender, com letras miúdas. Pediu ajuda para achar o carrinho e reclamou que a pesquisa por região era confusa. | Idade: 65 anos, Escolaridade: Ensino fundamental completo, Familiaridade com tecnologia: Baixa |
+| **B6** | 2:00 | Sim | 0 | Comentou que a identidade visual parecia desatualizada. Sugeriu trocar o layout das abas para um menu inferior fixo e reclamou que faltava um botão para limpar as notificações rapidamente. | Idade: 35 anos, Escolaridade: Superior completo, Familiaridade com tecnologia: Alta |
+| **B7** | 9:15 | Não | 5 | Achou a interface muito confusa e o design estranho. Ficou perdido sem saber como filtrar por proximidade e teve muita dificuldade para acessar o carrinho e pesquisar os mercados. | Idade: 52 anos, Escolaridade: Ensino fundamental, Familiaridade com tecnologia: Baixa |
+| **B8** | 2:15 | Sim | 0 | Sugeriu uma repaginada total na identidade visual da aplicação, pois o estilo atual parece um sistema antigo. Pediu atalhos rápidos para ligar ou abrir o mapa no endereço do mercado. | Idade: 19 anos, Escolaridade: Superior incompleto, Familiaridade com tecnologia: Alta |
+| **B9** | 4:45 | Sim | 1 | Apontou que a acessibilidade visual estava ruim. Teve dificuldade para achar a aba de doações recebidas e sugeriu agrupar melhor os históricos de doações em blocos organizados. | Idade: 41 anos, Escolaridade: Ensino médio, Familiaridade com tecnologia: Moderada |
+| **B10** | 7:00 | Sim | 3 | Achou o design cansativo e o contraste fraco. Sugeriu a criação de um tour explicativo logo de cara ao abrir o site para explicar onde fica cada coisa e facilitar o acesso ao carrinho. | Idade: 72 anos, Escolaridade: Superior completo, Familiaridade com tecnologia: Moderada-Baixa |
 
 ---
 
@@ -69,78 +65,92 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 
 | **Usuário** | **Tempo Total (min)** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** | **Observações** |
 | :---: | :---: | :---: | :---: | :--- | :--- |
-| **E1** | 28:00 | Sim | 1 | Dificuldade para localizar o botão de criação do estabelecimento, demais funcionalidades elogiadas; compartilhou comprovante por conta própria. | Perfil: 29 anos, Superior Completo, Gerente de Supermercado, Familiaridade Alta. |
-| **E2** | 35:00 | Sim | 2 | Dificuldade para localizar o botão de criação; criticou o tour inicial sugerindo que fosse opcional. | Perfil: 50 anos, Superior Incompleto, Proprietário de Mercearia, Familiaridade Boa. |
-| **E3** | 23:00 | Sim | 3 | Um pouco difícil, muitas funções desnecessárias, tutorial muito longo, sugeriu simplificar as explicações. | Perfil: 48 anos, Ensino Médio, Comerciante, Familiaridade Moderada. |
-| **E4** | 14:00 | Sim | 1 | <ul><li>Login após cadastro e carrinho fáceis.</li><li>Cadastro complicado, sugeriu simplificar.</li><li>Navegação confusa na área de cadastro de produtos.</li><li>Senha sem opção de visualização.</li><li>Falta de cabeçalho de retorno à página principal.</li></ul> | Perfil: 26 anos, Pós-graduado, Gerente de Farmácia, Familiaridade Alta. |
-| **E5** | 16:30 | Sim | 1 | Conseguiu realizar os cadastros rapidamente, mas apontou que o formulário de doação pede muitos campos opcionais juntos. | Perfil: 18 anos, Ensino Médio Completo, Atendente, Familiaridade Alta. |
-| **E6** | 42:00 | Não | 6 | Apresentou muita dificuldade com os campos do formulário e termos técnicos de sistema, abandonando a etapa final. | Perfil: 62 anos, Ensino Fundamental, Proprietário de Padaria, Familiaridade Baixa. |
-| **E7** | 12:00 | Sim | 0 | Muito intuitivo para quem já lida com e-commerce; elogiou a agilidade do fluxo de doação por código. | Perfil: 38 anos, Superior Completo, Sócio-proprietário, Familiaridade Alta. |
-| **E8** | 26:30 | Sim | 2 | Confundiu campos obrigatórios de validade e data no momento de criar o anúncio do produto. | Perfil: 55 anos, Ensino Médio Completo, Gerente de Minimercado, Familiaridade Moderada. |
-| **E9** | 11:15 | Sim | 0 | Processo rápido. Sugeriu um botão de atalho rápido na tela principal para novos cadastros de produtos. | Perfil: 24 anos, Superior Incompleto, Auxiliar Administrativo, Familiaridade Muito Alta. |
-| **E10** | 31:00 | Sim | 4 | Dificuldade com o teclado e campos de preenchimento automático; pop-ups de confirmação geraram confusão visual. | Perfil: 68 anos, Superior Completo, Farmacêutico Proprietário, Familiaridade Moderada. |
+| **E1** | 28:00 | Sim | Sim | Dificuldade para localizar o botão de criação do estabelecimento, demais funcionalidades foram elogiadas, em especial o tour inicial, usuário por conta própria compartilhou o comprovante de doação | Idade: 29 anos, Escolaridade: Superior completo, Familiaridade com tecnologia: Alta |
+| **E2** | 35:00 | Sim | Sim | Dificuldade para localizar o botão de criação do estabelecimento, demais funcionalidades foram elogiadas, usuário criticou o uso do tour inicial e sugeriu que o mesmo fosse um botão opcional para o usuário, usuário por conta própria compartilhou o comprovante de doação | Idade: 50 anos, Escolaridade: Superior incompleto, Familiaridade com tecnologia: Bom |
+| **E3** | 23:00 | Sim | 3 | Um pouco difícil, muitas funções desnecessárias, tutorial muito grande, ter menos funções explicadas, melhorar tutorial | Idade: 48 anos, Escolaridade: Ensino médio, Familiaridade com tecnologia: Médio |
+| **E4** | 14:00 | Sim | 1 | <ul><li>Login após o cadastro e carrinho fáceis de usar.</li><li>Cadastro complicado, sugeriu simplificar.</li><li>Navegação confusa e posicionamento não intuitivo, difícil achar a área de cadastro de produtos.</li><li>Login por pop-up ruim, contraintuitivo e centralizado.</li><li>Senha sem opção de visualizar o que está sendo digitado.</li><li>Falta de cabeçalho com retorno à página principal, de rodapé e de menu de navegação em todo o site, inclusive na área do estabelecimento.</li><li>Ícone da home muito centralizado.</li><li>Pop-ups excessivos e sem sentido, sugeriu reduzi-los.</li><li>Botões da área de doação muito coloridos.</li><li>Erro ao cadastrar um produto, que não ocorreu ao trocar a data para uma mais próxima e refazer.</li></ul> | Idade: 26 anos, Escolaridade: Pós graduado, Familiaridade com tecnologia: Alta |
+| **E5** | 16:30 | Sim | 1 | Achou o design geral da plataforma estranho e arcaico. Sugeriu mudar a identidade visual para algo mais limpo e permitir reutilizar dados de anúncios anteriores para agilizar as postagens. | Idade: 18 anos, Escolaridade: Ensino médio completo, Familiaridade com tecnologia: Alta |
+| **E6** | 42:00 | Não | 6 | Relatou que a aplicação tem uma aparência muito difícil de entender. Sentiu muita dificuldade para achar as funções básicas, reclamou que a acessibilidade visual é péssima e acabou desistindo por causa da quantidade de telas confusas. | Idade: 62 anos, Escolaridade: Ensino fundamental, Familiaridade com tecnologia: Baixa |
+| **E7** | 12:00 | Sim | 0 | Elogiou o fluxo de doação, mas criticou fortemente o design do painel de insights e dos menus. Sugeriu adicionar gráficos de anúncios ativos por período e um botão para exportar relatórios em PDF. | Idade: 38 anos, Escolaridade: Superior completo, Familiaridade com tecnologia: Alta |
+| **E8** | 26:30 | Sim | 2 | Apontou que a identidade visual precisa ser totalmente reformulada porque o menu atual dificulta o acesso rápido às ferramentas de gestão. Sugeriu sub-abas separadas para organizar melhor as avaliações e os comentários dos clientes. | Idade: 55 anos, Escolaridade: Ensino médio completo, Familiaridade com tecnologia: Moderada |
+| **E9** | 11:15 | Sim | 0 | Achou o layout visualmente estranho e monótono. Sugeriu trocar o menu lateral fixo por um painel modular customizável e adicionar opções de visualização rápida em lista para os anúncios cadastrados. | Idade: 24 anos, Escolaridade: Superior incompleto, Familiaridade com tecnologia: Muito Alta |
+| **E10** | 31:00 | Sim | 4 | Teve muita dificuldade de leitura por conta da acessibilidade visual e do contraste das cores. Sugeriu a criação de um sistema de denúncias e moderação de comentários para filtrar avaliações abusivas na loja. | Idade: 68 anos, Escolaridade: Superior completo, Familiaridade com tecnologia: Moderada |
 
 ---
 
 ## Relatório dos testes de usabilidade
 
-O relatório de testes de usabilidade consolida os dados quantitativos e qualitativos obtidos com os 20 participantes (10 beneficiários e 10 estabelecimentos), servindo como direcionamento para refinamentos e futuras iterações do sistema **PagueZero**.
+O relatório de testes de usabilidade consolida os dados quantitativos e qualitativos obtidos com os 20 participantes, servindo de base para as adequações e melhorias na aplicação.
 
 ### 1. Métricas Consolidadas por Cenário
 
 #### **Cenário 1 – Beneficiários**
-* **Taxa de Sucesso:** 90% (9 de 10 usuários concluíram a tarefa principal sem assistência total).
+* **Taxa de Sucesso:** 90% (9 de 10 usuários concluíram a tarefa principal).
 * **Tempo Médio para Completar:** 4 minutos e 51 segundos (~4.8 minutos).
 * **Número Médio de Erros por Tarefa:** 1,6 erros por usuário.
-* **Taxa de Abandono / Falha Crítica:** 10% (1 usuário não concluiu integralmente sem suporte externo devido a barreiras de acessibilidade e baixa familiaridade digital).
+* **Taxa de Abandono / Falha Crítica:** 10% (1 usuário não concluiu integralmente sem suporte externo).
 
 #### **Cenário 2 – Estabelecimentos**
-* **Taxa de Sucesso:** 90% (9 de 10 usuários concluíram o fluxo completo de cadastro e doação).
+* **Taxa de Sucesso:** 90% (9 de 10 usuários concluíram o fluxo completo).
 * **Tempo Médio para Completar:** 23 minutos e 55 segundos (~24 minutos).
 * **Número Médio de Erros por Tarefa:** 2,0 erros por usuário.
-* **Taxa de Abandono / Falha Crítica:** 10% (1 usuário idoso com baixa familiaridade digital abandonou a etapa final do cadastro por fadiga de formulários complexos).
+* **Taxa de Abandono / Falha Crítica:** 10% (1 usuário idoso com baixa familiaridade digital abandonou a etapa final por fadiga e problemas de interface).
 
 ---
 
-### 2. Análise de Padrões e Comportamentos
+### 2. Análise de Padrões e Feedback Qualitativo dos Novos Usuários
 
-* **Principais Dificuldades Enfrentadas:** 
-  * Usuários de faixas etárias mais elevadas (acima de 50 anos) e com menor letramento digital sentiram forte atrito com pop-ups rápidos, contraste de cores e textos com fontes reduzidas.
-  * No lado dos estabelecimentos, o principal gargalo foi a localização inicial do botão de criação do perfil do estabelecimento e a extensão do tour de boas-vindas inicial, considerado engessado por usuários experientes.
-* **Tarefas Bem-Sucedidas vs. Com Falhas:**
-  * *Sucesso:* A navegação geral do catálogo de produtos pelos beneficiários mais jovens e a finalização da doação via código do carrinho (quando os botões principais foram localizados) fluíram muito bem.
-  * *Falhas:* O processo de cadastro de estabelecimentos apresentou excesso de campos obrigatórios e pouca clareza nos erros de validação de datas, gerando frustração inicial.
+Nos testes aplicados com os participantes adicionais, observou-se um alinhamento marcante de críticas e sugestões voltadas à experiência visual e estrutural:
+* **Estranhamento com o Design e Identidade Visual:** Vários testadores (como B4, B7, B8, E5, E6, E8 e E9) relataram que o design da aplicação parecia "estranho", "antigo" ou "sem identidade moderna", dificultando a imersão e tornando a navegação pouco intuitiva.
+* **Dificuldades de Acessibilidade, Pesquisa e Acesso ao Carrinho:** Usuários seniores e com menor letramento digital (B5, B7, B10, E6, E10) apontaram problemas sérios de acessibilidade visual, contrastes fracos de cor e barreiras operacionais para localizar botões de busca, filtrar por região e acessar o carrinho de compras.
+* **Necessidade de Reformulação de Menus:** Houve pedidos recorrentes para alterar a estrutura do menu de navegação, tornando-o flutuante ou configurável entre os modos de exibição (paisagem/retrato).
 
 ---
 
-### 3. Agrupamento de Problemas por Nível de Prioridade
+### 3. Sugestões de Melhorias Extraídas Diretamente dos Testes (Requisitos Funcionais Implementados)
+
+Com base nas observações e apontamentos diretos dos testadores durante os ciclos de testes, várias solicitações de melhorias foram transformadas em requisitos e incorporadas à aplicação:
+
+1. **Reutilização de Histórico para Novos Anúncios (Sugerido por E5):** Permitir o aproveitamento de dados de anúncios anteriores para cadastrar novos produtos de forma muito mais rápida.
+2. **Exportação de Gráficos em PDF (Sugerido por E7):** Adição de botão de exportação direta de relatórios gráficos de insights para PDF.
+3. **Histórico e Comprovante Detalhado de Doações (Sugerido por B9 e E1/E2):** Geração de comprovante de doação completo (com nome, data, hora, ID com hash e itens) e agrupamento visual do histórico de doações.
+4. **Gráficos de Anúncios Ativos e Filtros Expandidos (Sugerido por E7):** Inclusão de visualizações gráficas por período e ampliação dos filtros de pesquisa em múltiplas abas.
+5. **Tour Inicial Opcional e Aviso de Privacidade (Sugerido por B10 e E2):** Transformar o tour explicativo em ferramenta acessível e opcional, somada a avisos claros de cookies e termos institucionais.
+6. **Moderação de Avaliações e Denúncias (Sugerido por E10):** Criação de sistemas para comentar, reagir, filtrar e denunciar avaliações problemáticas ou perfis mal-intencionados.
+7. **Organização em Sub-abas de Insights e Layouts Flexíveis (Sugerido por E8 e E9):** Divisão clara da visão geral do estabelecimento em sub-abas (Doações, Anúncios, Acessos e Avaliações) e alternância entre visualizações de perfil e lista.
+8. **Geolocalização Dinâmica e Atalhos Externos (Sugerido por B8):** Captura de localização em tempo real via navegador e cliques inteligentes de redirecionamento direto para o Google Maps ou discador telefônico.
+9. **Opções Avançadas de Menu e Limpeza de Notificações (Sugerido por B6):** Personalização do menu fixo/flutuante e inclusão de atalhos rápidos para limpeza expressa de notificações.
+
+---
+
+### 4. Agrupamento de Problemas por Nível de Prioridade
 
 #### **🔴 Crítico (Impede ou interrompe severamente o uso do sistema)**
 1. **Dificuldade de localização do cadastro de estabelecimentos:** Usuários do Cenário 2 demoraram muito tempo ou erraram o caminho para iniciar o perfil corporativo.
-2. **Abandono por barreiras em formulários longos:** Usuários seniores (ex: E6 e B5) sofreram com excesso de campos obrigatórios e falta de suporte visual em tempo real para erros de formulário.
+2. **Abandono por barreiras em formulários longos e acessibilidade visual:** Usuários seniores (ex: E6 e B5) sofreram com excesso de campos e problemas de contraste nas telas.
 
 #### **🟡 Moderado (Dificulta a experiência, mas não impede o uso)**
 1. **Pop-ups de confirmação fugazes e contrastantes:** O pop-up desaparece rápido e possui paleta de cores muito similar ao fundo do aplicativo.
 2. **Ausência de indicador visual claro no carrinho:** O beneficiário adiciona o item, mas não há feedback imediato visível na interface principal do carrinho.
-3. **Tour inicial obrigatório:** Considerado redundante e longo por usuários com alta familiaridade tecnológica.
+3. **Estrutura de menus rígida:** O menu padrão gerou estranhamento e dificultou a agilidade de navegação relatada por diversos testadores.
 
 #### **🟢 Leve (Pode ser melhorado, mas não compromete a usabilidade)**
 1. **Opção de visualização de senha:** Falta de um ícone de "olho" para exibir/ocultar senha no login.
 2. **Tamanho de fontes e espaçamentos:** Ajustes finos de tipografia para atender melhor o público sênior (faixa dos 60+ anos).
-3. **Atalhos de navegação:** Ausência de um cabeçalho fixo com retorno facilitado à página principal em todas as sub-telas.
+3. **Ajustes de identidade visual:** Refinamento geral da paleta de cores e padronização dos botões de ação para mitigar a sensação de design arcaico apontada pelos testadores.
 
 ---
 
-### 4. Propostas de Ações Corretivas e Melhorias Incrementais
+### 5. Propostas de Ações Corretivas e Melhorias Incrementais
 
 * **Para problemas Críticos:**
   * Redesenhar a arquitetura de informação da tela inicial de estabelecimentos, colocando um **Call to Action (CTA)** de cadastro e criação de anúncios em destaque absoluto no topo da página.
-  * Implementar assistentes de preenchimento por etapas (*Wizard/Step-by-step*) simplificados para o cadastro de estabelecimentos, reduzindo a sensação de sobrecarga cognitiva e permitindo salvar rascunhos.
+  * Implementar assistentes de preenchimento por etapas (*Wizard/Step-by-step*) simplificados para o cadastro de estabelecimentos, reduzindo a sensação de sobrecarga cognitiva.
 
 * **Para problemas Moderados:**
   * Tornar o tour inicial **opcional** com um botão explícito de "Pular tour", preservando o tempo dos usuários experientes.
-  * Aumentar o tempo de exibição dos pop-ups de confirmação e adicionar um distintivo numérico de contador dinâmico (badge) sobre o ícone do carrinho de compras.
+  * Reformular o design dos menus de navegação conforme sugerido nos testes, oferecendo opções flexíveis (fixo/flutuante) e melhorando a acessibilidade de busca e do carrinho.
 
 * **Para melhorias Leves:**
   * Incluir o recurso de alternância de visibilidade de senha nos campos de autenticação.
-  * Padronizar o cabeçalho global de navegação em todas as telas secundárias da aplicação, garantindo o retorno rápido à *Home*.
+  * Aplicar uma modernização visual na paleta de cores da interface, solucionando as críticas recorrentes à aparência geral da aplicação.
