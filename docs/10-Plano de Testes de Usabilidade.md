@@ -5,82 +5,45 @@ Os testes de usabilidade a seguir permitirão avaliar a qualidade da interface c
 ## Definição do(s) objetivo(s)
 
 Os objetivos principais para os testes de usabilidade deste sistema são:
-- Verificar se clientes (Pessoas Físicas e ONGs) conseguem buscar doações, adicionar ao carrinho e gerar o voucher de retirada sem dificuldades.
-- Avaliar a facilidade e a eficiência com que os estabelecimentos conseguem cadastrar anúncios, validar vouchers na entrega e gerar relatórios em PDF.
-- Identificar possíveis barreiras na navegação e interação com o sistema (ex: uso de filtros, visualização do carrinho e leitura de notificações).
-- Avaliar a acessibilidade e a curva de aprendizado da plataforma para usuários com diferentes níveis de familiaridade com tecnologia.
+- Verificar se beneficiários conseguem se cadastrar, entrar no sistema, encontrar um anúncio específico e adicioná-lo ao carrinho sem dificuldades.
+- Avaliar a facilidade com que estabelecimentos conseguem se cadastrar, publicar um anúncio de doação e concluir a doação de um produto com o código do carrinho do beneficiário.
+- Identificar barreiras de navegação e interação (busca, carrinho, preenchimento de formulários e confirmação da doação).
+- Avaliar a clareza dos textos e a curva de aprendizado para pessoas com diferentes níveis de familiaridade com tecnologia.
 
 ## Seleção dos participantes
 
-Para garantir que o teste reflita o uso real do sistema, selecionaremos entre **9 e 12 participantes**, divididos em três grupos representativos do nosso público-alvo, abrangendo diferentes níveis de familiaridade com tecnologia:
+| Grupo | Perfil |
+| :--- | :--- |
+| 1 | Beneficiários (pessoas de diferentes idades e níveis de letramento digital) |
+| 2 | Estabelecimentos comerciais (pessoas com idade superior a 18 anos) |
 
-- **Grupo 1: Clientes - Pessoas Físicas (3 a 4 participantes):** Pessoas de diferentes idades e variados níveis de letramento digital. Representam o usuário final que buscará e reservará as doações.
-- **Grupo 2: Clientes - ONGs (3 a 4 participantes):** Voluntários ou gestores de entidades parceiras, que possuem necessidades específicas (ex: maior volume por reserva).
-- **Grupo 3: Estabelecimentos Comerciais (3 a 4 participantes):** Gerentes, donos ou funcionários de mercados e drogarias (familiarizados ou não com sistemas de gestão corporativa).
 
-## Definição de cenários de teste
+## Cenários de teste
 
-Abaixo estão definidos 5 cenários baseados nos fluxos críticos do sistema.
+Os participantes se cadastraram de forma anônima, com informações fictícias, sem nenhum dado pessoal real.
 
-### Cenário 1: Cadastro e Busca de Doações (Perfil: Cliente)
-**Objetivo:** Avaliar a facilidade de navegação inicial, o uso de filtros e o processo de reservar um item no carrinho.
-**Contexto:** Você é um usuário logado na plataforma e precisa de alimentos para a sua casa. Você decide buscar pela categoria específica, escolher uma opção próxima, reservar e confirmar a retirada para garantir sua doação.
-**Tarefa(s):**
-- Utilizar o filtro para buscar anúncios da categoria "alimentos".
-- Acessar a página de um anúncio desejado e clicar no botão "+" para adicionar o produto ao carrinho.
-- Acessar o carrinho, conferir os itens e clicar em "Confirmar retirada".
-**Critério(s) de Sucesso(s):**
-- O usuário localiza e utiliza os filtros sem pedir ajuda.
-- O produto é adicionado ao carrinho e a confirmação é feita com sucesso em menos de 3 minutos.
+### Cenário 1 – Perfil Beneficiário
 
-### Cenário 2: Visualização do Voucher e Avaliação (Perfil: Cliente)
-**Objetivo:** Analisar se o cliente compreende o fluxo pós-reserva e consegue localizar notificações e ferramentas de avaliação do estabelecimento.
-**Contexto:** Você acabou de voltar do supermercado, onde utilizou seu aplicativo para retirar uma doação. O atendimento foi excelente, e você deseja visualizar o voucher que foi utilizado e, em seguida, avaliar o estabelecimento com nota máxima.
-**Tarefa(s):**
-- Acessar a aba de vouchers e identificar o voucher recém-utilizado.
-- Voltar à aba Home e clicar no ícone de notificações.
-- Visualizar a notificação solicitando avaliação do estabelecimento.
-- Dar a nota de 5 estrelas para o estabelecimento.
-**Critério(s) de Sucesso(s):**
-- O usuário compreende onde os vouchers ficam armazenados e o status deles.
-- O usuário encontra a aba de notificações de forma intuitiva e conclui a avaliação sem relatar confusão.
+**Objetivo:** avaliar o cadastro, o login, a busca de um anúncio específico e a adição de produtos ao carrinho.
 
-### Cenário 3: Criação de Anúncio de Doação (Perfil: Estabelecimento)
-**Objetivo:** Verificar a eficiência e clareza da interface administrativa na criação de um anúncio de doação com regras restritas.
-**Contexto:** Você é o gerente de um mercado e percebeu que um lote de produtos irá vencer em 48 horas. Para evitar o desperdício, você vai disponibilizar 20 unidades para doação no aplicativo, limitando a 2 unidades por pessoa física.
-**Tarefa(s):**
-- Acessar a tela administrativa no perfil do Estabelecimento.
-- Clicar em "Novo Anúncio".
-- Preencher os dados obrigatórios: nome do produto, quantidade (20), categoria, data de vencimento e quantidade por pessoa física (2).
-- Clicar em "Postar".
-**Critério(s) de Sucesso(s):**
-- O usuário preenche todos os dados obrigatórios sem acionar mensagens de erro da plataforma.
-- O anúncio é publicado com sucesso de forma ágil (em menos de 4 minutos).
+**Tarefas:**
+1. Realizar o cadastro como beneficiário.
+2. Fazer login no sistema.
+3. Encontrar o anúncio *Arroz Prato Fino*, do estabelecimento *Mercearia Mineira*.
+4. Adicionar 2 unidades ao carrinho.
 
-### Cenário 4: Validação de Retirada com Voucher (Perfil: Estabelecimento)
-**Objetivo:** Avaliar a agilidade do sistema no momento "físico" da entrega do produto ao cliente.
-**Contexto:** Um cliente chegou ao balcão do seu mercado com o celular em mãos mostrando o número do voucher de uma doação reservada. Você precisa validar este código no sistema para efetivar a entrega do produto.
-**Tarefa(s):**
-- Acessar a aba "Gerência" no perfil do estabelecimento.
-- Acessar a aba "Doar".
-- Digitar o número do voucher informado pelo cliente no campo de preenchimento.
-- Clicar no botão "Doar" para finalizar e confirmar a retirada.
-**Critério(s) de Sucesso(s):**
-- O usuário encontra o caminho "Gerência > Doar" intuitivamente.
-- O processo é concluído em menos de 1 minuto, garantindo que não haverá lentidão no atendimento presencial da loja.
+**Critérios de sucesso:**
+- O participante conclui as tarefas sem pedir ajuda.
+- Foi realizado de forma clara.
 
-### Cenário 5: Geração de Relatórios PDF (Perfil: Estabelecimento)
-**Objetivo:** Avaliar a usabilidade da funcionalidade de histórico e extração de relatórios gerenciais.
-**Contexto:** Chegou o fim do mês e a contabilidade solicitou um relatório em PDF de todas as doações efetivadas pelo seu estabelecimento no último mês.
-**Tarefa(s):**
-- Acessar a aba "Gerência" e depois "Doar".
-- Rolar a tela para baixo para acessar a seção "Histórico de doações".
-- Verificar se o período selecionado é de "1 mês".
-- Clicar em "Gerar PDF" e verificar se o arquivo foi baixado.
-**Critério(s) de Sucesso(s):**
-- O usuário localiza a área de relatórios e compreende os filtros de período rapidamente.
-- O arquivo PDF é gerado e baixado sem complicações e sem necessidade de suporte técnico.
+### Cenário 2 – Perfil Estabelecimento
 
+**Objetivo:** avaliar o cadastro, a publicação de um anúncio de doação e a conclusão da doação com o código do carrinho.
+
+**Tarefas:**
+1. Realizar o cadastro do tipo estabelecimento.
+2. Criar um novo anúncio de produto disponível para doação.
+3. Concluir o processo de doação do produto para o usuário beneficiário de teste, utilizando o código do carrinho fornecido pela equipe.
 ## Métodos de coleta de dados
 
 Os testes serão conduzidos utilizando a técnica de observação direta aliada ao protocolo *Think Aloud* (onde o usuário narra em voz alta o que está pensando/procurando enquanto usa o sistema). 
@@ -100,10 +63,4 @@ Os dados serão registrados visando analisar as seguintes métricas:
   - O vocabulário utilizado na interface (ex: "Voucher", "Gerência") fez sentido para você?
   - O que poderia ser melhorado no visual ou no fluxo?
 
-**Atenção à LGPD:** Em conformidade com a Lei Geral de Proteção de Dados, os resultados e relatórios do teste não apresentarão nenhum dado sensível ou que permita identificar os voluntários. Os participantes serão referenciados por códigos de identificação (ex: PF-01, EST-02, ONG-01).
-
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+**Atenção à LGPD:** Em conformidade com a Lei Geral de Proteção de Dados, os resultados e relatórios do teste não apresentarão nenhum dado sensível ou que permita identificar os voluntários. Os participantes serão referenciados por códigos de identificação (ex: PF-01, EST-02).
