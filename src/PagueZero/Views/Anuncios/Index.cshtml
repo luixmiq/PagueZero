@@ -73,6 +73,10 @@
             line-height: 34px;
         }
 
+    .pz-an-busca {
+        display: none;
+    }
+
     .pz-linha-historico {
         display: none;
     }
@@ -83,6 +87,56 @@
 
     .pz-an-popup-fechar {
         display: none;
+    }
+
+    @@media (min-width: 768px) {
+        .pz-an-busca {
+            display: flex;
+            flex: 0 1 190px;
+            align-items: center;
+            gap: 4px;
+            min-width: 120px;
+            height: 36px;
+            padding: 0 4px 0 14px;
+            border: 1px solid #e4e4e4;
+            border-radius: 30px;
+            background-color: #ffffff;
+        }
+
+        .pz-an-busca input {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #333333;
+            font-size: 0.85rem;
+        }
+
+        .pz-an-busca-botao {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #555555;
+        }
+
+        body.dark-mode .pz-an-busca {
+            border-color: #3c3c3c;
+            background-color: #2b2b2b;
+        }
+
+            body.dark-mode .pz-an-busca input,
+            body.dark-mode .pz-an-busca-botao {
+                color: #eeeeee;
+            }
     }
 
     @@media (min-width: 992px) {
@@ -131,16 +185,12 @@
                     text-decoration: none;
                 }
 
-        .pz-linha-historico {
-            display: none;
-        }
-
         .pz-an-topo .menu-carrinho {
             width: 140px;
         }
     }
 
-    @@media (max-width: 991.98px) {
+    @@media (min-width: 768px) and (max-width: 991.98px) {
         .pz-linha-historico {
             display: block;
             width: 100%;
@@ -159,6 +209,15 @@
 <div class="pz-an-pagina">
     <div class="pz-an-topo d-flex justify-content-between align-items-center">
         <h4>Meus anúncios</h4>
+
+        <div class="pz-an-busca">
+            <input type="search" id="buscaPerfil" placeholder="Buscar anúncio" autocomplete="off" />
+            <button type="button" id="botaoBuscaPerfil" class="pz-an-busca-botao" aria-label="Pesquisar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                </svg>
+            </button>
+        </div>
 
         <div class="menu-carrinho" id="menuModoAnuncios">
             <span class="menu-indicador"></span>
@@ -251,6 +310,8 @@
         var painelLista = document.getElementById('painelLista');
         var menuModo = document.getElementById('menuModoAnuncios');
         var botoesModo = menuModo.querySelectorAll('[data-modo]');
+        var campoBusca = document.getElementById('buscaPerfil');
+        var botaoBusca = document.getElementById('botaoBuscaPerfil');
 
         function mostrarModo(modo) {
             if (painelPerfil) {
@@ -272,6 +333,37 @@
                 mostrarModo(this.getAttribute('data-modo'));
             };
         }
+
+        botaoBusca.addEventListener('click', function () {
+            campoBusca.focus();
+        });
+
+        campoBusca.addEventListener('input', function () {
+            var termo = campoBusca.value.trim().toLowerCase();
+            var total = 0;
+            var cartoes = document.querySelectorAll('.pz-meus-perfil [data-busca]');
+            var itensLista = document.querySelectorAll('#painelLista .pz-an-item');
+
+            for (var c = 0; c < cartoes.length; c++) {
+                var aparece = cartoes[c].getAttribute('data-busca').indexOf(termo) !== -1;
+                cartoes[c].classList.toggle('d-none', !aparece);
+
+                if (aparece) {
+                    total++;
+                }
+            }
+
+            for (var l = 0; l < itensLista.length; l++) {
+                var combina = termo === '' || itensLista[l].textContent.toLowerCase().indexOf(termo) !== -1;
+                itensLista[l].classList.toggle('pz-oculto-busca', !combina);
+            }
+
+            var vazio = document.getElementById('perfilSemResultado');
+
+            if (vazio) {
+                vazio.classList.toggle('d-none', total !== 0);
+            }
+        });
 
         mostrarModo(localStorage.getItem('modoMeusAnuncios') || 'perfil');
     </script>

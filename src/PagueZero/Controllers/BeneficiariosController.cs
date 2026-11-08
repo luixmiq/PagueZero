@@ -23,7 +23,7 @@ namespace PagueZero.Controllers
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Beneficiario beneficiario)
+        public async Task<IActionResult> Create(Beneficiario beneficiario, string? confirmarSenha)
         {
             bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
@@ -35,6 +35,15 @@ namespace PagueZero.Controllers
             if (await _context.Beneficiarios.AnyAsync(b => b.EmailUsuario == beneficiario.EmailUsuario))
             {
                 ModelState.AddModelError(nameof(Beneficiario.EmailUsuario), "Este e-mail já está cadastrado.");
+            }
+
+            if (string.IsNullOrEmpty(confirmarSenha))
+            {
+                ModelState.AddModelError("confirmarSenha", "Confirme a senha.");
+            }
+            else if (confirmarSenha != beneficiario.SenhalUsuario)
+            {
+                ModelState.AddModelError("confirmarSenha", "As senhas não coincidem.");
             }
 
             if (ModelState.IsValid)

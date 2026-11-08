@@ -52,6 +52,14 @@
     font-weight: 600;
 }
 
+body.dark-mode .pz-a-icone {
+    filter: brightness(0) invert(1);
+}
+
+body .pz-an-texto-obs {
+    font-size: calc(0.85rem + 3px);
+}
+
 .pz-i-linha-filtros {
     display: flex;
     align-items: center;
@@ -62,8 +70,8 @@
 .pz-i-eixo {
     position: relative;
     flex-shrink: 0;
-    width: 30px;
-    margin-left: 6px;
+    width: 18px;
+    margin-left: 4px;
     color: #6c757d;
     font-size: 10px;
 }
@@ -76,7 +84,7 @@
 
 .pz-i-eixo-folga {
     flex-shrink: 0;
-    width: 36px;
+    width: 22px;
 }
 
 .pz-i-area {
@@ -116,6 +124,16 @@
     .pz-an-form .pz-an-validade.pz-an-v-amarela .pz-an-data {
         color: #3d2f00;
     }
+
+    .pz-an-form .pz-an-validade.pz-an-v-neutra .badge,
+    .pz-an-form .pz-an-validade.pz-an-v-neutra .pz-an-data {
+        color: #ffffff !important;
+    }
+
+body .pz-an-validade[class*="pz-prazo-"] .badge,
+body .pz-an-validade[class*="pz-prazo-"] .pz-an-data {
+    color: #ffffff !important;
+}
 
 @media (min-width: 768px) {
     .pz-a-grade {
@@ -162,6 +180,10 @@
             background-color: #121212;
         }
 
+        body .pz-an-texto-obs {
+            font-size: calc(0.85rem + 1px);
+        }
+
     .pz-painel {
         min-height: 0;
         padding: 0 8px;
@@ -175,12 +197,18 @@
     }
 
     body .pz-i-pagina {
+        min-height: calc(100vh - var(--pz-etopo-h) - var(--pz-enav-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 32px);
+        min-height: calc(100dvh - var(--pz-etopo-h) - var(--pz-enav-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 32px);
         margin-top: 0;
     }
 
-    body .pz-pe-busca {
-        display: none;
-    }
+        body .pz-i-pagina > .pz-i-topo + * {
+            margin-top: auto;
+        }
+
+        body .pz-i-pagina > :last-child {
+            margin-bottom: auto;
+        }
 
     body .pz-pe-rolagem {
         padding-bottom: 12px;
@@ -535,11 +563,15 @@
 
     body .pz-an-historico,
     body.dark-mode .pz-an-historico {
-        padding: 0;
+        padding: 0 14px;
         border: 0 !important;
         border-radius: 0;
         background-color: transparent !important;
         box-shadow: none;
+    }
+
+    body .pz-hist-card .pz-hist-corpo {
+        padding: 0 14px !important;
     }
 
     body .pz-an-lista {
@@ -637,11 +669,11 @@
         }
 
             body.dark-mode .pz-enav-item.ativo .pz-enav-caixa {
-                background-color: #6ee7b7;
+                background-color: #1b3a2a;
             }
 
             body.dark-mode .pz-enav-item.ativo .pz-enav-icone {
-                color: #0b3d2a !important;
+                color: #6ee7b7 !important;
             }
 }
 

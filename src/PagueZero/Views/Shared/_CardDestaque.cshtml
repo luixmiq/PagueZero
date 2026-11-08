@@ -14,7 +14,7 @@
 
     <div class="pz-destaque-topo">
         <div class="d-flex align-items-center gap-2">
-            <span class="pz-destaque-info">@Model.Quantidade un.</span>
+            <span class="pz-destaque-info">@Model.Quantidade<span class="pz-un"> un.</span></span>
             @if (User.IsInRole("Beneficiario"))
             {
                 <button type="button" class="pz-destaque-mais btn-adicionar-carrinho d-inline-flex align-items-center justify-content-center p-0" data-id="@Model.Id" aria-label="Adicionar ao carrinho">

@@ -111,16 +111,16 @@
         '.pz-filtro-paisagem-btn .pzf-x{display:none}',
         'body.pz-filtros-paisagem .pz-filtro-paisagem-btn .pzf-funil{display:none}',
         'body.pz-filtros-paisagem .pz-filtro-paisagem-btn .pzf-x{display:block}',
-        '.pz-filtros-paisagem{display:none}',
+        'div.pz-filtros-paisagem{display:none}',
         'body.pz-filtros-paisagem .pz-pilula-central.carrinho-aberto #menuCarrinho{display:none}',
         'body.pz-filtros-paisagem .pz-pilula-central.carrinho-aberto .pz-filtros-paisagem{display:grid}',
-        '.pz-filtros-paisagem{grid-template-columns:repeat(3,1fr);flex:1;min-width:0;margin-right:.75rem;padding:4px;border-radius:50px;background:#e8f0eb}',
+        'div.pz-filtros-paisagem{grid-template-columns:repeat(3,1fr);flex:1;min-width:0;margin-right:.75rem;padding:4px;border-radius:50px;background:#e8f0eb}',
         '.pz-filtro-paisagem-opcao{min-width:0;padding:10px 8px;border:0;border-radius:50px;background:transparent;color:#24553d;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .25s ease,color .25s ease}',
         '.pz-filtro-paisagem-opcao.ativo{background:#03A057;color:#ffffff}',
         'body.dark-mode .pz-filtros-paisagem{background:#2a2a2a}',
         'body.dark-mode .pz-filtro-paisagem-opcao{color:#b0b0b0}',
         'body.dark-mode .pz-filtro-paisagem-opcao.ativo{background:#03A057;color:#ffffff}',
-        '.carrinho-filtros{display:none}',
+        '.carrinho-filtros{display:none !important}',
         '}'
     ].join('');
 
@@ -262,10 +262,29 @@
 })();
 
 (function () {
-    var ignorar = '.pz-topo, .pz-nav, .pz-etopo, .pz-enav, .pz-menu, .pz-coluna-menu, .pz-barra-inferior, .pz-destaques, .pz-chips, .pz-lojas, .pz-chip-menu, .pz-usuario, .pz-pilula-central, .pz-sobre, .pz-popup, .pz-doa-fundo, .pz-confirmar, .pz-confirmacao, .pz-i-periodos, .pz-toast, .modal, input, textarea, select';
+    var ignorar = '.pz-intro, #pzIntro, .pz-topo, .pz-nav, .pz-etopo, .pz-enav, .pz-menu, .pz-coluna-menu, .pz-barra-inferior, .pz-destaques, .pz-chips, .pz-lojas, .pz-chip-menu, .pz-usuario, .pz-pilula-central, .pz-sobre, .pz-popup, .pz-doa-fundo, .pz-confirmar, .pz-confirmacao, .pz-i-periodos, .pz-toast, .modal, input, textarea, select';
     var inicioX = null;
     var inicioY = null;
     var valido = false;
+    var arrastando = false;
+    var destinoAtual = null;
+
+    function areaMovel() {
+        return document.querySelector('main[role="main"]') || document.getElementById('conteudoPagina');
+    }
+
+    function mover(area, deslocamento, animar) {
+        area.style.transition = animar ? 'transform 0.22s ease, opacity 0.22s ease' : 'none';
+        area.style.transform = deslocamento === 0 ? '' : 'translateX(' + deslocamento + 'px)';
+        area.style.opacity = deslocamento === 0 ? '' : String(1 - Math.min(Math.abs(deslocamento) / (window.innerWidth * 1.2), 0.5));
+    }
+
+    function restaurar(area) {
+        area.style.transition = '';
+        area.style.transform = '';
+        area.style.opacity = '';
+        document.documentElement.style.overflowX = '';
+    }
 
     function destinoHome(direcao) {
         var mercado = document.querySelector('.pz-perfis-mercado');
@@ -304,12 +323,54 @@
         return alvo ? alvo.href : null;
     }
 
+    function destinoDaDirecao(direcao) {
+        return destinoHome(direcao) || destinoInsights(direcao);
+    }
+
     document.addEventListener('touchstart', function (e) {
         var alvo = e.target;
 
         valido = e.touches.length === 1 && !(alvo.closest && alvo.closest(ignorar)) && !document.body.classList.contains('pz-em-carrinho');
+        arrastando = false;
+        destinoAtual = null;
         inicioX = e.touches[0].clientX;
         inicioY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+        if (!valido) {
+            return;
+        }
+
+        var area = areaMovel();
+
+        if (!area) {
+            return;
+        }
+
+        var dx = e.touches[0].clientX - inicioX;
+        var dy = e.touches[0].clientY - inicioY;
+
+        if (!arrastando && (Math.abs(dx) < 12 || Math.abs(dy) > Math.abs(dx))) {
+            return;
+        }
+
+        destinoAtual = destinoDaDirecao(dx < 0 ? 'proximo' : 'anterior');
+
+        if (!destinoAtual) {
+            if (arrastando) {
+                mover(area, 0, false);
+            }
+
+            return;
+        }
+
+        if (!arrastando) {
+            arrastando = true;
+            document.documentElement.style.overflowX = 'hidden';
+        }
+
+        mover(area, dx, false);
     }, { passive: true });
 
     document.addEventListener('touchend', function (e) {
@@ -319,20 +380,89 @@
 
         valido = false;
 
+        var area = areaMovel();
         var dx = e.changedTouches[0].clientX - inicioX;
         var dy = e.changedTouches[0].clientY - inicioY;
+        var passou = destinoAtual && Math.abs(dx) >= 80 && Math.abs(dy) <= Math.abs(dx) * 0.5;
+        var destino = destinoAtual;
 
-        if (Math.abs(dx) < 80 || Math.abs(dy) > Math.abs(dx) * 0.5) {
+        arrastando = false;
+        destinoAtual = null;
+
+        if (!area) {
+            if (passou) {
+                window.location.href = destino;
+            }
+
+            return;
+        }
+
+        if (!passou) {
+            mover(area, 0, true);
+            setTimeout(function () {
+                restaurar(area);
+            }, 240);
+
             return;
         }
 
         var direcao = dx < 0 ? 'proximo' : 'anterior';
-        var destino = destinoHome(direcao) || destinoInsights(direcao);
 
-        if (destino) {
+        try {
+            sessionStorage.setItem('pzDeslizar', direcao);
+        } catch (erro) { }
+
+        mover(area, dx < 0 ? -window.innerWidth : window.innerWidth, true);
+
+        setTimeout(function () {
             window.location.href = destino;
+        }, 200);
+    }, { passive: true });
+
+    document.addEventListener('touchcancel', function () {
+        var area = areaMovel();
+
+        valido = false;
+        arrastando = false;
+        destinoAtual = null;
+
+        if (area) {
+            mover(area, 0, true);
+            setTimeout(function () {
+                restaurar(area);
+            }, 240);
         }
     }, { passive: true });
+
+    window.addEventListener('pageshow', function (e) {
+        var area = areaMovel();
+
+        if (e.persisted && area) {
+            restaurar(area);
+        }
+    });
+
+    var entrada = null;
+
+    try {
+        entrada = sessionStorage.getItem('pzDeslizar');
+        sessionStorage.removeItem('pzDeslizar');
+    } catch (erro) { }
+
+    var areaEntrada = areaMovel();
+
+    if (entrada && areaEntrada && areaEntrada.animate) {
+        document.documentElement.style.overflowX = 'hidden';
+
+        var animacao = areaEntrada.animate([
+            { transform: 'translateX(' + (entrada === 'proximo' ? '100%' : '-100%') + ')', opacity: 0.4 },
+            { transform: 'translateX(0)', opacity: 1 }
+        ], { duration: 240, easing: 'ease-out' });
+
+        animacao.onfinish = function () {
+            document.documentElement.style.overflowX = '';
+        };
+    }
 })();
 
 (function () {

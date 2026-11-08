@@ -35,7 +35,7 @@
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-        padding-bottom: 84px;
+        padding-bottom: 16px;
     }
 
     .pz-pe-capa {
@@ -145,53 +145,6 @@
         color: #777777;
     }
 
-    .pz-pe-busca {
-        position: absolute;
-        left: 14px;
-        right: 14px;
-        bottom: 14px;
-        z-index: 3;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-        .pz-pe-busca input {
-            flex: 1;
-            min-width: 0;
-            height: 48px;
-            padding: 0 20px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            border-radius: 30px;
-            outline: none;
-            background-color: rgba(255, 255, 255, 0.92);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-            color: #333333;
-        }
-
-            .pz-pe-busca input:focus {
-                border-color: #03a057;
-            }
-
-    .pz-pe-busca-botao {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        width: 48px;
-        height: 48px;
-        padding: 0;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 50%;
-        background-color: rgba(255, 255, 255, 0.92);
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-        color: #222222;
-    }
-
     body.dark-mode .pz-meus-perfil {
         background-color: #1a1a1a;
         border-color: #3c3c3c;
@@ -217,13 +170,6 @@
         body.dark-mode .pz-pe-texto a {
             color: inherit !important;
         }
-
-    body.dark-mode .pz-pe-busca input,
-    body.dark-mode .pz-pe-busca-botao {
-        border-color: rgba(255, 255, 255, 0.1);
-        background-color: rgba(36, 36, 36, 0.94);
-        color: #eeeeee;
-    }
 </style>
 
 <div class="pz-meus-perfil">
@@ -238,21 +184,21 @@
         <div class="pz-pe-info">
             <h2 class="pz-pe-titulo">@Model.NomeEstabelecimento</h2>
 
-                <div class="pz-loja-nota">
-                    @if (notaMedia.HasValue)
-                    {
-                        <span class="pz-loja-estrelas" aria-label="Nota @notaMedia.Value.ToString("0.0") de 5">
-                            @for (int i = 1; i <= 5; i++)
-                            {
-                                @(i <= estrelasCheias ? "★" : "☆")
-                            }
-                        </span>
-                    }
-                    else
-                    {
-                        <span>Ainda sem avaliações</span>
-                    }
-                </div>
+            <div class="pz-loja-nota">
+                @if (notaMedia.HasValue)
+                {
+                    <span class="pz-loja-estrelas" aria-label="Nota @notaMedia.Value.ToString("0.0") de 5">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            @(i <= estrelasCheias ? "★" : "☆")
+                        }
+                    </span>
+                }
+                else
+                {
+                    <span>Ainda sem avaliações</span>
+                }
+            </div>
 
             <p class="pz-pe-texto"><a href="@linkMapa" target="_blank" rel="noopener">@endereco</a></p>
 
@@ -283,21 +229,10 @@
             }
         </div>
     </div>
-
-    <div class="pz-pe-busca">
-        <input type="search" id="buscaPerfil" placeholder="Buscar neste estabelecimento" autocomplete="off" />
-        <button type="button" id="botaoBuscaPerfil" class="pz-pe-busca-botao" aria-label="Pesquisar">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
-            </svg>
-        </button>
-    </div>
 </div>
 
 <script>
     var perfil = document.querySelector('.pz-meus-perfil');
-    var campoBusca = document.getElementById('buscaPerfil');
-    var botaoBusca = document.getElementById('botaoBuscaPerfil');
 
     perfil.addEventListener('click', function (e) {
         if (e.target.closest('a[href]')) {
@@ -314,29 +249,4 @@
         e.stopPropagation();
         window.location.href = '@Url.Action("Index", "Anuncios")?abrir=true&id=' + item.getAttribute('data-anuncio');
     }, true);
-
-    botaoBusca.addEventListener('click', function () {
-        campoBusca.focus();
-    });
-
-    campoBusca.addEventListener('input', function () {
-        var termo = campoBusca.value.trim().toLowerCase();
-        var total = 0;
-        var itens = document.querySelectorAll('.pz-meus-perfil [data-busca]');
-
-        for (var i = 0; i < itens.length; i++) {
-            var aparece = itens[i].getAttribute('data-busca').indexOf(termo) !== -1;
-            itens[i].classList.toggle('d-none', !aparece);
-
-            if (aparece) {
-                total++;
-            }
-        }
-
-        var vazio = document.getElementById('perfilSemResultado');
-
-        if (vazio) {
-            vazio.classList.toggle('d-none', total !== 0);
-        }
-    });
 </script>

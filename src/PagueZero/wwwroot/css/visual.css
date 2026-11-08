@@ -1,0 +1,44 @@
+﻿@media (orientation: portrait) {
+    .pz-un {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body:not(.menu-fixo) .pz-pilula.pz-nav {
+        max-width: 476px;
+        gap: 5px;
+    }
+
+        body:not(.menu-fixo) .pz-pilula.pz-nav.pz-nav-compacto {
+            gap: 7px;
+        }
+
+            body:not(.menu-fixo) .pz-pilula.pz-nav.pz-nav-compacto .pz-nav-item {
+                min-width: 71px;
+            }
+}
+
+#popupEstabelecimento .pz-anuncio-selo,
+.pz-meus-perfil .pz-anuncio-selo {
+    color: #000000 !important;
+}
+
+.pz-an-lista .pz-an-item {
+    padding: 8px 20px;
+}
+
+.pz-doa-lista .list-group-item[data-historico] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+body.dark-mode .pz-a-pagina .pz-a-icone {
+    filter: brightness(0) invert(1);
+}
+
+body.dark-mode .pz-a-pagina .pz-a-voltar,
+body.dark-mode .pz-loja-popup .pz-loja-voltar {
+    background-color: #1b3a2a !important;
+    color: #6ee7b7 !important;
+}

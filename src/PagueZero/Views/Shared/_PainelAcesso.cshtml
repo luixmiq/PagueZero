@@ -39,7 +39,12 @@
                 </div>
             </div>
 
-            <button type="button" class="pz-acesso-voltar" data-mostrar-boasvindas>&larr; Voltar</button>
+            <button type="button" class="pz-acesso-voltar" data-mostrar-boasvindas>
+                <svg class="pz-acesso-seta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 5l-7 7 7 7" />
+                </svg>
+                Voltar
+            </button>
 
             <div id="vistaLogin" class="w-100">
                 <partial name="_Acesso" model="new PagueZero.Models.LoginViewModel()" />

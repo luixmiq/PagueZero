@@ -35,7 +35,7 @@ namespace PagueZero.Migrations
 
                     b.Property<string>("Comentario")
                         .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("DataAvaliacao")
                         .HasColumnType("datetime2");
@@ -57,7 +57,7 @@ namespace PagueZero.Migrations
 
                     b.Property<string>("Resposta")
                         .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -539,7 +539,7 @@ namespace PagueZero.Migrations
 
                     b.Property<string>("Telefone")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 

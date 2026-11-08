@@ -15,7 +15,7 @@
         <h5 class="pz-anuncio-nome">@Model.Nome</h5>
         <p class="pz-anuncio-loja">@Model.Estabelecimento.NomeEstabelecimento</p>
         <div class="pz-anuncio-rodape">
-            <span class="pz-anuncio-qtd">@Model.Quantidade un.</span>
+            <span class="pz-anuncio-qtd">@Model.Quantidade<span class="pz-un"> un.</span></span>
             <span class="badge pz-anuncio-selo text-bg-@(dias <= 5 ? "danger" : dias <= 10 ? "warning" : "success")">
                 @if (dias == 0)
                 {

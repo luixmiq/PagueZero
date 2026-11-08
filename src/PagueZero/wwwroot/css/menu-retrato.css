@@ -26,6 +26,10 @@ body.dark-mode {
     --pz-fundo: #121212;
 }
 
+body .pz-an-texto-obs {
+    font-size: calc(0.85rem + 3px);
+}
+
 @media (max-width: 767.98px) {
     :root {
         --pz-topo-h: 76px;
@@ -48,6 +52,10 @@ body.dark-mode {
         padding-top: calc(var(--pz-topo-h) + env(safe-area-inset-top, 0px));
         padding-bottom: calc(var(--pz-nav-h) + env(safe-area-inset-bottom, 0px) + 8px);
     }
+
+        body .pz-an-texto-obs {
+            font-size: calc(0.85rem + 1px);
+        }
 
         body .pz-topo {
             position: fixed;
@@ -356,13 +364,21 @@ body.dark-mode {
     .pz-acesso-voltar {
         display: inline-flex;
         align-items: center;
+        gap: 2px;
         margin: 4px 0 8px;
-        padding: 6px 12px;
+        padding: 6px 16px 6px 8px;
         border: 0;
         border-radius: 20px;
-        background-color: #e6f6ed;
+        background-color: #d9f2e6;
         color: #03a057;
-        font-weight: 600;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .pz-acesso-seta {
+        flex-shrink: 0;
+        width: 26px;
+        height: 26px;
     }
 
     .pz-acesso-corpo[data-etapa="boasvindas"] .pz-acesso-voltar {
@@ -524,13 +540,13 @@ body.dark-mode {
     body:not(.menu-fixo) .pz-pilula.pz-nav.pz-nav-compacto {
         width: max-content;
         max-width: calc(100vw - 24px);
-        gap: 8px;
-        padding: 0 12px;
+        gap: 4px;
+        padding: 0 14px;
     }
 
     body:not(.menu-fixo) .pz-nav-compacto .pz-nav-item {
         flex: 0 0 auto;
-        min-width: 84px;
+        min-width: 80px;
     }
 
     body.menu-fixo .pz-pilula.pz-nav {
@@ -660,6 +676,11 @@ body.dark-mode {
     body.dark-mode .pz-boasvindas-botao.contorno {
         color: #6ee7b7;
         border-color: #6ee7b7;
+    }
+
+    body.dark-mode .pz-acesso-voltar {
+        background-color: #1b3a2a;
+        color: #6ee7b7;
     }
 
     body.dark-mode .pz-pilula.pz-nav {

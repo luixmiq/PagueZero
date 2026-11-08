@@ -2,6 +2,7 @@ using AspNetCoreHero.ToastNotification;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
+using PagueZero.Classes;
 using PagueZero.Models;
 using PagueZero.Services;
 
@@ -16,10 +17,13 @@ builder.Services.Configure<CookiePolicyOptions>(options =>
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
+var chaveCriptografia = builder.Configuration["Criptografia:Chave"]
+    ?? throw new InvalidOperationException("Configuração 'Criptografia:Chave' não encontrada.");
+
+Criptografia.Iniciar(chaveCriptografia);
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
-
-
 
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -30,8 +34,8 @@ builder.Services
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
         options.Cookie.HttpOnly = true;
-        options.Cookie.Name = "PagueZero.Auth";
         options.Cookie.IsEssential = true;
+        options.Cookie.Name = "PagueZero.Auth";
     });
 
 builder.Services.AddNotyf(config =>
@@ -54,6 +58,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+    await MigracaoSeguranca.ExecutarAsync(db);
 }
 
 if (!app.Environment.IsDevelopment())

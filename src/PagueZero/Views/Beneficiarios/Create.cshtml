@@ -39,6 +39,12 @@
             <span asp-validation-for="SenhalUsuario" class="text-danger"></span>
         </div>
 
+        <div class="form-group">
+            <label for="confirmarSenha" class="control-label">Confirmar senha</label>
+            <input id="confirmarSenha" name="confirmarSenha" type="password" class="form-control Camp_Login" autocomplete="new-password" />
+            @Html.ValidationMessage("confirmarSenha", new { @class = "text-danger" })
+        </div>
+
         <div class="form-group d-flex align-items-center justify-content-center mt-3">
             <input type="submit" value="Criar conta" class="btn btn-success BotaoVerde" />
         </div>

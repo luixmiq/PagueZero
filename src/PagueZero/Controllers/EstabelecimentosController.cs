@@ -363,7 +363,7 @@ namespace PagueZero.Controllers
                 try
                 {
                     estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
-                    
+
                     if (!string.IsNullOrEmpty(estabelecimento.SenhaConfirmacao))
                     {
                         estabelecimento.SenhaConfirmacao = BCrypt.Net.BCrypt.HashPassword(estabelecimento.SenhaConfirmacao);
@@ -412,16 +412,33 @@ namespace PagueZero.Controllers
         [HttpPost, ActionName("Delete")]
         [Authorize(Roles = "Estabelecimento")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int? id)
+        public async Task<IActionResult> DeleteConfirmed(string? senhaAtual)
         {
             var atual = await ObterLogadoAsync();
+            if (atual == null) return RedirectToAction("Login", "Estabelecimentos");
 
-            if (atual != null)
+            if (!SenhaConfere(senhaAtual, atual.Senha))
             {
-                _context.Estabelecimentos.Remove(atual);
-                await _context.SaveChangesAsync();
+                TempData["Erro"] = "A senha atual está incorreta.";
+                return RedirectToAction(nameof(Ajustes), null, "seguranca");
             }
 
+            var id = atual.Id;
+
+            var avaliacoes = await _context.Avaliacoes.Where(a => a.EstabelecimentoId == id).ToListAsync();
+            var idsAvaliacoes = avaliacoes.Select(a => a.Id).ToList();
+
+            _context.ReacoesAvaliacao.RemoveRange(await _context.ReacoesAvaliacao.Where(r => idsAvaliacoes.Contains(r.AvaliacaoId)).ToListAsync());
+            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => idsAvaliacoes.Contains(d.AvaliacaoId)).ToListAsync());
+            _context.Avaliacoes.RemoveRange(avaliacoes);
+            _context.DenunciasEstabelecimento.RemoveRange(await _context.DenunciasEstabelecimento.Where(d => d.EstabelecimentoId == id).ToListAsync());
+            _context.ComentariosRemovidos.RemoveRange(await _context.ComentariosRemovidos.Where(c => c.EstabelecimentoId == id).ToListAsync());
+            _context.Notificacoes.RemoveRange(await _context.Notificacoes.Where(n => n.EstabelecimentoId == id).ToListAsync());
+            _context.Notas.RemoveRange(await _context.Notas.Where(n => n.EstabelecimentoId == id).ToListAsync());
+            _context.VisitasPerfil.RemoveRange(await _context.VisitasPerfil.Where(v => v.EstabelecimentoId == id).ToListAsync());
+            _context.Estabelecimentos.Remove(atual);
+
+            await _context.SaveChangesAsync();
             await HttpContext.SignOutAsync();
 
             _notyf.Error("Sua conta foi excluída com sucesso.");

@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using PagueZero.Classes;
 using PagueZero.Web.Models;
 
 namespace PagueZero.Models
@@ -28,11 +30,45 @@ namespace PagueZero.Models
         {
             base.OnModelCreating(modelBuilder);
 
+            ValueConverter cripto = new ValueConverter<string, string>(
+                v => Criptografia.Criptografar(v),
+                v => Criptografia.Descriptografar(v));
+
             modelBuilder.Entity<CarrinhoItem>()
                 .HasIndex(i => new { i.CarrinhoId, i.AnuncioId });
 
             modelBuilder.Entity<Nota>()
                 .HasIndex(n => n.EstabelecimentoId);
+
+            modelBuilder.Entity<Nota>()
+                .Property(n => n.Titulo)
+                .HasConversion(cripto)
+                .HasColumnType("nvarchar(max)");
+
+            modelBuilder.Entity<Nota>()
+                .Property(n => n.Texto)
+                .HasConversion(cripto)
+                .HasColumnType("nvarchar(max)");
+
+            modelBuilder.Entity<Avaliacao>()
+                .Property(a => a.Comentario)
+                .HasConversion(cripto)
+                .HasColumnType("nvarchar(max)");
+
+            modelBuilder.Entity<Avaliacao>()
+                .Property(a => a.Resposta)
+                .HasConversion(cripto)
+                .HasColumnType("nvarchar(max)");
+
+            modelBuilder.Entity<Estabelecimento>()
+                .Property(e => e.CNPJ)
+                .HasConversion(cripto)
+                .HasColumnType("nvarchar(max)");
+
+            modelBuilder.Entity<Estabelecimento>()
+                .Property(e => e.Telefone)
+                .HasConversion(cripto)
+                .HasColumnType("nvarchar(max)");
 
             modelBuilder.Entity<ReacaoAvaliacao>()
                 .HasIndex(r => new { r.AvaliacaoId, r.Papel, r.UsuarioId })
