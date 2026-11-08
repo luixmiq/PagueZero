@@ -279,6 +279,11 @@ namespace PagueZero.Controllers
             {
                 estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
 
+                if (!string.IsNullOrEmpty(estabelecimento.SenhaConfirmacao))
+                {
+                    estabelecimento.SenhaConfirmacao = BCrypt.Net.BCrypt.HashPassword(estabelecimento.SenhaConfirmacao);
+                }
+
                 if (estabelecimento.Imagem != null)
                 {
                     estabelecimento.ImagemCaminho = await SalvarImagem(estabelecimento.Imagem);
@@ -358,6 +363,11 @@ namespace PagueZero.Controllers
                 try
                 {
                     estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(estabelecimento.Senha);
+                    
+                    if (!string.IsNullOrEmpty(estabelecimento.SenhaConfirmacao))
+                    {
+                        estabelecimento.SenhaConfirmacao = BCrypt.Net.BCrypt.HashPassword(estabelecimento.SenhaConfirmacao);
+                    }
                     if (estabelecimento.Imagem != null)
                     {
                         estabelecimento.ImagemCaminho = await SalvarImagem(estabelecimento.Imagem);

@@ -50,6 +50,7 @@ namespace PagueZero.Web.Models
         [DataType(DataType.Password)]
         public string? Senha { get; set; }
 
+        [NotMapped]
         [Required(ErrorMessage = "A confirmação da senha é obrigatória.")]
         [DataType(DataType.Password)]
         [Compare("Senha", ErrorMessage = "As senhas não coincidem.")]
