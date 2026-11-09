@@ -518,6 +518,70 @@ Funcionalidades propostas e implementadas além do escopo inicial da especifica�
 <td>Apaga as notificações do beneficiário.<br>Botão no painel de notificações.</td>
 <td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
+  <tr>
+<td>EX-29</td>
+<td>Login e cadastro com Google</td>
+<td>RF-01 / RF-02 / RF-03</td>
+<td><code>Program.cs</code><br><code>Controllers/ContaController.cs</code><br><code>Classes/Sessao.cs</code><br><code>Views/Conta/CompletarCadastro.cshtml</code><br><code>Views/Shared/_BotaoGoogle.cshtml</code><br><code>Views/Shared/_PainelAcesso.cshtml</code></td>
+<td>Configuração da autenticação Google e do cookie temporário.<br>Entrada, retorno e conclusão do cadastro com Google.<br>Criação da sessão de login.<br>Tela para completar os dados que o Google não fornece.<br>Botão "Entrar/Cadastrar com o Google".<br>Painel de acesso com o botão.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-30</td>
+<td>Login automático após o cadastro</td>
+<td>RF-03</td>
+<td><code>Controllers/BeneficiariosController.cs</code><br><code>Controllers/EstabelecimentosController.cs</code><br><code>Classes/Sessao.cs</code></td>
+<td>Entra na conta do beneficiário logo após criá-la.<br>Entra na conta do estabelecimento logo após criá-la.<br>Criação reutilizável da sessão.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-31</td>
+<td>Inativar anúncio e aba Inativos</td>
+<td>RF-05</td>
+<td><code>Controllers/AnunciosController.cs</code><br><code>Models/Anuncio.cs</code><br><code>Views/Anuncios/Index.cshtml</code><br><code>Views/Anuncios/_AnuncioExpandido.cshtml</code></td>
+<td>Ações Inativar e Reativar.<br>Novos status Inativo e Suspenso.<br>Aba Inativos e lista de anúncios suspensos.<br>Botão Inativar no anúncio.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-32</td>
+<td>Carrinho para visitantes (pedido de login)</td>
+<td>RF-09</td>
+<td><code>wwwroot/js/carrinho.js</code><br><code>Views/Shared/_CardAnuncio.cshtml</code><br><code>Views/Shared/_CardDestaque.cshtml</code><br><code>Views/Anuncios/_PainelAnuncio.cshtml</code></td>
+<td>Abre o login com aviso ao tentar adicionar sem estar logado.<br>Botões "+" visíveis para visitantes.<br>Botão "Adicionar" visível para visitantes.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-33</td>
+<td>Denúncia de anúncios e suspensão automática</td>
+<td>-</td>
+<td><code>Controllers/DenunciasController.cs</code> (<code>DenunciarAnuncio</code>)<br><code>Models/DenunciaAnuncio.cs</code><br><code>Views/Anuncios/_PainelAnuncio.cshtml</code><br><code>wwwroot/js/denuncias.js</code><br><code>wwwroot/css/denuncias.css</code></td>
+<td>Registra a denúncia, notifica o estabelecimento e suspende o anúncio ao atingir o limite em 7 dias.<br>Registro das denúncias de anúncio.<br>Botão de denúncia ao lado do X.<br>Pop-up de motivos e envio.<br>Estilos do botão e do termo.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-34</td>
+<td>Denúncia de estabelecimento com motivos, suspensão e banimento</td>
+<td>-</td>
+<td><code>Controllers/DenunciasController.cs</code> (<code>DenunciarEstabelecimento</code>)<br><code>Models/DenunciaEstabelecimento.cs</code><br><code>wwwroot/js/denuncias.js</code></td>
+<td>Aplica limites por motivo em 7 dias, suspensão de 7 dias e banimento com 3 suspensões.<br>Campo dos motivos da denúncia.<br>Pop-up de motivos da loja.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-35</td>
+<td>Termo de adesão versionado</td>
+<td>-</td>
+<td><code>Controllers/TermoController.cs</code><br><code>Classes/TermoAdesao.cs</code><br><code>Views/Shared/_TermoAdesao.cshtml</code><br><code>wwwroot/termos/termo-adesao.html</code><br><code>wwwroot/js/termo.js</code><br><code>Models/Estabelecimento.cs</code></td>
+<td>Registra o aceite, gera a notificação e permite baixar o termo.<br>Versão e data da última atualização do termo.<br>Pop-up do termo exibido antes do tour.<br>Texto do termo, em arquivo separado.<br>Aceite do termo e início do tour.<br>Versão aceita e data do aceite.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-36</td>
+<td>Ajustes de interface (introdução ondulada, menu compacto, "un." adaptativo)</td>
+<td>RF-06 / RF-23</td>
+<td><code>wwwroot/css/visual.css</code><br><code>Views/Shared/_Introducao.cshtml</code><br><code>wwwroot/js/painel-retrato.js</code></td>
+<td>Estilos dos ajustes visuais.<br>Divisória ondulada em paisagem.<br>Busca nos anúncios inativos em retrato.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
 </tbody>
 </table>
 
@@ -548,4 +612,4 @@ Arquivos que sustentam toda a aplicação e são usados por vários requisitos.
 |--------|-----------------|-------|
 | Estabelecimento (Supermercados Brasil) | doacao@supermercadosbrasil.com | abc.1234 |
 | Estabelecimento (Farmácia Mineira) | doacao@farmaciamineira.com | abc.1234 |
-| Beneficiário | usuarioteste ou teste@usuario.com | 1234 |
+| Beneficiário (Usuário Teste) | usuarioteste ou teste@usuario.com | 1234 |
