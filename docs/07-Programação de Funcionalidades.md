@@ -1,4 +1,4 @@
-# Programação de Funcionalidades (INCLUIR A PROGRAMAÇÕA DE FUNCIONALIDADE EM PROFUNDIDADE)
+# Programação de Funcionalidades (INCLUIR A PROGRAMAÇAÕ DE FUNCIONALIDADE EM PROFUNDIDADE)
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="5-Arquitetura da Solução.md"> Arquitetura da Solução</a>
 
@@ -19,25 +19,52 @@ Nesta seção, a implementação do sistema descrita por meio dos requisitos fun
 
 A tabela a seguir é um exemplo de como ela deverá ser preenchida considerando os artefatos desenvolvidos.
 
-|ID    | Descrição do Requisito  | Artefatos produzidos | Aluno(a) responsável |
-|------|-----------------------------------------|----|----|
-|RF-001| A aplicação deve permitir que o usuário avalie uma agência de intercâmbio com base na sua experiência| |  |
-|RF-002| A aplicação deve permitir que o usuário inclua comentários ao fazer uma avaliação de uma agência de intercâmbio     |  |  |
-|RF-003| A aplicação deve permitir que o usuário consulte todas as agências de intercâmbio cadastradas ordenando-as com base em suas notas |  |  |
-
+| ID | Descrição do Requisito | Artefatos produzidos | Aluno(a) responsável |
+|---|---|---|---|
+| RF-001 | A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. | `Views/Beneficiarios/Create.cshtml`; `Views/Perfil/Index.cshtml`; `Views/Perfil/_FormPerfil.cshtml`; `Controllers/BeneficiariosController.cs`; `Controllers/PerfilController.cs`; `Models/Beneficiario.cs` | Kaique S |
+| RF-002 | A aplicação deve permitir que representantes de estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis. | `Views/Estabelecimentos/Create.cshtml`; `Views/Estabelecimentos/Ajustes.cshtml`; `Controllers/EstabelecimentosController.cs`; `Models/Estabelecimento.cs`; `wwwroot/css/ajustes.css`; `wwwroot/js/ajustes.js`; `wwwroot/js/menu-ajustes.js` | Kauan |
+| RF-003 | A aplicação deve permitir que beneficiários e estabelecimentos comerciais realizem autenticação (login) no sistema. | `Views/Conta/Login.cshtml`; `Views/Shared/_Acesso.cshtml`; `Views/Shared/_PainelAcesso.cshtml`; `Views/Estabelecimentos/Login.cshtml`; `Controllers/ContaController.cs`; `Controllers/EstabelecimentosController.cs`; `Models/LoginViewModel.cs`; `Program.cs`; `wwwroot/js/auth.js` | Kauan |
+| RF-004 | A aplicação deve dividir a Home em duas páginas, uma que exiba apenas anúncios de mercados e outra que exiba apenas anúncios de drogarias. | `Views/Home/Index.cshtml`; `Controllers/HomeController.cs`; `Models/HomeViewModel.cs`; `Models/Estabelecimento.cs`; `Classes/Global.cs`; `wwwroot/css/home.css`; `wwwroot/js/home.js` | Emily |
+| RF-005 | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando nome do produto, quantidade, categoria, data de vencimento, local de retirada, imagem, regras de retirada, quantidade por beneficiário e observações. | `Views/Anuncios/Create.cshtml`; `Views/Anuncios/_FormAnuncio.cshtml`; `Views/Anuncios/_FormAnuncioScripts.cshtml`; `Controllers/AnunciosController.cs`; `Models/Anuncio.cs`; `Models/Estabelecimento.cs`; `wwwroot/css/anuncio.css`; `wwwroot/js/anuncio-form.js` | Emily |
+| RF-006 | A aplicação deve exibir os anúncios criados pelo estabelecimento, incluindo as informações de retirada. | `Views/Home/Index.cshtml`; `Views/Shared/_CardAnuncio.cshtml`; `Views/Shared/_CardDestaque.cshtml`; `Views/Anuncios/_PainelAnuncio.cshtml`; `Controllers/HomeController.cs`; `Controllers/AnunciosController.cs`; `Models/Anuncio.cs`; `wwwroot/css/home.css`; `wwwroot/css/anuncio.css`; `wwwroot/css/popups.css`; `wwwroot/js/home.js`; `wwwroot/js/painel-anuncio.js` | Emily |
+| RF-007 | A aplicação deve permitir que o beneficiário visualize um anúncio e seus detalhes, incluindo produto, quantidade, validade, regra de retirada, endereço, contato e avaliação do estabelecimento. | `Views/Anuncios/_PainelAnuncio.cshtml`; `Views/Estabelecimentos/Perfil.cshtml`; `Views/Avaliacoes/_Quadro.cshtml`; `Controllers/AnunciosController.cs`; `Controllers/EstabelecimentosController.cs`; `Controllers/AvaliacoesController.cs`; `Models/Anuncio.cs`; `Models/Estabelecimento.cs`; `Models/Avaliacao.cs`; `wwwroot/css/anuncio.css`; `wwwroot/css/popups.css`; `wwwroot/css/avaliacoes.css`; `wwwroot/js/painel-anuncio.js`; `wwwroot/js/avaliacoes.js` | Luiz |
+| RF-008 | A aplicação deve permitir que o beneficiário acesse a página do estabelecimento comercial a partir de um anúncio ou pela barra de pesquisa da Home, contendo imagem de perfil, informações de contato, endereço, horário de funcionamento, catálogo de produtos ativos e nota de avaliação. | `Views/Estabelecimentos/Perfil.cshtml`; `Views/Anuncios/_PerfilEmbutido.cshtml`; `Views/Home/Index.cshtml`; `Views/Shared/_CardAnuncio.cshtml`; `Controllers/EstabelecimentosController.cs`; `Controllers/HomeController.cs`; `Models/Estabelecimento.cs`; `Models/Anuncio.cs`; `Models/Avaliacao.cs`; `wwwroot/css/home.css`; `wwwroot/css/avaliacoes.css`; `wwwroot/css/popups.css`; `wwwroot/js/painel-anuncio.js`; `wwwroot/js/avaliacoes.js` | Luiz |
+| RF-009 | A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. | `Views/Shared/_Menu.cshtml`; `Views/Carrinho/_Carrinho.cshtml`; `Controllers/CarrinhoController.cs`; `Models/Carrinho.cs`; `Models/CarrinhoItem.cs`; `Models/AppDbContext.cs`; `wwwroot/css/carrinho.css`; `wwwroot/js/carrinho.js` | Gustavo |
+| RF-010 | A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. | `Views/Carrinho/_Carrinho.cshtml`; `Controllers/CarrinhoController.cs`; `Models/Carrinho.cs`; `Models/CarrinhoItem.cs`; `Models/AppDbContext.cs`; `wwwroot/js/carrinho.js` | Gustavo |
+| RF-011 | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. | `Views/Doacao/Index.cshtml`; `Views/Doacao/_Doar.cshtml`; `Controllers/DoacaoController.cs`; `Models/Carrinho.cs`; `Models/CarrinhoItem.cs`; `Models/Anuncio.cs`; `wwwroot/css/painel.css` | Emily |
+| RF-012 | A aplicação deve atualizar a quantidade disponível do anúncio após a retirada do produto. | `Controllers/DoacaoController.cs`; `Models/Anuncio.cs`; `Models/CarrinhoItem.cs`; `Models/AppDbContext.cs` | Emily |
+| RF-013 | A aplicação deve remover automaticamente da aplicação os anúncios de produtos cuja data de validade tenha sido atingida. | `Controllers/AnunciosController.cs`; `Controllers/HomeController.cs`; `Controllers/HistoricosController.cs`; `Models/Anuncio.cs` | Kauan |
+| RF-014 | A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. | `Views/Shared/_Notificacoes.cshtml`; `Views/Notificacoes/Index.cshtml`; `Controllers/NotificacaoController.cs`; `Controllers/NotificacoesController.cs`; `Controllers/DoacaoController.cs`; `Controllers/AnunciosController.cs`; `Controllers/PerfilController.cs`; `Controllers/EstabelecimentosController.cs`; `Controllers/DenunciasController.cs`; `Models/Notificacao.cs`; `Services/ResumoInsightsService.cs`; `wwwroot/css/notificacoes.css`; `wwwroot/js/notificacoes.js`; `wwwroot/js/notificacoes-estabelecimento.js` | Gustavo |
+| RF-015 | A aplicação deve disponibilizar uma aba de relatórios individuais das ações do estabelecimento dentro do sistema, com mecanismo para filtro das mesmas. | `Views/Notificacoes/Index.cshtml`; `Controllers/NotificacoesController.cs`; `Models/Notificacao.cs`; `wwwroot/css/notificacoes.css`; `wwwroot/css/filtros.css`; `wwwroot/js/notificacoes-estabelecimento.js` | Luiz |
+| RF-016 | A aplicação deve permitir que os beneficiários filtrem anúncios por categoria do estabelecimento, nome, localização, categoria do produto, vencimento próximo e requisito de retirada na Home, e por tipo de estabelecimento no carrinho e na aba de doações recebidas. | `Views/Home/Index.cshtml`; `Views/Carrinho/_Carrinho.cshtml`; `Controllers/HomeController.cs`; `Controllers/CarrinhoController.cs`; `Models/HomeViewModel.cs`; `wwwroot/css/home.css`; `wwwroot/css/carrinho.css`; `wwwroot/js/home.js`; `wwwroot/js/carrinho.js` | Kaique S |
+| RF-017 | A aplicação deve ter uma tela para que o estabelecimento visualize o gráfico dos itens doados. | `Views/Insights/Index.cshtml`; `Controllers/InsightsController.cs`; `Models/CarrinhoItem.cs`; `Models/Anuncio.cs`; `wwwroot/css/insights.css`; `wwwroot/js/insights.js` | Kaique G |
+| RF-018 | A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial após a confirmação da retirada, utilizando uma escala de 1 a 5 estrelas e deixando uma mensagem de texto. | `Views/Carrinho/_DoacaoDetalhe.cshtml`; `Controllers/CarrinhoController.cs`; `Controllers/AvaliacoesController.cs`; `Models/Avaliacao.cs`; `Models/AvaliacaoProduto.cs`; `Models/CarrinhoItem.cs`; `wwwroot/css/carrinho.css`; `wwwroot/js/carrinho.js` | Kaique G |
+| RF-019 | A aplicação deve exibir as avaliações individuais para o estabelecimento. | `Views/Insights/Index.cshtml`; `Views/Estabelecimentos/Perfil.cshtml`; `Views/Avaliacoes/_Quadro.cshtml`; `Controllers/InsightsController.cs`; `Controllers/AvaliacoesController.cs`; `Models/Avaliacao.cs`; `Models/QuadroAvaliacoes.cs`; `wwwroot/css/insights.css`; `wwwroot/css/avaliacoes.css`; `wwwroot/js/insights.js`; `wwwroot/js/avaliacoes.js` | Kaique G |
+| RF-020 | A aplicação deve permitir que estabelecimentos comerciais utilizem dados de anúncios anteriores para cadastrar novos anúncios por meio de um histórico. | `Views/Anuncios/Create.cshtml`; `Views/Anuncios/Index.cshtml`; `Views/Anuncios/_FormAnuncio.cshtml`; `Controllers/AnunciosController.cs`; `Models/Anuncio.cs`; `wwwroot/css/anuncio.css` | Kauan |
+| RF-021 | A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. | `Views/Insights/Index.cshtml`; `Controllers/InsightsController.cs`; `Models/Anuncio.cs`; `Models/CarrinhoItem.cs`; `Models/Notificacao.cs`; `wwwroot/css/insights.css`; `wwwroot/js/insights.js` | Kaique S |
+| RF-022 | A aplicação deve exibir um histórico de anúncios doados. | `Views/Anuncios/Index.cshtml`; `Views/Doacao/Index.cshtml`; `Controllers/AnunciosController.cs`; `Controllers/DoacaoController.cs`; `Models/Anuncio.cs`; `Models/CarrinhoItem.cs`; `wwwroot/css/anuncio.css` | Kaique S |
+| RF-023 | A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. | `Views/Shared/_Introducao.cshtml`; `Views/Shared/_Layout.cshtml`; `Views/Shared/_PainelAcesso.cshtml`; `Views/Shared/_LayoutPainel.cshtml`; `wwwroot/css/introducao.css`; `wwwroot/css/tour.css`; `wwwroot/js/introducao.js`; `wwwroot/js/tour.js` | Gustavo |
+| RF-024 | A aplicação deve ter uma tela para que o usuário repita o tour inicial. | `Views/Estabelecimentos/Ajustes.cshtml`; `Views/Shared/_LayoutPainel.cshtml`; `Controllers/EstabelecimentosController.cs`; `wwwroot/css/ajustes.css`; `wwwroot/css/tour.css`; `wwwroot/js/ajustes.js`; `wwwroot/js/tour.js` | Gustavo |
+| RF-025 | A aplicação deve destacar anúncios em ordem crescente para vencimento. | `Views/Home/Index.cshtml`; `Views/Shared/_CardAnuncio.cshtml`; `Views/Shared/_CardDestaque.cshtml`; `Controllers/HomeController.cs`; `Controllers/AnunciosController.cs`; `Models/Anuncio.cs`; `wwwroot/css/home.css`; `wwwroot/js/home.js` | Luiz |
+| RF-026 | A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface entre os modos claro e escuro. | `Views/Estabelecimentos/Ajustes.cshtml`; `Views/Perfil/Index.cshtml`; `Views/Perfil/_FormPerfil.cshtml`; `Views/Shared/_Layout.cshtml`; `Views/Shared/_LayoutPainel.cshtml`; `Controllers/EstabelecimentosController.cs`; `Controllers/PerfilController.cs`; `wwwroot/css/ajustes.css`; `wwwroot/css/site.css`; `wwwroot/js/site.js` | Kauan |
+| RF-027 | A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas. | `Views/Shared/_LayoutPainel.cshtml`; `Views/Notas/Index.cshtml`; `Controllers/NotasController.cs`; `Models/Nota.cs`; `Models/AppDbContext.cs`; `wwwroot/css/painel.css`; `wwwroot/css/notas.css`; `wwwroot/js/notas.js` | Kaique G |
+| RF-028 | A aplicação deve exibir para o beneficiário o histórico de produtos recebidos. | `Views/Carrinho/_Carrinho.cshtml`; `Views/Carrinho/_DoacaoDetalhe.cshtml`; `Views/Shared/_Menu.cshtml`; `Controllers/CarrinhoController.cs`; `Models/Carrinho.cs`; `Models/CarrinhoItem.cs`; `wwwroot/css/carrinho.css`; `wwwroot/js/carrinho.js` | Kaique S |
+| RF-029 | A aplicação deve ter integração com uma API para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la. | `Views/Home/Index.cshtml`; `Controllers/HomeController.cs`; `Models/Estabelecimento.cs`; `wwwroot/js/home.js` | Luiz |
+| RF-030 | A aplicação deve gerar um comprovante de doação e exibir para o estabelecimento e para o beneficiário. | `Views/Doacao/Index.cshtml`; `Views/Doacao/_Doar.cshtml`; `Views/Shared/_Comprovante.cshtml`; `Views/Carrinho/_DoacaoDetalhe.cshtml`; `Controllers/DoacaoController.cs`; `Controllers/CarrinhoController.cs`; `Models/CarrinhoItem.cs`; `Models/Anuncio.cs` | Gustavo |
 
 # Instruções de acesso
 
-Não deixe de informar o link onde a aplicação estiver disponível para acesso (por exemplo: https://adota-pet.herokuapp.com/src/index.html).
+Link de acesso: paguezero.azurewebsites.net
 
-Se houver usuário de teste, o login e a senha também deverão ser informados aqui (por exemplo: usuário - admin / senha - admin).
+### Usuário padrão 
 
-O link e o usuário/senha descritos acima são apenas exemplos de como tais informações deverão ser apresentadas.
+nome de usuário: nometeste
 
-> **Links Úteis**:
->
-> - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
-> - [JSON Tutorial](https://www.w3resource.com/JSON)
-> - [JSON Data Set Sample](https://opensource.adobe.com/Spry/samples/data_region/JSONDataSetSample.html)
-> - [JSON - Introduction (W3Schools)](https://www.w3schools.com/js/js_json_intro.asp)
-> - [JSON Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/json/index.htm)
+senha:1234
+
+### Estabelecimento Padrão
+Email: doacao@supermercadosbrasil.com
+Senha: abc.1234
+
+Email: doacao@farmaciamineira.com
+Senha: abc.1234
