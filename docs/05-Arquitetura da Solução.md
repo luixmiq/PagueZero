@@ -385,18 +385,22 @@ C#, HTML, CSS, Java Script, SQL
 Lucid Chart, Pinterest, Azure, Google Imagens, IA`s (Gemini e ChatGPT para documentação)
 
 ### Frameworks
-Bootstrap
+Bootstrap, ASP.NET Core MVC, Entity Framework Core
 
 ### Bibliotecas
-Chart.js
+Chart.js, Notyf
+
+### Banco de Dados
+SQL Server
+
+### Infraestrutura
+Docker, Microsoft Azure
 
 ### IDEs de Desenvolvimento
 Visual Studio
 
 ### Ferramentas
 VS Code, Figma, Canvas e Google Vids
-
-## Instruções
 
 ## Fluxo de Interação e Integração das Tecnologias
 
