@@ -189,31 +189,45 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 
 ---
 
-**RF-17:** A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios.
+## RF-17: A aplicação deve ter uma tela para que o estabelecimento visualize o gráfico dos itens doados.
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-57 | Reutilização de dados de anúncios para novos cadastramentos | Login como estabelecimento e ter cadastrado um ou mais anúncios | 1. Acessar a aba 'Gerência' e, consequentemente a aba 'Adicionar'<br>2. Na seção 'Histórico', clicar no anúncio que deseja reutilizar os dados | A aplicação irá adicionar a foto de capa do anúncio e preencher automaticamente todos os campos de preenchimento do novo cadastro de anúncio, exceto a data de validade. |
-
----
-
-**RF-18:** A aplicação deve permitir que clientes avaliem os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações, sendo 1 péssimo e 5 excelente.
-
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-58 | Avaliar estabelecimentos com nota válida | Cliente recebeu a confirmação do voucher | 1. Adicionar produto ao carrinho<br>2. Abrir o carrinho clicando no seu ícone<br>3. Reservar produto, clicando no ícone correspondente<br>4. Ir até o estabelecimento e receber a doação (estabelecimento loga, acessa a aba 'Gerência', acessa a aba 'Doar', digita o número do voucher e clica no botão 'Doar', efetivando a doação.)<br>5. Voltar à aba Home (caso em modo retrato)<br>6. Clicar no ícone de notificações no menu da Home<br>7. Visualizar a notificação solicitando a avaliação ao estabelecimento e clicar na nota ('ícone de estrela') desejada | O sistema permite a avaliação e registra a nota adicionada, atualizando a nota geral do estabelecimento. |
-| CT-59 | Avaliar antes da retirada de doação | Cliente possui uma reserva | 1. Adicionar produto ao carrinho<br>2. Abrir o carrinho clicando no seu ícone<br>3. Reservar produto, clicando no ícone correspondente<br>4. Ir até o estabelecimento e receber a doação (estabelecimento loga, acessa a aba 'Gerência', acessa a aba 'Doar', digita o número do voucher e clica no botão 'Doar', efetivando a doação.)<br>5. Voltar à aba Home (caso em modo retrato)<br>6. Clicar no ícone de notificações no menu da Home<br>7. Visualizar a notificação solicitando a avaliação ao estabelecimento e clicar na nota ('ícone de estrela') desejada | O sistema não permite a avaliação antes da retirada do item. |
+| Caso de Teste | C5-59 Visualizar gráfico dos itens doados |
+| :---: | :--- |
+| Requisito Associado | RF-17 A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. |
+| Registro de evidência | <img width="400" alt="CT-58-Desktop" src="https://github.com/user-attachments/assets/834cac73-b13b-4d03-abc9-a0ab822d9a1a" /> <img width="180" alt="CT58-Mobile" src="https://github.com/user-attachments/assets/7a6b09e8-2769-4846-bf3b-3f1d15f847b5" /> |
 
 ---
 
-**RF-19:** A aplicação deve gerar para cada estabelecimento um relatório em PDF com anúncios cadastrados, doações efetivadas, produtos vencidos, permitindo seleção de período.
+## RF-18: Avaliações para os beneficiários
 
-| ID | Título do Teste | Pré-condição | Passos para Execução | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| CT-60 | Gerar relatório em PDF | Estabelecimento logado, possui doações e produtos | 1. Acessar a aba 'Gerência', clicando em seu ícone<br>2. Acessar a aba 'Doar', clicando em seu ícone<br>3. Rolar pra baixo pra acessar a seção 'Histórico de doações'<br>4. Clicar em 'Gerar PDF' | A aplicação fornece um relatório das doações do período selecionado no formato PDF para o usuário. |
-| CT-61 | Verificar informações do relatório | Estabelecimento possui anúncios, doações e produtos vencidos | 1. Acessar a aba 'Gerência', clicando em seu ícone<br>2. Acessar a aba 'Doar', clicando em seu ícone<br>3. Rolar pra baixo pra acessar a seção 'Histórico de doações'<br>4. Clicar em 'Gerar PDF'<br>5. Abrir o gerenciador de arquivos do dispositivo<br>6. Acessar a pasta 'Downloads'<br>7. Clicar no arquivo correspondente ao relatório em PDF baixado | O PDF deve abrir corretamente exibindo a logo e nome da aplicação, o nome do estabelecimento e o relatório das doações. |
-| CT-62 | Trocar período do relatório | Estabelecimento possui anúncios, doações e produtos vencidos | 1. Acessar a aba 'Gerência', clicando em seu ícone<br>2. Acessar a aba 'Doar', clicando em seu ícone<br>3. Rolar pra baixo pra acessar a seção 'Histórico de doações'<br>4. Por padrão está selecionado '1 mês', clicar em '1 ano' para trocar. | A aplicação fornece um relatório das doações no novo período selecionado. |
-| CT-63 | Gerar relatórios sem registrar período | Estabelecimento forneceu diferentes períodos | 1. Acessar a aba 'Gerência', clicando em seu ícone<br>2. Acessar a aba 'Doar', clicando em seu ícone<br>3. Rolar pra baixo pra acessar a seção 'Histórico de doações'<br>4. Clicar em 'Gerar PDF' | O estabelecimento mostra o último período de 30 dias atrás. |
+| Caso de Teste | C5-60 Avaliar estabelecimento pela notificação |
+| :---: | :--- |
+| Requisito Associado | A aplicação deve permitir que clientes avaliem os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações, sendo 1 péssimo e 5 excelente. |
+| Registro de evidência | <img width="400" alt="CT59-Desktop" src="https://github.com/user-attachments/assets/b2978c5d-26d2-40b1-a743-09047aa7876e" /> <img width="180" alt="CT59-Mobile" src="https://github.com/user-attachments/assets/1858a1ad-163c-4bc5-b8ac-8b4272bd55b9" /> |
+
+| Caso de Teste | C5-61 Avaliar estabelecimento pela aba de "recebidos" |
+| :---: | :--- |
+| Requisito Associado | A aplicação deve permitir que clientes avaliem os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações, sendo 1 péssimo e 5 excelente. |
+| Registro de evidência | <img width="400" alt="CT60-Desktop" src="https://github.com/user-attachments/assets/0f9b83a9-9378-4daa-a5dd-429c4b9b3986" /> <img width="180" alt="CT60-Mobile" src="https://github.com/user-attachments/assets/37951fc7-af44-4b54-a4d3-0d68c5680a15" /> |
+
+| Caso de Teste | C5-62 Editar uma avaliação |
+| :---: | :--- |
+| Requisito Associado | A aplicação deve permitir que clientes avaliem os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações, sendo 1 péssimo e 5 excelente. |
+| Registro de evidência | <img width="400" alt="CT61-Desktop" src="https://github.com/user-attachments/assets/a6269919-1d90-44f7-aed6-39f726275214" /> <img width="180" alt="CT61-Mobile" src="https://github.com/user-attachments/assets/d681369b-c122-497a-b517-4cb784888b19" /> |
+
+| Caso de Teste | C5-63 Excluir o comentário em uma avaliação |
+| :---: | :--- |
+| Requisito Associado | A aplicação deve permitir que clientes avaliem os estabelecimentos com notas de 1 a 5 estrelas após a retirada das doações, sendo 1 péssimo e 5 excelente. |
+| Registro de evidência | <img width="400" alt="CT62-Desktop" src="https://github.com/user-attachments/assets/a0c12950-aee6-4f1a-9ee0-61e4a68cdfda" /> <img width="180" alt="CT62-Mobile" src="https://github.com/user-attachments/assets/3b4afc33-7bf5-4554-9dd2-a3f79a00b43f" /> |
+
+---
+
+## RF-19 Avaliações Individuais
+
+| Caso de Teste | CT-64 - Estabelecimento visualiza as avaliações recebidas |
+| :---: | :--- |
+| Requisito Associado |RF-19 - A aplicação deve exibir as avaliações individuais para o estabelecimento. |
+| Registro de evidência | <img width="400" alt="CT63-Desktop" src="https://github.com/user-attachments/assets/3e741fd9-229b-4eee-a4e3-e33c982db5dc" /> <img width="180" alt="CT63-Mobile" src="https://github.com/user-attachments/assets/e9b4d850-7739-466c-a2a4-344c030278e7" /> |
 
 ---
 
@@ -261,8 +275,6 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Requisito Associado | RF-24 - A aplicação deve ter uma tela para que o estabelecimento repita o tour inicial. |
 | Registro de evidência | <img width="420" height="376" alt="01-rf24-desktop" src="https://github.com/user-attachments/assets/a4903e3f-d809-4fc0-a090-7ad38a7a8f5e" /> <img width="180" alt="01-rf24-mobile" src="https://github.com/user-attachments/assets/4d75d868-9dcd-42c9-af88-7e0df32b3823" />
 
-
-
 ## RF-26: A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro)
 
 | Caso de Teste | CT-72 – Ajuste modo claro e escuro |
@@ -270,8 +282,19 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Requisito Associado | RF-26 - A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro). |
 |Registro de evidência | [https://drive.google.com/file/d/1mmo83IDcdTpKlzBcAJ70q2igiPfOEhyD/view?usp=drive_link] | [https://drive.google.com/file/d/1G_e0lVU8avg8XtwZG2X47pvR8-85Snlz/view?usp=drive_link] |
 
+---
 
+## RF-27: Bloco de notas
 
+| Caso de Teste | C5-77 Escrever uma anotação no bloco de notas |
+| :---: | :--- |
+| Requisito Associado | RF-27 - A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas. |
+| Registro de evidência | <img width="400" alt="CT74-Desktop" src="https://github.com/user-attachments/assets/f9e6ba0b-1ddb-4b2c-a0df-f067511c7705" /> |
+
+| Caso de Teste | C5-78 Anotações privadas por usuário |
+| :---: | :--- |
+| Requisito Associado | RF-27 - A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas. |
+| Registro de evidência | <img width="400" alt="CT75-Desktop" src="https://github.com/user-attachments/assets/8521240e-fbb7-4145-be66-37b6b1bb0c50" /> |
 
 ---
 
