@@ -40,75 +40,486 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 
 ## Requisitos funcionais
 
-| ID | Descrição do Requisito | Artefatos produzidos | O que foi feito em cada artefato | Aluno(a) responsável |
-|----|------------------------|----------------------|----------------------------------|----------------------|
-| RF-01 | A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis. | `Controllers/BeneficiariosController.cs`<br>`Controllers/PerfilController.cs`<br>`Models/Beneficiario.cs`<br>`Views/Beneficiarios/Create.cshtml`<br>`Views/Perfil/_FormPerfil.cshtml` | Cadastro do beneficiário, com confirmação de senha.<br>Edição dos dados do perfil e exclusão da conta.<br>Entidade do beneficiário e seus atributos.<br>Formulário de cadastro.<br>Formulário de edição do perfil, exibido na aba Ajustes. | Kaique Silveira Sampaio |
-| RF-02 | A aplicação deve permitir que representantes de estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis. | `Controllers/EstabelecimentosController.cs`<br>`Models/Estabelecimento.cs`<br>`Views/Estabelecimentos/Create.cshtml`<br>`Views/Estabelecimentos/Ajustes.cshtml`<br>`wwwroot/js/mascaras.js` | Cadastro, edição, alteração de senha e exclusão da conta do estabelecimento.<br>Entidade do estabelecimento (CNPJ, endereço, tipo mercado/drogaria, imagem, localização).<br>Formulário de cadastro do estabelecimento.<br>Tela de ajustes, onde o estabelecimento gerencia os próprios dados.<br>Máscaras de preenchimento dos campos dos formulários. | Kauan de Sousa Vilaça |
-| RF-03 | A aplicação deve permitir que beneficiários e estabelecimentos comerciais realizem autenticação (login) no sistema. | `Controllers/ContaController.cs`<br>`Models/LoginViewModel.cs`<br>`Views/Conta/Login.cshtml`<br>`Views/Beneficiarios/Login.cshtml`<br>`Views/Estabelecimentos/Login.cshtml`<br>`wwwroot/js/auth.js` | Login e logout (`Login`, `Sair`) com autenticação por cookie.<br>Dados recebidos do formulário de login.<br>Telas de login (entrada geral, beneficiário e estabelecimento).<br>Scripts da tela de autenticação. | Kauan de Sousa Vilaça |
-| RF-04 | A aplicação deve dividir a Home em duas páginas, uma que exiba apenas anúncios de mercados e outra que exiba apenas anúncios de drogarias. | `Controllers/HomeController.cs`<br>`Models/HomeViewModel.cs`<br>`Classes/Global.cs`<br>`Views/Home/Index.cshtml`<br>`wwwroot/css/home.css`<br>`wwwroot/js/home.js` | Monta a Home com os anúncios ativos do tipo de estabelecimento escolhido (mercado ou drogaria).<br>Modelo com os dados exibidos na Home.<br>Enumerações globais (tipo Mercado/Drogaria e estados).<br>Página da Home com a alternância entre mercados e drogarias.<br>Estilos da Home.<br>Comportamento da Home (troca de aba, filtros). | Emily Alves Costa |
-| RF-05 | A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação com os campos obrigatórios definidos (produto, quantidade, categoria, vencimento, local de retirada, imagem, regra de retirada, quantidade por beneficiário e observações). | `Controllers/AnunciosController.cs`<br>`Models/Anuncio.cs`<br>`Views/Anuncios/Create.cshtml`<br>`Views/Anuncios/Edit.cshtml`<br>`Views/Anuncios/Delete.cshtml`<br>`Views/Anuncios/_FormAnuncio.cshtml`<br>`Views/Anuncios/_FormAnuncioScripts.cshtml`<br>`wwwroot/js/anuncio-form.js`<br>`wwwroot/css/anuncio.css` | Criação, edição e exclusão de anúncios, com validação dos campos (ex.: data de vencimento).<br>Entidade do anúncio, com status e regras de retirada.<br>Telas de criação, edição e exclusão.<br>Formulário reutilizado nas telas de criar e editar.<br>Scripts de validação do formulário.<br>Comportamento do formulário (imagem, campos dinâmicos).<br>Estilos dos anúncios. | Emily Alves Costa |
-| RF-06 | A aplicação deve exibir o anúncio (incluindo as informações de retirada) criado pelo estabelecimento. | `Views/Shared/_CardAnuncio.cshtml`<br>`Views/Home/Index.cshtml`<br>`wwwroot/css/home.css` | Cartão do anúncio minimizado, com as informações principais.<br>Grade que lista os cartões na Home.<br>Estilos dos cartões. | Emily Alves Costa |
-| RF-07 | A aplicação deve permitir que o beneficiário visualize um anúncio e seus detalhes (produto, quantidade, validade, regra de retirada, endereço, contato e avaliação do estabelecimento). | `Views/Anuncios/_AnuncioExpandido.cshtml`<br>`Views/Anuncios/Details.cshtml`<br>`Controllers/AnunciosController.cs` (`Details`)<br>`wwwroot/js/painel-anuncio.js` | Anúncio expandido, com todos os detalhes.<br>Página de detalhes do anúncio.<br>Busca os dados do anúncio selecionado.<br>Abertura e fechamento do painel do anúncio. | Luiz Miguel de Lira Sá |
-| RF-08 | A aplicação deve permitir que o beneficiário acesse a página do estabelecimento (imagem de perfil, contato, endereço, horário, catálogo de produtos ativos e nota) a partir de um anúncio ou pela barra de pesquisa da Home. | `Controllers/EstabelecimentosController.cs` (`Perfil`)<br>`Views/Estabelecimentos/Perfil.cshtml`<br>`Views/Estabelecimentos/_FotoEstabelecimento.cshtml`<br>`Views/Anuncios/_PerfilEmbutido.cshtml`<br>`Views/Shared/_BarraBusca.cshtml` | Carrega a loja com seus anúncios ativos e a nota de avaliação.<br>Página da loja do estabelecimento.<br>Componente da foto de perfil do estabelecimento.<br>Perfil da loja exibido dentro do popup do anúncio.<br>Barra de pesquisa por anúncios e estabelecimentos. | Luiz Miguel de Lira Sá |
-| RF-09 | A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho. | `Controllers/CarrinhoController.cs` (`Adicionar`, `Remover`, `Painel`)<br>`Models/Carrinho.cs`<br>`Models/CarrinhoItem.cs`<br>`Models/StatusItemCarrinho.cs`<br>`Views/Carrinho/_Carrinho.cshtml`<br>`wwwroot/js/carrinho.js`<br>`wwwroot/css/carrinho.css` | Adiciona e remove itens e exibe o painel do carrinho.<br>Entidade do carrinho.<br>Entidade dos itens do carrinho.<br>Situação de cada item do carrinho.<br>Tela do carrinho.<br>Comportamento do carrinho no navegador.<br>Estilos do carrinho. | Gustavo Henrique Carvalho Ferreira |
-| RF-10 | A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. | `Controllers/CarrinhoController.cs` (`Trocar`, `GerarCodigoAsync`)<br>`Models/Carrinho.cs` | Gera o código do carrinho e permite trocá-lo por um novo.<br>Campo que guarda o código do carrinho. | Gustavo Henrique Carvalho Ferreira |
-| RF-11 | A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário. | `Controllers/DoacaoController.cs` (`Index`, `Confirmar`)<br>`Views/Doacao/Index.cshtml`<br>`Views/Doacao/_Doar.cshtml` | Busca o carrinho pelo código informado e confirma a retirada dos itens.<br>Aba Doação do estabelecimento.<br>Tela de confirmação da doação. | Emily Alves Costa |
-| RF-12 | A aplicação deve atualizar a quantidade disponível do anúncio após a retirada do produto. | `Controllers/DoacaoController.cs` (`Confirmar`)<br>`Models/Anuncio.cs` | Desconta do anúncio a quantidade retirada ao confirmar a doação.<br>Campo de quantidade disponível do anúncio. | Emily Alves Costa |
-| RF-13 | A aplicação deve remover automaticamente da aplicação os anúncios de produtos cuja data de validade tenha sido atingida. | `Controllers/AnunciosController.cs` (marcação de vencidos)<br>`Controllers/HistoricosController.cs` (`LimparAsync`)<br>`Models/Anuncio.cs` | Marca como vencidos os anúncios ativos com validade expirada e os oculta das listagens.<br>Exclui anúncios vencidos ou cancelados antigos, conforme o prazo configurado.<br>Status do anúncio (ativo, vencido etc.). | Kauan de Sousa Vilaça |
-| RF-14 | A aplicação deve enviar notificações aos usuários sobre eventos relevantes (doações, avaliações, segurança da conta e alteração de dados de perfil). | `Controllers/NotificacaoController.cs`<br>`Controllers/NotificacoesController.cs`<br>`Models/Notificacao.cs`<br>`Views/Notificacoes/Index.cshtml`<br>`Views/Shared/_Notificacoes.cshtml`<br>`Views/Shared/_PainelNotificacoes.cshtml`<br>`wwwroot/js/notificacoes.js`<br>`wwwroot/css/notificacoes.css` | Notificações do beneficiário (painel, marcar como lida, limpar).<br>Notificações do estabelecimento (lista e prazo de exclusão).<br>Entidade da notificação (categoria, destino, prazo).<br>Tela de notificações do estabelecimento.<br>Lista de notificações reutilizável.<br>Painel de notificações aberto pelo cabeçalho.<br>Comportamento do painel de notificações.<br>Estilos das notificações. | Gustavo Henrique Carvalho Ferreira |
-| RF-15 | A aplicação deve disponibilizar uma aba de relatórios individuais das ações do estabelecimento, com mecanismo de filtro. | `Controllers/NotificacoesController.cs`<br>`Views/Notificacoes/Index.cshtml`<br>`wwwroot/js/notificacoes-estabelecimento.js` | Reúne o histórico de ações do estabelecimento.<br>Tela com o histórico e seus filtros.<br>Filtragem das ações na tela. | Luiz Miguel de Lira Sá |
-| RF-16 | A aplicação deve permitir que os beneficiários filtrem anúncios por categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada na Home, e por tipo de estabelecimento no carrinho e nas doações recebidas. | `Controllers/HomeController.cs`<br>`Views/Home/Index.cshtml`<br>`Views/Shared/_BarraBusca.cshtml`<br>`wwwroot/css/filtros.css`<br>`wwwroot/js/home.js`<br>`wwwroot/js/carrinho.js` | Aplica no servidor os filtros recebidos (categoria, vencimento, regra de retirada e localização).<br>Interface dos filtros na Home.<br>Campo de pesquisa por nome.<br>Estilos dos filtros.<br>Comportamento dos filtros da Home.<br>Filtros do carrinho e das doações recebidas. | Kaique Silveira Sampaio |
-| RF-17 | A aplicação deve ter uma tela para que o estabelecimento visualize o gráfico dos itens doados. | `Controllers/InsightsController.cs` (`Index`)<br>`Views/Insights/Index.cshtml`<br>`wwwroot/js/insights.js`<br>`wwwroot/css/insights.css` | Calcula os dados dos gráficos por aba e período.<br>Aba Insights, com os gráficos.<br>Desenho e atualização dos gráficos.<br>Estilos da aba Insights. | Kaique Gabriel da Silva Paiva |
-| RF-18 | A aplicação deve permitir que beneficiários avaliem o estabelecimento após a confirmação da retirada, com nota de 1 a 5 estrelas e mensagem de texto. | `Controllers/AvaliacoesController.cs` (`Avaliar`)<br>`Models/Avaliacao.cs`<br>`Models/AvaliacaoProduto.cs`<br>`wwwroot/js/avaliacoes.js`<br>`wwwroot/css/avaliacoes.css` | Registra a nota e o comentário do beneficiário, e as notas dos produtos.<br>Entidade da avaliação do estabelecimento.<br>Entidade da avaliação de cada produto.<br>Seleção de estrelas e envio da avaliação.<br>Estilos das avaliações. | Kaique Gabriel da Silva Paiva |
-| RF-19 | A aplicação deve exibir as avaliações individuais para o estabelecimento. | `Controllers/AvaliacoesController.cs` (`Quadro`)<br>`Models/QuadroAvaliacoes.cs`<br>`Views/Avaliacoes/_Quadro.cshtml` | Carrega as avaliações do estabelecimento.<br>Modelo com as avaliações e a nota média.<br>Quadro que exibe as avaliações. | Kaique Gabriel da Silva Paiva |
-| RF-20 | A aplicação deve permitir que estabelecimentos utilizem dados de anúncios anteriores para cadastrar novos anúncios por meio de um histórico. | `Controllers/AnunciosController.cs` (`Create` com `copiarDe`)<br>`Views/Anuncios/_FormAnuncio.cshtml`<br>`wwwroot/js/anuncio-form.js` | Pré-preenche o novo anúncio com os dados (e a imagem) de um anúncio anterior.<br>Formulário que recebe os dados copiados.<br>Preenchimento dos campos no navegador. | Kauan de Sousa Vilaça |
-| RF-21 | A aplicação deve permitir que o estabelecimento gere relatórios de doações por período, com total de anúncios cadastrados, doações efetivadas e produtos vencidos (exportação em PDF). | `Controllers/InsightsController.cs` (`GerarRelatorio`)<br>`Views/Insights/Index.cshtml` | Gera o relatório do período escolhido, com totais e lista de doações.<br>Botão Exportar, que abre o relatório em outra janela. | Kaique Silveira Sampaio |
-| RF-22 | A aplicação deve exibir um histórico de anúncios doados. | `Controllers/DoacaoController.cs` (`Index`)<br>`Views/Doacao/Index.cshtml`<br>`Models/CarrinhoItem.cs` | Carrega os itens já doados pelo estabelecimento.<br>Lista do histórico de doações, com detalhe de cada item.<br>Registro de cada item doado. | Kaique Silveira Sampaio |
-| RF-23 | A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. | `Views/Shared/_Introducao.cshtml`<br>`wwwroot/js/tour.js`<br>`wwwroot/js/introducao.js`<br>`wwwroot/css/tour.css`<br>`wwwroot/css/introducao.css` | Tela de introdução exibida aos novos usuários.<br>Passos guiados do tour, destacando cada parte da interface.<br>Controle de exibição da introdução.<br>Estilos do tour.<br>Estilos da introdução. | Gustavo Henrique Carvalho Ferreira |
-| RF-24 | A aplicação deve ter uma tela para que o usuário repita o tour inicial. | `Views/Estabelecimentos/Ajustes.cshtml` (aba Guia)<br>`wwwroot/js/ajustes.js`<br>`wwwroot/js/tour.js` | Aba Guia, com o botão para refazer o tour.<br>Navegação entre as abas de Ajustes.<br>Execução do tour. | Gustavo Henrique Carvalho Ferreira |
-| RF-25 | A aplicação deve destacar anúncios em ordem crescente de vencimento. | `Views/Shared/_CardDestaque.cshtml`<br>`Controllers/HomeController.cs` (`Destaques`)<br>`Views/Home/Index.cshtml`<br>`wwwroot/css/setas.css` | Cartão de destaque do anúncio.<br>Seleciona os anúncios em destaque, ordenados pelo vencimento.<br>Carrossel de destaques no topo da Home.<br>Setas de navegação do carrossel. | Luiz Miguel de Lira Sá |
-| RF-26 | A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro). | `Views/Estabelecimentos/Ajustes.cshtml` (aba Aparência)<br>`wwwroot/js/tema-barra.js`<br>`wwwroot/js/ajustes.js`<br>`wwwroot/css/ajustes.css` | Aba Aparência, com o seletor de modo claro e escuro.<br>Aplica e guarda o tema escolhido.<br>Comportamento da tela de ajustes.<br>Estilos da tela de ajustes. | Kauan de Sousa Vilaça |
-| RF-27 | A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas. | `Controllers/NotasController.cs`<br>`Models/Nota.cs`<br>`Views/Notas/Index.cshtml`<br>`wwwroot/js/notas.js`<br>`wwwroot/css/notas.css` | Lista, salva e exclui notas (`Listar`, `Salvar`, `Excluir`).<br>Entidade da nota.<br>Quadro de notas.<br>Criação e edição das notas na tela.<br>Estilos do quadro de notas. | Kaique Gabriel da Silva Paiva |
-| RF-28 | A aplicação deve exibir para o beneficiário o histórico de produtos recebidos. | `Controllers/CarrinhoController.cs` (`Doacao`)<br>`Views/Carrinho/_DoacaoDetalhe.cshtml` | Carrega uma doação recebida pelo beneficiário.<br>Detalhe da doação, na aba Doações do carrinho. | Kaique Silveira Sampaio |
-| RF-29 | A aplicação deve ter integração com uma API para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário. | `Controllers/HomeController.cs` (`Distancia`)<br>`wwwroot/js/home.js`<br>`Views/Home/Index.cshtml`<br>`Models/Estabelecimento.cs` | Calcula a distância entre o beneficiário e cada loja e ordena os anúncios.<br>Pede permissão e obtém a localização pelo navegador.<br>Campo de localização no filtro da Home.<br>Latitude e longitude do estabelecimento. | Luiz Miguel de Lira Sá |
-| RF-30 | A aplicação deve gerar um comprovante de doação e exibir para o estabelecimento e para o beneficiário. | `Views/Shared/_Comprovante.cshtml`<br>`Controllers/DoacaoController.cs` | Comprovante com estabelecimento, data, hora, ID da transação e itens.<br>Abre o comprovante após a confirmação da doação. | Gustavo Henrique Carvalho Ferreira |
-| RF-31 | A aplicação deve possibilitar o compartilhamento ou impressão do comprovante de doação. | `Views/Shared/_Comprovante.cshtml` (botões)<br>`wwwroot/js/carrinho.js` | Botões de compartilhar e imprimir o comprovante.<br>Chamada de impressão do comprovante. | Emily Alves Costa |
-| RF-32 | A aplicação deve exibir um gráfico de anúncios ativos permitindo filtrar a exibição por período. | `Controllers/InsightsController.cs`<br>`Views/Insights/Index.cshtml`<br>`wwwroot/js/insights.js` | Calcula os anúncios ativos por período.<br>Gráfico e seletor de período.<br>Atualização do gráfico. | Kaique Gabriel da Silva Paiva |
+<table>
+<thead>
+<tr>
+<th width="5%">ID</th>
+<th width="19%">Descrição do Requisito</th>
+<th width="28%">Artefatos produzidos</th>
+<th width="36%">O que foi feito em cada artefato</th>
+<th width="12%">Aluno(a) responsável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-01</td>
+<td>A aplicação deve permitir que beneficiários cadastrem e gerenciem seus próprios perfis.</td>
+<td><code>Controllers/BeneficiariosController.cs</code><br><code>Controllers/PerfilController.cs</code><br><code>Models/Beneficiario.cs</code><br><code>Views/Beneficiarios/Create.cshtml</code><br><code>Views/Perfil/_FormPerfil.cshtml</code></td>
+<td>Cadastro do beneficiário, com confirmação de senha.<br>Edição dos dados do perfil e exclusão da conta.<br>Entidade do beneficiário e seus atributos.<br>Formulário de cadastro.<br>Formulário de edição do perfil, exibido na aba Ajustes.</td>
+<td>Kaique Silveira Sampaio</td>
+</tr>
+<tr>
+<td>RF-02</td>
+<td>A aplicação deve permitir que representantes de estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis.</td>
+<td><code>Controllers/EstabelecimentosController.cs</code><br><code>Models/Estabelecimento.cs</code><br><code>Views/Estabelecimentos/Create.cshtml</code><br><code>Views/Estabelecimentos/Ajustes.cshtml</code><br><code>wwwroot/js/mascaras.js</code></td>
+<td>Cadastro, edição, alteração de senha e exclusão da conta do estabelecimento.<br>Entidade do estabelecimento (CNPJ, endereço, tipo mercado/drogaria, imagem, localização).<br>Formulário de cadastro do estabelecimento.<br>Tela de ajustes, onde o estabelecimento gerencia os próprios dados.<br>Máscaras de preenchimento dos campos dos formulários.</td>
+<td>Kauan de Sousa Vilaça</td>
+</tr>
+<tr>
+<td>RF-03</td>
+<td>A aplicação deve permitir que beneficiários e estabelecimentos comerciais realizem autenticação (login) no sistema.</td>
+<td><code>Controllers/ContaController.cs</code><br><code>Models/LoginViewModel.cs</code><br><code>Views/Conta/Login.cshtml</code><br><code>Views/Beneficiarios/Login.cshtml</code><br><code>Views/Estabelecimentos/Login.cshtml</code><br><code>wwwroot/js/auth.js</code></td>
+<td>Login e logout (<code>Login</code>, <code>Sair</code>) com autenticação por cookie.<br>Dados recebidos do formulário de login.<br>Telas de login (entrada geral, beneficiário e estabelecimento).<br>Scripts da tela de autenticação.</td>
+<td>Kauan de Sousa Vilaça</td>
+</tr>
+<tr>
+<td>RF-04</td>
+<td>A aplicação deve dividir a Home em duas páginas, uma que exiba apenas anúncios de mercados e outra que exiba apenas anúncios de drogarias.</td>
+<td><code>Controllers/HomeController.cs</code><br><code>Models/HomeViewModel.cs</code><br><code>Classes/Global.cs</code><br><code>Views/Home/Index.cshtml</code><br><code>wwwroot/css/home.css</code><br><code>wwwroot/js/home.js</code></td>
+<td>Monta a Home com os anúncios ativos do tipo de estabelecimento escolhido (mercado ou drogaria).<br>Modelo com os dados exibidos na Home.<br>Enumerações globais (tipo Mercado/Drogaria e estados).<br>Página da Home com a alternância entre mercados e drogarias.<br>Estilos da Home.<br>Comportamento da Home (troca de aba, filtros).</td>
+<td>Emily Alves Costa</td>
+</tr>
+<tr>
+<td>RF-05</td>
+<td>A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação com os campos obrigatórios definidos (produto, quantidade, categoria, vencimento, local de retirada, imagem, regra de retirada, quantidade por beneficiário e observações).</td>
+<td><code>Controllers/AnunciosController.cs</code><br><code>Models/Anuncio.cs</code><br><code>Views/Anuncios/Create.cshtml</code><br><code>Views/Anuncios/Edit.cshtml</code><br><code>Views/Anuncios/Delete.cshtml</code><br><code>Views/Anuncios/_FormAnuncio.cshtml</code><br><code>Views/Anuncios/_FormAnuncioScripts.cshtml</code><br><code>wwwroot/js/anuncio-form.js</code><br><code>wwwroot/css/anuncio.css</code></td>
+<td>Criação, edição e exclusão de anúncios, com validação dos campos (ex.: data de vencimento).<br>Entidade do anúncio, com status e regras de retirada.<br>Tela de criação.<br>Tela de edição.<br>Tela de exclusão.<br>Formulário reutilizado nas telas de criar e editar.<br>Scripts de validação do formulário.<br>Comportamento do formulário (imagem, campos dinâmicos).<br>Estilos dos anúncios.</td>
+<td>Emily Alves Costa</td>
+</tr>
+<tr>
+<td>RF-06</td>
+<td>A aplicação deve exibir o anúncio (incluindo as informações de retirada) criado pelo estabelecimento.</td>
+<td><code>Views/Shared/_CardAnuncio.cshtml</code><br><code>Views/Home/Index.cshtml</code><br><code>wwwroot/css/home.css</code></td>
+<td>Cartão do anúncio minimizado, com as informações principais.<br>Grade que lista os cartões na Home.<br>Estilos dos cartões.</td>
+<td>Emily Alves Costa</td>
+</tr>
+<tr>
+<td>RF-07</td>
+<td>A aplicação deve permitir que o beneficiário visualize um anúncio e seus detalhes (produto, quantidade, validade, regra de retirada, endereço, contato e avaliação do estabelecimento).</td>
+<td><code>Views/Anuncios/_AnuncioExpandido.cshtml</code><br><code>Views/Anuncios/Details.cshtml</code><br><code>Controllers/AnunciosController.cs</code> (<code>Details</code>)<br><code>wwwroot/js/painel-anuncio.js</code></td>
+<td>Anúncio expandido, com todos os detalhes.<br>Página de detalhes do anúncio.<br>Busca os dados do anúncio selecionado.<br>Abertura e fechamento do painel do anúncio.</td>
+<td>Luiz Miguel de Lira Sá</td>
+</tr>
+<tr>
+<td>RF-08</td>
+<td>A aplicação deve permitir que o beneficiário acesse a página do estabelecimento (imagem de perfil, contato, endereço, horário, catálogo de produtos ativos e nota) a partir de um anúncio ou pela barra de pesquisa da Home.</td>
+<td><code>Controllers/EstabelecimentosController.cs</code> (<code>Perfil</code>)<br><code>Views/Estabelecimentos/Perfil.cshtml</code><br><code>Views/Estabelecimentos/_FotoEstabelecimento.cshtml</code><br><code>Views/Anuncios/_PerfilEmbutido.cshtml</code><br><code>Views/Shared/_BarraBusca.cshtml</code></td>
+<td>Carrega a loja com seus anúncios ativos e a nota de avaliação.<br>Página da loja do estabelecimento.<br>Componente da foto de perfil do estabelecimento.<br>Perfil da loja exibido dentro do popup do anúncio.<br>Barra de pesquisa por anúncios e estabelecimentos.</td>
+<td>Luiz Miguel de Lira Sá</td>
+</tr>
+<tr>
+<td>RF-09</td>
+<td>A aplicação deve permitir que o beneficiário adicione e remova itens em um carrinho.</td>
+<td><code>Controllers/CarrinhoController.cs</code> (<code>Adicionar</code>, <code>Remover</code>, <code>Painel</code>)<br><code>Models/Carrinho.cs</code><br><code>Models/CarrinhoItem.cs</code><br><code>Models/StatusItemCarrinho.cs</code><br><code>Views/Carrinho/_Carrinho.cshtml</code><br><code>wwwroot/js/carrinho.js</code><br><code>wwwroot/css/carrinho.css</code></td>
+<td>Adiciona e remove itens e exibe o painel do carrinho.<br>Entidade do carrinho.<br>Entidade dos itens do carrinho.<br>Situação de cada item do carrinho.<br>Tela do carrinho.<br>Comportamento do carrinho no navegador.<br>Estilos do carrinho.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>RF-10</td>
+<td>A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo.</td>
+<td><code>Controllers/CarrinhoController.cs</code> (<code>Trocar</code>, <code>GerarCodigoAsync</code>)<br><code>Models/Carrinho.cs</code></td>
+<td>Gera o código do carrinho e permite trocá-lo por um novo.<br>Campo que guarda o código do carrinho.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>RF-11</td>
+<td>A aplicação deve permitir que estabelecimentos comerciais confirmem a retirada de um produto validando o código do carrinho do usuário.</td>
+<td><code>Controllers/DoacaoController.cs</code> (<code>Index</code>, <code>Confirmar</code>)<br><code>Views/Doacao/Index.cshtml</code><br><code>Views/Doacao/_Doar.cshtml</code></td>
+<td>Busca o carrinho pelo código informado e confirma a retirada dos itens.<br>Aba Doação do estabelecimento.<br>Tela de confirmação da doação.</td>
+<td>Emily Alves Costa</td>
+</tr>
+<tr>
+<td>RF-12</td>
+<td>A aplicação deve atualizar a quantidade disponível do anúncio após a retirada do produto.</td>
+<td><code>Controllers/DoacaoController.cs</code> (<code>Confirmar</code>)<br><code>Models/Anuncio.cs</code></td>
+<td>Desconta do anúncio a quantidade retirada ao confirmar a doação.<br>Campo de quantidade disponível do anúncio.</td>
+<td>Emily Alves Costa</td>
+</tr>
+<tr>
+<td>RF-13</td>
+<td>A aplicação deve remover automaticamente da aplicação os anúncios de produtos cuja data de validade tenha sido atingida.</td>
+<td><code>Controllers/AnunciosController.cs</code> (marcação de vencidos)<br><code>Controllers/HistoricosController.cs</code> (<code>LimparAsync</code>)<br><code>Models/Anuncio.cs</code></td>
+<td>Marca como vencidos os anúncios ativos com validade expirada e os oculta das listagens.<br>Exclui anúncios vencidos ou cancelados antigos, conforme o prazo configurado.<br>Status do anúncio (ativo, vencido etc.).</td>
+<td>Kauan de Sousa Vilaça</td>
+</tr>
+<tr>
+<td>RF-14</td>
+<td>A aplicação deve enviar notificações aos usuários sobre eventos relevantes (doações, avaliações, segurança da conta e alteração de dados de perfil).</td>
+<td><code>Controllers/NotificacaoController.cs</code><br><code>Controllers/NotificacoesController.cs</code><br><code>Models/Notificacao.cs</code><br><code>Views/Notificacoes/Index.cshtml</code><br><code>Views/Shared/_Notificacoes.cshtml</code><br><code>Views/Shared/_PainelNotificacoes.cshtml</code><br><code>wwwroot/js/notificacoes.js</code><br><code>wwwroot/css/notificacoes.css</code></td>
+<td>Notificações do beneficiário (painel, marcar como lida, limpar).<br>Notificações do estabelecimento (lista e prazo de exclusão).<br>Entidade da notificação (categoria, destino, prazo).<br>Tela de notificações do estabelecimento.<br>Lista de notificações reutilizável.<br>Painel de notificações aberto pelo cabeçalho.<br>Comportamento do painel de notificações.<br>Estilos das notificações.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>RF-15</td>
+<td>A aplicação deve disponibilizar uma aba de relatórios individuais das ações do estabelecimento, com mecanismo de filtro.</td>
+<td><code>Controllers/NotificacoesController.cs</code><br><code>Views/Notificacoes/Index.cshtml</code><br><code>wwwroot/js/notificacoes-estabelecimento.js</code></td>
+<td>Reúne o histórico de ações do estabelecimento.<br>Tela com o histórico e seus filtros.<br>Filtragem das ações na tela.</td>
+<td>Luiz Miguel de Lira Sá</td>
+</tr>
+<tr>
+<td>RF-16</td>
+<td>A aplicação deve permitir que os beneficiários filtrem anúncios por categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada na Home, e por tipo de estabelecimento no carrinho e nas doações recebidas.</td>
+<td><code>Controllers/HomeController.cs</code><br><code>Views/Home/Index.cshtml</code><br><code>Views/Shared/_BarraBusca.cshtml</code><br><code>wwwroot/css/filtros.css</code><br><code>wwwroot/js/home.js</code><br><code>wwwroot/js/carrinho.js</code></td>
+<td>Aplica no servidor os filtros recebidos (categoria, vencimento, regra de retirada e localização).<br>Interface dos filtros na Home.<br>Campo de pesquisa por nome.<br>Estilos dos filtros.<br>Comportamento dos filtros da Home.<br>Filtros do carrinho e das doações recebidas.</td>
+<td>Kaique Silveira Sampaio</td>
+</tr>
+<tr>
+<td>RF-17</td>
+<td>A aplicação deve ter uma tela para que o estabelecimento visualize o gráfico dos itens doados.</td>
+<td><code>Controllers/InsightsController.cs</code> (<code>Index</code>)<br><code>Views/Insights/Index.cshtml</code><br><code>wwwroot/js/insights.js</code><br><code>wwwroot/css/insights.css</code></td>
+<td>Calcula os dados dos gráficos por aba e período.<br>Aba Insights, com os gráficos.<br>Desenho e atualização dos gráficos.<br>Estilos da aba Insights.</td>
+<td>Kaique Gabriel da Silva Paiva</td>
+</tr>
+<tr>
+<td>RF-18</td>
+<td>A aplicação deve permitir que beneficiários avaliem o estabelecimento após a confirmação da retirada, com nota de 1 a 5 estrelas e mensagem de texto.</td>
+<td><code>Controllers/AvaliacoesController.cs</code> (<code>Avaliar</code>)<br><code>Models/Avaliacao.cs</code><br><code>Models/AvaliacaoProduto.cs</code><br><code>wwwroot/js/avaliacoes.js</code><br><code>wwwroot/css/avaliacoes.css</code></td>
+<td>Registra a nota e o comentário do beneficiário, e as notas dos produtos.<br>Entidade da avaliação do estabelecimento.<br>Entidade da avaliação de cada produto.<br>Seleção de estrelas e envio da avaliação.<br>Estilos das avaliações.</td>
+<td>Kaique Gabriel da Silva Paiva</td>
+</tr>
+<tr>
+<td>RF-19</td>
+<td>A aplicação deve exibir as avaliações individuais para o estabelecimento.</td>
+<td><code>Controllers/AvaliacoesController.cs</code> (<code>Quadro</code>)<br><code>Models/QuadroAvaliacoes.cs</code><br><code>Views/Avaliacoes/_Quadro.cshtml</code></td>
+<td>Carrega as avaliações do estabelecimento.<br>Modelo com as avaliações e a nota média.<br>Quadro que exibe as avaliações.</td>
+<td>Kaique Gabriel da Silva Paiva</td>
+</tr>
+<tr>
+<td>RF-20</td>
+<td>A aplicação deve permitir que estabelecimentos utilizem dados de anúncios anteriores para cadastrar novos anúncios por meio de um histórico.</td>
+<td><code>Controllers/AnunciosController.cs</code> (<code>Create</code> com <code>copiarDe</code>)<br><code>Views/Anuncios/_FormAnuncio.cshtml</code><br><code>wwwroot/js/anuncio-form.js</code></td>
+<td>Pré-preenche o novo anúncio com os dados (e a imagem) de um anúncio anterior.<br>Formulário que recebe os dados copiados.<br>Preenchimento dos campos no navegador.</td>
+<td>Kauan de Sousa Vilaça</td>
+</tr>
+<tr>
+<td>RF-21</td>
+<td>A aplicação deve permitir que o estabelecimento gere relatórios de doações por período, com total de anúncios cadastrados, doações efetivadas e produtos vencidos (exportação em PDF).</td>
+<td><code>Controllers/InsightsController.cs</code> (<code>GerarRelatorio</code>)<br><code>Views/Insights/Index.cshtml</code></td>
+<td>Gera o relatório do período escolhido, com totais e lista de doações.<br>Botão Exportar, que abre o relatório em outra janela.</td>
+<td>Kaique Silveira Sampaio</td>
+</tr>
+<tr>
+<td>RF-22</td>
+<td>A aplicação deve exibir um histórico de anúncios doados.</td>
+<td><code>Controllers/DoacaoController.cs</code> (<code>Index</code>)<br><code>Views/Doacao/Index.cshtml</code><br><code>Models/CarrinhoItem.cs</code></td>
+<td>Carrega os itens já doados pelo estabelecimento.<br>Lista do histórico de doações, com detalhe de cada item.<br>Registro de cada item doado.</td>
+<td>Kaique Silveira Sampaio</td>
+</tr>
+<tr>
+<td>RF-23</td>
+<td>A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados.</td>
+<td><code>Views/Shared/_Introducao.cshtml</code><br><code>wwwroot/js/tour.js</code><br><code>wwwroot/js/introducao.js</code><br><code>wwwroot/css/tour.css</code><br><code>wwwroot/css/introducao.css</code></td>
+<td>Tela de introdução exibida aos novos usuários.<br>Passos guiados do tour, destacando cada parte da interface.<br>Controle de exibição da introdução.<br>Estilos do tour.<br>Estilos da introdução.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>RF-24</td>
+<td>A aplicação deve ter uma tela para que o usuário repita o tour inicial.</td>
+<td><code>Views/Estabelecimentos/Ajustes.cshtml</code> (aba Guia)<br><code>wwwroot/js/ajustes.js</code><br><code>wwwroot/js/tour.js</code></td>
+<td>Aba Guia, com o botão para refazer o tour.<br>Navegação entre as abas de Ajustes.<br>Execução do tour.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>RF-25</td>
+<td>A aplicação deve destacar anúncios em ordem crescente de vencimento.</td>
+<td><code>Views/Shared/_CardDestaque.cshtml</code><br><code>Controllers/HomeController.cs</code> (<code>Destaques</code>)<br><code>Views/Home/Index.cshtml</code><br><code>wwwroot/css/setas.css</code></td>
+<td>Cartão de destaque do anúncio.<br>Seleciona os anúncios em destaque, ordenados pelo vencimento.<br>Carrossel de destaques no topo da Home.<br>Setas de navegação do carrossel.</td>
+<td>Luiz Miguel de Lira Sá</td>
+</tr>
+<tr>
+<td>RF-26</td>
+<td>A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro).</td>
+<td><code>Views/Estabelecimentos/Ajustes.cshtml</code> (aba Aparência)<br><code>wwwroot/js/tema-barra.js</code><br><code>wwwroot/js/ajustes.js</code><br><code>wwwroot/css/ajustes.css</code></td>
+<td>Aba Aparência, com o seletor de modo claro e escuro.<br>Aplica e guarda o tema escolhido.<br>Comportamento da tela de ajustes.<br>Estilos da tela de ajustes.</td>
+<td>Kauan de Sousa Vilaça</td>
+</tr>
+<tr>
+<td>RF-27</td>
+<td>A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas.</td>
+<td><code>Controllers/NotasController.cs</code><br><code>Models/Nota.cs</code><br><code>Views/Notas/Index.cshtml</code><br><code>wwwroot/js/notas.js</code><br><code>wwwroot/css/notas.css</code></td>
+<td>Lista, salva e exclui notas (<code>Listar</code>, <code>Salvar</code>, <code>Excluir</code>).<br>Entidade da nota.<br>Quadro de notas.<br>Criação e edição das notas na tela.<br>Estilos do quadro de notas.</td>
+<td>Kaique Gabriel da Silva Paiva</td>
+</tr>
+<tr>
+<td>RF-28</td>
+<td>A aplicação deve exibir para o beneficiário o histórico de produtos recebidos.</td>
+<td><code>Controllers/CarrinhoController.cs</code> (<code>Doacao</code>)<br><code>Views/Carrinho/_DoacaoDetalhe.cshtml</code></td>
+<td>Carrega uma doação recebida pelo beneficiário.<br>Detalhe da doação, na aba Doações do carrinho.</td>
+<td>Kaique Silveira Sampaio</td>
+</tr>
+<tr>
+<td>RF-29</td>
+<td>A aplicação deve ter integração com uma API para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário.</td>
+<td><code>Controllers/HomeController.cs</code> (<code>Distancia</code>)<br><code>wwwroot/js/home.js</code><br><code>Views/Home/Index.cshtml</code><br><code>Models/Estabelecimento.cs</code></td>
+<td>Calcula a distância entre o beneficiário e cada loja e ordena os anúncios.<br>Pede permissão e obtém a localização pelo navegador.<br>Campo de localização no filtro da Home.<br>Latitude e longitude do estabelecimento.</td>
+<td>Luiz Miguel de Lira Sá</td>
+</tr>
+<tr>
+<td>RF-30</td>
+<td>A aplicação deve gerar um comprovante de doação e exibir para o estabelecimento e para o beneficiário.</td>
+<td><code>Views/Shared/_Comprovante.cshtml</code><br><code>Controllers/DoacaoController.cs</code></td>
+<td>Comprovante com estabelecimento, data, hora, ID da transação e itens.<br>Abre o comprovante após a confirmação da doação.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>RF-31</td>
+<td>A aplicação deve possibilitar o compartilhamento ou impressão do comprovante de doação.</td>
+<td><code>Views/Shared/_Comprovante.cshtml</code> (botões)<br><code>wwwroot/js/carrinho.js</code></td>
+<td>Botões de compartilhar e imprimir o comprovante.<br>Chamada de impressão do comprovante.</td>
+<td>Emily Alves Costa</td>
+</tr>
+<tr>
+<td>RF-32</td>
+<td>A aplicação deve exibir um gráfico de anúncios ativos permitindo filtrar a exibição por período.</td>
+<td><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code><br><code>wwwroot/js/insights.js</code></td>
+<td>Calcula os anúncios ativos por período.<br>Gráfico e seletor de período.<br>Atualização do gráfico.</td>
+<td>Kaique Gabriel da Silva Paiva</td>
+</tr>
+</tbody>
+</table>
 
 ## Funcionalidades extras
 
 Funcionalidades propostas e implementadas além do escopo inicial da especificação, ou que alteraram requisitos existentes. Todas foram desenvolvidas por **Gustavo Henrique Carvalho Ferreira**.
 
-| ID | Funcionalidade | Requisito de referência | Artefatos produzidos | O que foi feito em cada artefato | Aluno(a) responsável |
-|----|----------------|-------------------------|----------------------|----------------------------------|----------------------|
-| EX-01 | Histórico para novos anúncios | RF-20 | `Controllers/AnunciosController.cs`<br>`Views/Anuncios/_FormAnuncio.cshtml` | Cópia dos dados de um anúncio anterior para um novo.<br>Formulário que recebe os dados copiados. | Gustavo Henrique Carvalho Ferreira |
-| EX-02 | Exportação em PDF nos Insights | RF-21 | `Controllers/InsightsController.cs`<br>`Views/Insights/Index.cshtml` | Geração do relatório do período.<br>Botão Exportar nos gráficos. | Gustavo Henrique Carvalho Ferreira |
-| EX-03 | Histórico de doações | RF-22 | `Controllers/DoacaoController.cs`<br>`Views/Doacao/Index.cshtml` | Carregamento dos itens doados.<br>Lista do histórico de doações. | Gustavo Henrique Carvalho Ferreira |
-| EX-04 | Comprovante de doação (estabelecimento, data, hora, ID da transação e itens) | RF-30 | `Views/Shared/_Comprovante.cshtml` | Layout do comprovante, exibido para beneficiário e estabelecimento. | Gustavo Henrique Carvalho Ferreira |
-| EX-05 | Compartilhamento e impressão do comprovante | RF-31 | `Views/Shared/_Comprovante.cshtml` | Botões de compartilhar (compartilhamento nativo do dispositivo) e imprimir. | Gustavo Henrique Carvalho Ferreira |
-| EX-06 | Gráfico de anúncios ativos com filtro por período | RF-32 | `Controllers/InsightsController.cs`<br>`Views/Insights/Index.cshtml`<br>`wwwroot/js/insights.js` | Cálculo dos anúncios ativos por período.<br>Gráfico e seletor de período.<br>Atualização do gráfico. | Gustavo Henrique Carvalho Ferreira |
-| EX-07 | Expansão dos filtros (tipo de estabelecimento no carrinho e nas doações recebidas) | RF-16 | `Controllers/HomeController.cs`<br>`wwwroot/js/carrinho.js`<br>`Views/Doacao/Index.cshtml` | Filtros aplicados à listagem de anúncios.<br>Filtros do carrinho e das doações recebidas.<br>Filtros na tela de doações. | Gustavo Henrique Carvalho Ferreira |
-| EX-08 | Tela de introdução (tour) ao abrir a aplicação e acesso pela logo | RF-23 / RF-24 | `Views/Shared/_Introducao.cshtml`<br>`wwwroot/js/introducao.js`<br>`wwwroot/js/tour.js`<br>`wwwroot/css/introducao.css` | Tela de boas-vindas.<br>Controle de exibição da introdução e reabertura pela logo.<br>Passos guiados do tour.<br>Estilos da introdução. | Gustavo Henrique Carvalho Ferreira |
-| EX-09 | Aviso de cookies e aba institucional (Política de Privacidade, LGPD e contato) | - | `Views/Shared/_CookieConsentPartial.cshtml`<br>`Views/Shared/_Privacidade.cshtml`<br>`Views/Home/Privacy.cshtml`<br>`wwwroot/js/aviso-dados.js`<br>`wwwroot/css/aviso-dados.css` | Banner de consentimento de cookies.<br>Conteúdo da política de privacidade e LGPD.<br>Página de privacidade.<br>Exibição e aceite do aviso.<br>Estilos do aviso. | Gustavo Henrique Carvalho Ferreira |
-| EX-10 | Agrupamento de doações por transação efetivada | RF-28 | `Controllers/CarrinhoController.cs`<br>`Views/Carrinho/_DoacaoDetalhe.cshtml` | Agrupamento dos itens por doação efetivada.<br>Exibição de cada bloco de transação. | Gustavo Henrique Carvalho Ferreira |
-| EX-11 | Comentários em avaliações (editar, responder e reagir com "Gostei") | RF-18 / RF-19 | `Controllers/AvaliacoesController.cs`<br>`Models/ReacaoAvaliacao.cs`<br>`Views/Avaliacoes/_Quadro.cshtml`<br>`wwwroot/js/avaliacoes.js` | Responder, excluir resposta e reagir a avaliações.<br>Registro das reações.<br>Interface de respostas e reações.<br>Comportamento no navegador. | Gustavo Henrique Carvalho Ferreira |
-| EX-12 | Denúncias e penalidades (exclusão automática, suspensão de 7 dias e banimento) | - | `Controllers/DenunciasController.cs`<br>`Services/ExclusaoAutomaticaService.cs`<br>`Models/DenunciaComentario.cs`<br>`Models/DenunciaEstabelecimento.cs`<br>`Models/ComentarioRemovido.cs` | Denunciar, retirar denúncia e listar as denúncias do usuário.<br>Serviço em segundo plano que aplica as penalidades por acúmulo de denúncias.<br>Registro de denúncias de comentários.<br>Registro de denúncias de estabelecimentos.<br>Registro dos comentários removidos. | Gustavo Henrique Carvalho Ferreira |
-| EX-13 | Filtros de avaliações (respondidas/não respondidas e por nota) | RF-19 | `Controllers/AvaliacoesController.cs`<br>`Models/QuadroAvaliacoes.cs`<br>`Views/Avaliacoes/_Quadro.cshtml` | Filtragem das avaliações.<br>Modelo do quadro filtrado.<br>Controles de filtro no quadro. | Gustavo Henrique Carvalho Ferreira |
-| EX-14 | Sub-abas de Insights (Doações, Anúncios, Acessos e Avaliações) com período padrão configurável | RF-04 / RF-17 | `Controllers/InsightsController.cs`<br>`Views/Insights/Index.cshtml`<br>`wwwroot/js/insights.js`<br>`wwwroot/css/insights.css` | Dados de cada sub-aba e período (24h, 7d, 1m, 1a).<br>Sub-abas e seletor de período.<br>Troca de aba e atualização dos gráficos.<br>Estilos das sub-abas. | Gustavo Henrique Carvalho Ferreira |
-| EX-15 | Layout "Meus Anúncios" alternável entre Perfil e Lista | - | `Views/Anuncios/Index.cshtml`<br>`Views/Anuncios/_PainelAnuncio.cshtml`<br>`wwwroot/css/anuncio.css` | Tela Meus Anúncios, com a alternância entre Perfil e Lista.<br>Painel de gerenciamento de cada anúncio.<br>Estilos das duas visualizações. | Gustavo Henrique Carvalho Ferreira |
-| EX-16 | Notas com sub-notas e criptografia de dados sensíveis | RF-27 / RNF-03 | `Controllers/NotasController.cs`<br>`Classes/Criptografia.cs`<br>`Classes/MigracaoSeguranca.cs`<br>`Migrations/20261108173419_CriptografiaDados.cs`<br>`Migrations/20261108014749_Hash-Senha-Confirmada.cs` | Salvamento e listagem das notas.<br>Criptografia e descriptografia dos dados.<br>Migração dos dados já existentes para a versão protegida.<br>Alteração do banco para dados criptografados.<br>Alteração do banco para senha em hash. | Gustavo Henrique Carvalho Ferreira |
-| EX-17 | Geolocalização dinâmica (navegador e preenchimento manual de latitude e longitude) | RF-29 | `Controllers/HomeController.cs`<br>`wwwroot/js/home.js`<br>`Views/Estabelecimentos/Create.cshtml`<br>`Views/Estabelecimentos/Ajustes.cshtml` | Recebe a posição e ordena os anúncios por distância.<br>Obtém a localização pelo navegador.<br>Campos de latitude e longitude no cadastro.<br>Campos de latitude e longitude nos ajustes. | Gustavo Henrique Carvalho Ferreira |
-| EX-18 | Confirmação de senha para editar dados do perfil | - | `Controllers/PerfilController.cs`<br>`Controllers/EstabelecimentosController.cs`<br>`Views/Perfil/_FormPerfil.cshtml` | Exige a senha atual para salvar alterações do beneficiário.<br>Exige a senha atual para salvar alterações do estabelecimento.<br>Campo de senha atual no formulário. | Gustavo Henrique Carvalho Ferreira |
-| EX-19 | Configurações avançadas de menu (fixo/flutuante, esquerda/direita e quadro de notas) | RF-26 | `Views/Shared/_Menu.cshtml`<br>`Views/Shared/_LayoutPainel.cshtml`<br>`wwwroot/js/menu.js`<br>`wwwroot/js/menu-ajustes.js`<br>`wwwroot/js/menu-retrato.js`<br>`wwwroot/css/menu.css`<br>`wwwroot/css/paisagem.css` | Menu principal da aplicação.<br>Layout do painel (dashboard) com menu lateral e abas.<br>Comportamento do menu.<br>Opções de menu na tela de ajustes.<br>Comportamento do menu no modo retrato.<br>Estilos do menu.<br>Estilos do modo paisagem. | Gustavo Henrique Carvalho Ferreira |
-| EX-20 | Limpeza automática de históricos (30 dias, 90 dias ou nunca) | - | `Controllers/HistoricosController.cs`<br>`Controllers/NotificacoesController.cs` (`SalvarPrazo`) | Salva o prazo e apaga anúncios vencidos ou cancelados antigos.<br>Salva o prazo e apaga notificações antigas. | Gustavo Henrique Carvalho Ferreira |
-| EX-21 | Resumos automáticos (diário, semanal, mensal e anual) em notificações | - | `Services/ResumoInsightsService.cs` | Serviço em segundo plano que gera os balanços e os envia como notificações. | Gustavo Henrique Carvalho Ferreira |
-| EX-22 | Instalação multiplataforma (PWA e executável para Windows) | - | `wwwroot/manifest.json`<br>`wwwroot/service-worker.js`<br>`wwwroot/offline.html`<br>`wwwroot/js/instalar.js`<br>`wwwroot/downloads/PagueZero.exe` | Dados do aplicativo instalável (nome, ícones).<br>Cache e funcionamento como aplicativo.<br>Página exibida sem conexão.<br>Botões de instalação.<br>Executável para download no Windows. | Gustavo Henrique Carvalho Ferreira |
-| EX-23 | Pesquisa global em todas as abas (modo paisagem) | - | `Views/Shared/_LayoutPainel.cshtml`<br>`wwwroot/js/painel.js` | Campo "Buscar em todas as abas" no cabeçalho do painel.<br>Comportamento do painel e da pesquisa. | Gustavo Henrique Carvalho Ferreira |
-| EX-24 | Hospedagem e integração com o Microsoft Azure | - | `Dockerfile`<br>`Program.cs`<br>`appsettings.json` | Imagem de execução da aplicação.<br>Configuração do sistema (banco, autenticação, serviços e execução das migrações).<br>Configurações de ambiente. | Gustavo Henrique Carvalho Ferreira |
-| EX-25 | Alertas em pop-ups visuais para notificações e ações críticas | RNF-07 | `Program.cs` (Notyf)<br>`wwwroot/css/popups.css`<br>`wwwroot/js/confirmar-limpar.js` | Configuração das mensagens flutuantes.<br>Estilos dos pop-ups.<br>Confirmação antes de ações críticas. | Gustavo Henrique Carvalho Ferreira |
-| EX-26 | Ações rápidas externas (endereço abre o Google Maps e telefone abre o discador) | - | `Views/Estabelecimentos/Perfil.cshtml`<br>`Views/Anuncios/_PerfilEmbutido.cshtml` | Endereço e telefone clicáveis na página da loja.<br>Endereço e telefone clicáveis no perfil embutido no anúncio. | Gustavo Henrique Carvalho Ferreira |
-| EX-27 | Foto de perfil para beneficiários | RF-01 | `Models/Beneficiario.cs`<br>`Controllers/PerfilController.cs`<br>`Views/Perfil/_FormPerfil.cshtml` | Campos da imagem de perfil.<br>Envio da imagem.<br>Seleção da foto no formulário. | Gustavo Henrique Carvalho Ferreira |
-| EX-28 | Botão "Limpar notificações" (com confirmação) no painel do beneficiário | - | `Controllers/NotificacaoController.cs` (`Limpar`)<br>`Views/Shared/_PainelNotificacoes.cshtml` | Apaga as notificações do beneficiário.<br>Botão no painel de notificações. | Gustavo Henrique Carvalho Ferreira |
+<table>
+<thead>
+<tr>
+<th width="5%">ID</th>
+<th width="16%">Funcionalidade</th>
+<th width="7%">Requisito de referência</th>
+<th width="26%">Artefatos produzidos</th>
+<th width="34%">O que foi feito em cada artefato</th>
+<th width="12%">Aluno(a) responsável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EX-01</td>
+<td>Histórico para novos anúncios</td>
+<td>RF-20</td>
+<td><code>Controllers/AnunciosController.cs</code><br><code>Views/Anuncios/_FormAnuncio.cshtml</code></td>
+<td>Cópia dos dados de um anúncio anterior para um novo.<br>Formulário que recebe os dados copiados.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-02</td>
+<td>Exportação em PDF nos Insights</td>
+<td>RF-21</td>
+<td><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code></td>
+<td>Geração do relatório do período.<br>Botão Exportar nos gráficos.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-03</td>
+<td>Histórico de doações</td>
+<td>RF-22</td>
+<td><code>Controllers/DoacaoController.cs</code><br><code>Views/Doacao/Index.cshtml</code></td>
+<td>Carregamento dos itens doados.<br>Lista do histórico de doações.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-04</td>
+<td>Comprovante de doação (estabelecimento, data, hora, ID da transação e itens)</td>
+<td>RF-30</td>
+<td><code>Views/Shared/_Comprovante.cshtml</code></td>
+<td>Layout do comprovante, exibido para beneficiário e estabelecimento.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-05</td>
+<td>Compartilhamento e impressão do comprovante</td>
+<td>RF-31</td>
+<td><code>Views/Shared/_Comprovante.cshtml</code></td>
+<td>Botões de compartilhar (compartilhamento nativo do dispositivo) e imprimir.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-06</td>
+<td>Gráfico de anúncios ativos com filtro por período</td>
+<td>RF-32</td>
+<td><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code><br><code>wwwroot/js/insights.js</code></td>
+<td>Cálculo dos anúncios ativos por período.<br>Gráfico e seletor de período.<br>Atualização do gráfico.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-07</td>
+<td>Expansão dos filtros (tipo de estabelecimento no carrinho e nas doações recebidas)</td>
+<td>RF-16</td>
+<td><code>Controllers/HomeController.cs</code><br><code>wwwroot/js/carrinho.js</code><br><code>Views/Doacao/Index.cshtml</code></td>
+<td>Filtros aplicados à listagem de anúncios.<br>Filtros do carrinho e das doações recebidas.<br>Filtros na tela de doações.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-08</td>
+<td>Tela de introdução (tour) ao abrir a aplicação e acesso pela logo</td>
+<td>RF-23 / RF-24</td>
+<td><code>Views/Shared/_Introducao.cshtml</code><br><code>wwwroot/js/introducao.js</code><br><code>wwwroot/js/tour.js</code><br><code>wwwroot/css/introducao.css</code></td>
+<td>Tela de boas-vindas.<br>Controle de exibição da introdução e reabertura pela logo.<br>Passos guiados do tour.<br>Estilos da introdução.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-09</td>
+<td>Aviso de cookies e aba institucional (Política de Privacidade, LGPD e contato)</td>
+<td>-</td>
+<td><code>Views/Shared/_CookieConsentPartial.cshtml</code><br><code>Views/Shared/_Privacidade.cshtml</code><br><code>Views/Home/Privacy.cshtml</code><br><code>wwwroot/js/aviso-dados.js</code><br><code>wwwroot/css/aviso-dados.css</code></td>
+<td>Banner de consentimento de cookies.<br>Conteúdo da política de privacidade e LGPD.<br>Página de privacidade.<br>Exibição e aceite do aviso.<br>Estilos do aviso.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-10</td>
+<td>Agrupamento de doações por transação efetivada</td>
+<td>RF-28</td>
+<td><code>Controllers/CarrinhoController.cs</code><br><code>Views/Carrinho/_DoacaoDetalhe.cshtml</code></td>
+<td>Agrupamento dos itens por doação efetivada.<br>Exibição de cada bloco de transação.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-11</td>
+<td>Comentários em avaliações (editar, responder e reagir com "Gostei")</td>
+<td>RF-18 / RF-19</td>
+<td><code>Controllers/AvaliacoesController.cs</code><br><code>Models/ReacaoAvaliacao.cs</code><br><code>Views/Avaliacoes/_Quadro.cshtml</code><br><code>wwwroot/js/avaliacoes.js</code></td>
+<td>Responder, excluir resposta e reagir a avaliações.<br>Registro das reações.<br>Interface de respostas e reações.<br>Comportamento no navegador.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-12</td>
+<td>Denúncias e penalidades (exclusão automática, suspensão de 7 dias e banimento)</td>
+<td>-</td>
+<td><code>Controllers/DenunciasController.cs</code><br><code>Services/ExclusaoAutomaticaService.cs</code><br><code>Models/DenunciaComentario.cs</code><br><code>Models/DenunciaEstabelecimento.cs</code><br><code>Models/ComentarioRemovido.cs</code></td>
+<td>Denunciar, retirar denúncia e listar as denúncias do usuário.<br>Serviço em segundo plano que aplica as penalidades por acúmulo de denúncias.<br>Registro de denúncias de comentários.<br>Registro de denúncias de estabelecimentos.<br>Registro dos comentários removidos.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-13</td>
+<td>Filtros de avaliações (respondidas/não respondidas e por nota)</td>
+<td>RF-19</td>
+<td><code>Controllers/AvaliacoesController.cs</code><br><code>Models/QuadroAvaliacoes.cs</code><br><code>Views/Avaliacoes/_Quadro.cshtml</code></td>
+<td>Filtragem das avaliações.<br>Modelo do quadro filtrado.<br>Controles de filtro no quadro.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-14</td>
+<td>Sub-abas de Insights (Doações, Anúncios, Acessos e Avaliações) com período padrão configurável</td>
+<td>RF-04 / RF-17</td>
+<td><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code><br><code>wwwroot/js/insights.js</code><br><code>wwwroot/css/insights.css</code></td>
+<td>Dados de cada sub-aba e período (24h, 7d, 1m, 1a).<br>Sub-abas e seletor de período.<br>Troca de aba e atualização dos gráficos.<br>Estilos das sub-abas.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-15</td>
+<td>Layout "Meus Anúncios" alternável entre Perfil e Lista</td>
+<td>-</td>
+<td><code>Views/Anuncios/Index.cshtml</code><br><code>Views/Anuncios/_PainelAnuncio.cshtml</code><br><code>wwwroot/css/anuncio.css</code></td>
+<td>Tela Meus Anúncios, com a alternância entre Perfil e Lista.<br>Painel de gerenciamento de cada anúncio.<br>Estilos das duas visualizações.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-16</td>
+<td>Notas com sub-notas e criptografia de dados sensíveis</td>
+<td>RF-27 / RNF-03</td>
+<td><code>Controllers/NotasController.cs</code><br><code>Classes/Criptografia.cs</code><br><code>Classes/MigracaoSeguranca.cs</code><br><code>Migrations/20261108173419_CriptografiaDados.cs</code><br><code>Migrations/20261108014749_Hash-Senha-Confirmada.cs</code></td>
+<td>Salvamento e listagem das notas.<br>Criptografia e descriptografia dos dados.<br>Migração dos dados já existentes para a versão protegida.<br>Alteração do banco para dados criptografados.<br>Alteração do banco para senha em hash.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-17</td>
+<td>Geolocalização dinâmica (navegador e preenchimento manual de latitude e longitude)</td>
+<td>RF-29</td>
+<td><code>Controllers/HomeController.cs</code><br><code>wwwroot/js/home.js</code><br><code>Views/Estabelecimentos/Create.cshtml</code><br><code>Views/Estabelecimentos/Ajustes.cshtml</code></td>
+<td>Recebe a posição e ordena os anúncios por distância.<br>Obtém a localização pelo navegador.<br>Campos de latitude e longitude no cadastro.<br>Campos de latitude e longitude nos ajustes.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-18</td>
+<td>Confirmação de senha para editar dados do perfil</td>
+<td>-</td>
+<td><code>Controllers/PerfilController.cs</code><br><code>Controllers/EstabelecimentosController.cs</code><br><code>Views/Perfil/_FormPerfil.cshtml</code></td>
+<td>Exige a senha atual para salvar alterações do beneficiário.<br>Exige a senha atual para salvar alterações do estabelecimento.<br>Campo de senha atual no formulário.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-19</td>
+<td>Configurações avançadas de menu (fixo/flutuante, esquerda/direita e quadro de notas)</td>
+<td>RF-26</td>
+<td><code>Views/Shared/_Menu.cshtml</code><br><code>Views/Shared/_LayoutPainel.cshtml</code><br><code>wwwroot/js/menu.js</code><br><code>wwwroot/js/menu-ajustes.js</code><br><code>wwwroot/js/menu-retrato.js</code><br><code>wwwroot/css/menu.css</code><br><code>wwwroot/css/paisagem.css</code></td>
+<td>Menu principal da aplicação.<br>Layout do painel (dashboard) com menu lateral e abas.<br>Comportamento do menu.<br>Opções de menu na tela de ajustes.<br>Comportamento do menu no modo retrato.<br>Estilos do menu.<br>Estilos do modo paisagem.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-20</td>
+<td>Limpeza automática de históricos (30 dias, 90 dias ou nunca)</td>
+<td>-</td>
+<td><code>Controllers/HistoricosController.cs</code><br><code>Controllers/NotificacoesController.cs</code> (<code>SalvarPrazo</code>)</td>
+<td>Salva o prazo e apaga anúncios vencidos ou cancelados antigos.<br>Salva o prazo e apaga notificações antigas.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-21</td>
+<td>Resumos automáticos (diário, semanal, mensal e anual) em notificações</td>
+<td>-</td>
+<td><code>Services/ResumoInsightsService.cs</code></td>
+<td>Serviço em segundo plano que gera os balanços e os envia como notificações.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-22</td>
+<td>Instalação multiplataforma (PWA e executável para Windows)</td>
+<td>-</td>
+<td><code>wwwroot/manifest.json</code><br><code>wwwroot/service-worker.js</code><br><code>wwwroot/offline.html</code><br><code>wwwroot/js/instalar.js</code><br><code>wwwroot/downloads/PagueZero.exe</code></td>
+<td>Dados do aplicativo instalável (nome, ícones).<br>Cache e funcionamento como aplicativo.<br>Página exibida sem conexão.<br>Botões de instalação.<br>Executável para download no Windows.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-23</td>
+<td>Pesquisa global em todas as abas (modo paisagem)</td>
+<td>-</td>
+<td><code>Views/Shared/_LayoutPainel.cshtml</code><br><code>wwwroot/js/painel.js</code></td>
+<td>Campo "Buscar em todas as abas" no cabeçalho do painel.<br>Comportamento do painel e da pesquisa.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-24</td>
+<td>Hospedagem e integração com o Microsoft Azure</td>
+<td>-</td>
+<td><code>Dockerfile</code><br><code>Program.cs</code><br><code>appsettings.json</code></td>
+<td>Imagem de execução da aplicação.<br>Configuração do sistema (banco, autenticação, serviços e execução das migrações).<br>Configurações de ambiente.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-25</td>
+<td>Alertas em pop-ups visuais para notificações e ações críticas</td>
+<td>RNF-07</td>
+<td><code>Program.cs</code> (Notyf)<br><code>wwwroot/css/popups.css</code><br><code>wwwroot/js/confirmar-limpar.js</code></td>
+<td>Configuração das mensagens flutuantes.<br>Estilos dos pop-ups.<br>Confirmação antes de ações críticas.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-26</td>
+<td>Ações rápidas externas (endereço abre o Google Maps e telefone abre o discador)</td>
+<td>-</td>
+<td><code>Views/Estabelecimentos/Perfil.cshtml</code><br><code>Views/Anuncios/_PerfilEmbutido.cshtml</code></td>
+<td>Endereço e telefone clicáveis na página da loja.<br>Endereço e telefone clicáveis no perfil embutido no anúncio.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-27</td>
+<td>Foto de perfil para beneficiários</td>
+<td>RF-01</td>
+<td><code>Models/Beneficiario.cs</code><br><code>Controllers/PerfilController.cs</code><br><code>Views/Perfil/_FormPerfil.cshtml</code></td>
+<td>Campos da imagem de perfil.<br>Envio da imagem.<br>Seleção da foto no formulário.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>EX-28</td>
+<td>Botão "Limpar notificações" (com confirmação) no painel do beneficiário</td>
+<td>-</td>
+<td><code>Controllers/NotificacaoController.cs</code> (<code>Limpar</code>)<br><code>Views/Shared/_PainelNotificacoes.cshtml</code></td>
+<td>Apaga as notificações do beneficiário.<br>Botão no painel de notificações.</td>
+<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+</tbody>
+</table>
 
 ## Arquivos de base e compartilhados
 
