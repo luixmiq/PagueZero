@@ -40,14 +40,14 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 
 ## Requisitos funcionais
 
-<table>
+<table width="100%">
 <thead>
 <tr>
-<th width="5%">ID</th>
-<th width="19%">Descrição do Requisito</th>
-<th width="28%">Artefatos produzidos</th>
-<th width="36%">O que foi feito em cada artefato</th>
-<th width="12%">Aluno(a) responsável</th>
+<th width="7%">ID</th>
+<th width="15%">Descrição do Requisito</th>
+<th width="31%">Artefatos produzidos</th>
+<th width="34%">O que foi feito em cada artefato</th>
+<th width="13%">Aluno(a) responsável</th>
 </tr>
 </thead>
 <tbody>
@@ -282,15 +282,15 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 
 Funcionalidades propostas e implementadas além do escopo inicial da especificação, ou que alteraram requisitos existentes. Todas foram desenvolvidas por **Gustavo Henrique Carvalho Ferreira**.
 
-<table>
+<table width="100%">
 <thead>
 <tr>
-<th width="5%">ID</th>
-<th width="16%">Funcionalidade</th>
+<th width="7%">ID</th>
+<th width="14%">Funcionalidade</th>
 <th width="7%">Requisito de referência</th>
-<th width="26%">Artefatos produzidos</th>
-<th width="34%">O que foi feito em cada artefato</th>
-<th width="12%">Aluno(a) responsável</th>
+<th width="29%">Artefatos produzidos</th>
+<th width="30%">O que foi feito em cada artefato</th>
+<th width="13%">Aluno(a) responsável</th>
 </tr>
 </thead>
 <tbody>
