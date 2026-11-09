@@ -398,4 +398,85 @@ VS Code, Figma, Canvas e Google Vids
 
 ## Instruções
 
-FALTA: Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+## Fluxo de Interação e Integração das Tecnologias
+
+A figura abaixo mostra como as tecnologias do projeto se relacionam e por onde passa uma interação do usuário até a resposta voltar para a tela.
+
+```mermaid
+flowchart TD
+    U["Usuário<br/>Beneficiário ou Estabelecimento"]
+
+    subgraph CLIENTE["Cliente"]
+        N["Navegador, PWA ou PagueZero.exe"]
+        F["HTML, CSS, JavaScript<br/>Bootstrap e Chart.js"]
+        SW["Service Worker<br/>cache e modo offline"]
+        GEO["API de Geolocalização<br/>do navegador"]
+    end
+
+    subgraph AZURE["Microsoft Azure"]
+        subgraph APP["Web App em contêiner Docker"]
+            MW["Middleware<br/>autenticação por cookie e roteamento"]
+            C["Controllers<br/>regras de negócio em C#"]
+            M["Models e Entity Framework Core<br/>AppDbContext"]
+            V["Views Razor<br/>geram o HTML da resposta"]
+            BG["Serviços em segundo plano<br/>resumos automáticos e penalidades"]
+            CR["Criptografia e hash de dados sensíveis"]
+        end
+        DB[("SQL Server<br/>banco de dados com migrations")]
+    end
+
+    U -->|"1. interage com a tela"| N
+    N --- F
+    N --- SW
+    F -.->|"permissão e localização"| GEO
+    N -->|"2. requisição HTTPS"| MW
+    MW -->|"3. usuário autenticado e rota válida"| C
+    C -->|"4. consulta ou grava"| M
+    M <-->|"5. comandos SQL"| DB
+    C --- CR
+    C -->|"6. envia o modelo com os dados"| V
+    V -->|"7. HTML, CSS e JS"| N
+    N -->|"8. exibe a resposta"| U
+    BG -->|"lê e grava notificações"| M
+```
+
+### Exemplo: retirada de um produto
+
+O diagrama de sequência acompanha um fluxo completo do sistema, do carrinho do beneficiário até o comprovante da doação.
+
+```mermaid
+sequenceDiagram
+    actor B as Beneficiário
+    participant W as Navegador
+    participant S as ASP.NET Core MVC
+    participant D as SQL Server
+    actor E as Estabelecimento
+
+    B->>W: Adiciona o anúncio ao carrinho
+    W->>S: POST /Carrinho/Adicionar
+    S->>D: Valida o anúncio e grava o item
+    D-->>S: Item registrado
+    S-->>W: Painel do carrinho atualizado
+    W-->>B: Exibe o carrinho com o código
+
+    B->>E: Apresenta o código do carrinho
+    E->>W: Informa o código na aba Doação
+    W->>S: POST /Doacao/Confirmar
+    S->>D: Marca os itens como retirados e desconta a quantidade do anúncio
+    S->>D: Cria as notificações
+    D-->>S: Dados gravados
+    S-->>W: Comprovante da doação
+    W-->>E: Exibe o comprovante
+    W-->>B: Notificação e opção de avaliar
+```
+
+### Descrição do fluxo
+
+1. **Interface:** o usuário usa a aplicação pelo navegador, instalada como PWA ou pelo executável do Windows. A tela é montada com HTML, CSS, JavaScript e Bootstrap, e os gráficos de Insights usam Chart.js. O Service Worker guarda arquivos em cache e exibe uma página própria quando não há conexão.
+2. **Requisição:** cada ação do usuário (clicar, filtrar, enviar um formulário) vira uma requisição HTTPS para a aplicação hospedada no Microsoft Azure, dentro de um contêiner Docker.
+3. **Middleware:** a requisição passa primeiro pela autenticação por cookie e pelo roteamento, que verificam se o usuário está logado e direcionam a chamada ao Controller correspondente.
+4. **Controller:** concentra as regras de negócio em C#, como validar a quantidade, conferir a validade do anúncio, confirmar a retirada e gerar notificações. Dados sensíveis passam pela criptografia e pelo hash de senha antes de serem gravados.
+5. **Banco de dados:** o Controller acessa o SQL Server por meio do Entity Framework Core (`AppDbContext`). A estrutura do banco é versionada por *migrations*, aplicadas automaticamente quando a aplicação inicia.
+6. **Resposta:** o Controller envia o resultado à View Razor, que gera o HTML devolvido ao navegador. Em ações assíncronas, como o painel do carrinho e as notificações, o JavaScript atualiza apenas o trecho da tela afetado.
+7. **Serviços em segundo plano:** rodam no próprio servidor, sem depender de ação do usuário, e geram os resumos periódicos enviados como notificações e aplicam as penalidades por denúncias.
+8. **Integrações externas:** a localização do beneficiário vem da API de geolocalização do navegador, sempre com pedido de permissão. Endereço e telefone do estabelecimento abrem o Google Maps e o discador do aparelho.
