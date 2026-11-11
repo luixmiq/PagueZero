@@ -11,9 +11,28 @@ namespace PagueZero.Controllers
     [Authorize]
     public class DenunciasController : Controller
     {
-        private const int LimiteSuspensaoDia = 10;
-        private const int LimiteSuspensaoSemana = 15;
-        private const int LimiteExclusao = 20;
+        private const int DiasJanela = 7;
+        private const int DiasSuspensao = 7;
+        private const int SuspensoesParaBanir = 3;
+        private const int LimiteAnuncioGrave = 5;
+        private const int LimiteAnuncioLeve = 10;
+
+        private static readonly Dictionary<string, string> MotivosAnuncio = new Dictionary<string, string>
+        {
+            ["fraudulento"] = "anúncio fraudulento",
+            ["ilegal"] = "produto ilegal",
+            ["errado"] = "anúncio errado",
+            ["outro"] = "outro motivo"
+        };
+
+        private static readonly Dictionary<string, (string Rotulo, int Limite)> MotivosEstabelecimento = new Dictionary<string, (string, int)>
+        {
+            ["golpe"] = ("golpe ou fraude", 10),
+            ["pagamento"] = ("exigiu pagamento para liberar doação", 10),
+            ["nao_estabelecimento"] = ("não é um estabelecimento", 10),
+            ["se_passando"] = ("está se passando por um estabelecimento", 10),
+            ["mau_tratamento"] = ("mau tratamento aos beneficiários", 20)
+        };
 
         private readonly AppDbContext _context;
 
@@ -32,7 +51,17 @@ namespace PagueZero.Controllers
             return User.IsInRole("Estabelecimento") ? "Estabelecimento" : "Beneficiario";
         }
 
-        private void Notificar(int? estabelecimentoId, int? beneficiarioId, string titulo, string? texto)
+        private static bool TemMotivo(string lista, string motivo)
+        {
+            return lista.Split(',').Contains(motivo);
+        }
+
+        private static string Resumir(string texto)
+        {
+            return texto.Length > 60 ? texto.Substring(0, 60) + "…" : texto;
+        }
+
+        private void Notificar(int? estabelecimentoId, int? beneficiarioId, string titulo, string? texto, int? referencia = null)
         {
             _context.Notificacoes.Add(new Notificacao
             {
@@ -41,6 +70,7 @@ namespace PagueZero.Controllers
                 Titulo = titulo,
                 Texto = texto,
                 Categoria = "Denúncia",
+                IdReferencia = referencia,
                 DataNotificacao = DateTime.Now
             });
         }
@@ -48,8 +78,15 @@ namespace PagueZero.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Beneficiario")]
-        public async Task<IActionResult> DenunciarEstabelecimento(int id)
+        public async Task<IActionResult> DenunciarEstabelecimento(int id, string[]? motivos)
         {
+            var escolhidos = (motivos ?? Array.Empty<string>())
+                .Where(MotivosEstabelecimento.ContainsKey)
+                .Distinct()
+                .ToList();
+
+            if (escolhidos.Count == 0) return BadRequest(new { mensagem = "Escolha ao menos um motivo." });
+
             var beneficiarioId = UsuarioId();
 
             var estabelecimento = await _context.Estabelecimentos.FirstOrDefaultAsync(e => e.Id == id);
@@ -57,45 +94,135 @@ namespace PagueZero.Controllers
             if (estabelecimento == null) return NotFound();
 
             var agora = DateTime.Now;
-            var inicio = agora.AddMonths(-1);
+            var inicio = agora.AddDays(-DiasJanela);
 
             var jaDenunciou = await _context.DenunciasEstabelecimento
                 .AnyAsync(d => d.EstabelecimentoId == id && d.BeneficiarioId == beneficiarioId && d.Data >= inicio);
 
-            if (jaDenunciou) return Conflict(new { mensagem = "Você já denunciou este estabelecimento neste mês." });
+            if (jaDenunciou) return Conflict(new { mensagem = $"Você já denunciou este estabelecimento nos últimos {DiasJanela} dias." });
 
             _context.DenunciasEstabelecimento.Add(new DenunciaEstabelecimento
             {
                 EstabelecimentoId = id,
                 BeneficiarioId = beneficiarioId,
+                Motivos = string.Join(",", escolhidos),
                 Data = agora
             });
 
             await _context.SaveChangesAsync();
 
-            var total = await _context.DenunciasEstabelecimento
-                .CountAsync(d => d.EstabelecimentoId == id && d.Data >= inicio);
+            var recentes = await _context.DenunciasEstabelecimento
+                .Where(d => d.EstabelecimentoId == id && d.Data >= inicio)
+                .ToListAsync();
 
-            if (total >= LimiteExclusao)
+            var atingido = MotivosEstabelecimento
+                .FirstOrDefault(m => recentes.Count(d => TemMotivo(d.Motivos, m.Key)) >= m.Value.Limite);
+
+            if (atingido.Key != null)
             {
-                await ExcluirEstabelecimentoAsync(estabelecimento);
-                return Ok(new { excluido = true });
+                await SuspenderEstabelecimentoAsync(estabelecimento, atingido.Value.Rotulo, atingido.Value.Limite, recentes, agora);
             }
 
-            if (total == LimiteSuspensaoSemana)
+            return Ok();
+        }
+
+        private async Task SuspenderEstabelecimentoAsync(Estabelecimento estabelecimento, string rotulo, int limite, List<DenunciaEstabelecimento> recentes, DateTime agora)
+        {
+            _context.DenunciasEstabelecimento.RemoveRange(recentes);
+            estabelecimento.Suspensoes++;
+
+            if (estabelecimento.Suspensoes >= SuspensoesParaBanir)
             {
-                estabelecimento.SuspensoAte = agora.AddDays(7);
-                Notificar(id, null, "Sua conta foi suspensa por 1 semana", $"Você recebeu {total} denúncias em 1 mês. Com {LimiteExclusao} denúncias a conta será excluída.");
-                await _context.SaveChangesAsync();
+                estabelecimento.Banido = true;
+                estabelecimento.SuspensoAte = new DateTime(9999, 12, 31);
+                Notificar(estabelecimento.Id, null, "Sua conta foi banida", $"Você atingiu {SuspensoesParaBanir} suspensões.");
             }
-            else if (total == LimiteSuspensaoDia)
+            else
             {
-                estabelecimento.SuspensoAte = agora.AddDays(1);
-                Notificar(id, null, "Sua conta foi suspensa por 1 dia", $"Você recebeu {total} denúncias em 1 mês. Com {LimiteSuspensaoSemana} a suspensão será de 1 semana e com {LimiteExclusao} a conta será excluída.");
-                await _context.SaveChangesAsync();
+                estabelecimento.SuspensoAte = agora.AddDays(DiasSuspensao);
+                Notificar(estabelecimento.Id, null, $"Sua conta foi suspensa por {DiasSuspensao} dias",
+                    $"Você recebeu {limite} denúncias por {rotulo} em {DiasJanela} dias. Com {SuspensoesParaBanir} suspensões a conta é banida.");
             }
 
-            return Ok(new { excluido = false });
+            await _context.SaveChangesAsync();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Beneficiario")]
+        public async Task<IActionResult> DenunciarAnuncio(int id, string[]? motivos)
+        {
+            var escolhidos = (motivos ?? Array.Empty<string>())
+                .Where(MotivosAnuncio.ContainsKey)
+                .Distinct()
+                .ToList();
+
+            if (escolhidos.Count == 0) return BadRequest(new { mensagem = "Escolha ao menos um motivo." });
+
+            var anuncio = await _context.Anuncios.FirstOrDefaultAsync(a => a.Id == id);
+
+            if (anuncio == null || anuncio.Status != StatusAnuncio.Ativo) return NotFound();
+
+            var beneficiarioId = UsuarioId();
+            var agora = DateTime.Now;
+            var inicio = agora.AddDays(-DiasJanela);
+
+            var jaDenunciou = await _context.DenunciasAnuncio
+                .AnyAsync(d => d.AnuncioId == id && d.BeneficiarioId == beneficiarioId && d.Data >= inicio);
+
+            if (jaDenunciou) return Conflict(new { mensagem = $"Você já denunciou este anúncio nos últimos {DiasJanela} dias." });
+
+            _context.DenunciasAnuncio.Add(new DenunciaAnuncio
+            {
+                AnuncioId = id,
+                BeneficiarioId = beneficiarioId,
+                Motivos = string.Join(",", escolhidos),
+                Data = agora
+            });
+
+            await _context.SaveChangesAsync();
+
+            foreach (var motivo in escolhidos)
+            {
+                await NotificarDenunciaAnuncioAsync(anuncio, motivo);
+            }
+
+            var recentes = await _context.DenunciasAnuncio
+                .Where(d => d.AnuncioId == id && d.Data >= inicio)
+                .ToListAsync();
+
+            var graves = recentes.Count(d => TemMotivo(d.Motivos, "fraudulento") || TemMotivo(d.Motivos, "ilegal"));
+            var leves = recentes.Count(d => TemMotivo(d.Motivos, "errado") || TemMotivo(d.Motivos, "outro"));
+
+            if (graves >= LimiteAnuncioGrave || leves >= LimiteAnuncioLeve)
+            {
+                anuncio.Status = StatusAnuncio.Suspenso;
+
+                Notificar(anuncio.EstabelecimentoId, null, $"Seu anúncio \"{Resumir(anuncio.Nome)}\" foi suspenso",
+                    "Ele recebeu denúncias suficientes em 7 dias e saiu da Home. Veja em Meus anúncios, na Lista.", anuncio.Id);
+            }
+
+            await _context.SaveChangesAsync();
+
+            return Ok();
+        }
+
+        private async Task NotificarDenunciaAnuncioAsync(Anuncio anuncio, string motivo)
+        {
+            var titulo = $"Seu anúncio \"{Resumir(anuncio.Nome)}\" foi denunciado: {MotivosAnuncio[motivo]}";
+
+            var jaNotificado = await _context.Notificacoes
+                .AnyAsync(n => n.EstabelecimentoId == anuncio.EstabelecimentoId && n.IdReferencia == anuncio.Id && n.Titulo == titulo);
+
+            if (jaNotificado) return;
+
+            var grave = motivo == "fraudulento" || motivo == "ilegal";
+
+            var texto = grave
+                ? $"Com {LimiteAnuncioGrave} denúncias de anúncio fraudulento ou produto ilegal em {DiasJanela} dias, o anúncio é suspenso automaticamente."
+                : $"Com {LimiteAnuncioLeve} denúncias de anúncio errado ou outro motivo em {DiasJanela} dias, o anúncio é suspenso automaticamente.";
+
+            Notificar(anuncio.EstabelecimentoId, null, titulo, texto, anuncio.Id);
         }
 
         [HttpPost]
@@ -197,25 +324,6 @@ namespace PagueZero.Controllers
                 .ToListAsync();
 
             return Json(ids);
-        }
-
-        private async Task ExcluirEstabelecimentoAsync(Estabelecimento estabelecimento)
-        {
-            var id = estabelecimento.Id;
-
-            var avaliacoes = await _context.Avaliacoes.Where(a => a.EstabelecimentoId == id).ToListAsync();
-            var idsAvaliacoes = avaliacoes.Select(a => a.Id).ToList();
-
-            _context.DenunciasComentario.RemoveRange(await _context.DenunciasComentario.Where(d => idsAvaliacoes.Contains(d.AvaliacaoId)).ToListAsync());
-            _context.Avaliacoes.RemoveRange(avaliacoes);
-            _context.DenunciasEstabelecimento.RemoveRange(await _context.DenunciasEstabelecimento.Where(d => d.EstabelecimentoId == id).ToListAsync());
-            _context.ComentariosRemovidos.RemoveRange(await _context.ComentariosRemovidos.Where(c => c.EstabelecimentoId == id).ToListAsync());
-            _context.Notificacoes.RemoveRange(await _context.Notificacoes.Where(n => n.EstabelecimentoId == id).ToListAsync());
-            _context.Notas.RemoveRange(await _context.Notas.Where(n => n.EstabelecimentoId == id).ToListAsync());
-            _context.VisitasPerfil.RemoveRange(await _context.VisitasPerfil.Where(v => v.EstabelecimentoId == id).ToListAsync());
-            _context.Estabelecimentos.Remove(estabelecimento);
-
-            await _context.SaveChangesAsync();
         }
     }
 }

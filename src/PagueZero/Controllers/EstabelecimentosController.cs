@@ -234,8 +234,8 @@ namespace PagueZero.Controllers
 
             var hoje = DateTime.Today;
 
-            ViewData["Anuncios"] = await _context.Anuncios.
-                Where(a => a.EstabelecimentoId == estabelecimento.Id && a.Status == StatusAnuncio.Ativo && a.DataVencimento >= hoje)
+            ViewData["Anuncios"] = await _context.Anuncios
+                .Where(a => a.EstabelecimentoId == estabelecimento.Id && a.Status == StatusAnuncio.Ativo && a.DataVencimento >= hoje)
                 .OrderBy(a => a!.DataVencimento)
                 .ToListAsync();
 
@@ -268,8 +268,6 @@ namespace PagueZero.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Perfil,NomeEstabelecimento,CNPJ,Email,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado,Senha,SenhaConfirmacao, Imagem")] Estabelecimento estabelecimento, string? latitudeTexto, string? longitudeTexto)
         {
-
-
             bool ajax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
             ValidarImagem(estabelecimento.Imagem);
@@ -292,9 +290,11 @@ namespace PagueZero.Controllers
                 _context.Add(estabelecimento);
                 await _context.SaveChangesAsync();
 
-
+                await EntrarAsync(estabelecimento);
 
                 _notyf.Success("Cadastro efetuado com sucesso!");
+
+                var destino = Url.Action("Index", "Insights")!;
 
                 if (ajax)
                 {
@@ -302,13 +302,11 @@ namespace PagueZero.Controllers
                     {
                         success = true,
                         message = "Cadastro efetuado com sucesso!",
-                        redirectUrl = Url.Action("Index", "Home")
+                        redirectUrl = destino
                     });
                 }
 
-                return RedirectToAction("Index", "Home");
-
-
+                return Redirect(destino);
             }
 
             ViewData["LatitudeTexto"] = string.IsNullOrWhiteSpace(latitudeTexto) ? null : latitudeTexto;
@@ -412,7 +410,7 @@ namespace PagueZero.Controllers
         [HttpPost, ActionName("Delete")]
         [Authorize(Roles = "Estabelecimento")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(string? senhaAtual)
+        public async Task<IActionResult> DeleteConfirmed(string? senhaAtual, string? codigoMestre)
         {
             var atual = await ObterLogadoAsync();
             if (atual == null) return RedirectToAction("Login", "Estabelecimentos");
@@ -421,6 +419,17 @@ namespace PagueZero.Controllers
             {
                 TempData["Erro"] = "A senha atual está incorreta.";
                 return RedirectToAction(nameof(Ajustes), null, "seguranca");
+            }
+
+            if (!string.IsNullOrEmpty(atual.CodigoMestreHash))
+            {
+                var informado = (codigoMestre ?? "").Replace("-", "").Replace(" ", "").Trim().ToUpperInvariant();
+
+                if (!SenhaConfere(informado, atual.CodigoMestreHash))
+                {
+                    TempData["Erro"] = "O código mestre está incorreto.";
+                    return RedirectToAction(nameof(Ajustes), null, "seguranca");
+                }
             }
 
             var id = atual.Id;

@@ -31,6 +31,13 @@
         return linha || 'Sem título';
     }
 
+    function normalizar(texto) {
+        return texto.replace(/[\u00c0-\u017f]/g, function (c) {
+            var base = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            return base.charAt(0) || c;
+        }).toLowerCase();
+    }
+
     function liberarCartao(campo) {
         var cartao = campo.closest('.card-anotacao');
         if (!cartao) return;
@@ -310,36 +317,51 @@
     }
 
     function iniciarPagina() {
+        var pagina = document.getElementById('notasPagina');
         var lista = document.getElementById('notasLista');
         var busca = document.getElementById('notasBusca');
+        var pin = document.getElementById('notasPin');
+        var topo = document.getElementById('buscaTopo');
+        var contagem = document.getElementById('notasContagem');
+        var botaoVoltar = document.getElementById('notasVoltar');
         var botoesNova = document.querySelectorAll('[data-nova-nota]');
         var campoTitulo = document.getElementById('notaTitulo');
         var campoTexto = document.getElementById('notaTexto');
         var editor = document.querySelector('.pz-nt-editor');
+        var retrato = window.matchMedia('(orientation: portrait), (max-width: 991.98px)');
 
         var notas = [];
         var atual = { id: 0 };
         var tempo = null;
         var fila = Promise.resolve();
+        var termoLista = '';
+        var fixado = false;
+        var emNota = false;
+        var ocorrencias = [];
+        var indice = 0;
+        var tamanho = 0;
 
         function dataCurta(valor) {
             return new Date(valor).toLocaleDateString('pt-BR');
         }
 
+        function textoBuscavel(n) {
+            return retrato.matches ? nomeDaNota(n) : (n.titulo || '') + ' ' + (n.texto || '');
+        }
+
         function desenhar() {
-            var termo = busca.value.trim().toLowerCase();
+            var termo = normalizar(termoLista.trim());
             var achou = 0;
 
             lista.innerHTML = '';
 
             notas.forEach(function (n) {
-                var alvo = ((n.titulo || '') + ' ' + (n.texto || '')).toLowerCase();
-                if (termo && alvo.indexOf(termo) === -1) return;
+                if (termo && normalizar(textoBuscavel(n)).indexOf(termo) === -1) return;
 
                 achou++;
 
                 var linha = document.createElement('div');
-                linha.className = 'pz-nt-linha' + (n.id === atual.id ? ' ativo' : '');
+                linha.className = 'pz-nt-linha' + (!retrato.matches && n.id === atual.id ? ' ativo' : '');
 
                 var item = document.createElement('button');
                 item.type = 'button';
@@ -383,6 +405,93 @@
                 aviso.textContent = termo ? 'Nenhuma nota encontrada.' : 'Nenhuma nota ainda.';
                 lista.appendChild(aviso);
             }
+        }
+
+        function ajustarTextos() {
+            busca.placeholder = fixado ? 'Buscar na nota' : 'Buscar nota';
+
+            if (topo) {
+                topo.placeholder = retrato.matches && emNota ? 'Buscar na nota' : 'Buscar nas notas';
+            }
+        }
+
+        function limparBuscaNota() {
+            ocorrencias = [];
+            indice = 0;
+            tamanho = 0;
+            contagem.hidden = true;
+        }
+
+        function reiniciarBusca() {
+            termoLista = '';
+            busca.value = '';
+
+            if (topo) {
+                topo.value = '';
+            }
+
+            limparBuscaNota();
+            ajustarTextos();
+        }
+
+        function mostrarContagem() {
+            if (tamanho === 0) {
+                contagem.hidden = true;
+                return;
+            }
+
+            contagem.hidden = false;
+            contagem.textContent = ocorrencias.length > 0 ? (indice + 1) + '/' + ocorrencias.length : 'Nada encontrado';
+        }
+
+        function selecionar() {
+            var inicio = ocorrencias[indice];
+            var origem = document.activeElement;
+
+            campoTexto.focus();
+            campoTexto.setSelectionRange(inicio, inicio + tamanho);
+
+            if (origem && origem !== campoTexto && origem.focus) {
+                origem.focus();
+            }
+
+            mostrarContagem();
+        }
+
+        function procurar(termo) {
+            var procurado = normalizar(termo.trim());
+            var texto = normalizar(campoTexto.value);
+
+            limparBuscaNota();
+            tamanho = procurado.length;
+
+            if (tamanho > 0) {
+                var posicao = texto.indexOf(procurado);
+
+                while (posicao !== -1) {
+                    ocorrencias.push(posicao);
+                    posicao = texto.indexOf(procurado, posicao + tamanho);
+                }
+            }
+
+            mostrarContagem();
+
+            if (ocorrencias.length > 0) {
+                selecionar();
+            }
+        }
+
+        function proximo() {
+            if (ocorrencias.length === 0) return;
+
+            indice = (indice + 1) % ocorrencias.length;
+            selecionar();
+        }
+
+        function mostrarNota(sim) {
+            emNota = sim;
+            pagina.classList.toggle('em-nota', sim);
+            reiniciarBusca();
         }
 
         function salvar() {
@@ -441,6 +550,12 @@
             campoTitulo.value = nota.titulo || '';
             campoTexto.value = nota.texto || '';
 
+            if (retrato.matches) {
+                mostrarNota(true);
+            } else if (fixado) {
+                procurar(busca.value);
+            }
+
             desenhar();
         }
 
@@ -450,6 +565,12 @@
             atual = { id: 0 };
             campoTitulo.value = '';
             campoTexto.value = '';
+
+            if (retrato.matches) {
+                mostrarNota(true);
+            } else if (fixado) {
+                procurar(busca.value);
+            }
 
             desenhar();
             campoTitulo.focus();
@@ -468,6 +589,12 @@
 
                         if (atual.id !== id) {
                             desenhar();
+                        } else if (retrato.matches) {
+                            atual = { id: 0 };
+                            campoTitulo.value = '';
+                            campoTexto.value = '';
+                            mostrarNota(false);
+                            desenhar();
                         } else if (notas.length > 0) {
                             abrir(notas[0].id);
                         } else {
@@ -477,6 +604,15 @@
                 }).catch(function () { });
             });
         }
+
+        window.pzNotasBuscar = function (termo) {
+            if (retrato.matches && emNota) {
+                procurar(termo);
+            } else {
+                termoLista = termo;
+                desenhar();
+            }
+        };
 
         campoTitulo.disabled = false;
         campoTitulo.readOnly = false;
@@ -490,16 +626,77 @@
 
         campoTitulo.addEventListener('input', agendar);
         campoTexto.addEventListener('input', agendar);
-        busca.addEventListener('input', desenhar);
+
+        busca.addEventListener('input', function () {
+            if (fixado) {
+                procurar(busca.value);
+            } else {
+                termoLista = busca.value;
+                desenhar();
+            }
+        });
+
+        busca.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && fixado) {
+                e.preventDefault();
+                proximo();
+            }
+        });
+
+        pin.addEventListener('click', function () {
+            fixado = !fixado;
+            pin.classList.toggle('ativo', fixado);
+            pin.setAttribute('aria-pressed', fixado ? 'true' : 'false');
+
+            if (fixado) {
+                termoLista = '';
+                desenhar();
+                procurar(busca.value);
+            } else {
+                limparBuscaNota();
+                termoLista = busca.value;
+                desenhar();
+            }
+
+            ajustarTextos();
+        });
+
+        if (topo) {
+            topo.addEventListener('keydown', function (e) {
+                if (e.key !== 'Enter') return;
+
+                if (retrato.matches && emNota) {
+                    e.preventDefault();
+                    proximo();
+                } else {
+                    topo.blur();
+                }
+            });
+        }
+
+        botaoVoltar.addEventListener('click', function () {
+            salvarAgora();
+            mostrarNota(false);
+            desenhar();
+        });
 
         botoesNova.forEach(function (botao) {
             botao.addEventListener('click', nova);
         });
 
+        if (retrato.addEventListener) {
+            retrato.addEventListener('change', function () {
+                reiniciarBusca();
+                desenhar();
+            });
+        }
+
+        ajustarTextos();
+
         pedir('/Notas/Listar', 'GET').then(function (resposta) {
             notas = resposta;
 
-            if (notas.length > 0) {
+            if (notas.length > 0 && !retrato.matches) {
                 abrir(notas[0].id);
             } else {
                 desenhar();

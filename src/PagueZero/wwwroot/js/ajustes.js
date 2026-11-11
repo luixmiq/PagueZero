@@ -306,13 +306,32 @@
 
     if (botaoExcluir) {
         botaoExcluir.addEventListener('click', function () {
+            var exigeMestre = botaoExcluir.getAttribute('data-exige-mestre') === '1';
+            var textoBotao = exigeMestre ? 'Continuar' : 'Excluir';
+
             window.pzPedirSenha(
                 'Excluir conta?',
                 'Esta ação não pode ser desfeita. Digite sua senha para confirmar.',
-                'Excluir',
+                textoBotao,
                 function (senha) {
                     formExcluir.querySelector('input[name="senhaAtual"]').value = senha;
-                    formExcluir.submit();
+
+                    if (!exigeMestre) {
+                        formExcluir.submit();
+                        return;
+                    }
+
+                    setTimeout(function () {
+                        window.pzPedirSenha(
+                            'Código mestre',
+                            'Digite o código mestre para excluir a conta.',
+                            'Excluir',
+                            function (codigo) {
+                                formExcluir.querySelector('input[name="codigoMestre"]').value = codigo;
+                                formExcluir.submit();
+                            }
+                        );
+                    }, 150);
                 }
             );
         });

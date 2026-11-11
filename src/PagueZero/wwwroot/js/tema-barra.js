@@ -55,11 +55,14 @@
     var estilo = document.createElement('style');
 
     estilo.textContent = [
+        '.pz-menu .pz-botao-notas .pz-texto{display:none}',
+        'body.dark-mode .pz-menu .pz-botao-notas:not(.ativo) img{filter:brightness(0) invert(1)}',
         '@media (min-width:992px) and (orientation:landscape){',
         'body.notas-botao .pz-menu .card-anotacao{display:none}',
-        'body.notas-botao .pz-menu .pz-botao-notas{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:auto;border:1px solid #e4e4e4;border-radius:999px;background-color:#ffffff;color:#222222}',
-        'body.notas-botao .pz-menu .pz-botao-notas.ativo{border-color:#03a057;background-color:#03a057;color:#ffffff}',
-        'body.dark-mode.notas-botao .pz-menu .pz-botao-notas{border-color:#3c3c3c;background-color:#383838;color:#eeeeee}',
+        'body.notas-botao .pz-menu .pz-botao-notas{display:flex;align-items:center;justify-content:flex-start;gap:.5rem;width:100%;height:auto;margin-top:auto;padding:.5rem 1rem;border:0;border-radius:999px;background-color:transparent;color:#222222}',
+        'body.notas-botao .pz-menu .pz-botao-notas .pz-texto{display:inline}',
+        'body.notas-botao .pz-menu .pz-botao-notas.ativo{background-color:#03a057;color:#ffffff}',
+        'body.dark-mode.notas-botao .pz-menu .pz-botao-notas:not(.ativo){background-color:transparent;border:0;color:#eeeeee}',
         '}',
         'body.notas-oculta .pz-menu .card-anotacao,body.notas-oculta .pz-menu .pz-botao-notas{display:none !important}'
     ].join('');

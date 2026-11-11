@@ -67,7 +67,11 @@ namespace PagueZero.Controllers
             var id = estabelecimento.Id;
 
             var antigos = await context.Anuncios
-                .Where(a => a.EstabelecimentoId == id && a.DataCadastro < limite && (a.Status != StatusAnuncio.Ativo || a.DataVencimento < hoje))
+                .Where(a => a.EstabelecimentoId == id
+                         && a.DataCadastro < limite
+                         && a.Status != StatusAnuncio.Inativo
+                         && a.Status != StatusAnuncio.Suspenso
+                         && (a.Status != StatusAnuncio.Ativo || a.DataVencimento < hoje))
                 .Select(a => a.Id)
                 .ToListAsync();
 

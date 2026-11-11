@@ -38,8 +38,16 @@
         </div>
     </form>
 
+    <partial name="_BotaoGoogle" model='"login"' />
+
     <p class="d-flex align-items-center justify-content-center mt-3 mb-0">
         Ainda não tem conta?
         <a href="#" data-abrir-cadastro class="Link_verde ms-1">Criar conta</a>
+    </p>
+
+    <p class="pz-links-legais">
+        <a asp-controller="Home" asp-action="Termos" target="_blank" rel="noopener">Termos de uso</a>
+        <span aria-hidden="true">&bull;</span>
+        <a asp-controller="Home" asp-action="Privacy" target="_blank" rel="noopener">Privacidade</a>
     </p>
 </div>

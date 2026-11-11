@@ -25,7 +25,7 @@ Criptografia.Iniciar(chaveCriptografia);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 
-builder.Services
+var autenticacao = builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -36,7 +36,27 @@ builder.Services
         options.Cookie.HttpOnly = true;
         options.Cookie.IsEssential = true;
         options.Cookie.Name = "PagueZero.Auth";
+    })
+    .AddCookie("Externo", options =>
+    {
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(15);
+        options.Cookie.HttpOnly = true;
+        options.Cookie.IsEssential = true;
+        options.Cookie.Name = "PagueZero.Externo";
     });
+
+var googleClientId = builder.Configuration["Google:ClientId"];
+var googleClientSecret = builder.Configuration["Google:ClientSecret"];
+
+if (!string.IsNullOrEmpty(googleClientId) && !string.IsNullOrEmpty(googleClientSecret))
+{
+    autenticacao.AddGoogle(options =>
+    {
+        options.SignInScheme = "Externo";
+        options.ClientId = googleClientId;
+        options.ClientSecret = googleClientSecret;
+    });
+}
 
 builder.Services.AddNotyf(config =>
 {
@@ -49,6 +69,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddHostedService<ResumoInsightsService>();
 builder.Services.AddHostedService<ExclusaoAutomaticaService>();
+builder.Services.AddHostedService<InatividadeService>();
 
 builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
 
@@ -89,6 +110,8 @@ app.UseNotyf();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseMiddleware<RegistroAtividade>();
 
 app.MapStaticAssets();
 

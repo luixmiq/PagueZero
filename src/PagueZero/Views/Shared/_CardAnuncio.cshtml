@@ -30,7 +30,7 @@
                     <span class="pz-selo-prefixo">Vence em </span><text>@dias dias</text>
                 }
             </span>
-            @if (User.IsInRole("Beneficiario"))
+            @if (User.IsInRole("Beneficiario") || !(User.Identity?.IsAuthenticated ?? false))
             {
                 <button type="button" class="pz-anuncio-mais btn-adicionar-carrinho d-inline-flex align-items-center justify-content-center p-0" data-id="@Model.Id" aria-label="Adicionar ao carrinho">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">

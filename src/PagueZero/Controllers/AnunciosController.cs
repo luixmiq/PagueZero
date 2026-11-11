@@ -99,13 +99,40 @@ namespace PagueZero.Controllers
             var meuId = EstabelecimentoLogadoId();
 
             var lista = await _context.Anuncios
-                .Where(a => a.EstabelecimentoId == meuId && a.Status != StatusAnuncio.Cancelado)
+                .Where(a => a.EstabelecimentoId == meuId
+                         && a.Status != StatusAnuncio.Cancelado
+                         && a.Status != StatusAnuncio.Inativo
+                         && a.Status != StatusAnuncio.Suspenso)
                 .OrderByDescending(a => a.DataCadastro)
                 .ToListAsync();
 
             ViewBag.Lista = lista;
 
             return lista;
+        }
+
+        private async Task<List<Anuncio>> CarregarSuspensos()
+        {
+            var meuId = EstabelecimentoLogadoId();
+
+            var suspensos = await _context.Anuncios
+                .Where(a => a.EstabelecimentoId == meuId && a.Status == StatusAnuncio.Suspenso)
+                .OrderByDescending(a => a.DataCadastro)
+                .ToListAsync();
+
+            ViewBag.Suspensos = suspensos;
+
+            return suspensos;
+        }
+
+        private async Task CarregarInativos()
+        {
+            var meuId = EstabelecimentoLogadoId();
+
+            ViewBag.Inativos = await _context.Anuncios
+                .Where(a => a.EstabelecimentoId == meuId && a.Status == StatusAnuncio.Inativo)
+                .OrderByDescending(a => a.DataCadastro)
+                .ToListAsync();
         }
 
         private void ValidarRegras(Anuncio a, bool imagemObrigatoria)
@@ -164,11 +191,14 @@ namespace PagueZero.Controllers
 
             var ativos = await CarregarPerfil();
             var lista = await CarregarLista();
+            var suspensos = await CarregarSuspensos();
+            await CarregarInativos();
             await CarregarLocalRetirada();
 
             int.TryParse(Request.Cookies["ultimoAnuncio"], out var ultimo);
 
             var selecionado = lista.FirstOrDefault(a => a.Id == id)
+                ?? suspensos.FirstOrDefault(a => a.Id == id)
                 ?? ativos.FirstOrDefault(a => a.Id == ultimo)
                 ?? ativos.FirstOrDefault()
                 ?? lista.FirstOrDefault();
@@ -295,6 +325,8 @@ namespace PagueZero.Controllers
 
                 await CarregarPerfil();
                 await CarregarLista();
+                await CarregarSuspensos();
+                await CarregarInativos();
                 await CarregarLocalRetirada();
 
                 ViewBag.Selecionado = form;
@@ -320,6 +352,50 @@ namespace PagueZero.Controllers
 
             TempData["Sucesso"] = "Anúncio atualizado com sucesso!";
             return RedirectToAction(nameof(Index), new { id = anuncio.Id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Inativar(int? id)
+        {
+            var anuncio = await BuscarMeuAnuncio(id);
+
+            if (anuncio != null && anuncio.Status == StatusAnuncio.Ativo)
+            {
+                anuncio.Status = StatusAnuncio.Inativo;
+                Notificar(anuncio.EstabelecimentoId, $"Você inativou o anúncio \"{anuncio.Nome}\"");
+                await _context.SaveChangesAsync();
+
+                TempData["Sucesso"] = "Anúncio inativado. Você pode reativá-lo em Inativos.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Reativar(int? id)
+        {
+            var anuncio = await BuscarMeuAnuncio(id);
+
+            if (anuncio != null && anuncio.Status == StatusAnuncio.Inativo)
+            {
+                if (anuncio.DataVencimento.Date < DateTime.Today)
+                {
+                    anuncio.Status = StatusAnuncio.Vencido;
+                    TempData["Sucesso"] = "O anúncio já venceu e foi movido para a lista.";
+                }
+                else
+                {
+                    anuncio.Status = StatusAnuncio.Ativo;
+                    TempData["Sucesso"] = "Anúncio reativado.";
+                }
+
+                Notificar(anuncio.EstabelecimentoId, $"Você reativou o anúncio \"{anuncio.Nome}\"");
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         public IActionResult Delete(int? id)

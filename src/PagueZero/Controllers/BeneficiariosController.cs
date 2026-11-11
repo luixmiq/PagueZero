@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PagueZero.Classes;
 using PagueZero.Models;
 
 namespace PagueZero.Controllers
@@ -52,6 +53,8 @@ namespace PagueZero.Controllers
 
                 _context.Add(beneficiario);
                 await _context.SaveChangesAsync();
+
+                await Sessao.EntrarBeneficiarioAsync(HttpContext, beneficiario);
 
                 if (ajax)
                 {
