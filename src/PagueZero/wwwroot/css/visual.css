@@ -1,6 +1,44 @@
 ﻿@media (orientation: portrait) {
-    .pz-un {
+    .pz-destaque .pz-un {
         display: none;
+    }
+}
+
+.pz-anuncio-rodape .pz-anuncio-qtd {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-items: baseline;
+    height: 1.4em;
+    margin-right: 0;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.pz-anuncio-qtd .pz-un {
+    margin-left: 0.25em;
+}
+
+body:has(.pz-usuario.ver-acesso) :is(#popupAnuncio, .pz-loja-popup) {
+    display: none !important;
+}
+
+.pz-notificacao.nao-lida {
+    border-left: 0;
+}
+
+.pz-intro-onda-lateral {
+    display: none;
+}
+
+@media (orientation: landscape) {
+    .pz-intro-onda-lateral {
+        position: absolute;
+        top: 0;
+        left: -59px;
+        display: block;
+        width: 60px;
+        height: 100%;
     }
 }
 
@@ -9,6 +47,13 @@
         max-width: 476px;
         gap: 5px;
     }
+
+        body:not(.menu-fixo) .pz-pilula.pz-nav:not(.pz-nav-compacto) {
+            width: max(calc((100vw - 24px) * 0.8), min(290px, calc(100vw - 24px)));
+            max-width: 381px;
+            gap: 4px;
+            padding: 0 8px;
+        }
 
         body:not(.menu-fixo) .pz-pilula.pz-nav.pz-nav-compacto {
             gap: 7px;
@@ -21,7 +66,7 @@
 
 #popupEstabelecimento .pz-anuncio-selo,
 .pz-meus-perfil .pz-anuncio-selo {
-    color: #000000 !important;
+    color: #ffffff !important;
 }
 
 .pz-an-lista .pz-an-item {

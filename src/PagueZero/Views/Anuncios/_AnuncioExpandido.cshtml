@@ -18,7 +18,7 @@
 }
 
 <div class="pz-an-form">
-    <form id="formCancelarAnuncio" asp-controller="Anuncios" asp-action="Delete" asp-route-id="@Model.Id" method="post"></form>
+    <form id="formInativarAnuncio" asp-controller="Anuncios" asp-action="Inativar" asp-route-id="@Model.Id" method="post"></form>
 
     <div class="pz-an-card pz-an-curvo">
         <div class="pz-an-conjunto">
@@ -58,9 +58,9 @@
                 @if (ativo)
                 {
                     <div class="pz-an-botoes" style="margin-top:14px;">
-                        <button type="submit" form="formCancelarAnuncio" class="pz-an-botao pz-an-vermelho" data-confirmar data-confirmar-titulo="Cancelar anúncio?" data-confirmar-texto="@($"Deseja realmente cancelar o anúncio {Model.Nome}?")" data-confirmar-botao="Sim, cancelar">
+                        <button type="submit" form="formInativarAnuncio" class="pz-an-botao pz-an-laranja" data-confirmar data-confirmar-titulo="Inativar anúncio?" data-confirmar-texto="@($"Deseja inativar o anúncio {Model.Nome}? Ele deixa de aparecer para os beneficiários e pode ser reativado em Inativos.")" data-confirmar-botao="Sim, inativar">
                             <img src="~/img/ico/icones-estaticos/icones-abas/cancelar-anuncio.svg" alt="" width="22" height="22" />
-                            <span>Cancelar</span>
+                            <span>Inativar</span>
                         </button>
 
                         <a asp-controller="Anuncios" asp-action="Index" asp-route-id="@Model.Id" asp-route-editar="true" asp-route-abrir="true" class="pz-an-botao pz-an-verde">

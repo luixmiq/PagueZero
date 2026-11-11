@@ -17,7 +17,7 @@ namespace PagueZero.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -225,6 +225,35 @@ namespace PagueZero.Migrations
                     b.ToTable("ComentariosRemovidos");
                 });
 
+            modelBuilder.Entity("PagueZero.Models.DenunciaAnuncio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AnuncioId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BeneficiarioId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Motivos")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnuncioId", "Data");
+
+                    b.ToTable("DenunciasAnuncio");
+                });
+
             modelBuilder.Entity("PagueZero.Models.DenunciaComentario", b =>
                 {
                     b.Property<int>("Id")
@@ -284,11 +313,49 @@ namespace PagueZero.Migrations
                     b.Property<int>("EstabelecimentoId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Motivos")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EstabelecimentoId", "Data");
 
                     b.ToTable("DenunciasEstabelecimento");
+                });
+
+            modelBuilder.Entity("PagueZero.Models.Inatividade", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AvisoVisto")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("PerfilId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PrazoMeses")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("UltimaAtividade")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Tipo", "PerfilId")
+                        .IsUnique();
+
+                    b.ToTable("Inatividades");
                 });
 
             modelBuilder.Entity("PagueZero.Models.Notificacao", b =>
@@ -480,6 +547,13 @@ namespace PagueZero.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("CodigoMestreDefinido")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CodigoMestreHash")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -540,6 +614,13 @@ namespace PagueZero.Migrations
                     b.Property<string>("Telefone")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("TermoAceitoEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TermoAceitoVersao")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.HasKey("Id");
 

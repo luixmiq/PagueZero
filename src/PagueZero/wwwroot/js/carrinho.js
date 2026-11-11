@@ -104,7 +104,31 @@
 
 
 
+    function deslogado() {
+        return document.querySelector(".pz-abrir-acesso") !== null;
+    }
+
+    function pedirLogin() {
+        if (typeof Notyf !== "undefined") {
+            new Notyf({
+                duration: 3500,
+                position: { x: "center", y: "top" }
+            }).error("Entre na sua conta para adicionar produtos ao carrinho.");
+        }
+
+        const usuario = document.querySelector(".pz-usuario");
+
+        if (!usuario || !usuario.classList.contains("ver-acesso")) {
+            document.querySelector(".pz-abrir-acesso").click();
+        }
+    }
+
     $(document).on("click", ".btn-adicionar-carrinho", function () {
+        if (deslogado()) {
+            pedirLogin();
+            return;
+        }
+
         $.post("/Carrinho/Adicionar", { anuncioId: $(this).data("id") }, function (html) {
             atualizarCarrinho(html);
             avisoSucesso("Adicionado ao carrinho!");

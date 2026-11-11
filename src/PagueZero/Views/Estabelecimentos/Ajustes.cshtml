@@ -1,5 +1,7 @@
 ﻿@using System.Globalization
+@using PagueZero.Classes
 @model PagueZero.Web.Models.Estabelecimento
+@inject IWebHostEnvironment Env
 
 @{
     Layout = "_LayoutPainel";
@@ -17,11 +19,35 @@
     {
         ("Conta", new[] { ("perfil", "Perfil", "icones-dashboard/perfil.svg"), ("seguranca", "Segurança", "icones-abas/seguranca.svg") }),
         ("Exibição", new[] { ("aparencia", "Aparência", "icones-abas/olho.svg"), ("menu", "Menu", "icones-dashboard/ajustes.svg"), ("insights", "Insights", "icones-dashboard/insights.svg"), ("notificacoes", "Notificações", "icones-dashboard/notificacoes.svg"), ("historicos", "Históricos", "icones-dashboard/historico.svg") }),
-        ("Ajuda", new[] { ("guia", "Guia", "icones-abas/pin.svg"), ("suporte", "Suporte", "icones-abas/ouvidoria.svg"), ("privacidade", "Privacidade", "icones-abas/pasta.svg"), ("instalacao", "Instalação", "icones-abas/instalacao.svg") })
+        ("Ajuda", new[] { ("guia", "Guia", "icones-abas/pin.svg"), ("suporte", "Suporte", "icones-abas/ouvidoria.svg"), ("termo", "Termo de uso", "icones-dashboard/relatorios.svg"), ("privacidade", "Privacidade", "icones-abas/pasta.svg"), ("instalacao", "Instalação", "icones-abas/instalacao.svg") })
     };
 }
 
 <link rel="stylesheet" href="~/css/ajustes.css" asp-append-version="true" />
+
+<style>
+    a.pz-a-opcao {
+        text-decoration: none;
+    }
+
+    @@media (orientation: landscape) and (min-width: 992px) {
+        .pz-a-opcao-notas {
+            display: none;
+        }
+    }
+
+    @@media (orientation: portrait), (max-width: 991.98px) {
+        .pz-a-opcao[data-aba="perfil"] {
+            display: none;
+        }
+    }
+
+    .pz-a-termo h5 {
+        margin: 1.5rem 0 0.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+</style>
 
 <div class="pz-a-pagina" data-estatico="@Url.Content("~/img/ico/icones-estaticos/")" data-animado="@Url.Content("~/img/ico/icones-animados/")">
     <div class="pz-a-topo">
@@ -63,6 +89,14 @@
                             <img class="pz-a-opcao-icone" src="@Url.Content("~/img/ico/icones-estaticos/" + iconeMenu)" alt="" width="22" height="22" onerror="this.onerror=null;this.src='@Url.Content("~/img/ico/icones-animados/" + iconeMenu)'" />
                             <span>@nomeMenu</span>
                         </button>
+
+                        @if (abaMenu == "seguranca")
+                        {
+                            <a asp-controller="Notas" asp-action="Index" class="pz-a-opcao pz-a-opcao-notas">
+                                <img class="pz-a-opcao-icone" src="@Url.Content("~/img/ico/icones-estaticos/icones-abas/notas.svg")" alt="" width="22" height="22" />
+                                <span>Notas</span>
+                            </a>
+                        }
                     }
                 </div>
             }
@@ -190,11 +224,12 @@
                 <div class="pz-a-bloco">
                     <h6 class="pz-p-rotulo">Excluir conta</h6>
                     <p class="pz-a-texto">Ao excluir a conta, todos os seus dados são apagados e essa ação não pode ser desfeita.</p>
-                    <button type="button" class="btn btn-danger BotaoVermelho" data-excluir-conta>Excluir conta</button>
+                    <button type="button" class="btn btn-danger BotaoVermelho" data-excluir-conta data-exige-mestre="@(string.IsNullOrEmpty(Model.CodigoMestreHash) ? "0" : "1")">Excluir conta</button>
                 </div>
 
                 <form id="formExcluirConta" asp-controller="Estabelecimentos" asp-action="Delete" method="post" hidden>
                     <input type="hidden" name="senhaAtual" />
+                    <input type="hidden" name="codigoMestre" />
                 </form>
             </section>
 
@@ -359,6 +394,15 @@
                     <small>WhatsApp</small>
                     <span>(31) 98765-4321</span>
                 </a>
+            </section>
+
+            <section class="pz-a-secao pz-a-secao-larga" data-aba="termo" hidden>
+                <h3 class="pz-a-titulo-privacidade">Termo de Adesão</h3>
+                <p class="pz-a-texto">Última atualização: @TermoAdesao.DataAtualizacao.ToString("dd/MM/yyyy")</p>
+
+                <div class="pz-a-termo">@Html.Raw(TermoAdesao.LerTexto(Env))</div>
+
+                <a asp-controller="Termo" asp-action="Baixar" class="btn btn-success BotaoVerde mt-3">Baixar termo</a>
             </section>
 
             <section class="pz-a-secao pz-a-secao-larga" data-aba="privacidade" hidden>

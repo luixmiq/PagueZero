@@ -13,7 +13,7 @@
     {
         if (s == StatusAnuncio.Ativo) return "success";
         if (s == StatusAnuncio.Doado) return "primary";
-        if (s == StatusAnuncio.Vencido) return "secondary";
+        if (s == StatusAnuncio.Vencido || s == StatusAnuncio.Inativo) return "secondary";
         return "danger";
     }
 }

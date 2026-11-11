@@ -1,21 +1,34 @@
-﻿using System.Security.Claims;
+﻿using System.Globalization;
+using System.Security.Claims;
+using AspNetCoreHero.ToastNotification.Abstractions;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PagueZero.Classes;
 using PagueZero.Models;
+using PagueZero.Web.Models;
 
 namespace PagueZero.Controllers
 {
     [AllowAnonymous]
     public class ContaController : Controller
     {
-        private readonly AppDbContext _context;
+        private const string EsquemaExterno = "Externo";
 
-        public ContaController(AppDbContext context)
+        private readonly AppDbContext _context;
+        private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _config;
+        private readonly INotyfService _notyf;
+
+        public ContaController(AppDbContext context, IWebHostEnvironment env, IConfiguration config, INotyfService notyf)
         {
             _context = context;
+            _env = env;
+            _config = config;
+            _notyf = notyf;
         }
 
         public IActionResult Login()
@@ -54,6 +67,236 @@ namespace PagueZero.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        public IActionResult GoogleEntrar(string? tipo)
+        {
+            if (string.IsNullOrEmpty(_config["Google:ClientId"]))
+            {
+                _notyf.Error("O login com Google ainda não foi configurado.");
+                return RedirectToAction("Index", "Home");
+            }
+
+            var propriedades = new AuthenticationProperties
+            {
+                RedirectUri = Url.Action(nameof(GoogleRetorno), "Conta", new { tipo })
+            };
+
+            return Challenge(propriedades, GoogleDefaults.AuthenticationScheme);
+        }
+
+        public async Task<IActionResult> GoogleRetorno(string? tipo)
+        {
+            var externo = await HttpContext.AuthenticateAsync(EsquemaExterno);
+            var email = externo.Principal?.FindFirstValue(ClaimTypes.Email);
+
+            if (!externo.Succeeded || string.IsNullOrEmpty(email))
+            {
+                await HttpContext.SignOutAsync(EsquemaExterno);
+                _notyf.Error("Não foi possível entrar com o Google.");
+                return RedirectToAction("Index", "Home");
+            }
+
+            var estabelecimento = await _context.Estabelecimentos.FirstOrDefaultAsync(e => e.Email == email);
+
+            if (estabelecimento != null)
+            {
+                await HttpContext.SignOutAsync(EsquemaExterno);
+
+                if (ContaBloqueada(estabelecimento.Banido, estabelecimento.SuspensoAte))
+                {
+                    _notyf.Error(ViewData["Erro"]?.ToString() ?? "");
+                    return RedirectToAction("Index", "Home");
+                }
+
+                await Sessao.EntrarEstabelecimentoAsync(HttpContext, estabelecimento);
+                return RedirectToAction("Index", "Insights");
+            }
+
+            var beneficiario = await _context.Beneficiarios.FirstOrDefaultAsync(b => b.EmailUsuario == email);
+
+            if (beneficiario != null)
+            {
+                await HttpContext.SignOutAsync(EsquemaExterno);
+
+                if (ContaBloqueada(beneficiario.Banido, beneficiario.SuspensoAte))
+                {
+                    _notyf.Error(ViewData["Erro"]?.ToString() ?? "");
+                    return RedirectToAction("Index", "Home");
+                }
+
+                await Sessao.EntrarBeneficiarioAsync(HttpContext, beneficiario);
+                return RedirectToAction("Index", "Home");
+            }
+
+            return RedirectToAction(nameof(CompletarCadastro), new { tipo });
+        }
+
+        public async Task<IActionResult> CompletarCadastro(string? tipo)
+        {
+            var externo = await HttpContext.AuthenticateAsync(EsquemaExterno);
+
+            if (!externo.Succeeded || externo.Principal == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var modelo = new Estabelecimento
+            {
+                Perfil = 0,
+                NomeEstabelecimento = externo.Principal.FindFirstValue(ClaimTypes.Name)
+            };
+
+            return MostrarCompletar(tipo, externo.Principal, modelo, null, null);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CompletarBeneficiario(string? nomeUsuario)
+        {
+            var externo = await HttpContext.AuthenticateAsync(EsquemaExterno);
+
+            if (!externo.Succeeded || externo.Principal == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var email = externo.Principal.FindFirstValue(ClaimTypes.Email) ?? "";
+            nomeUsuario = nomeUsuario?.Trim();
+
+            if (string.IsNullOrEmpty(nomeUsuario))
+            {
+                ModelState.AddModelError("nomeUsuario", "Informe o nome de usuário.");
+            }
+            else if (await _context.Beneficiarios.AnyAsync(b => b.NomeUsuario == nomeUsuario))
+            {
+                ModelState.AddModelError("nomeUsuario", "Este nome de usuário já está em uso.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return MostrarCompletar("beneficiario", externo.Principal, new Estabelecimento(), null, null);
+            }
+
+            var beneficiario = new Beneficiario
+            {
+                NomeCompleto = externo.Principal.FindFirstValue(ClaimTypes.Name) ?? email.Split('@')[0],
+                NomeUsuario = nomeUsuario!,
+                EmailUsuario = email,
+                SenhalUsuario = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString()),
+                ImagemCaminho = await BaixarFotoAsync(externo.Principal.FindFirstValue("urn:google:picture"), "beneficiarios")
+            };
+
+            _context.Add(beneficiario);
+            await _context.SaveChangesAsync();
+
+            await HttpContext.SignOutAsync(EsquemaExterno);
+            await Sessao.EntrarBeneficiarioAsync(HttpContext, beneficiario);
+
+            _notyf.Success("Conta criada com sucesso!");
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CompletarEstabelecimento(
+            [Bind("Perfil,NomeEstabelecimento,CNPJ,Telefone,Cep,Numero,Logradouro,Bairro,Cidade,Estado")] Estabelecimento estabelecimento,
+            string? latitudeTexto,
+            string? longitudeTexto)
+        {
+            var externo = await HttpContext.AuthenticateAsync(EsquemaExterno);
+
+            if (!externo.Succeeded || externo.Principal == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            foreach (var campo in new[] { "Id", "Email", "Senha", "SenhaConfirmacao", "Imagem" })
+            {
+                ModelState.Remove(campo);
+            }
+
+            double latitude = 0;
+            double longitude = 0;
+
+            if (!LerCoordenada(latitudeTexto, 90, out latitude) || !LerCoordenada(longitudeTexto, 180, out longitude))
+            {
+                ModelState.AddModelError(string.Empty, "Use sua localização ou digite as coordenadas do estabelecimento.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return MostrarCompletar("estabelecimento", externo.Principal, estabelecimento, latitudeTexto, longitudeTexto);
+            }
+
+            estabelecimento.Email = externo.Principal.FindFirstValue(ClaimTypes.Email);
+            estabelecimento.Senha = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString());
+            estabelecimento.Latitude = latitude;
+            estabelecimento.Longitude = longitude;
+            estabelecimento.ImagemCaminho = await BaixarFotoAsync(externo.Principal.FindFirstValue("urn:google:picture"), "estabelecimentos");
+
+            _context.Add(estabelecimento);
+            await _context.SaveChangesAsync();
+
+            await HttpContext.SignOutAsync(EsquemaExterno);
+            await Sessao.EntrarEstabelecimentoAsync(HttpContext, estabelecimento);
+
+            _notyf.Success("Cadastro efetuado com sucesso!");
+            return RedirectToAction("Index", "Insights");
+        }
+
+        public async Task<IActionResult> CancelarGoogle()
+        {
+            await HttpContext.SignOutAsync(EsquemaExterno);
+            return RedirectToAction("Index", "Home");
+        }
+
+        private IActionResult MostrarCompletar(string? tipo, ClaimsPrincipal google, Estabelecimento modelo, string? latitudeTexto, string? longitudeTexto)
+        {
+            ViewData["Tipo"] = tipo;
+            ViewData["NomeGoogle"] = google.FindFirstValue(ClaimTypes.Name);
+            ViewData["EmailGoogle"] = google.FindFirstValue(ClaimTypes.Email);
+            ViewData["FotoGoogle"] = google.FindFirstValue("urn:google:picture");
+            ViewData["LatitudeTexto"] = latitudeTexto;
+            ViewData["LongitudeTexto"] = longitudeTexto;
+
+            return View("CompletarCadastro", modelo);
+        }
+
+        private async Task<string?> BaixarFotoAsync(string? endereco, string subpasta)
+        {
+            if (string.IsNullOrEmpty(endereco)) return null;
+
+            try
+            {
+                using var cliente = new HttpClient();
+                var bytes = await cliente.GetByteArrayAsync(endereco);
+
+                var raiz = _config["PastaUploads"] ?? Path.Combine(_env.WebRootPath, "uploads");
+                var pasta = Path.Combine(raiz, subpasta);
+                Directory.CreateDirectory(pasta);
+
+                var nome = Guid.NewGuid() + ".jpg";
+                await System.IO.File.WriteAllBytesAsync(Path.Combine(pasta, nome), bytes);
+
+                return "/uploads/" + subpasta + "/" + nome;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        private static bool LerCoordenada(string? texto, double limite, out double valor)
+        {
+            valor = 0;
+
+            if (string.IsNullOrWhiteSpace(texto)) return false;
+
+            var normal = texto.Trim().Replace(',', '.');
+
+            return double.TryParse(normal, NumberStyles.Float, CultureInfo.InvariantCulture, out valor)
+                && Math.Abs(valor) <= limite;
+        }
+
         private bool ContaBloqueada(bool banido, DateTime? suspensoAte)
         {
             if (banido)
@@ -85,12 +328,7 @@ namespace PagueZero.Controllers
                     return null;
                 }
 
-                await EntrarAsync(new List<Claim>
-                {
-                    new(ClaimTypes.Name, estabelecimento.NomeEstabelecimento ?? ""),
-                    new(ClaimTypes.NameIdentifier, estabelecimento.Id?.ToString() ?? ""),
-                    new(ClaimTypes.Role, "Estabelecimento")
-                });
+                await Sessao.EntrarEstabelecimentoAsync(HttpContext, estabelecimento);
 
                 return Url.Action("Index", "Insights");
             }
@@ -105,34 +343,12 @@ namespace PagueZero.Controllers
                     return null;
                 }
 
-                await EntrarAsync(new List<Claim>
-                {
-                    new(ClaimTypes.Name, beneficiario.NomeUsuario),
-                    new(ClaimTypes.NameIdentifier, beneficiario.Id.ToString()),
-                    new(ClaimTypes.Role, "Beneficiario")
-                });
+                await Sessao.EntrarBeneficiarioAsync(HttpContext, beneficiario);
 
                 return Url.Action("Index", "Home");
             }
 
             return null;
-        }
-
-        private async Task EntrarAsync(List<Claim> claims)
-        {
-            var identidade = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
-            var propriedades = new AuthenticationProperties
-            {
-                AllowRefresh = true,
-                IsPersistent = true,
-                ExpiresUtc = DateTimeOffset.UtcNow.AddHours(8)
-            };
-
-            await HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(identidade),
-                propriedades);
         }
 
         private static bool SenhaConfere(string? informada, string? armazenada)

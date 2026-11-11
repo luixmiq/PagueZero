@@ -72,7 +72,7 @@
         new { Url = ajustesUrl + "#suporte", Titulo = "Ajustes: Suporte", Texto = "E-mail, telefone e WhatsApp", Icone = "icones-abas/ouvidoria.svg", Busca = "suporte contato email telefone whatsapp ajuda" },
         new { Url = ajustesUrl + "#privacidade", Titulo = "Ajustes: Privacidade", Texto = "Política de privacidade da aplicação", Icone = "icones-abas/pasta.svg", Busca = "privacidade dados termos politica" },
         new { Url = ajustesUrl + "#instalacao", Titulo = "Ajustes: Instalação", Texto = "Instalar como aplicativo", Icone = "icones-abas/instalacao.svg", Busca = "instalacao instalar webapp aplicativo windows exe baixar" },
-        new { Url = Url.Action("Index", "Notificacoes") ?? "", Titulo = "Notificações", Texto = "Avisos e histórico do estabelecimento", Icone = "icones-dashboard/relatorios.svg", Busca = "notificacoes avisos alertas historico" },
+        new { Url = Url.Action("Index", "Notificacoes") ?? "", Titulo = "Notificações", Texto = "Avisos e histórico do estabelecimento", Icone = "icones-dashboard/notificacoes.svg", Busca = "notificacoes avisos alertas historico" },
         new { Url = Url.Action("Index", "Insights") ?? "", Titulo = "Início", Texto = "Doações, anúncios, acessos e avaliações", Icone = "icones-dashboard/insights.svg", Busca = "inicio visao geral insights graficos doacoes anuncios acessos avaliacoes comentarios" },
         new { Url = Url.Action("Create", "Anuncios") ?? "", Titulo = "Cadastro de anúncio", Texto = "Criar um novo anúncio de doação", Icone = "icones-dashboard/cadastro.svg", Busca = "cadastro cadastrar criar novo anuncio produto" },
         new { Url = Url.Action("Index", "Doacao") ?? "", Titulo = "Doação", Texto = "Confirmar doações com o código do carrinho", Icone = "icones-dashboard/doacao.svg", Busca = "doacao confirmar codigo carrinho comprovante historico" },
@@ -102,6 +102,7 @@
     <link rel="stylesheet" href="~/css/confirmacao.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/avaliacoes.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/tour.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/rolagem.css" asp-append-version="true" />
     <script src="~/js/mascaras.js" asp-append-version="true"></script>
     <style>
         .nav-pills .nav-link {
@@ -180,6 +181,8 @@
              data-ajustes="@Url.Action("Ajustes", "Estabelecimentos")"></div>
     }
 
+    <partial name="_TermoAdesao" />
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var claro = document.getElementById('btn-theme-light');
@@ -254,7 +257,7 @@
                         @Icone("icones-dashboard/ajustes.svg", ehAjustes) <span class="pz-texto">Ajustes</span>
                     </a>
                     <a class="@Link(ehNotificacoes)" asp-controller="Notificacoes" asp-action="Index">
-                        @Icone("icones-dashboard/relatorios.svg", ehNotificacoes) <span class="pz-texto">Notificações</span>
+                        @Icone("icones-dashboard/notificacoes.svg", ehNotificacoes) <span class="pz-texto">Notificações</span>
                     </a>
                     <hr class="my-2" />
                     <a class="@Link(ehInsights)" asp-controller="Insights" asp-action="Index">
@@ -305,9 +308,7 @@
                 <hr class="pz-linha-retrato" />
 
                 <a asp-controller="Notas" asp-action="Index" class="pz-botao-notas @(ehNotas ? "ativo" : "")" aria-label="Notas">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
-                    </svg>
+                    @Icone("icones-abas/notas.svg", ehNotas) <span class="pz-texto">Notas</span>
                 </a>
 
             </aside>
@@ -408,9 +409,11 @@
     <script src="~/js/carrinho.js" asp-append-version="true"></script>
     <script src="~/js/painel.js" asp-append-version="true"></script>
     <script src="~/js/painel-retrato.js" asp-append-version="true"></script>
+    <script src="~/js/rolagem.js" asp-append-version="true"></script>
     <script src="~/js/notas.js" asp-append-version="true"></script>
     <script src="~/js/confirmar-limpar.js" asp-append-version="true"></script>
     <script src="~/js/avaliacoes.js" asp-append-version="true"></script>
+    <script src="~/js/denuncias.js" asp-append-version="true"></script>
     <script src="~/js/instalar.js" asp-append-version="true"></script>
     <script src="~/js/tour.js" asp-append-version="true"></script>
     <script src="~/js/tema-barra.js" asp-append-version="true"></script>

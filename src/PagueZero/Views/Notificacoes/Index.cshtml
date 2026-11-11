@@ -30,6 +30,10 @@
         display: none;
     }
 
+    .pz-n-fundo {
+        display: none;
+    }
+
     .pz-n-tabela .pz-n-dia {
         display: none;
     }
@@ -76,6 +80,36 @@
                 background-color: #03a057;
                 color: #ffffff;
             }
+
+        body .pz-n-fundo:not([hidden]) {
+            position: fixed;
+            inset: 0;
+            z-index: 1050;
+            display: block;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        body .pz-n-lateral > .pz-f-painel.aberto {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            z-index: 1051;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: min(92vw, 360px);
+            max-height: 80vh;
+            padding: 12px;
+            overflow-y: auto;
+            border-radius: 24px;
+            background-color: #f8f9fa;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            transform: translate(-50%, -50%);
+        }
+
+        body.dark-mode .pz-n-lateral > .pz-f-painel.aberto {
+            background-color: #1f1f1f;
+        }
 
         body .pz-n-grade {
             gap: 6px;
@@ -291,6 +325,11 @@
             var botaoTitulo = document.getElementById('botaoFiltrosTitulo');
             var botaoOriginal = document.getElementById('botaoFiltros');
             var painel = document.getElementById('painelFiltros');
+            var fundo = document.createElement('div');
+
+            fundo.className = 'pz-n-fundo';
+            fundo.hidden = true;
+            document.body.appendChild(fundo);
 
             function ajustarDias() {
                 corpo.querySelectorAll('.pz-n-dia').forEach(function (dia) {
@@ -309,9 +348,24 @@
                 });
             }
 
+            function sincronizar() {
+                var aberto = painel.classList.contains('aberto');
+
+                fundo.hidden = !aberto;
+                botaoTitulo.classList.toggle('ativo', aberto);
+            }
+
             botaoTitulo.addEventListener('click', function () {
                 botaoOriginal.click();
-                botaoTitulo.classList.toggle('ativo', painel.classList.contains('aberto'));
+            });
+
+            fundo.addEventListener('click', function () {
+                botaoOriginal.click();
+            });
+
+            new MutationObserver(sincronizar).observe(painel, {
+                attributes: true,
+                attributeFilter: ['class']
             });
 
             new MutationObserver(ajustarDias).observe(corpo, {

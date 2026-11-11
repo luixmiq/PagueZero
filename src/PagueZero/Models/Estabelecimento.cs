@@ -72,6 +72,16 @@ namespace PagueZero.Web.Models
 
         public bool Banido { get; set; }
 
+        [StringLength(10)]
+        public string? TermoAceitoVersao { get; set; }
+
+        public DateTime? TermoAceitoEm { get; set; }
+
+        public bool CodigoMestreDefinido { get; set; }
+
+        [StringLength(100)]
+        public string? CodigoMestreHash { get; set; }
+
         public double? Latitude { get; set; }
 
         public double? Longitude { get; set; }

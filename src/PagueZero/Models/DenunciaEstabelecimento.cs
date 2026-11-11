@@ -13,6 +13,9 @@ namespace PagueZero.Models
 
         public int BeneficiarioId { get; set; }
 
+        [StringLength(120)]
+        public string Motivos { get; set; } = string.Empty;
+
         public DateTime Data { get; set; }
     }
 }
