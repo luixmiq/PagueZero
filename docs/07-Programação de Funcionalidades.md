@@ -159,8 +159,8 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 <tr>
 <td>RF-16</td>
 <td>A aplicação deve permitir que os beneficiários filtrem anúncios por categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada na Home, e por tipo de estabelecimento no carrinho e nas doações recebidas.</td>
-<td><code>Controllers/HomeController.cs</code><br><code>Views/Home/Index.cshtml</code><br><code>Views/Shared/_BarraBusca.cshtml</code><br><code>wwwroot/css/filtros.css</code><br><code>wwwroot/js/home.js</code><br><code>wwwroot/js/carrinho.js</code></td>
-<td>Aplica no servidor os filtros recebidos (categoria, vencimento, regra de retirada e localização).<br>Interface dos filtros na Home.<br>Campo de pesquisa por nome.<br>Estilos dos filtros.<br>Comportamento dos filtros da Home.<br>Filtros do carrinho e das doações recebidas.</td>
+<td><code>Controllers/HomeController.cs</code><br><code>Views/Home/Index.cshtml</code><br><code>Views/Shared/_BarraBusca.cshtml</code><br><code>wwwroot/css/filtros.css</code><br><code>wwwroot/js/home.js</code><br><code>wwwroot/js/carrinho.js</code><br><code>Views/Doacao/Index.cshtml</code></td>
+<td>Aplica no servidor os filtros recebidos (categoria, vencimento, regra de retirada e localização).<br>Interface dos filtros na Home.<br>Campo de pesquisa por nome.<br>Estilos dos filtros.<br>Comportamento dos filtros da Home.<br>Filtros do carrinho e das doações recebidas.<br>Filtros na tela de doações.</td>
 <td>Kaique Silveira Sampaio</td>
 </tr>
 <tr>
@@ -193,9 +193,9 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 </tr>
 <tr>
 <td>RF-21</td>
-<td>A aplicação deve permitir que o estabelecimento gere relatórios de doações por período, com total de anúncios cadastrados, doações efetivadas e produtos vencidos (exportação em PDF).</td>
+<td>A aplicação deve permitir que o estabelecimento gere relatórios de doações por período, com total de anúncios cadastrados, doações efetivadas e produtos vencidos (exportação em PDF, disponível somente nos gráficos de Doações da aba Insights).</td>
 <td><code>Controllers/InsightsController.cs</code> (<code>GerarRelatorio</code>)<br><code>Views/Insights/Index.cshtml</code></td>
-<td>Gera o relatório do período escolhido, com totais e lista de doações.<br>Botão Exportar, que abre o relatório em outra janela.</td>
+<td>Gera o relatório do período escolhido, com totais e lista de doações.<br>Botão Exportar, exibido somente na sub-aba Doações, que abre o relatório em outra janela.</td>
 <td>Kaique Silveira Sampaio</td>
 </tr>
 <tr>
@@ -280,307 +280,249 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 
 ## Funcionalidades extras
 
-Funcionalidades propostas e implementadas além do escopo inicial da especificação, ou que alteraram requisitos existentes. Todas foram desenvolvidas por **Gustavo Henrique Carvalho Ferreira**.
+Funcionalidades propostas e implementadas além do escopo inicial da especificação, ou que alteraram requisitos existentes e não estão descritas nos requisitos funcionais acima.
 
 <table width="100%">
 <thead>
 <tr>
 <th width="7%">ID</th>
-<th width="14%">Funcionalidade</th>
-<th width="7%">Requisito de referência</th>
-<th width="29%">Artefatos produzidos</th>
-<th width="30%">O que foi feito em cada artefato</th>
-<th width="13%">Aluno(a) responsável</th>
+<th width="16%">Funcionalidade</th>
+<th width="8%">Requisito de referência</th>
+<th width="33%">Artefatos produzidos</th>
+<th width="36%">O que foi feito em cada artefato</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>EX-01</td>
-<td>Histórico para novos anúncios</td>
-<td>RF-20</td>
-<td><code>Controllers/AnunciosController.cs</code><br><code>Views/Anuncios/_FormAnuncio.cshtml</code></td>
-<td>Cópia dos dados de um anúncio anterior para um novo.<br>Formulário que recebe os dados copiados.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-02</td>
-<td>Exportação em PDF nos Insights</td>
-<td>RF-21</td>
-<td><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code></td>
-<td>Geração do relatório do período.<br>Botão Exportar nos gráficos.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-03</td>
-<td>Histórico de doações</td>
-<td>RF-22</td>
-<td><code>Controllers/DoacaoController.cs</code><br><code>Views/Doacao/Index.cshtml</code></td>
-<td>Carregamento dos itens doados.<br>Lista do histórico de doações.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-04</td>
-<td>Comprovante de doação (estabelecimento, data, hora, ID da transação e itens)</td>
-<td>RF-30</td>
-<td><code>Views/Shared/_Comprovante.cshtml</code></td>
-<td>Layout do comprovante, exibido para beneficiário e estabelecimento.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-05</td>
-<td>Compartilhamento e impressão do comprovante</td>
-<td>RF-31</td>
-<td><code>Views/Shared/_Comprovante.cshtml</code></td>
-<td>Botões de compartilhar (compartilhamento nativo do dispositivo) e imprimir.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-06</td>
-<td>Gráfico de anúncios ativos com filtro por período</td>
-<td>RF-32</td>
-<td><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code><br><code>wwwroot/js/insights.js</code></td>
-<td>Cálculo dos anúncios ativos por período.<br>Gráfico e seletor de período.<br>Atualização do gráfico.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-07</td>
-<td>Expansão dos filtros (tipo de estabelecimento no carrinho e nas doações recebidas)</td>
-<td>RF-16</td>
-<td><code>Controllers/HomeController.cs</code><br><code>wwwroot/js/carrinho.js</code><br><code>Views/Doacao/Index.cshtml</code></td>
-<td>Filtros aplicados à listagem de anúncios.<br>Filtros do carrinho e das doações recebidas.<br>Filtros na tela de doações.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-08</td>
+<td>FE-01</td>
 <td>Tela de introdução (tour) ao abrir a aplicação e acesso pela logo</td>
 <td>RF-23 / RF-24</td>
 <td><code>Views/Shared/_Introducao.cshtml</code><br><code>wwwroot/js/introducao.js</code><br><code>wwwroot/js/tour.js</code><br><code>wwwroot/css/introducao.css</code></td>
 <td>Tela de boas-vindas.<br>Controle de exibição da introdução e reabertura pela logo.<br>Passos guiados do tour.<br>Estilos da introdução.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-09</td>
+<td>FE-02</td>
 <td>Aviso de cookies e aba institucional (Política de Privacidade, LGPD e contato)</td>
 <td>-</td>
 <td><code>Views/Shared/_CookieConsentPartial.cshtml</code><br><code>Views/Shared/_Privacidade.cshtml</code><br><code>Views/Home/Privacy.cshtml</code><br><code>wwwroot/js/aviso-dados.js</code><br><code>wwwroot/css/aviso-dados.css</code></td>
 <td>Banner de consentimento de cookies.<br>Conteúdo da política de privacidade e LGPD.<br>Página de privacidade.<br>Exibição e aceite do aviso.<br>Estilos do aviso.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-10</td>
+<td>FE-03</td>
 <td>Agrupamento de doações por transação efetivada</td>
 <td>RF-28</td>
 <td><code>Controllers/CarrinhoController.cs</code><br><code>Views/Carrinho/_DoacaoDetalhe.cshtml</code></td>
 <td>Agrupamento dos itens por doação efetivada.<br>Exibição de cada bloco de transação.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-11</td>
+<td>FE-04</td>
 <td>Comentários em avaliações (editar, responder e reagir com "Gostei")</td>
 <td>RF-18 / RF-19</td>
 <td><code>Controllers/AvaliacoesController.cs</code><br><code>Models/ReacaoAvaliacao.cs</code><br><code>Views/Avaliacoes/_Quadro.cshtml</code><br><code>wwwroot/js/avaliacoes.js</code></td>
 <td>Responder, excluir resposta e reagir a avaliações.<br>Registro das reações.<br>Interface de respostas e reações.<br>Comportamento no navegador.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-12</td>
+<td>FE-05</td>
 <td>Denúncias e penalidades (exclusão automática, suspensão de 7 dias e banimento)</td>
 <td>-</td>
 <td><code>Controllers/DenunciasController.cs</code><br><code>Services/ExclusaoAutomaticaService.cs</code><br><code>Models/DenunciaComentario.cs</code><br><code>Models/DenunciaEstabelecimento.cs</code><br><code>Models/ComentarioRemovido.cs</code></td>
 <td>Denunciar, retirar denúncia e listar as denúncias do usuário.<br>Serviço em segundo plano que aplica as penalidades por acúmulo de denúncias.<br>Registro de denúncias de comentários.<br>Registro de denúncias de estabelecimentos.<br>Registro dos comentários removidos.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-13</td>
+<td>FE-06</td>
 <td>Filtros de avaliações (respondidas/não respondidas e por nota)</td>
 <td>RF-19</td>
 <td><code>Controllers/AvaliacoesController.cs</code><br><code>Models/QuadroAvaliacoes.cs</code><br><code>Views/Avaliacoes/_Quadro.cshtml</code></td>
 <td>Filtragem das avaliações.<br>Modelo do quadro filtrado.<br>Controles de filtro no quadro.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-14</td>
+<td>FE-07</td>
 <td>Sub-abas de Insights (Doações, Anúncios, Acessos e Avaliações) com período padrão configurável</td>
 <td>RF-04 / RF-17</td>
 <td><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code><br><code>wwwroot/js/insights.js</code><br><code>wwwroot/css/insights.css</code></td>
 <td>Dados de cada sub-aba e período (24h, 7d, 1m, 1a).<br>Sub-abas e seletor de período.<br>Troca de aba e atualização dos gráficos.<br>Estilos das sub-abas.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-15</td>
+<td>FE-08</td>
 <td>Layout "Meus Anúncios" alternável entre Perfil e Lista</td>
 <td>-</td>
 <td><code>Views/Anuncios/Index.cshtml</code><br><code>Views/Anuncios/_PainelAnuncio.cshtml</code><br><code>wwwroot/css/anuncio.css</code></td>
 <td>Tela Meus Anúncios, com a alternância entre Perfil e Lista.<br>Painel de gerenciamento de cada anúncio.<br>Estilos das duas visualizações.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-16</td>
+<td>FE-09</td>
 <td>Notas com sub-notas e criptografia de dados sensíveis</td>
 <td>RF-27 / RNF-03</td>
 <td><code>Controllers/NotasController.cs</code><br><code>Classes/Criptografia.cs</code><br><code>Classes/MigracaoSeguranca.cs</code><br><code>Migrations/20261108173419_CriptografiaDados.cs</code><br><code>Migrations/20261108014749_Hash-Senha-Confirmada.cs</code></td>
 <td>Salvamento e listagem das notas.<br>Criptografia e descriptografia dos dados.<br>Migração dos dados já existentes para a versão protegida.<br>Alteração do banco para dados criptografados.<br>Alteração do banco para senha em hash.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-17</td>
+<td>FE-10</td>
 <td>Geolocalização dinâmica (navegador e preenchimento manual de latitude e longitude)</td>
 <td>RF-29</td>
 <td><code>Controllers/HomeController.cs</code><br><code>wwwroot/js/home.js</code><br><code>Views/Estabelecimentos/Create.cshtml</code><br><code>Views/Estabelecimentos/Ajustes.cshtml</code></td>
 <td>Recebe a posição e ordena os anúncios por distância.<br>Obtém a localização pelo navegador.<br>Campos de latitude e longitude no cadastro.<br>Campos de latitude e longitude nos ajustes.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-18</td>
+<td>FE-11</td>
 <td>Confirmação de senha para editar dados do perfil</td>
 <td>-</td>
 <td><code>Controllers/PerfilController.cs</code><br><code>Controllers/EstabelecimentosController.cs</code><br><code>Views/Perfil/_FormPerfil.cshtml</code></td>
 <td>Exige a senha atual para salvar alterações do beneficiário.<br>Exige a senha atual para salvar alterações do estabelecimento.<br>Campo de senha atual no formulário.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-19</td>
+<td>FE-12</td>
 <td>Configurações avançadas de menu (fixo/flutuante, esquerda/direita e quadro de notas)</td>
 <td>RF-26</td>
 <td><code>Views/Shared/_Menu.cshtml</code><br><code>Views/Shared/_LayoutPainel.cshtml</code><br><code>wwwroot/js/menu.js</code><br><code>wwwroot/js/menu-ajustes.js</code><br><code>wwwroot/js/menu-retrato.js</code><br><code>wwwroot/css/menu.css</code><br><code>wwwroot/css/paisagem.css</code></td>
 <td>Menu principal da aplicação.<br>Layout do painel (dashboard) com menu lateral e abas.<br>Comportamento do menu.<br>Opções de menu na tela de ajustes.<br>Comportamento do menu no modo retrato.<br>Estilos do menu.<br>Estilos do modo paisagem.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-20</td>
-<td>Limpeza automática de históricos (30 dias, 90 dias ou nunca)</td>
-<td>-</td>
-<td><code>Controllers/HistoricosController.cs</code><br><code>Controllers/NotificacoesController.cs</code> (<code>SalvarPrazo</code>)</td>
-<td>Salva o prazo e apaga anúncios vencidos ou cancelados antigos.<br>Salva o prazo e apaga notificações antigas.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-<tr>
-<td>EX-21</td>
+<td>FE-13</td>
 <td>Resumos automáticos (diário, semanal, mensal e anual) em notificações</td>
 <td>-</td>
 <td><code>Services/ResumoInsightsService.cs</code></td>
 <td>Serviço em segundo plano que gera os balanços e os envia como notificações.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-22</td>
+<td>FE-14</td>
 <td>Instalação multiplataforma (PWA e executável para Windows)</td>
 <td>-</td>
 <td><code>wwwroot/manifest.json</code><br><code>wwwroot/service-worker.js</code><br><code>wwwroot/offline.html</code><br><code>wwwroot/js/instalar.js</code><br><code>wwwroot/downloads/PagueZero.exe</code></td>
 <td>Dados do aplicativo instalável (nome, ícones).<br>Cache e funcionamento como aplicativo.<br>Página exibida sem conexão.<br>Botões de instalação.<br>Executável para download no Windows.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-23</td>
+<td>FE-15</td>
 <td>Pesquisa global em todas as abas (modo paisagem)</td>
 <td>-</td>
 <td><code>Views/Shared/_LayoutPainel.cshtml</code><br><code>wwwroot/js/painel.js</code></td>
 <td>Campo "Buscar em todas as abas" no cabeçalho do painel.<br>Comportamento do painel e da pesquisa.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-24</td>
+<td>FE-16</td>
 <td>Hospedagem e integração com o Microsoft Azure</td>
 <td>-</td>
 <td><code>Dockerfile</code><br><code>Program.cs</code><br><code>appsettings.json</code></td>
 <td>Imagem de execução da aplicação.<br>Configuração do sistema (banco, autenticação, serviços e execução das migrações).<br>Configurações de ambiente.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-25</td>
+<td>FE-17</td>
 <td>Alertas em pop-ups visuais para notificações e ações críticas</td>
 <td>RNF-07</td>
 <td><code>Program.cs</code> (Notyf)<br><code>wwwroot/css/popups.css</code><br><code>wwwroot/js/confirmar-limpar.js</code></td>
 <td>Configuração das mensagens flutuantes.<br>Estilos dos pop-ups.<br>Confirmação antes de ações críticas.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-26</td>
+<td>FE-18</td>
 <td>Ações rápidas externas (endereço abre o Google Maps e telefone abre o discador)</td>
 <td>-</td>
 <td><code>Views/Estabelecimentos/Perfil.cshtml</code><br><code>Views/Anuncios/_PerfilEmbutido.cshtml</code></td>
 <td>Endereço e telefone clicáveis na página da loja.<br>Endereço e telefone clicáveis no perfil embutido no anúncio.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-27</td>
+<td>FE-19</td>
 <td>Foto de perfil para beneficiários</td>
 <td>RF-01</td>
 <td><code>Models/Beneficiario.cs</code><br><code>Controllers/PerfilController.cs</code><br><code>Views/Perfil/_FormPerfil.cshtml</code></td>
 <td>Campos da imagem de perfil.<br>Envio da imagem.<br>Seleção da foto no formulário.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-28</td>
-<td>Botão "Limpar notificações" (com confirmação) no painel do beneficiário</td>
-<td>-</td>
-<td><code>Controllers/NotificacaoController.cs</code> (<code>Limpar</code>)<br><code>Views/Shared/_PainelNotificacoes.cshtml</code></td>
-<td>Apaga as notificações do beneficiário.<br>Botão no painel de notificações.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
-</tr>
-  <tr>
-<td>EX-29</td>
+<td>FE-20</td>
 <td>Login e cadastro com Google</td>
 <td>RF-01 / RF-02 / RF-03</td>
 <td><code>Program.cs</code><br><code>Controllers/ContaController.cs</code><br><code>Classes/Sessao.cs</code><br><code>Views/Conta/CompletarCadastro.cshtml</code><br><code>Views/Shared/_BotaoGoogle.cshtml</code><br><code>Views/Shared/_PainelAcesso.cshtml</code></td>
 <td>Configuração da autenticação Google e do cookie temporário.<br>Entrada, retorno e conclusão do cadastro com Google.<br>Criação da sessão de login.<br>Tela para completar os dados que o Google não fornece.<br>Botão "Entrar/Cadastrar com o Google".<br>Painel de acesso com o botão.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-30</td>
+<td>FE-21</td>
 <td>Login automático após o cadastro</td>
 <td>RF-03</td>
 <td><code>Controllers/BeneficiariosController.cs</code><br><code>Controllers/EstabelecimentosController.cs</code><br><code>Classes/Sessao.cs</code></td>
 <td>Entra na conta do beneficiário logo após criá-la.<br>Entra na conta do estabelecimento logo após criá-la.<br>Criação reutilizável da sessão.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-31</td>
+<td>FE-22</td>
 <td>Inativar anúncio e aba Inativos</td>
 <td>RF-05</td>
 <td><code>Controllers/AnunciosController.cs</code><br><code>Models/Anuncio.cs</code><br><code>Views/Anuncios/Index.cshtml</code><br><code>Views/Anuncios/_AnuncioExpandido.cshtml</code></td>
 <td>Ações Inativar e Reativar.<br>Novos status Inativo e Suspenso.<br>Aba Inativos e lista de anúncios suspensos.<br>Botão Inativar no anúncio.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-32</td>
+<td>FE-23</td>
 <td>Carrinho para visitantes (pedido de login)</td>
 <td>RF-09</td>
 <td><code>wwwroot/js/carrinho.js</code><br><code>Views/Shared/_CardAnuncio.cshtml</code><br><code>Views/Shared/_CardDestaque.cshtml</code><br><code>Views/Anuncios/_PainelAnuncio.cshtml</code></td>
 <td>Abre o login com aviso ao tentar adicionar sem estar logado.<br>Botões "+" visíveis para visitantes.<br>Botão "Adicionar" visível para visitantes.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-33</td>
+<td>FE-24</td>
 <td>Denúncia de anúncios e suspensão automática</td>
 <td>-</td>
 <td><code>Controllers/DenunciasController.cs</code> (<code>DenunciarAnuncio</code>)<br><code>Models/DenunciaAnuncio.cs</code><br><code>Views/Anuncios/_PainelAnuncio.cshtml</code><br><code>wwwroot/js/denuncias.js</code><br><code>wwwroot/css/denuncias.css</code></td>
 <td>Registra a denúncia, notifica o estabelecimento e suspende o anúncio ao atingir o limite em 7 dias.<br>Registro das denúncias de anúncio.<br>Botão de denúncia ao lado do X.<br>Pop-up de motivos e envio.<br>Estilos do botão e do termo.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-34</td>
+<td>FE-25</td>
 <td>Denúncia de estabelecimento com motivos, suspensão e banimento</td>
 <td>-</td>
 <td><code>Controllers/DenunciasController.cs</code> (<code>DenunciarEstabelecimento</code>)<br><code>Models/DenunciaEstabelecimento.cs</code><br><code>wwwroot/js/denuncias.js</code></td>
 <td>Aplica limites por motivo em 7 dias, suspensão de 7 dias e banimento com 3 suspensões.<br>Campo dos motivos da denúncia.<br>Pop-up de motivos da loja.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-35</td>
+<td>FE-26</td>
 <td>Termo de adesão versionado</td>
 <td>-</td>
 <td><code>Controllers/TermoController.cs</code><br><code>Classes/TermoAdesao.cs</code><br><code>Views/Shared/_TermoAdesao.cshtml</code><br><code>wwwroot/termos/termo-adesao.html</code><br><code>wwwroot/js/termo.js</code><br><code>Models/Estabelecimento.cs</code></td>
 <td>Registra o aceite, gera a notificação e permite baixar o termo.<br>Versão e data da última atualização do termo.<br>Pop-up do termo exibido antes do tour.<br>Texto do termo, em arquivo separado.<br>Aceite do termo e início do tour.<br>Versão aceita e data do aceite.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
 <tr>
-<td>EX-36</td>
+<td>FE-27</td>
 <td>Ajustes de interface (introdução ondulada, menu compacto, "un." adaptativo)</td>
 <td>RF-06 / RF-23</td>
 <td><code>wwwroot/css/visual.css</code><br><code>Views/Shared/_Introducao.cshtml</code><br><code>wwwroot/js/painel-retrato.js</code></td>
 <td>Estilos dos ajustes visuais.<br>Divisória ondulada em paisagem.<br>Busca nos anúncios inativos em retrato.</td>
-<td>Gustavo Henrique Carvalho Ferreira</td>
+</tr>
+<tr>
+<td>FE-28</td>
+<td>Código mestre para excluir estabelecimento</td>
+<td>RF-02</td>
+<td><code>Controllers/CodigoMestreController.cs</code><br><code>Models/Estabelecimento.cs</code><br><code>Views/Shared/_TermoAdesao.cshtml</code><br><code>wwwroot/js/codigo-mestre.js</code><br><code>wwwroot/js/termo.js</code><br><code>wwwroot/css/denuncias.css</code><br><code>Controllers/EstabelecimentosController.cs</code> (<code>DeleteConfirmed</code>)<br><code>Views/Estabelecimentos/Ajustes.cshtml</code><br><code>wwwroot/js/ajustes.js</code></td>
+<td>Dispensa o código, gera o código de 12 caracteres (guardado em hash) e confirma a ativação com notificação.<br>Campos que indicam se o código foi definido e seu hash.<br>Pop-up Código mestre exibido antes do termo e do tour.<br>Código parcialmente oculto, com Copiar, Mostrar tudo e Próximo liberado só após uma das duas.<br>Ordem dos pop-ups: código mestre, termo e tour.<br>Estilos do pop-up e do código.<br>Exige o código, além da senha atual, ao excluir a conta.<br>Botão e formulário de exclusão com o campo do código.<br>Segundo pop-up pedindo o código na exclusão.</td>
+</tr>
+<tr>
+<td>FE-29</td>
+<td>Termos de uso públicos e links legais</td>
+<td>-</td>
+<td><code>Controllers/HomeController.cs</code> (<code>Termos</code>)<br><code>Views/Home/Termos.cshtml</code><br><code>Views/Shared/_Acesso.cshtml</code><br><code>Views/Shared/_PainelPerfil.cshtml</code><br><code>wwwroot/css/menu.css</code></td>
+<td>Rota pública dos Termos de uso.<br>Página com o Termo de Adesão e a data da última atualização.<br>Links "Termos de uso" e "Privacidade" na tela de login.<br>Links no rodapé do painel de perfil.<br>Estilos dos links legais.</td>
+</tr>
+<tr>
+<td>FE-30</td>
+<td>Ajustes de interface (ícones de Notificações e Termo de uso, botão de Notas e popup de cadastro em paisagem)</td>
+<td>RF-26</td>
+<td><code>Views/Estabelecimentos/Ajustes.cshtml</code><br><code>Views/Shared/_LayoutPainel.cshtml</code><br><code>wwwroot/js/tema-barra.js</code><br><code>Views/Shared/_PainelAcesso.cshtml</code></td>
+<td>Ícone de "Termo de uso" nos Ajustes.<br>Ícone de sino na aba Notificações do menu.<br>Botão de Notas do menu em paisagem.<br>Estilos do botão de Notas.<br>Popup de criar conta compactado em paisagem.</td>
+</tr>
+<tr>
+<td>FE-31</td>
+<td>Exclusão automática por inatividade (1 ano, 3 ou 6 meses)</td>
+<td>-</td>
+<td><code>Models/Inatividade.cs</code><br><code>Classes/RegistroAtividade.cs</code><br><code>Services/InatividadeService.cs</code><br><code>Controllers/InatividadeController.cs</code><br><code>Views/Shared/_AvisoInatividade.cshtml</code><br><code>wwwroot/js/aviso-inatividade.js</code><br><code>Models/AppDbContext.cs</code><br><code>Program.cs</code><br><code>Views/Shared/_Layout.cshtml</code><br><code>Views/Shared/_TermoAdesao.cshtml</code><br><code>Views/Shared/_Privacidade.cshtml</code></td>
+<td>Entidade com a última atividade, o prazo em meses e o aviso visto.<br>Registra o último acesso de cada usuário logado.<br>Serviço em segundo plano que exclui perfis inativos com todos os dados.<br>Salva o aviso visto e o prazo escolhido pelo estabelecimento, com notificação.<br>Pop-up de aviso exibido antes dos demais pop-ups.<br>Envio da confirmação do aviso.<br>Tabela de inatividades.<br>Registro do serviço e do registro de atividade.<br>Aviso exibido no layout do beneficiário.<br>Aviso exibido no painel do estabelecimento.<br>Texto sobre inatividade e escolha do prazo em Ajustes &gt; Privacidade.</td>
+</tr>
+<tr>
+<td>FE-32</td>
+<td>Gráfico de acessos ao perfil do estabelecimento</td>
+<td>RF-17</td>
+<td><code>Models/VisitaPerfil.cs</code><br><code>Controllers/InsightsController.cs</code><br><code>Views/Insights/Index.cshtml</code><br><code>wwwroot/js/insights.js</code></td>
+<td>Registro de cada acesso ao perfil do estabelecimento.<br>Calcula os acessos por período.<br>Gráfico na sub-aba Acessos, no mesmo formato dos gráficos de cadastros.<br>Desenho e atualização do gráfico.</td>
+</tr>
+<tr>
+<td>FE-33</td>
+<td>Limpeza automática de históricos (30 dias, 90 dias ou nunca)</td>
+<td>RF-13 / RF-14</td>
+<td><code>Controllers/HistoricosController.cs</code><br><code>Controllers/NotificacoesController.cs</code> (<code>SalvarPrazo</code>)</td>
+<td>Salva o prazo e apaga anúncios vencidos ou cancelados antigos.<br>Salva o prazo e apaga notificações antigas.</td>
 </tr>
 </tbody>
 </table>
