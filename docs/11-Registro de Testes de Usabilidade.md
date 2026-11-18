@@ -143,7 +143,7 @@ Com base nas observações e apontamentos diretos dos testadores durante os cicl
 
 ---
 
-### 5. Propostas de Ações Corretivas e Melhorias Incrementais
+### 5. Ações Corretivas e melhorias implementados
 
 * **Para problemas Críticos:**
   * Redesenhar a arquitetura de informação da tela inicial de estabelecimentos, colocando um **Call to Action (CTA)** de cadastro e criação de anúncios em destaque absoluto no topo da página.
