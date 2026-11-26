@@ -1,9 +1,12 @@
 # Apresentação
 
 ## Conjunto de Slides (Estrutura):
-[Veja a apresentação de slides no Canva](https://canva.link/03uks5rz4fy5jqg)
+> - **[Ver a apresentação de Slides (Canva)](https://canva.link/03uks5rz4fy5jqg)**
+> - **[Ver a Apresentação de Slides (Power Point - PPTX)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero/blob/main/PAGZERO.pptx)**
+> - **[Baixar Apresentação de Slides (Power Point - PTX)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero/raw/main/PAGZERO.pptx)**
+> - **[Ver a Apresentação de Slides (PDF - Google Drive](https://drive.google.com/file/d/16FIoXy5A50CNnN6zW_WqssoCIjbhc4H3/view?usp=drive_link)**
 
-## Slides em Vídeo
+### Slides em Vídeo
 https://github.com/user-attachments/assets/21fc6844-8598-48c3-85ae-3aa1848935dc
 
 O grupo deve elaborar um conjunto de slides que registre, de forma organizada, todas as etapas desenvolvidas ao longo do semestre. Esse material deve contemplar a linha do tempo do projeto, desde a concepção inicial até os resultados finais, podendo incluir também _prints_ das telas da aplicação para ilustrar a entrega concluída.
