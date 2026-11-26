@@ -7,21 +7,13 @@
 > - **[Ver a Apresentação de Slides (PDF - Google Drive](https://drive.google.com/file/d/16FIoXy5A50CNnN6zW_WqssoCIjbhc4H3/view?usp=drive_link)**
 
 ### Slides em Vídeo
+> - **[Assista pelo Google Drive](https://drive.google.com/file/d/1bfEDVthyrYG0uJHh6whd35bnV2AW38C5/view?usp=drive_link)**
+
 https://github.com/user-attachments/assets/21fc6844-8598-48c3-85ae-3aa1848935dc
-
-O grupo deve elaborar um conjunto de slides que registre, de forma organizada, todas as etapas desenvolvidas ao longo do semestre. Esse material deve contemplar a linha do tempo do projeto, desde a concepção inicial até os resultados finais, podendo incluir também _prints_ das telas da aplicação para ilustrar a entrega concluída.
-
-> **Links Úteis**
-> - [A regra 10-20-30 para apresentações de sucesso](https://revistapegn.globo.com/Noticias/noticia/2014/07/regra-10-20-30-para-apresentacoes-de-sucesso.html)
-> - [Top Tips for Effective Presentations](https://www.skillsyouneed.com/present/presentation-tips.html)
-> - [How to make a great presentation](https://www.ted.com/playlists/574/how_to_make_a_great_presentation)
-> - [10 dicas de design para slides](https://rockcontent.com/blog/design-para-slides/)
-> - [7 dicas de design para criar apresentações de PowerPoint incríveis e eficientes](https://www.shutterstock.com/pt/blog/7-dicas-de-design-para-criar-apresentacoes-de-powerpoint-incriveis-e-eficientes)
-> - [Especialista do TED dá 10 dicas para criar slides eficazes e bonitos](https://soap.com.br/blog/especialista-do-ted-da-10-dicas-para-criar-slides-eficazes-e-bonitos)
 
 ## Vídeo de Apresentação
 
-[Assista pelo Google Drive](https://drive.google.com/file/d/1lVfqWvps7qgtjRqWtIU4C31dmdgf8otI/view?usp=sharing)
+> - **[Assista pelo Google Drive](https://drive.google.com/file/d/1lVfqWvps7qgtjRqWtIU4C31dmdgf8otI/view?usp=sharing)**
 
 https://github.com/user-attachments/assets/87e7d36f-d4a1-4645-86c0-2da768d7dc3f
 
