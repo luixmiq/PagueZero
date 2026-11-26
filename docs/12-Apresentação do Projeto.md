@@ -18,8 +18,7 @@ O grupo deve elaborar um conjunto de slides que registre, de forma organizada, t
 
 ## Vídeo de Apresentação
 
-[Assista pelo Google Drive](https://drive.google.com/file/d/1lVfqWvps7qgtjRqWtIU4C31dmdgf8otI/view?usp=sharing) ou [veja o arquivo no repositório](Vídeos/Vídeo%20apresentação.mp4)
-
+[Assista pelo Google Drive](https://drive.google.com/file/d/1lVfqWvps7qgtjRqWtIU4C31dmdgf8otI/view?usp=sharing)
 https://github.com/user-attachments/assets/87e7d36f-d4a1-4645-86c0-2da768d7dc3f
 
 ## Vídeo Pitch
