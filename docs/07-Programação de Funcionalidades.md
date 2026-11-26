@@ -276,6 +276,45 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 </tbody>
 </table>
 
+## Requisitos não funcionais
+
+<table width="100%">
+<thead>
+<tr>
+<th width="10%">ID</th>
+<th width="30%">Descrição do requisito</th>
+<th width="30%">Artefatos produzidos</th>
+<th width="30%">Como foi atendido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNF-01</td>
+<td>A aplicação deverá ser desenvolvida utilizando a linguagem C#.</td>
+<td>Controllers/, Models/, Services/, Classes/, Program.cs</td>
+<td>Aplicação foi desenvolvida majoritariamente usando C# .Net 10 e ASP.NET Core MVC</td>
+</tr>
+<tr>
+<td>RNF-02</td>
+<td>A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais.</td>
+<td>wwwroot/css/paisagem.css, menu-retrato.css, painel-retrato.css, painel-tela.css, wwwroot/js/menu-retrato.js, painel-retrato.js</td>
+<td>Arquivos de estilos foram criados com medidas dinâmicas e seção @media separada para o layout mobile.</td>
+</tr>
+<tr>
+<td>RNF-03</td>
+<td>As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro.</td>
+<td>BCrypt em ContaController, BeneficiariosController, EstabelecimentosController, PerfilController, CodigoMestreController; Classes/MigracaoSeguranca.cs;</td>
+<td>Todas as senhas de usuários (beneficiários e estabelecimentos) passam por um hash da extensão BCrypt antes de serem armazenadas no banco de dados.</td>
+</tr>
+<tr>
+<td>RNF-04</td>
+<td>A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial.</td>
+<td>[Authorize(Roles = ...)] em todos os controllers restritos, Views/AccessDenied.cshtml, Classes/Criptografia.cs</td>
+<td>Telas são restritas por tipo de conta e por login e dados sensíveis também passam por hash.</td>
+</tr>
+</tbody>
+</table>
+
 ## Funcionalidades extras
 
 Funcionalidades propostas e implementadas além do escopo inicial da especificação, ou que alteraram requisitos existentes e não estão descritas nos requisitos funcionais acima.
