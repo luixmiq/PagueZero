@@ -4,7 +4,7 @@
 > - **[Ver a apresentação de Slides (Canva)](https://canva.link/03uks5rz4fy5jqg)**
 > - **[Ver a Apresentação de Slides (Power Point - PPTX)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero/blob/main/PAGZERO.pptx)**
 > - **[Baixar Apresentação de Slides (Power Point - PTX)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero/raw/main/PAGZERO.pptx)**
-> - **[Ver a Apresentação de Slides (PDF - Google Drive](https://drive.google.com/file/d/16FIoXy5A50CNnN6zW_WqssoCIjbhc4H3/view?usp=drive_link)**
+> - **[Ver a Apresentação de Slides (PDF - Google Drive)](https://drive.google.com/file/d/16FIoXy5A50CNnN6zW_WqssoCIjbhc4H3/view?usp=drive_link)**
 
 ### Slides em Vídeo
 > - **[Assista pelo Google Drive](https://drive.google.com/file/d/1bfEDVthyrYG0uJHh6whd35bnV2AW38C5/view?usp=drive_link)**
