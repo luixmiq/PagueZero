@@ -1,5 +1,8 @@
+cff-version: 1.2.0
 message: "Please cite this software using these metadata."
-title:
+title: "PagueZero"
+abstract: "Aplicação para facilitar a doação de produtos de mercado e drogaria próximos da data de vencimento."
+type: software
 authors:
   - family-names: "Alves Costa"
     given-names: "Emily"
@@ -13,15 +16,14 @@ authors:
     given-names: "Kauan"
   - family-names: "De Lira Sá"
     given-names: "Luiz Miguel"
-  - name-suffix: "Professor"
-    affiliation: "PUC Minas"
-    family-names: "De Nardin"
+  - family-names: "De Nardin"
     given-names: "Luciana"
+    affiliation: "PUC Minas (Professora orientadora)"
 keywords:
   - "Doação"
   - "Alimentos"
   - "Medicamentos"
   - "Produtos"
 repository-code: "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero"
-version: 1.0.0
-date-released: 2026-11-29
+version: "1.0.0"
+date-released: "2026-11-29"
