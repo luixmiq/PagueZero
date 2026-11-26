@@ -118,11 +118,11 @@ Com base na análise das personas e perfis, foram identificadas as seguintes his
 
 | ID | Descrição | Categoria | Prioridade |
 | :--- | :--- | :--- | :--- |
-| **RNF-01** | A aplicação deverá ser desenvolvida utilizando a linguagem C#. | Tecnologia | Alta |
+| **RNF-01** | A aplicação deverá ser desenvolvida utilizando a linguagem C#. | Implementação | Alta |
 | **RNF-02** | A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais. | Usabilidade | Alta |
 | **RNF-03** | As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro. | Segurança | Alta |
 | **RNF-04** | A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial. | Segurança | Alta |
-| **RNF-05** | A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. | Banco de Dados | Alta |
+| **RNF-05** | A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema. | Implementação | Alta |
 | **RNF-06** | A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro. | Usabilidade | Média |
 | **RNF-07** | A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade). | Usabilidade | Média |
 | **RNF-08** | A aplicação deve gerar relatórios para o estabelecimento comercial em formato PDF | Usabilidade | Baixa |
