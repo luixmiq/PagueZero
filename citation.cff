@@ -1,29 +1,27 @@
 message: Please cite this software using these metadata.
 title:
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
+  - family-names: Alves Costa
+    given-names: Emily
+  - family-names: Carvalho Ferreira
+    given-names: Gustavo Henrique
+  - family-names: Silveira Sampaio
+    given-names: Kaique
+  - family-names: Da Silva Paiva
+    given-names: Kaique Gabriel
+  - family-names: De Sousa Vilaça
+    given-names: Kauan
+  - family-names: De Lira Sá
+    given-names: Luiz Miguel
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: De Nardin
+    given-names: Luciana
 keywords:
-  - 
-  - 
-repository-code: 
+  - Doação
+  - Alimentos
+  - Medicamentos
+  - Produtos
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2026-11-29
