@@ -1,10 +1,10 @@
 # Apresentação
 
-<span style="color:red">Pré-requisitos: Todos os demais artefatos</span>
-
-## Pague Zero
-
 ## Conjunto de Slides (Estrutura)
+[Veja a apresentação de slides no Canva](https://canva.link/03uks5rz4fy5jqg)
+
+## Slides em Vídeo
+https://github.com/user-attachments/assets/21fc6844-8598-48c3-85ae-3aa1848935dc
 
 O grupo deve elaborar um conjunto de slides que registre, de forma organizada, todas as etapas desenvolvidas ao longo do semestre. Esse material deve contemplar a linha do tempo do projeto, desde a concepção inicial até os resultados finais, podendo incluir também _prints_ das telas da aplicação para ilustrar a entrega concluída.
 
