@@ -291,26 +291,50 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 <tr>
 <td>RNF-01</td>
 <td>A aplicação deverá ser desenvolvida utilizando a linguagem C#.</td>
-<td>Controllers/, Models/, Services/, Classes/, Program.cs</td>
+<td><code>Controllers/</code><br><code>Models/</code><br><code>Services/</code><br><code>Classes/</code><br><code>Program.cs</code></td>
 <td>Aplicação foi desenvolvida majoritariamente usando C# .Net 10 e ASP.NET Core MVC</td>
 </tr>
 <tr>
 <td>RNF-02</td>
 <td>A aplicação deve possuir interface responsiva, adaptando-se a dispositivos móveis e desktops, nos modos retrato e paisagem, sem sobreposição, corte ou perda de funcionalidades essenciais.</td>
-<td>wwwroot/css/paisagem.css, menu-retrato.css, painel-retrato.css, painel-tela.css, wwwroot/js/menu-retrato.js, painel-retrato.js</td>
+<td><code>wwwroot/<wbr>css/<wbr>paisagem.css</code><br><code>wwwroot/<wbr>css/<wbr>menu-retrato.css</code><br><code>wwwroot/<wbr>css/<wbr>painel-retrato.css</code><br><code>wwwroot/<wbr>css/<wbr>painel-tela.css</code><br><code>wwwroot/<wbr>js/<wbr>menu-retrato.js</code><br><code>wwwroot/<wbr>js/<wbr>painel-retrato.js</code></td>
 <td>Arquivos de estilos foram criados com medidas dinâmicas e seção @media separada para o layout mobile.</td>
 </tr>
 <tr>
 <td>RNF-03</td>
 <td>As senhas dos usuários devem ser armazenadas de forma segura no banco de dados, utilizando algoritmo de hash adequado, sendo proibido o armazenamento em texto puro.</td>
-<td>BCrypt em ContaController, BeneficiariosController, EstabelecimentosController, PerfilController, CodigoMestreController; Classes/MigracaoSeguranca.cs;</td>
+<td><code>Controllers/<wbr>ContaController.cs</code> (BCrypt)<br><code>Controllers/<wbr>BeneficiariosController.cs</code> (BCrypt)<br><code>Controllers/<wbr>EstabelecimentosController.cs</code> (BCrypt)<br><code>Controllers/<wbr>PerfilController.cs</code> (BCrypt)<br><code>Controllers/<wbr>CodigoMestreController.cs</code> (BCrypt)<br><code>Classes/<wbr>MigracaoSeguranca.cs</code><br><code>Migrations/<wbr>20261108014749_Hash-Senha-Confirmada.cs</code></td>
 <td>Todas as senhas de usuários (beneficiários e estabelecimentos) passam por um hash da extensão BCrypt antes de serem armazenadas no banco de dados.</td>
 </tr>
 <tr>
 <td>RNF-04</td>
 <td>A aplicação deve restringir o acesso aos dados pessoais aos usuários autorizados e garantir o anonimato da identidade do beneficiário no momento da avaliação perante o estabelecimento comercial.</td>
-<td>[Authorize(Roles = ...)] em todos os controllers restritos, Views/AccessDenied.cshtml, Classes/Criptografia.cs</td>
-<td>Telas são restritas por tipo de conta e por login e dados sensíveis também passam por hash.</td>
+<td><code>Controllers/</code> (<code>[Authorize(Roles = ...)]</code> nos controllers restritos)<br><code>Views/<wbr>AccessDenied.cshtml</code><br><code>Classes/<wbr>Criptografia.cs</code><br><code>Migrations/<wbr>20261108173419_CriptografiaDados.cs</code></td>
+<td>Telas são restritas por tipo de conta e por login e dados sensíveis também passam por criptografia</td>
+</tr>
+<tr>
+<td>RNF-05</td>
+<td>A aplicação deverá utilizar banco de dados relacional para persistência de todas as informações do sistema.</td>
+<td><code>Models/<wbr>AppDbContext.cs</code><br><code>Migrations/</code></td>
+<td>O banco de dados da aplicação foi desenvolvida com SQL Server, usando o Entity Framework Core para integrar com o código.</td>
+</tr>
+<tr>
+<td>RNF-06</td>
+<td>A interface da aplicação deve manter níveis adequados de contraste e legibilidade em todas as telas, contemplando tanto o tema claro quanto o tema escuro.</td>
+<td><code>wwwroot/<wbr>css/<wbr>site.css</code><br><code>wwwroot/<wbr>css/<wbr>Fontes.css</code><br><code>wwwroot/<wbr>js/<wbr>site.js</code><br><code>wwwroot/<wbr>js/<wbr>tema-barra.js</code><br><code>Views/<wbr>Shared/<wbr>_LayoutPainel.cshtml</code><br><code>wwwroot/<wbr>css/<wbr>*.css</code></td>
+<td>Todas as cores e fontes são definidas em arquivos css, assim como as cores alternativas no modo escuro. Elas seguem o padrão de legibilidade e bom contraste.</td>
+</tr>
+<tr>
+<td>RNF-07</td>
+<td>A aplicação deve notificar o usuário de forma visual e textual sobre os estados das operações processadas (sucesso, erro, carregamento, expiração e indisponibilidade).</td>
+<td><code>Program.cs</code> (Notyf)<br><code>wwwroot/<wbr>js/<wbr>carrinho.js</code> (<code>pzAvisoSucesso</code>)<br><code>wwwroot/<wbr>js/<wbr>tema-barra.js</code> (<code>pzToast</code>)<br><code>wwwroot/<wbr>css/<wbr>popups.css</code><br><code>wwwroot/<wbr>js/<wbr>confirmar-limpar.js</code><br><code>wwwroot/<wbr>offline.html</code><br><code>wwwroot/<wbr>service-worker.js</code></td>
+<td>Ações no sistema geram respostas visuais no formato de popup ou como alerta em formulários.</td>
+</tr>
+<tr>
+<td>RNF-08</td>
+<td>A aplicação deve gerar relatórios para o estabelecimento comercial em formato PDF</td>
+<td><code>Controllers/<wbr>InsightsController.cs</code> (<code>GerarRelatorio</code>)<br><code>Views/<wbr>Insights/<wbr>Index.cshtml</code> (botão Exportar)</td>
+<td>A aplicação permite que o estabelecimento imprima como PDF os relatórios do gráfico de doações.</td>
 </tr>
 </tbody>
 </table>
