@@ -1,3 +1,4 @@
+
 # Registro de Testes de Software
  
 Para cada caso de teste definido no Plano de Testes de Software, realize o registro das evidências dos testes feitos na aplicação pela equipe, que comprovem que o critério de êxito foi alcançado (ou não!!!). Para isso, utilize uma ferramenta de captura de tela que mostre cada um dos casos de teste definidos (obs.: cada caso de teste deverá possuir um vídeo do tipo _screencast_ para caracterizar uma evidência do referido caso).
@@ -42,12 +43,12 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-05 – Cadastro de estabelecimento com dados válidos</li><li>CT-06 – Cadastro de estabelecimento com dados inválidos</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-02 - A aplicação deve permitir que representantes de estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf02-desktop" src="https://github.com/user-attachments/assets/a79272af-56ea-4f03-9476-1909c9d0d220" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf02-desktop" src="https://github.com/user-attachments/assets/a79272af-56ea-4f03-9476-1909c9d0d220" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="RF 02" src="https://github.com/user-attachments/assets/dd87c496-b945-4379-a696-1cb81bb5c476" /> |
  
 | Caso de Teste | <ul><li>CT-07 – Edição de dados de perfil do estabelecimento</li><li>CT-08 – Atualização da foto do estabelecimento</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-02 - A aplicação deve permitir que representantes de estabelecimentos comerciais cadastrem e gerenciem seus próprios perfis. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf02-desktop" src="https://github.com/user-attachments/assets/d0e22fc4-e007-493c-808d-f88c06c4d5fb" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf02-desktop" src="https://github.com/user-attachments/assets/d0e22fc4-e007-493c-808d-f88c06c4d5fb" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="RF 0 2-2" src="https://github.com/user-attachments/assets/72995a0c-5671-422e-9c62-e24aa8ea302d" /> |
  
 ---
  
@@ -56,7 +57,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-09 – Login com dados corretos como beneficiário</li><li>CT-10 – Login com dados incorretos como beneficiário</li><li>CT-11 – Login com dados corretos como estabelecimento</li><li>CT-12 – Encerrar a sessão (Sair)</li><li>CT-13 – Acesso a página restrita sem estar logado</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-03 - A aplicação deve permitir que beneficiários e estabelecimentos comerciais realizem autenticação (login) no sistema. |
-| Registro de evidência | <img height="330" align="top" alt="01-rf03-desktop" src="https://github.com/user-attachments/assets/b6a785aa-790b-4963-870b-23e7863a3b59" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf03-mobile" src="https://github.com/user-attachments/assets/24a51e0a-c1c3-45bb-82e0-7e7b4bb47bd5" /> |
+| Registro de evidência | <img height="330" align="top" alt="01-rf03-desktop" src="https://github.com/user-attachments/assets/b6a785aa-790b-4963-870b-23e7863a3b59" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf03-mobile" src="https://github.com/user-attachments/assets/24a51e0a-c1c3-45bb-82e0-7e7b4bb47bd5" /> |
  
 ---
  
@@ -65,7 +66,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-14 – Home de mercados exibe apenas anúncios de mercados</li><li>CT-15 – Home de drogarias exibe apenas anúncios de drogarias</li><li>CT-16 – Navegação entre as duas páginas da Home</li><li>CT-17 – Anúncio publicado aparece na Home da categoria do estabelecimento</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-04 - A aplicação deve dividir a Home em duas páginas, uma que exiba apenas anúncios de mercados e outra que exiba apenas anúncios de drogarias. |
-| Registro de evidência | <img height="330" align="top" alt="01-rf04-desktop" src="https://github.com/user-attachments/assets/9f6583e4-9bdc-4a80-ac89-f21f03aafb71" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf04-mobile" src="https://github.com/user-attachments/assets/479a09f4-c59e-42be-a24e-423656b35de9" /> |
+| Registro de evidência | <img height="330" align="top" alt="01-rf04-desktop" src="https://github.com/user-attachments/assets/9f6583e4-9bdc-4a80-ac89-f21f03aafb71" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf04-mobile" src="https://github.com/user-attachments/assets/479a09f4-c59e-42be-a24e-423656b35de9" /> |
  
 ---
  
@@ -74,17 +75,17 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-18 – Cadastro de anúncio com dados válidos</li><li>CT-19 – Cadastro de anúncio com campos obrigatórios em branco</li><li>CT-20 – Cadastro de anúncio com quantidades inválidas</li><li>CT-21 – Cadastro de anúncio com vencimento hoje ou no passado</li><li>CT-22 – Cadastro de anúncio sem os campos opcionais</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-05 - A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando de forma obrigatória: nome do produto; quantidade (deve ser maior que zero); categoria (selecionar opções); data de vencimento (faltando no máximo 24 horas para o vencimento); local de retirada (extraído automaticamente do endereço cadastrado na conta do estabelecimento); imagem (no máximo 1); Regra para retirada do produto (apresentação de documentos como: CPF ou CAD Único - opcional); quantidade por beneficiário; observações (escrita livre não obrigatória). |
-| Registro de evidência | <img height="380" align="top" alt="01-rf05-desktop" src="https://github.com/user-attachments/assets/2dc705ff-e172-42aa-b760-5dd9535b2f33" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf05-desktop" src="https://github.com/user-attachments/assets/2dc705ff-e172-42aa-b760-5dd9535b2f33" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="aea2af94-b6da-423f-a098-7c7c6ff1f7fb" src="https://github.com/user-attachments/assets/554945a6-58fd-4962-a585-95de7b5c4bca" /> |
  
 | Caso de Teste | <ul><li>CT-23 – Listar meus anúncios</li><li>CT-24 – Edição de anúncio ativo</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-05 - A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando de forma obrigatória: nome do produto; quantidade (deve ser maior que zero); categoria (selecionar opções); data de vencimento (faltando no máximo 24 horas para o vencimento); local de retirada (extraído automaticamente do endereço cadastrado na conta do estabelecimento); imagem (no máximo 1); Regra para retirada do produto (apresentação de documentos como: CPF ou CAD Único - opcional); quantidade por beneficiário; observações (escrita livre não obrigatória). |
-| Registro de evidência | <img height="380" align="top" alt="01-rf05-desktop" src="https://github.com/user-attachments/assets/70117cbf-3dfe-425a-bfc0-16070d092ff1" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf05-desktop" src="https://github.com/user-attachments/assets/70117cbf-3dfe-425a-bfc0-16070d092ff1" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="5927fdd8-d05f-4129-8bf0-deff3d39e155" src="https://github.com/user-attachments/assets/c1d61fe2-47a2-4449-8fc9-ec4d0b106c58" /> |
  
 | Caso de Teste | CT-25 – Cancelamento de anúncio ativo |
 | :---: | :--- |
 | Requisito Associado | RF-05 - A aplicação deve permitir que estabelecimentos comerciais criem e gerenciem anúncios de doação informando de forma obrigatória: nome do produto; quantidade (deve ser maior que zero); categoria (selecionar opções); data de vencimento (faltando no máximo 24 horas para o vencimento); local de retirada (extraído automaticamente do endereço cadastrado na conta do estabelecimento); imagem (no máximo 1); Regra para retirada do produto (apresentação de documentos como: CPF ou CAD Único - opcional); quantidade por beneficiário; observações (escrita livre não obrigatória). |
-| Registro de evidência | <img height="380" align="top" alt="01-rf05-desktop" src="https://github.com/user-attachments/assets/07513d49-4cad-4c27-856e-8f2c33a20717" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf05-desktop" src="https://github.com/user-attachments/assets/07513d49-4cad-4c27-856e-8f2c33a20717" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="f9555847-ae53-4f72-bf8f-78cc367109c3" src="https://github.com/user-attachments/assets/6d896897-938d-48c5-8d26-78078a62512b" /> |
  
 ---
  
@@ -93,7 +94,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-26 – Anúncio publicado aparece para o beneficiário com as informações de retirada</li><li>CT-27 – Home exibe apenas anúncios disponíveis</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-06 - A aplicação deve exibir o anúncio (incluindo as informações de retirada) criados pelo estabelecimento. |
-| Registro de evidência | <img height="330" align="top" alt="01-rf06-desktop" src="https://github.com/user-attachments/assets/ddfdd015-19b9-4d51-89d4-2a84a001c381" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf06-mobile" src="https://github.com/user-attachments/assets/6f15c6f4-3e5b-4269-97bc-92c0171ffc19" /> |
+| Registro de evidência | <img height="330" align="top" alt="01-rf06-desktop" src="https://github.com/user-attachments/assets/ddfdd015-19b9-4d51-89d4-2a84a001c381" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf06-mobile" src="https://github.com/user-attachments/assets/6f15c6f4-3e5b-4269-97bc-92c0171ffc19" /> |
  
 ---
  
@@ -102,7 +103,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | CT-28 – Visualização dos detalhes do anúncio |
 | :---: | :--- |
 | Requisito Associado | RF-07 - A aplicação deve permitir que o beneficiário visualize um anúncio e seus detalhes (produto, quantidade, validade, regra de retirada, endereço, contato e avaliação do estabelecimento). |
-| Registro de evidência | <img height="330" align="top" alt="01-rf07-desktop" src="https://github.com/user-attachments/assets/4d8c617d-28e3-4a5f-9ff7-bc8de201b5ef" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf07-mobile" src="https://github.com/user-attachments/assets/2a84558e-138a-40fc-9b21-2844be07797b" /> |
+| Registro de evidência | <img height="330" align="top" alt="01-rf07-desktop" src="https://github.com/user-attachments/assets/4d8c617d-28e3-4a5f-9ff7-bc8de201b5ef" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf07-mobile" src="https://github.com/user-attachments/assets/2a84558e-138a-40fc-9b21-2844be07797b" /> |
  
 ---
  
@@ -111,7 +112,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-29 – Acessar a página do estabelecimento por um anúncio</li><li>CT-30 – Acessar a página do estabelecimento pela barra de pesquisa da Home</li><li>CT-31 – Exibição do conteúdo da página do estabelecimento</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-08 - A aplicação deve permitir que o beneficiário acesse a página do estabelecimento comercial (que deve conter imagem de perfil, informações de contato, endereço, horário de funcionamento, catálogo de produtos ativos e nota de avaliação) a partir de um anúncio ou pela barra de pesquisa da home. |
-| Registro de evidência | <img height="330" align="top" alt="01-rf08-desktop" src="https://github.com/user-attachments/assets/49a2c9ae-771f-4cf6-8ede-f7af801d3a2d" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf08-mobile" src="https://github.com/user-attachments/assets/95415f03-897e-4fb4-bbf4-8c294f1566de" /> |
+| Registro de evidência | <img height="330" align="top" alt="01-rf08-desktop" src="https://github.com/user-attachments/assets/49a2c9ae-771f-4cf6-8ede-f7af801d3a2d" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="01-rf08-mobile" src="https://github.com/user-attachments/assets/95415f03-897e-4fb4-bbf4-8c294f1566de" /> |
  
 ---
  
@@ -157,7 +158,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-44 – Atualização da quantidade do anúncio após a retirada</li><li>CT-45 – Anúncio com quantidade zerada deixa de constar como ativo</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-12 - A aplicação deve atualizar a quantidade disponível do anúncio após a retirada do produto. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf12-desktop" src="https://github.com/user-attachments/assets/23ca5cb9-5fa9-4b17-b21c-7cdf0ea9d3c2" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf12-desktop" src="https://github.com/user-attachments/assets/23ca5cb9-5fa9-4b17-b21c-7cdf0ea9d3c2" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="cb3b1c45-c901-4ea4-939f-d87c099be75d" src="https://github.com/user-attachments/assets/f8fa8cb3-3d94-467d-838a-21433041cfb3" /> |
  
 ---
  
@@ -166,7 +167,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | CT-46 – Remoção de anúncio vencido da aplicação |
 | :---: | :--- |
 | Requisito Associado | RF-13 - A aplicação deve remover automaticamente da aplicação os anúncios de produtos cuja data de validade tenha sido atingida. |
-| Registro de evidência | <img height="270" align="top" alt="01-rf13-desktop" src="https://github.com/user-attachments/assets/8798ab1b-1f35-4c61-b866-e4d87e0b555c" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="270" align="top" alt="01-rf13-mobile" src="https://github.com/user-attachments/assets/9c62b9e7-6455-4d2a-9330-e067ac04a7af" /> |
+| Registro de evidência | <img height="270" align="top" alt="01-rf13-desktop" src="https://github.com/user-attachments/assets/8798ab1b-1f35-4c61-b866-e4d87e0b555c" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="270" align="top" alt="01-rf13-mobile" src="https://github.com/user-attachments/assets/9c62b9e7-6455-4d2a-9330-e067ac04a7af" /> |
  
 ---
  
@@ -180,17 +181,17 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | CT-48 – Notificação de alteração de senha (estabelecimento) |
 | :---: | :--- |
 | Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/54a1bf7a-2b2e-46b5-a707-d4bc3dcffd14" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/54a1bf7a-2b2e-46b5-a707-d4bc3dcffd14" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="d079631e-a5c2-47dc-9531-859bb678e1b0" src="https://github.com/user-attachments/assets/76691503-d31d-4ea9-8976-d96aa18782a2" /> |
  
 | Caso de Teste | CT-50 – Notificação de alteração de perfil (estabelecimento) |
 | :---: | :--- |
 | Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/7fc6b252-b2f8-44e7-928d-dbe43d4c1a46" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/7fc6b252-b2f8-44e7-928d-dbe43d4c1a46" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="81b942a3-fe2d-436c-ac56-03cc25e35f3f" src="https://github.com/user-attachments/assets/2ac56bf5-fa78-4d30-83da-513e26f53732" /> |
  
 | Caso de Teste | CT-51 – Notificação de novo anúncio (estabelecimento) |
 | :---: | :--- |
 | Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/f50fa484-6988-4292-a812-ccee539112d4" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/f50fa484-6988-4292-a812-ccee539112d4" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="a4670557-bb70-4a52-bb65-640a5a518a60" src="https://github.com/user-attachments/assets/5921fe3d-6e2a-4beb-82b4-73ae34c33b2b" /> |
  
 ---
  
@@ -208,7 +209,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-54 – Filtrar anúncios por localização</li><li>CT-55 – Filtrar anúncios por categoria do produto</li><li>CT-56 – Filtrar anúncios por nome do produto</li><li>CT-57 – Filtrar anúncios por vencimento próximo</li><li>CT-58 – Filtrar anúncios por requisito de retirada</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf16-desktop" src="https://github.com/user-attachments/assets/329c4888-6437-4a02-9e5a-00ed5600836c" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf16-desktop" src="https://github.com/user-attachments/assets/329c4888-6437-4a02-9e5a-00ed5600836c" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="fd1ba73a-60f2-455d-b0cf-9174e660c62c" src="https://github.com/user-attachments/assets/7dc32589-27dd-454a-bef9-cadab22bac34" /> |
  
 ---
  
@@ -217,7 +218,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | CT-59 – Visualizar gráfico dos itens doados |
 | :---: | :--- |
 | Requisito Associado | RF-17 - A aplicação deve ter uma tela para que o estabelecimento visualize o gráfico dos itens doados. |
-| Registro de evidência | <img height="269" align="top" alt="01-rf17-desktop" src="https://github.com/user-attachments/assets/af6478d7-fe69-4de6-9a8d-54fa72d52df5" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="269" align="top" alt="01-rf17-mobile" src="https://github.com/user-attachments/assets/97e9ece3-ba44-46de-bf41-935282a00dd4" /> |
+| Registro de evidência | <img height="269" align="top" alt="01-rf17-desktop" src="https://github.com/user-attachments/assets/af6478d7-fe69-4de6-9a8d-54fa72d52df5" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="269" align="top" alt="01-rf17-mobile" src="https://github.com/user-attachments/assets/97e9ece3-ba44-46de-bf41-935282a00dd4" /> |
  
 ---
  
@@ -226,7 +227,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-60 – Avaliar estabelecimento pela notificação</li><li>CT-61 – Avaliar estabelecimento pela aba de "recebidos"</li><li>CT-62 – Editar uma avaliação</li><li>CT-63 – Excluir o comentário em uma avaliação</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf18-desktop" src="https://github.com/user-attachments/assets/ee655569-201f-4790-af9c-173696344d2d" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf18-desktop" src="https://github.com/user-attachments/assets/ee655569-201f-4790-af9c-173696344d2d" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="fe2ccb94-cd12-4244-991b-8d58b8d3b4ad" src="https://github.com/user-attachments/assets/5f5930dd-ea24-494b-bc4a-c773ce74e0e5" /> |
  
 ---
  
@@ -235,7 +236,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | CT-64 – Estabelecimento visualiza as avaliações recebidas |
 | :---: | :--- |
 | Requisito Associado | RF-19 - A aplicação deve exibir as avaliações individuais para o estabelecimento. |
-| Registro de evidência | <img width="560" alt="01-rf19-desktop" src="https://github.com/user-attachments/assets/c8ae24a2-9d13-4ff2-b714-4c0ac88234ec" /><br><br><img width="560" alt="01-rf19-desktop-2" src="https://github.com/user-attachments/assets/471b395f-2eff-4f5d-8dcd-e3a50a19967d" /> |
+| Registro de evidência | <img height="330" align="top" alt="01-rf19-desktop" src="https://github.com/user-attachments/assets/c8ae24a2-9d13-4ff2-b714-4c0ac88234ec" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="330" align="top" alt="RF19" src="https://github.com/user-attachments/assets/53ede764-2ac7-4140-ae30-0872b57f754d" /> |
  
 ---
  
@@ -244,7 +245,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | CT-65 – Reutilização de dados de anúncios para novos cadastros |
 | :---: | :--- |
 | Requisito Associado | RF-20 - A aplicação deve permitir que estabelecimentos comerciais reutilizem dados de anúncios anteriores por meio de um histórico para criar novos anúncios. |
-| Registro de evidência | <img height="356" align="top" alt="01-rf20-desktop" src="https://github.com/user-attachments/assets/b4fa93d6-d1cd-444a-9797-43d0626b25fc" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="356" align="top" alt="01-rf20-mobile" src="https://github.com/user-attachments/assets/6017460b-9487-49f6-9c07-a49498b18d93" /> |
+| Registro de evidência | <img height="356" align="top" alt="01-rf20-desktop" src="https://github.com/user-attachments/assets/b4fa93d6-d1cd-444a-9797-43d0626b25fc" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="356" align="top" alt="01-rf20-mobile" src="https://github.com/user-attachments/assets/6017460b-9487-49f6-9c07-a49498b18d93" /> |
  
 ---
  
@@ -253,7 +254,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-66 – Gerar relatório em PDF</li><li>CT-67 – Verificar o conteúdo do relatório</li><li>CT-68 – Trocar o período do relatório</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-21 - A aplicação deve permitir que o estabelecimento comercial gere relatórios de doações, selecionando o período desejado, contendo o total de anúncios cadastrados, doações efetivadas e produtos vencidos. |
-| Registro de evidência | <img height="349" align="top" alt="01-rf21-desktop" src="https://github.com/user-attachments/assets/6d959ec5-e207-4c70-9886-f6b607a00bed" />&nbsp;&nbsp;&nbsp;&nbsp;<img height="349" align="top" alt="01-rf21-mobile" src="https://github.com/user-attachments/assets/59630276-0255-45c9-b4e3-a3d4761d7e05" /> |
+| Registro de evidência | <img height="349" align="top" alt="01-rf21-desktop" src="https://github.com/user-attachments/assets/6d959ec5-e207-4c70-9886-f6b607a00bed" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="349" align="top" alt="12a2ab5a-c19b-4d77-9273-cb9d7b74498d (1)" src="https://github.com/user-attachments/assets/0cfc7002-6274-41c3-b444-591057afabfb" /> |
  
 ---
  
@@ -262,7 +263,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | CT-69 – Consultar o histórico de doações |
 | :---: | :--- |
 | Requisito Associado | RF-22 - A aplicação deve exibir um histórico de anúncios doados. |
-| Registro de evidência | <img height="380" align="top" alt="01-rf22-desktop" src="https://github.com/user-attachments/assets/bd66d846-0a5b-4a71-899c-dd052054f76c" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="01-rf22-mobile" src="https://github.com/user-attachments/assets/945003f0-1180-47b7-9579-42da1301feea" /> |
+| Registro de evidência | <img height="380" align="top" alt="01-rf22-desktop" src="https://github.com/user-attachments/assets/bd66d846-0a5b-4a71-899c-dd052054f76c" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="380" align="top" alt="03323da5-c05c-469f-93e9-b92407e42992" src="https://github.com/user-attachments/assets/b1f10760-198d-4e7d-838e-5c9238cf2e2d" /> |
  
 ---
  
@@ -289,7 +290,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-72 – Anúncios em ordem crescente de vencimento</li><li>CT-73 – Destacar anúncio com validade inferior a três dias</li><li>CT-74 – Não destacar anúncio com validade superior a três dias</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-25 - A aplicação deve destacar anúncios em ordem crescente para vencimento. |
-| Registro de evidência | <img height="337" align="top" alt="01-rf25-desktop" src="https://github.com/user-attachments/assets/e9f27d45-1cda-48eb-9433-1bd281b6498f" /> |
+| Registro de evidência | <img height="337" align="top" alt="01-rf25-desktop" src="https://github.com/user-attachments/assets/e9f27d45-1cda-48eb-9433-1bd281b6498f" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="337" align="top" alt="rf25" src="https://github.com/user-attachments/assets/915c067e-69a5-4d16-925b-1e9b8d533f14" /> |
  
 ---
  
@@ -298,7 +299,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Caso de Teste | <ul><li>CT-75 – Alternar entre modo claro e escuro</li><li>CT-76 – Persistência do modo claro ou escuro</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-26 - A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro) |
-| Registro de evidência | <img width="560" alt="01-rf26-desktop" src="https://github.com/user-attachments/assets/3744b960-28f8-4e19-aab6-54709883e0ed" /><br><br><img width="560" alt="01-rf26-desktop-2" src="https://github.com/user-attachments/assets/b03bba94-2813-4b8b-ae12-b68246154daa" /> |
+| Registro de evidência | <img height="250" align="top" alt="01-rf26-desktop" src="https://github.com/user-attachments/assets/3744b960-28f8-4e19-aab6-54709883e0ed" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="250" align="top" alt="01-rf26-desktop-2" src="https://github.com/user-attachments/assets/b03bba94-2813-4b8b-ae12-b68246154daa" /> |
  
 ---
  
@@ -370,8 +371,5 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
 | Registro de evidência | <img height="380" align="top" alt="01-rf32-desktop" src="https://github.com/user-attachments/assets/83724a29-fd38-4501-b796-f064b9585cb3" /> |
  
 ---
- 
-> **Links Úteis**:
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
  
  
