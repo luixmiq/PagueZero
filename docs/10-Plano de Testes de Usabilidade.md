@@ -51,16 +51,11 @@ Os testes serão conduzidos utilizando a técnica de observação direta aliada 
 Os dados serão registrados visando analisar as seguintes métricas:
 
 - **Métricas quantitativas:**
-  - Taxa de sucesso (concluiu sem ajuda, com ajuda ou não concluiu).
-  - Tempo gasto para concluir cada tarefa (Time on Task).
-  - Quantidade de cliques/toques e número de erros (ex: tentar preencher um campo com formato inválido ou clicar no botão errado).
+  - Taxa de sucesso (concluiu? Sim ou não).
+  - Tempo total gasto para concluir a tarefa (Time on Task).
+  - Quantidade de cliques/toques
+  - Número de erros cometidos (ex: tentar preencher um campo com formato inválido ou clicar no botão errado).
 - **Métricas qualitativas:**
-  - Observações físicas de comportamento (expressões de dúvida, frustração ou satisfação).
-  - Comentários e dúvidas emitidas pelo usuário durante as tarefas.
-- **Questionário pós-teste:**
-  - A interface foi fácil de entender (escala de 1 a 5)?
-  - Você encontrou dificuldades em alguma etapa específica?
-  - O vocabulário utilizado na interface (ex: "Voucher", "Gerência") fez sentido para você?
-  - O que poderia ser melhorado no visual ou no fluxo?
+  - Feedback dos usuários e observações gerais dos aplicadores
 
 **Atenção à LGPD:** Em conformidade com a Lei Geral de Proteção de Dados, os resultados e relatórios do teste não apresentarão nenhum dado sensível ou que permita identificar os voluntários. Os participantes serão referenciados por códigos de identificação (ex: PF-01, EST-02).
