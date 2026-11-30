@@ -4,7 +4,7 @@
 
 `DISCIPLINA` Projeto: Desenvolvimento de uma Aplicação Interativa
 
-`SEMESTRE`
+`SEMESTRE` 2°
 
 O Pague Zero é um projeto de plataforma solidária criada para combater o desperdício de alimentos, medicamentos, e outros produtos próximos ao vencimento. A proposta é conectar supermercados, farmácias e pet-shops a pessoas em situação de vulnerabilidade e entidades beneficentes, permitindo que produtos que seriam descartados sejam destinados a quem precisa. 
 
@@ -30,18 +30,21 @@ Luciana de Nardin
 * Status: online
 * Ambiente: produção
 
-**Usuário(s) de teste (se houver):**
-* Login: usuario_teste
-* Senha: senha_teste
+**Usuário(s) de teste:**
+| Perfil | Usuário (login) | Senha |
+|--------|-----------------|-------|
+| Estabelecimento (Supermercados Brasil) | doacao@supermercadosbrasil.com | abc.1234 |
+| Estabelecimento (Farmácia Mineira) | doacao@farmaciamineira.com | abc.1234 |
+| Beneficiário (Usuário Teste) | usuarioteste ou teste@usuario.com | 1234 |
 
 # Colaboração
 
-### Links Externos de Colaboração e Design da equipe (Em Desenvolvimento)
-* **Visual Studio (Live Share):** [Acessar Sessão Colaborativa no Live Share](https://prod.liveshare.vsengsaas.visualstudio.com/join?40D15CDCF3A1C19982A40C0A66CCCEC83474)
-* **Google Documentos (Relatório de Participações e Contribuições Individuais):** [Acessar Relatório](https://docs.google.com/document/d/15Rud1IBF3Ioaf0Rzvxv_sNjYugmAzBvwD4m1eqh_BXo/edit?usp=sharing)
-* **Google Documentos (Documentação):** [Acessar Documento Ao Vivo](https://docs.google.com/document/d/1I-rqrYGkVA_l2o1C3OQquogbcHbmF3YwbNJwjEf0HUc/edit?usp=sharing)
-* **Figma (Projeto de Interface e Diagramas):** [Acessar Projeto no Figma](https://www.figma.com/design/1oTZHKfJgmg8DDe31Nm6lT/Projeto-de-interface-T1-G1?node-id=0-1&t=aunmeJUPZf0aZe5H-1)
-* **Canva (Diagramas):** [Acessar Diagrama no Canva](https://canva.link/nxdq2u9kdu1limx)
+### Links Externos de Colaboração e Design da equipe
+* *Google Documentos (Relatório de Participações e Contribuições Individuais):* [Acessar Relatório](https://docs.google.com/document/d/15Rud1IBF3Ioaf0Rzvxv_sNjYugmAzBvwD4m1eqh_BXo/edit?usp=sharing)
+* *Google Documentos (Documentação):* [Acessar Documento Ao Vivo](https://docs.google.com/document/d/1I-rqrYGkVA_l2o1C3OQquogbcHbmF3YwbNJwjEf0HUc/edit?usp=sharing)
+* *Figma (Projeto de Interface e Diagramas):* [Acessar Projeto no Figma](https://www.figma.com/design/1oTZHKfJgmg8DDe31Nm6lT/Projeto-de-interface-T1-G1?node-id=0-1&t=aunmeJUPZf0aZe5H-1)
+* *Canva (Diagramas):* [Acessar Diagrama no Canva](https://canva.link/nxdq2u9kdu1limx)
+
 
 # Documentação
 
