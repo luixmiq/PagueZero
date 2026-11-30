@@ -213,7 +213,7 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 <tr>
 <td>RF-24</td>
 <td>A aplicação deve ter uma tela para que o usuário repita o tour inicial.</td>
-<td><code>Views/<wbr>Estabelecimentos/<wbr>Ajustes.cshtml</code> (aba Guia)<br><code>wwwroot/<wbr>js/<wbr>ajustes.js</code><br><code>wwwroot/<wbr>js/<wbr>tour.js</code></td>
+<td><code>Views/<wbr>Estabelecimentos/<wbr>Ajustes.cshtml</code> <code>Views/<wbr>Beneficiarios/<wbr>Ajustes.cshtml</code> <br><code>wwwroot/<wbr>js/<wbr>ajustes.js</code><br><code>wwwroot/<wbr>js/<wbr>tour.js</code></td>
 <td>Aba Guia, com o botão para refazer o tour.<br>Navegação entre as abas de Ajustes.<br>Execução do tour.</td>
 <td>Gustavo Henrique Carvalho Ferreira</td>
 </tr>
@@ -227,7 +227,7 @@ Nesta seção está descrita a implementação do **Pague Zero**, plataforma web
 <tr>
 <td>RF-26</td>
 <td>A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro).</td>
-<td><code>Views/<wbr>Estabelecimentos/<wbr>Ajustes.cshtml</code> (aba Aparência)<br><code>wwwroot/<wbr>js/<wbr>tema-barra.js</code><br><code>wwwroot/<wbr>js/<wbr>ajustes.js</code><br><code>wwwroot/<wbr>css/<wbr>ajustes.css</code></td>
+<td><code>Views/<wbr>Estabelecimentos/<wbr>Ajustes.cshtml</code> <code>Views/<wbr>Beneficiarios/<wbr>Ajustes.cshtml</code><br><code>wwwroot/<wbr>js/<wbr>tema-barra.js</code><br><code>wwwroot/<wbr>js/<wbr>ajustes.js</code><br><code>wwwroot/<wbr>css/<wbr>ajustes.css</code></td>
 <td>Aba Aparência, com o seletor de modo claro e escuro.<br>Aplica e guarda o tema escolhido.<br>Comportamento da tela de ajustes.<br>Estilos da tela de ajustes.</td>
 <td>Kauan de Sousa Vilaça</td>
 </tr>
