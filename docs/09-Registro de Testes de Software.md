@@ -1,6 +1,6 @@
 # Casos de Teste (CT)
  
-O plano a seguir detalha a execução passo a passo para a validação sistêmica do protótipo, garantindo a integridade dos fluxos cruzados entre Estabelecimento e Cliente.
+O plano a seguir detalha a execução passo a passo para a validação sistêmica do protótipo, garantindo a validação dos fluxos entre estabelecimentos e beneficiários.
  
 ---
 
@@ -78,7 +78,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-26 – Anúncio publicado aparece para o beneficiário com as informações de retirada</li><li>CT-27 – Home exibe apenas anúncios disponíveis</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-06 - A aplicação deve exibir o anúncio (incluindo as informações de retirada) criados pelo estabelecimento. |
+| Requisito Associado | RF-06 - A aplicação deve exibir o anúncio (incluindo as informações de retirada) criado pelo estabelecimento. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf06-desktop" src="https://github.com/user-attachments/assets/ddfdd015-19b9-4d51-89d4-2a84a001c381" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf06-mobile" src="https://github.com/user-attachments/assets/6f15c6f4-3e5b-4269-97bc-92c0171ffc19" /> |
  
 ---
@@ -105,7 +105,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-32 – Adicionar item ao carrinho</li><li>CT-33 – Remover item do carrinho</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens num carrinho. |
+| Requisito Associado | RF-09 - A aplicação deve permitir que o beneficiário adicione e remova itens de um carrinho. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf09-desktop" src="https://github.com/user-attachments/assets/a97685ba-2e9b-4ecc-ba97-bec6b896b002" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf09-mobile" src="https://github.com/user-attachments/assets/1fb0db45-8cf8-41cc-b3d3-4b8383ae5cd2" /> |
  
 ---
@@ -114,7 +114,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-34 – Código do carrinho individual por usuário</li><li>CT-35 – Trocar o código do carrinho</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar a troca do mesmo. |
+| Requisito Associado | RF-10 - A aplicação deve gerar um código individual do carrinho para cada usuário e possibilitar sua troca. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf10-desktop" src="https://github.com/user-attachments/assets/08869baa-8c25-4d53-9cbb-7b500315e007" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf10-mobile" src="https://github.com/user-attachments/assets/cb871c23-e543-4b04-8e26-98c19efe40de" /> |
  
 ---
@@ -151,14 +151,14 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | CT-46 – Remoção de anúncio vencido da aplicação |
 | :---: | :--- |
-| Requisito Associado | RF-13 - A aplicação deve remover automaticamente da aplicação os anúncios de produtos cuja data de validade tenha sido atingida. |
+| Requisito Associado | RF-13 - A aplicação deve remover automaticamente os anúncios de produtos cuja data de validade tenha sido atingida. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf13-desktop" src="https://github.com/user-attachments/assets/8798ab1b-1f35-4c61-b866-e4d87e0b555c" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf13-mobile" src="https://github.com/user-attachments/assets/9c62b9e7-6455-4d2a-9330-e067ac04a7af" /> |
  
 ---
  
 ## RF-14: Notificações
  
-| Caso de Teste | <ul><li>CT-47 – Notificação de doação confirmada (Beneficiario)</li><li>CT-49 – Notificação de doação confirmada (estabelecimento)</li></ul> |
+| Caso de Teste | <ul><li>CT-47 – Notificação de doação confirmada (beneficiário)</li><li>CT-49 – Notificação de doação confirmada (estabelecimento)</li></ul> |
 | :---: | :--- |
 | Requisito Associado | RF-14 - A aplicação deve enviar notificações aos usuários sobre eventos relevantes relacionados a doações, avaliações, segurança da conta e alteração de dados de perfil. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf14-desktop" src="https://github.com/user-attachments/assets/c22cf7d5-c2bc-4037-9ae6-42385ce4556c" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf14-mobile" src="https://github.com/user-attachments/assets/0c0ed471-3776-433e-9912-2187964aa1a8" /> |
@@ -180,11 +180,11 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 ---
  
-## RF-15: Relatórios individuais das ações do estabelecimento (Modificado)
+## RF-15: Relatórios individuais das ações do estabelecimento
  
 | Caso de Teste | <ul><li>CT-52 – Estabelecimento acessa a aba de relatórios das suas ações</li><li>CT-53 – Filtrar as ações na aba de relatórios</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-15 - A aplicação deve disponibilizar uma aba de relatórios individuais das ações do estabelecimento dentro do sistema com mecanismo para filtro das mesmas. |
+| Requisito Associado | RF-15 - A aplicação deve disponibilizar uma aba de relatórios individuais das ações do estabelecimento, com mecanismo para filtrá-las. |
 | Registro de evidência | xxx |
  
 ---
@@ -193,7 +193,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-54 – Filtrar anúncios por localização</li><li>CT-55 – Filtrar anúncios por categoria do produto</li><li>CT-56 – Filtrar anúncios por nome do produto</li><li>CT-57 – Filtrar anúncios por vencimento próximo</li><li>CT-58 – Filtrar anúncios por requisito de retirada</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por: categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
+| Requisito Associado | RF-16 - A aplicação deve permitir que os beneficiários filtrem anúncios por categoria do estabelecimento, nome, localização, categoria do produto, nome do produto, vencimento próximo e requisito de retirada. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf16-desktop" src="https://github.com/user-attachments/assets/329c4888-6437-4a02-9e5a-00ed5600836c" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="fd1ba73a-60f2-455d-b0cf-9174e660c62c" src="https://github.com/user-attachments/assets/7dc32589-27dd-454a-bef9-cadab22bac34" /> |
  
 ---
@@ -211,7 +211,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-60 – Avaliar estabelecimento pela notificação</li><li>CT-61 – Avaliar estabelecimento pela aba de "recebidos"</li><li>CT-62 – Editar uma avaliação</li><li>CT-63 – Excluir o comentário em uma avaliação</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial, APÓS a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
+| Requisito Associado | RF-18 - A aplicação deve permitir que beneficiários avaliem o estabelecimento comercial após a confirmação da retirada, utilizando uma escala de 1 (péssimo) a 5 (ótimo) estrelas. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf18-desktop" src="https://github.com/user-attachments/assets/ee655569-201f-4790-af9c-173696344d2d" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="fe2ccb94-cd12-4244-991b-8d58b8d3b4ad" src="https://github.com/user-attachments/assets/5f5930dd-ea24-494b-bc4a-c773ce74e0e5" /> |
  
 ---
@@ -254,7 +254,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 ## RF-23: Tour inicial
  
-| Caso de Teste | CT-70 – Exibir tour inicial (estabelecimento) |
+| Caso de Teste | CT-70 – Exibir tour inicial para o estabelecimento |
 | :---: | :--- |
 | Requisito Associado | RF-23 - A aplicação deve disponibilizar um tour inicial de orientação de uso para todos os usuários recém-cadastrados. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf23-desktop" src="https://github.com/user-attachments/assets/5e0165e2-368c-4264-81a6-47d13f238906" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf23-mobile" src="https://github.com/user-attachments/assets/6cbe58b4-6896-43ed-a8f2-d0dd1a04aba6" /> |
@@ -263,7 +263,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 ## RF-24: Repetir o tour
  
-| Caso de Teste | CT-71 – Repetir o tour inicial (estabelecimento) |
+| Caso de Teste | CT-71 – Repetir o tour inicial para o estabelecimento e Beneficiario |
 | :---: | :--- |
 | Requisito Associado | RF-24 - A aplicação deve ter uma tela para que o usuário repita o tour inicial. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf24-desktop" src="https://github.com/user-attachments/assets/a4903e3f-d809-4fc0-a090-7ad38a7a8f5e" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf24-mobile" src="https://github.com/user-attachments/assets/4d75d868-9dcd-42c9-af88-7e0df32b3823" /> |
@@ -283,7 +283,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-75 – Alternar entre modo claro e escuro</li><li>CT-76 – Persistência do modo claro ou escuro</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-26 - A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro) |
+| Requisito Associado | RF-26 - A aplicação deve ter uma tela de ajustes para que o usuário modifique a exibição da interface (modos claro e escuro). |
 | Registro de evidência | <img height="300" align="top" alt="01-rf26-desktop" src="https://github.com/user-attachments/assets/3744b960-28f8-4e19-aab6-54709883e0ed" /><br><br><img height="300" align="top" alt="01-rf26-desktop-2" src="https://github.com/user-attachments/assets/b03bba94-2813-4b8b-ae12-b68246154daa" /> |
  
 ---
@@ -292,7 +292,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-77 – Escrever uma anotação no bloco de notas</li><li>CT-78 – Anotações privadas por usuário</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-27 - A aplicação deve exibir no menu do Dashboard do estabelecimento um bloco de notas para anotações rápidas |
+| Requisito Associado | RF-27 - A aplicação deve exibir, no menu do Dashboard do estabelecimento, um bloco de notas para anotações rápidas. |
 | Registro de evidência | <img height="300" align="top" alt="01-rf27-desktop" src="https://github.com/user-attachments/assets/f161778f-9a9f-4f13-87ab-d5be6d6d9cc3" /> |
  
 ---
@@ -301,7 +301,7 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-79 – Produto retirado aparece no histórico do beneficiário</li><li>CT-80 – Histórico vazio para beneficiário sem retiradas</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-28 - A aplicação deve exibir para o beneficiario o historico de produtos recebidos |
+| Requisito Associado | RF-28 - A aplicação deve exibir para o beneficiário o histórico de produtos recebidos.. |
 | Registro de evidência | <img height="300" align="top" alt="c95359b0-fdc6-449e-ae35-48341a34e091" src="https://github.com/user-attachments/assets/3c6572e5-cab2-4a67-90b0-4c8daa85395f" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf28-desktop" src="https://github.com/user-attachments/assets/d0bccce5-9795-4837-834b-9ad427a5cd26" /> |
  
 ---
@@ -310,12 +310,12 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-81 – Solicitação de permissão antes de obter a localização</li><li>CT-82 – Filtrar anúncios pela localização atual com permissão concedida</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-29 - A aplicação deve ter integração com uma api para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la |
+| Requisito Associado | RF-29 - A aplicação deve ter integração com uma API para obter a localização atual do beneficiário para o filtro de localização dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la. |
 | Registro de evidência | <img height="300" align="top" alt="03cd2ccc-50cb-4c7c-b285-5b46fcea1226" src="https://github.com/user-attachments/assets/6b55fcc7-d49e-42f5-96eb-3edf88c93ee4" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf29-desktop" src="https://github.com/user-attachments/assets/ad7ece79-28f0-4b5d-b54e-0dda0907c0e5" /> |
  
 | Caso de Teste | CT-83 – Permissão de localização negada |
 | :---: | :--- |
-| Requisito Associado | RF-29 - A aplicação deve ter integração com uma api para obter a localização atual do beneficiário para o filtro de local dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la |
+| Requisito Associado | RF-29 - A aplicação deve ter integração com uma API para obter a localização atual do beneficiário para o filtro de localização dos anúncios na Home, sempre requisitando a permissão do usuário antes de obtê-la. |
 | Registro de evidência | <img height="300" align="top" alt="03cd2ccc-50cb-4c7c-b285-5b46fcea1226" src="https://github.com/user-attachments/assets/b6d23573-d264-48b0-9fca-2faadbffa203" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf29-desktop" src="https://github.com/user-attachments/assets/4e88506b-601b-4a69-9d5f-a04d7237ee30" /> |
  
 ---
@@ -338,12 +338,12 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-86 – Imprimir o comprovante de doação (estabelecimento)</li><li>CT-87 – Compartilhar o comprovante de doação (estabelecimento)</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-31 - A aplicação deve possibilitar o compartilhamento ou impressão do comprovante de doação |
+| Requisito Associado | RF-31 - A aplicação deve possibilitar o compartilhamento ou a impressão do comprovante de doação. |
 | Registro de evidência | <img height="300" align="top" alt="57f7d54c-b010-43fd-a2e9-c10654f77fb9" src="https://github.com/user-attachments/assets/23556e7c-04d5-44f0-87ae-3f77f110955d" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf32-desktop" src="https://github.com/user-attachments/assets/83724a29-fd38-4501-b796-f064b9585cb3" /> |
  
 | Caso de Teste | CT-88 – Compartilhar o comprovante de doação (beneficiário) |
 | :---: | :--- |
-| Requisito Associado | RF-31 - A aplicação deve possibilitar o compartilhamento ou impressão do comprovante de doação |
+| Requisito Associado | RF-31 - A aplicação deve possibilitar o compartilhamento ou a impressão do comprovante de doação. |
 | Registro de evidência | <img height="300" align="top" alt="57f7d54c-b010-43fd-a2e9-c10654f77fb9" src="https://github.com/user-attachments/assets/3ad5aa35-5977-485d-9c9c-dc7ac20ae9b3" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf32-desktop" src="https://github.com/user-attachments/assets/83724a29-fd38-4501-b796-f064b9585cb3" /> |
  
 ---
@@ -352,10 +352,8 @@ O plano a seguir detalha a execução passo a passo para a validação sistêmic
  
 | Caso de Teste | <ul><li>CT-89 – Visualizar o gráfico de anúncios ativos</li><li>CT-90 – Filtrar o gráfico de anúncios ativos por período</li></ul> |
 | :---: | :--- |
-| Requisito Associado | RF-32 - A aplicação deve exibir um gráfico de anúncios ativos permitindo filtrar a exibição por período |
+| Requisito Associado | RF-32 - A aplicação deve exibir um gráfico de anúncios ativos, permitindo filtrar a exibição por período. |
 | Registro de evidência | <img height="300" align="top" alt="cdd5b8f1-ae8d-4ac1-9063-4526459872dd" src="https://github.com/user-attachments/assets/7a2bb8ba-362c-4c91-a6a1-421607332aa5" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img height="300" align="top" alt="01-rf32-desktop" src="https://github.com/user-attachments/assets/83724a29-fd38-4501-b796-f064b9585cb3" /> |
  
 ---
- 
- 
  
