@@ -6,7 +6,7 @@
 
 Este documento define a **identidade visual e o layout padrão do Pague Zero**: o que cada cor significa, por que foi escolhida, como as cores se relacionam entre si, como elas se comportam nos modos claro e escuro, qual é a tipografia, o espaçamento e como cada componente é construído. Todas as páginas da aplicação (incluindo o Dashboard do estabelecimento) seguem estas regras.
 
-> **Fonte dos valores.** Os valores deste documento foram conferidos no protótipo de alta fidelidade (`PagueZero.html`), que é a referência visual do produto final. Quando o protótipo e este texto divergirem, vale o protótipo, e este documento deve ser corrigido.
+> **Fonte dos valores.** Os valores deste documento devem estar alinhados à especificação aprovada do projeto e ao protótipo de alta fidelidade (`PagueZero.html`). Em caso de divergência, a equipe deve verificar os requisitos e validar a correção com a orientação da professora antes de atualizar qualquer artefato.
 
 ## Sumário
 
@@ -902,7 +902,7 @@ Todos os componentes seguem os mesmos tokens: cantos arredondados, cores com fun
 As telas abaixo seguem este template.
 
 ### Entrada e Home: login, cadastros e grade de anúncios
-Login e cadastro dos três perfis (pessoa, entidade parceira e estabelecimento), com o ícone animado em destaque, ao lado da Home, com grade de anúncios, filtros, menu Mercados/Drogarias, carrossel de destaques, tarjas de validade e menu flutuante. A imagem traz ainda a paleta de cores aplicada em cada elemento da tela.
+Login e cadastro dos perfis previstos no escopo (beneficiário e estabelecimento), com o ícone animado em destaque, ao lado da Home, com grade de anúncios, filtros, menu Mercados/Drogarias, carrossel de destaques, tarjas de validade e menu flutuante. A imagem traz ainda a paleta de cores aplicada em cada elemento da tela.
 
 <img width="5517" height="3612" alt="2_ Home_ Mercados (Modo claro)" src="https://github.com/user-attachments/assets/eb3fc1d6-79ab-410d-a127-60dfcfa2b00f" />
 
@@ -911,8 +911,8 @@ Detalhe do produto, perfil público e loja do estabelecimento.
 
 <img width="5517" height="3612" alt="Anúncio e loja do estabelecimento (1)" src="https://github.com/user-attachments/assets/bf99dce1-2b9d-427d-895b-c179b1d9cb93" />
 
-### Reservas, voucher e lista de carrinho
-Carrinho de reservas, voucher e histórico.
+### Carrinho e histórico
+Visualização dos itens adicionados ao carrinho e consulta do histórico.
 
 <img width="1839" height="1204" alt="Group 20" src="https://github.com/user-attachments/assets/69efdf7f-a052-4aa6-9fe2-1873acfc2898" />
 
@@ -927,7 +927,7 @@ Visualização, edição e exclusão da conta.
 <img width="5517" height="3612" alt="Conta" src="https://github.com/user-attachments/assets/9eda9933-bd58-460b-8e34-856e7f57c86a" />
 
 ### Doar (retirada)
-Validação do voucher na retirada, sem acesso a dados pessoais do beneficiário.
+Etapa de retirada dos itens, respeitando a privacidade dos dados do beneficiário.
 
 <img width="5517" height="3612" alt="Doar (retirada) (2)" src="https://github.com/user-attachments/assets/f40e719e-e117-4225-86fd-71e9f3fe2287" />
 
