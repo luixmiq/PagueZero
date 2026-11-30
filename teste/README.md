@@ -1,10 +1,10 @@
 # Pague Zero
 
-CURSO Análise e Desenvolvimento de Sistemas
+CURSO: Análise e Desenvolvimento de Sistemas
 
 DISCIPLINA Projeto: Desenvolvimento de uma Aplicação Interativa
 
-SEMESTRE
+SEMESTRE: 2°
 
 O Pague Zero é um projeto de plataforma solidária criada para combater o desperdício de alimentos, medicamentos, e outros produtos próximos ao vencimento. A proposta é conectar supermercados, farmácias e pet-shops a pessoas em situação de vulnerabilidade e entidades beneficentes, permitindo que produtos que seriam descartados sejam destinados a quem precisa. 
 
