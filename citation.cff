@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+cff-version: 1.3.1
 message: "Please cite this software using these metadata."
 title: "PagueZero"
 abstract: "Aplicação para facilitar a doação de produtos de mercado e drogaria próximos da data de vencimento."
@@ -24,6 +24,7 @@ keywords:
   - Alimentos
   - Medicamentos
   - Produtos
+  - Gratís
 repository-code: "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e2-proj-int-t1-pagzero"
 version: 1.0.0
 date-released: 2026-11-29
