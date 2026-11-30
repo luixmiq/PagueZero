@@ -32,7 +32,7 @@ Este documento define a **identidade visual e o layout padrão do Pague Zero**: 
 
 ### 1.1 Conceito
 
-O **Pague Zero** é uma plataforma solidária de redistribuição: supermercados e drogarias disponibilizam produtos próximos do vencimento, e pessoas em situação de vulnerabilidade e entidades parceiras (ONGs) reservam e retiram esses itens, sem custo e sem opção de compra. O foco é **reduzir o desperdício**; a assistência social é a consequência direta.
+O **Pague Zero** é uma plataforma solidária de redistribuição: supermercados e drogarias disponibilizam produtos próximos do vencimento, e pessoas em situação de vulnerabilidade, adicionem ao carrinho e retiram esses itens, sem custo e sem opção de compra. O foco é **reduzir o desperdício**; a assistência social é a consequência direta.
 
 O nome resume a ideia: o produto que perderia o valor comercial chega a quem precisa por **preço zero**. A identidade visual precisa traduzir quatro ideias ao mesmo tempo:
 
@@ -41,7 +41,7 @@ O nome resume a ideia: o produto que perderia o valor comercial chega a quem pre
 | **Confiança** | Alimentos e medicamentos exigem segurança, rastreabilidade e validade correta. | Verde como cor de marca, voucher azul como "comprovante", muito espaço em branco e leitura clara. |
 | **Acolhimento e dignidade** | Parte do público está em situação de necessidade e não pode sentir que está usando algo "burocrático" ou "de caridade fria". | Cantos arredondados (formato de pílula), vidro translúcido leve, tom amigável e nenhuma cor agressiva fora dos alertas. |
 | **Tempo** | A validade é o coração do sistema: quanto mais perto de vencer, mais urgente. | Escala quente (amarelo, laranja, vermelho) reservada só para o prazo. |
-| **Simplicidade** | O usuário precisa reservar e retirar com poucos toques, muitas vezes no celular. | Poucas cores por tela, um botão principal por contexto e componentes iguais em todas as páginas. |
+| **Simplicidade** | O usuário pode adicionar ao carrinho e retirar com poucos toques, muitas vezes no celular. | Poucas cores por tela, um botão principal por contexto e componentes iguais em todas as páginas. |
 
 ### 1.2 Logo e ícone
 
@@ -72,7 +72,7 @@ O nome da marca aparece ao lado do ícone em **Verde Pague Zero** (`#03A057`), c
 
 1. **Verde é marca e ação.** Cabeçalho, menu ativo, botões principais, filtro ativo, ícones de confirmação e botões "Postar" e "Doar" quando habilitados. É um só tom (`--pz-brand`).
 2. **Cores quentes falam de tempo.** Amarelo, laranja e vermelho aparecem para validade e atenção; fora disso, ficam em silêncio. As exceções são o amarelo e o laranja que identificam as categorias Mercado e Drogaria.
-3. **Azul é do voucher.** O azul identifica o comprovante de reserva e o histórico, e não é usado para mais nada.
+3. **Azul é do voucher.** O azul identifica o comprovante no carrinho e o histórico, e não é usado para mais nada.
 4. **Nunca só cor.** Todo alerta traz também texto (por exemplo "Vence em 3 dias"), para quem tem daltonismo.
 5. **O verde da marca não muda entre claro e escuro.** Mudam fundo, contêineres, texto, bordas, vidro e algumas tintas (seção 3).
 6. **Um tom por cor.** Cada cor da interface tem **um único tom padrão** e, no máximo, **um tom secundário mais escuro** (hover e estado de espera). Não existem variantes extras da mesma cor, nem versões "para o escuro" (ver [seção 2](#2-paleta-de-cores)). Os cinzas ficam fora dessa regra.
